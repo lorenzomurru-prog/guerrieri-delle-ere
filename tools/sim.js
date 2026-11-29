@@ -89,7 +89,7 @@ function simBattle(mode){
       else { let o=roll(OUT_ATT); if(o===1&&Math.random()<luckChance(actor))o=1.5; if(actor.nextCrit)o=1.5; mult=o===1.5?critMult(actor):o; if(!['heal','shield','rage'].includes(m.k))block=roll(OUT_BLK); }
       actor.nextCrit=false;
       const ex=simAct(actor,m,mult,block);
-      if(SIM_PROVA&&mode==='campagna'&&side==='E'&&block===.25){const me=act('A'); if(me.hp>0&&actor.hp>0&&actor===act('E')){replaceKO(); simAct(me,me.d.moves[0],.7,1);}}
+      if(SIM_PROVA&&mode==='campagna'&&side==='E'&&block===.25){addGuard(actor,15); const me=act('A'); if(me.hp>0&&actor.hp>0&&actor===act('E')){replaceKO(); simAct(me,me.d.moves[0],dangerMove(actor,m,mi)?1.2:.7,1);}}
       if(m.cd)actor.cd[mi]=m.cd+1-(hasP(actor,'takeko')?1:0);
       replaceKO(); w=over(); if(w)return w;
       if(ex.extra&&actor.hp>0&&actor===act(side)){extra=true; continue;}

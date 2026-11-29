@@ -335,6 +335,42 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .storm.st-rain i{width:2px;height:22px;background:#cfe8ff;opacity:.8;transform:rotate(20deg)}
 .obelisk{position:absolute;width:56px;height:240px;z-index:13;pointer-events:none;clip-path:polygon(50% 0,100% 12%,88% 100%,12% 100%,0 12%);
   background:linear-gradient(90deg,#b9934f,#ecd29a 45%,#a07a3c);filter:drop-shadow(0 0 16px #ffd23a)}
+.gbar{height:6px;margin-top:4px;border-radius:3px;background:#0007;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff22}
+.gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb03a,#ffe27a);transition:width .3s}
+.gbar.broken i{background:#ff5a2a;animation:gbBlink .4s infinite alternate}@keyframes gbBlink{to{opacity:.4}}
+.field2.finale{animation:finFlash 1.4s ease-out}.field2.finale .bgl{filter:saturate(.3) brightness(.8)}
+@keyframes finFlash{0%{box-shadow:inset 0 0 0 0 #fff}8%{box-shadow:inset 0 0 0 600px #ffffffaa}30%{box-shadow:inset 0 0 0 0 #fff0}}
+.speech{position:absolute;bottom:100%;margin-bottom:56px;max-width:230px;padding:8px 12px;border-radius:14px;background:#fff;color:#1d1a3a;font:800 14px Nunito,sans-serif;line-height:1.2;box-shadow:0 4px 0 #0004,0 0 0 3px #1d1a3a;z-index:8;pointer-events:none;animation:spIn .3s cubic-bezier(.3,1.7,.5,1),spOut .3s 2s forwards;white-space:normal;text-align:center;width:max-content}
+.speech.sA{left:10%}.speech.sE{right:10%}
+.speech::after{content:"";position:absolute;bottom:-10px;left:30px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}.speech.sE::after{left:auto;right:30px}
+@keyframes spIn{from{transform:scale(.3);opacity:0}}@keyframes spOut{to{opacity:0;transform:translateY(-8px)}}
+.cutin .ctxt em{display:block;font:italic 800 14px Nunito,sans-serif;color:#fff;opacity:.95;margin-top:2px}
+.def-ov .rh-target.shieldy{border-color:#cfd6e0;box-shadow:0 0 18px #cfd6e088,inset 0 0 18px #cfd6e055;background:radial-gradient(circle,#8a6a3a 0 40%,#5a4020 41% 60%,#cfd6e0 61%)}
+.rh-ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:30px;pointer-events:none}
+.hd-lane,.dg-lane{position:relative;width:min(520px,84vw);height:150px;border-radius:20px;background:#0006;border:3px solid #ffffff44;overflow:hidden}
+.hd-shield,.dg-me{position:absolute;left:4%;top:50%;transform:translateY(-50%);font-size:70px;transition:transform .15s}
+.hd-lane.held .hd-shield{transform:translateY(-50%) scale(1.25);filter:drop-shadow(0 0 14px #ffe27a)}
+.hd-lane.ok{border-color:#2fd46e}
+.hd-wave{position:absolute;top:8%;bottom:8%;width:46px;margin-left:-23px;left:100%;border-radius:50%;border-left:10px solid var(--c);box-shadow:-10px 0 24px var(--c)}
+.hd-hold{font-family:"Lilita One",sans-serif;font-size:22px;color:#ffe9a8;text-shadow:0 3px 0 #000}
+.dg-lane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #ffffff33}
+.dg-shot{position:absolute;left:100%;font-size:46px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 12px var(--c))}
+.dg-lane.hi .dg-shot{top:27%}.dg-lane.lo .dg-shot{top:75%}
+.dg-arrow{position:absolute;right:6%;top:50%;transform:translateY(-50%);font:400 60px "Lilita One",sans-serif;color:#ffe9a8;text-shadow:0 4px 0 #7a3a00}
+.dg-lane.down .dg-me{transform:translateY(-10%) scale(.8,.6)}.dg-lane.up .dg-me{transform:translateY(-120%)}
+.teaser{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(440px,92vw);display:flex;gap:10px;align-items:center;padding:10px 34px 10px 10px;border-radius:18px;z-index:200;cursor:pointer;
+  background:linear-gradient(180deg,#2c2a6e,#17153f);border:2px solid #ffd75a88;box-shadow:0 8px 0 #0a0826,0 12px 30px #000a;color:#fff;animation:tzIn .45s cubic-bezier(.3,1.5,.5,1)}
+.teaser.out{animation:tzOut .35s forwards}
+@keyframes tzIn{from{transform:translate(-50%,140%)}}@keyframes tzOut{to{transform:translate(-50%,140%);opacity:0}}
+.tz-img{flex:0 0 78px;height:88px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle at 50% 40%,#ffffff30,#0000)}
+.tz-img .wimg{height:88px;width:auto;animation:none}
+.tz-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tz-txt small{font:800 11px Nunito,sans-serif;color:#ffe58a;letter-spacing:.3px}
+.tz-txt b{font:400 19px "Lilita One",sans-serif;line-height:1.1}
+.tz-era{font-size:11px;color:#aab4e8;font-weight:700}
+.tz-txt p{margin:3px 0 2px;font-size:12.5px;line-height:1.3;color:#e6e9ff}
+.tz-txt em{font-style:normal;font-size:12px;font-weight:800;color:#7fffb0}
+.tz-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff9;font-size:16px;cursor:pointer}
 /* ---- minigiochi ---- */
 .mini-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;cursor:pointer;background:radial-gradient(circle at 50% 55%,#0002,#0009);touch-action:none;user-select:none;-webkit-user-select:none}
 .mini-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -1128,7 +1164,7 @@ async function bossIntro(f){
 }
 // ===================== TUTORIAL =====================
 function tutorial(key,html,sel){
-  if(window.DEMO||S.tut[key]||S.cleared>0&&key!=='never'&&!/^(m_|intent)/.test(key))return Promise.resolve();
+  if(window.DEMO||S.tut[key]||S.cleared>0&&key!=='never'&&!/^(m_|intent|d_)/.test(key))return Promise.resolve();
   S.tut[key]=1; save();
   return new Promise(res=>{
     const t=sel?document.querySelector(sel):null, r=t?t.getBoundingClientRect():null;
@@ -1143,6 +1179,25 @@ function tutorial(key,html,sel){
   });
 }
 
+
+// ---------- bannerino «Lo sapevi?»: un guerriero e due righe su di lui, per invogliare a trovarlo ----------
+let lastTeaser=0;
+function teaser(force=false,overOverlay=false){
+  if(window.DEMO)return; const now=Date.now();
+  if(!force&&(now-lastTeaser<45000||Math.random()<.45))return;
+  if(document.querySelector('.teaser,.tut')||(!overOverlay&&document.querySelector('.overlay')))return;
+  lastTeaser=now;
+  const missing=ROSTER.filter(d=>!S.owned[d.id]), d=pick(missing.length?missing:ROSTER), own=!!S.owned[d.id];
+  let line=d.bio.split(/(?<=[.!?])\s/)[0]; if(line.length>130)line=line.slice(0,127).replace(/\s\S*$/,'')+'…';
+  const t=document.createElement('div'); t.className='teaser';
+  t.innerHTML=`<div class="tz-img">${warriorImg(d)}</div><div class="tz-txt"><small>💡 Lo sapevi? ${rarBadge(d)}</small><b>${d.name}</b><span class="tz-era">${d.era}</span><p>${line}</p>
+    <em>${own?'Ce l\'hai già: portalo in battaglia!':d.rar==='L'||d.rar==='E'?'🎁 Raro! Cercalo nelle capsule o sconfiggi i boss.':'🎁 Puoi trovarlo nelle capsule!'}</em></div><button class="tz-x" aria-label="Chiudi">✕</button>`;
+  document.body.appendChild(t); sfx('pop');
+  const close=()=>{t.classList.add('out'); setTimeout(()=>t.remove(),350);};
+  t.querySelector('.tz-x').onclick=e=>{e.stopPropagation(); close();};
+  t.onclick=()=>{close(); if(!document.querySelector('.overlay'))showBio(d.id);};
+  setTimeout(close,8000);
+}
 // ===================== SCHERMATE =====================
 const KIND_ICON={dmg:'⚔️',all:'💥',heal:'💚',stun:'💫',drain:'🩸',combo:'⚡',burn:'🔥',shield:'🛡️',rage:'💢'};
 const CHAPTERS=['Capitolo I · Le Prime Sfide','Capitolo II · Imperi in Guerra','Capitolo III · La Vetta del Mondo','Capitolo IV · La Terra delle Nebbie','Capitolo V · Il Mare degli Dei','Capitolo VI · Il Palazzo tra le Nuvole'];
@@ -1210,7 +1265,7 @@ function home(){
       </div>
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
-  musicPlay('home');
+  musicPlay('home'); setTimeout(()=>teaser(window.__afterBattle),1600); window.__afterBattle=false;
 }
 function resetGame(){if(confirm('Cancellare tutti i progressi?')){try{localStorage.removeItem(SAVE_KEY);}catch(e){}S=load();home();}}
 
@@ -1242,6 +1297,7 @@ function mapScreen(){
       ${nodes}
     </div>`);
   const c=app.querySelector('.node.cur'); if(c)setTimeout(()=>c.scrollIntoView({block:'center',behavior:'smooth'}),300);
+  setTimeout(()=>teaser(),2200);
 }
 function howTo(){
   const gi=(ic,t)=>`<div class="gi"><span class="ic">${ic}</span><div>${t}</div></div>`;
@@ -1418,12 +1474,13 @@ function refresh(){
       B.hudKey[side]=cur.uid;
       hud.innerHTML=`<div class="hmain ${cur.boss?'bosshud':''}"><div class="hname">${cur.boss?'👑 ':''}${cur.d.name}</div>${cur.title?`<div class="htitle">${cur.title}</div>`:''}
         <div class="hrow"><span class="tchip t-${cur.d.type}">${TYPES[cur.d.type].icon}</span><span class="lvl">Lv ${cur.lvl}</span><span class="st"></span><span class="hpnum"></span></div>
-        <div class="hpbar"><div class="hplag"></div><div class="hpfill"></div></div></div>
+        <div class="hpbar"><div class="hplag"></div><div class="hpfill"></div></div>${side==='E'?'<div class="gbar" title="Guardia"><i></i></div>':''}</div>
         <div class="bench">${team.map((f,i)=>`<div class="pt" id="p${f.uid}" ${side==='A'?`onclick="switchTo(${i})"`:''}><div class="head">${warriorImg(f.d)}</div><div class="mini"><div></div></div></div>`).join('')}</div>`;
     }
     const p=Math.max(0,cur.hp/cur.maxHp*100);
     const fill=hud.querySelector('.hpfill'); fill.style.width=p+'%'; fill.className='hpfill '+hpClass(p);
     hud.querySelector('.hplag').style.width=p+'%';
+    const gb=hud.querySelector('.gbar i'); if(gb){gb.style.width=(cur.broken>0?100:(cur.guard||0))+'%'; gb.parentNode.classList.toggle('broken',cur.broken>0);}
     hud.querySelector('.hpnum').textContent=`${Math.ceil(cur.hp)} / ${cur.maxHp}`;
     hud.querySelector('.st').textContent=(cur.burn>0?'🔥':'')+(cur.shield?'🛡️':'')+(cur.rage>0?'💢':'')+(cur.stun>0?'💫':'');
     team.forEach(f=>{const e=document.getElementById('p'+f.uid); if(!e)return;
@@ -1566,11 +1623,11 @@ async function enemyTurn(skip){
   setMsg(`⚠️ ${actor.d.name} ${PROVA?'usa':'prepara'} <b>${m.n}</b>!`);
   await sleep(PROVA?350:800);
   let block=1;
-  if(!['heal','shield','rage'].includes(m.k)){await tutorial('shield','<b>Il nemico attacca!</b><br>Comparirà il tuo <b>scudo</b>: un anello del colore del suo elemento si stringe. Tocca quando combacia con il <b style="color:#ffd75a">bordo dorato</b> per parare.'); const r=await runShield(actor); if(r==='perfect')S.stats.perfects++;block={perfect:.25,good:.6,miss:1}[r];}
+  if(!['heal','shield','rage'].includes(m.k)){const r=await runDefense(actor,m,mi); if(r==='perfect'){S.stats.perfects++; if(addGuard(actor,15))showGuardBreak(actor);} block={perfect:.25,good:.6,miss:1}[r];}
   let emult=1; if(actor.nextCrit||Math.random()<luckChance(actor)*.6){emult=critMult(actor);} actor.nextCrit=false;
   const pa=await performAction(actor,m,emult,block);
   if(m.cd)actor.cd[mi]=m.cd+1-(hasP(actor,'takeko')?1:0);
-  if(PROVA&&block===.25&&act('A').hp>0&&actor.hp>0&&actor===act('E'))await counterAttack(act('A'));
+  if(PROVA&&block===.25&&act('A').hp>0&&actor.hp>0&&actor===act('E'))await counterAttack(act('A'),dangerMove(actor,m,mi)?1.2:.7);
   const r=await afterHit(); if(r)return;
   if(pa.extra&&act('E').hp>0){banner('ANCORA UN TURNO!','#ff9a8a'); await sleep(600); enemyTurn(true); return;}
   await sleep(300); playerTurn();
@@ -1578,7 +1635,7 @@ async function enemyTurn(skip){
 function calcDmg(actor,target,m,mult,block,pierce){
   let t=1; if(BEATS[actor.d.type]===target.d.type)t=1.5; else if(BEATS[target.d.type]===actor.d.type)t=.75;
   const mi=actor.d.moves.indexOf(m), base=mi>0?effSpc(actor):effAtk(actor);
-  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target)*rnd(.9,1.1);
+  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target)*rnd(.9,1.1);
   return {dmg:Math.max(1,Math.round(k)),eff:t};
 }
 function floatTxt(f,txt,color,size=''){
@@ -1824,7 +1881,8 @@ async function powerUp(actor,color){
 async function cutIn(actor,m){
   const host=fieldEl(); if(!host)return;
   const c=document.createElement('div'); c.className='cutin '+(actor.side==='A'?'cA':'cE')+' el-'+actor.d.type;
-  c.innerHTML=`<div class="band"><div class="cimg">${warriorImg(actor.d)}</div><div class="ctxt"><small>${TYPES[actor.d.type].icon} ${actor.d.name}</small>${m.n}</div></div>`;
+  c.innerHTML=`<div class="band"><div class="cimg">${warriorImg(actor.d)}</div><div class="ctxt"><small>${TYPES[actor.d.type].icon} ${actor.d.name}</small>${m.n}${QUOTES[actor.id]&&actor.d.moves.indexOf(m)===2?`<em>«${QUOTES[actor.id]}»</em>`:''}</div></div>`;
+  if(actor.d.moves.indexOf(m)===2||Math.random()<.35)shout(actor);
   host.appendChild(c); await sleep(1050); c.remove();
 }
 async function performAction(actor,m,mult,block){
@@ -1838,6 +1896,8 @@ async function performAction(actor,m,mult,block){
     if(r.reflect){ floatTxt(t,'RIFLESSO!','#cfe8ff','big'); if(actor===act(actor.side))impact(actor,1.5); else shake(actor); sfx('crit');
       floatTxt(actor,'-'+r.dmg,'#ffd84a',actor===act(actor.side)?'crit':''); refresh(); return 0; }
     const mm=r.mult*mod;
+    if(r.broke)showGuardBreak(t);
+    if(t.hp<=0&&!alive(t.side==='A'?B.allies:B.enemies).length)finalBlow(t);
     if(r.phase)setTimeout(()=>{banner('👑 SECONDA FASE!','#ff6a5a'); floatTxt(t,'FURIOSO!','#ff4a4a','big'); sfx('crit'); if(t===act(t.side))powerUp(t,'#ff3a3a'); refresh();},500);
     if(r.saved)passiveTell(t,t.d.passive.n); if(r.cesare)passiveTell(actor,'Veni, vidi, vici'); r.tells.forEach(([f,x])=>passiveTell(f,x));
     if(t===act(t.side))impact(t,mm); else shake(t);
@@ -2080,6 +2140,7 @@ function resolveHit(actor,t,m,mult,block,mod=1,o={}){
   if(hasP(actor,'saladino')&&r.dmg>0)actor.hp=Math.min(actor.maxHp,actor.hp+Math.round(r.dmg*.1));
   if(t.hp<=0){onAllyKO(t); if(hasP(actor,'cesare')){actor.nextCrit=true;r.cesare=true;}}
   if(t.shield&&!o.sure)t.shield=0;
+  if(t.hp>0&&guardFromHit(actor,t,r,mod))r.broke=true;
   // seconda fase dei boss: a metà vita si infuriano (+20% danni), recuperano un po' e ricaricano tutte le mosse
   if(t.boss&&!t.enraged&&t.hp>0&&t.hp<=t.maxHp*.5){t.enraged=1;t.hp=Math.min(t.maxHp,t.hp+Math.round(t.maxHp*.08));t.cd=t.cd.map(()=>0);t.stun=0;r.phase=true;}
   return r;
@@ -2090,7 +2151,7 @@ const actEnd=a=>{ a.sure=0; a.blind=0; a.fresh=0;
 // effetti che scorrono all'inizio del turno di una squadra; ritorna le cure per mostrarle
 function statusTick(side){
   const team=side==='A'?B.allies:B.enemies, out=[];
-  team.forEach(f=>{ if(f.hp<=0)return; if(f.weak>0)f.weak--; if(f.chained>0)f.chained--; if(f===act(side))f.onField=(f.onField||0)+1; });
+  team.forEach(f=>{ if(f.hp<=0)return; if(f.weak>0)f.weak--; if(f.chained>0)f.chained--; if(f.broken>0)f.broken--; if(f===act(side))f.onField=(f.onField||0)+1; });
   const bf=B.buff&&B.buff[side]; if(bf&&bf.n>0)bf.n--;
   const rg=B.regen&&B.regen[side];
   if(rg&&rg.n>0){ rg.n--; team.forEach(f=>{ if(f.hp>0&&f.hp<f.maxHp){const h=Math.round(f.maxHp*rg.p); f.hp=Math.min(f.maxHp,f.hp+h); out.push([f,h]);} }); }
@@ -2279,7 +2340,7 @@ async function styledAttack(actor,target,m,mi,st,hitOne,extras,mult){
   await sleep(200); await returnHome(actor,dx2);
 }
 // ---------- parata con lo scudo: tocca quando l'anello combacia con il bordo dello scudo ----------
-function runShield(attacker){
+function runShield(attacker,fast=false){
   return new Promise(res=>{
     const host=document.querySelector('.field2')||app, col=TYPES[attacker.d.type].color;
     const ov=document.createElement('div'); ov.className='shield-ov';
@@ -2289,7 +2350,7 @@ function runShield(attacker){
       <div class="hint">Tocca o premi SPAZIO quando l'anello combacia con il bordo dorato</div>`;
     host.appendChild(ov);
     const ring=ov.querySelector('.sh-ring'), box=ov.querySelector('.shieldbox'), out=ov.querySelector('.result');
-    const speed=rnd(1.25,1.7), t0=performance.now(); let sc=2.6, done=false;
+    const speed=rnd(1.25,1.7)*(fast?1.4:1), t0=performance.now(); let sc=2.6, done=false;
     const loop=()=>{ if(done)return; sc=2.6-((performance.now()-t0)/1000)*speed;
       ring.style.transform=`scale(${Math.max(.4,sc)})`; ring.style.opacity=Math.min(1,(2.7-sc)*1.5);
       if(sc<.55){finish('miss');return;} requestAnimationFrame(loop); };
@@ -2369,10 +2430,10 @@ function showIntent(){
   if(cls==='danger'&&B.turns>0)setTimeout(()=>tutorial('intent','<b>Leggi le intenzioni!</b><br>Sopra al nemico vedi la sua <b>prossima mossa</b>. Se è <b style="color:#ff6a5a">potente</b> puoi stordirlo 💫 per interromperla, cambiare guerriero o prepararti a parare.<br>Una <b>parata perfetta</b> ti regala un <b>contrattacco</b>!','#slotE .intent'),500);
 }
 // parata perfetta = contrattacco gratuito
-async function counterAttack(f){
+async function counterAttack(f,power=.7){
   const foe=act('E'); if(!foe||foe.hp<=0)return;
-  banner('CONTRATTACCO!','#7fffb0'); sfx('perfect'); await sleep(350);
-  await performAction(f,f.d.moves[0],.7,1);
+  banner(power>1?'RESPINTO! CONTRATTACCO!':'CONTRATTACCO!','#7fffb0'); sfx('perfect'); await sleep(350);
+  await performAction(f,f.d.moves[0],power,1);
 }
 
 // ---------- minigiochi: uno diverso per ogni tipo di mossa ----------
@@ -2500,6 +2561,114 @@ async function miniHearts(actor){
   });
 }
 
+// ===================== DIFESE, GUARDIA, KO AL RALLENTATORE, FRASI CELEBRI =====================
+// --- guardia dei nemici: si riempie con i tuoi colpi migliori; piena = guardia rotta (salta il turno, +35% danni) ---
+function addGuard(t,g){
+  if(!t||t.side!=='E'||t.hp<=0||t.broken>0)return false;
+  t.guard=Math.min(100,(t.guard||0)+g*(t.boss?.55:1));
+  if(t.guard>=100){ t.guard=0; t.broken=2; if(!hasP(t,'bodhidharma'))t.stun=1; return true; }
+  return false;
+}
+function guardFromHit(actor,t,r,mod){ // quanto riempie la guardia un colpo andato a segno
+  if(actor.side!=='A'||t.side!=='E'||r.dmg<=0)return false;
+  const g=(r.mult>=1.5?18:6)+(r.eff>1?9:0); return addGuard(t,g*Math.min(1,Math.max(.4,mod)));
+}
+function showGuardBreak(t){ setTimeout(()=>{ banner('💥 GUARDIA ROTTA!','#ffb03a'); floatTxt(t,'SBILANCIATO!','#ffb03a','big'); sfx('broken'); buzz([40,30,80]); refresh(); },380); }
+
+// --- difese: una diversa per ogni tipo di attacco nemico ---
+const DEF_RANGED=['bow','shuriken','ice','sun','palm','wave'];
+const dangerMove=(actor,m,mi)=>m.p>=1.5||(actor.boss&&mi===1);
+async function runDefense(actor,m,mi){
+  if(window.DEMO){ const r=await runShield(actor); return r; }
+  const st=m.u?null:attackStyle(actor,mi,m);
+  if(m.k==='combo'){ await tutorial('d_combo','<b>Para la raffica!</b><br>Il nemico colpisce <b>3 volte</b>: tocca (o SPAZIO) ogni volta che un anello si chiude sullo scudo.'); return defRhythm(actor); }
+  if(m.k==='all'){ await tutorial('d_all','<b>Regge l\'urto!</b><br>Arriva un\'onda d\'urto: <b>tieni premuto</b> (o tieni SPAZIO) quando sta per colpire lo scudo, e non mollare finché non è passata.'); return defHold(actor); }
+  if(DEF_RANGED.includes(st)||(mi>0&&['burn','stun','drain'].includes(m.k)&&st==='sword')){ await tutorial('d_dodge','<b>Schiva!</b><br>Arriva un colpo da lontano: se arriva <b>in alto</b> abbassati scorrendo <b>giù</b>, se arriva <b>in basso</b> salta scorrendo <b>su</b> (o usa le frecce). Aspetta l\'ultimo momento per una schivata perfetta!'); return defDodge(actor); }
+  if(dangerMove(actor,m,mi)){ await tutorial('d_danger','<b>Mossa potente!</b><br>L\'anello si stringe più in fretta… ma una <b>parata perfetta</b> la respinge con un contrattacco fortissimo!'); return runShield(actor,true); }
+  await tutorial('shield','<b>Il nemico attacca!</b><br>Comparirà il tuo <b>scudo</b>: un anello del colore del suo elemento si stringe. Tocca quando combacia con il <b style="color:#ffd75a">bordo dorato</b> per parare.');
+  return runShield(actor);
+}
+const DEF_TXT={perfect:['PARATA PERFETTA!','#2fd46e'],good:['PARATA','#ffc23a'],miss:['COLPITO!','#ff5a5f']};
+function defBase(cls,title,hint,inner){ const g=miniBase('def-ov '+cls,title,hint,inner); const end=g.end; g.end=(r,res,label)=>end(r,res,label||DEF_TXT[r]); return g; }
+// raffica: 3 parate a ritmo
+function defRhythm(actor){
+  return new Promise(res=>{
+    const col=TYPES[actor.d.type].color;
+    const g=defBase('def-rh','🛡️ PARA LA RAFFICA!','Tocca quando l\'anello si chiude sullo scudo',
+      `<div class="rh-dots"><i></i><i></i><i></i></div><div class="rh-pad"><div class="rh-target shieldy"></div><div class="rh-ring" style="--c:${col}"></div><div class="rh-ic">${TYPES[actor.d.type].icon}</div></div>`);
+    const ring=g.ov.querySelector('.rh-ring'), dots=[...g.ov.querySelectorAll('.rh-dots i')], pad=g.ov.querySelector('.rh-pad');
+    const t0=performance.now()+650, gap=rnd(520,620), hits=[]; let cur=0;
+    const mark=r=>{ hits.push(r); dots[cur].className=r; pad.classList.remove('pop'); void pad.offsetWidth; pad.classList.add('pop'); sfx(r==='miss'?'broken':'block'); cur++;
+      if(cur>=3){ const np=hits.filter(h=>h==='perfect').length, nm=hits.filter(h=>h==='miss').length;
+        g.end(np===3?'perfect':nm>=2?'miss':'good',res,np===3?['3 PARATE PERFETTE!','#2fd46e']:null); } };
+    const loop=()=>{ if(g.isClosed()||cur>=3)return; const dt=t0+cur*gap-performance.now();
+      ring.style.transform=`translate(-50%,-50%) scale(${Math.max(.6,1+dt/450)})`; ring.style.opacity=dt>500?0:1; if(dt<-180)mark('miss'); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    const tap=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); if(cur>=3)return;
+      const dt=Math.abs(t0+cur*gap-performance.now()); if(dt>340)return; mark(dt<80?'perfect':dt<180?'good':'miss'); };
+    g.later(()=>{g.on(g.ov,'pointerdown',tap); g.on(window,'keydown',tap);},120);
+  });
+}
+// onda d'urto: tieni premuto quando sta per arrivare
+function defHold(actor){
+  return new Promise(res=>{
+    const col=TYPES[actor.d.type].color;
+    const g=defBase('def-hd','🛡️ REGGI L\'URTO!','Tieni premuto quando l\'onda sta per colpire, non mollare!',
+      `<div class="hd-lane"><div class="hd-shield">🛡️</div><div class="hd-wave" style="--c:${col}"></div></div><div class="hd-hold">TIENI PREMUTO</div>`);
+    const wave=g.ov.querySelector('.hd-wave'), lane=g.ov.querySelector('.hd-lane'), lbl=g.ov.querySelector('.hd-hold');
+    const dur=rnd(1500,2100), t0=performance.now()+300, T=t0+dur; let holdAt=0, holding=false;
+    const loop=()=>{ if(g.isClosed())return; const k=Math.max(0,(performance.now()-t0)/dur); wave.style.left=(100-Math.min(1,k)*88)+'%';
+      if(performance.now()>=T){ const r=!holding?'miss':(T-holdAt)<750?'perfect':'good'; if(r!=='miss')lane.classList.add('ok'); g.end(r,res); return; }
+      requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    const down=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); if(holding)return; holding=true; holdAt=performance.now(); lane.classList.add('held'); lbl.textContent='TIENI…'; };
+    const up=e=>{ if(e.type==='keyup'&&!isKey(e))return; if(!holding)return; holding=false; lane.classList.remove('held'); lbl.textContent='TIENI PREMUTO'; };
+    g.later(()=>{g.on(g.ov,'pointerdown',down); g.on(window,'pointerup',up); g.on(window,'keydown',down); g.on(window,'keyup',up);},120);
+  });
+}
+// colpo da lontano: abbassati o salta all'ultimo momento
+function defDodge(actor){
+  return new Promise(res=>{
+    const high=Math.random()<.5, col=TYPES[actor.d.type].color, want=high?'down':'up';
+    const g=defBase('def-dg','💨 SCHIVA!',high?'Arriva in ALTO: scorri GIÙ (↓) per abbassarti':'Arriva in BASSO: scorri SU (↑) per saltare',
+      `<div class="dg-lane ${high?'hi':'lo'}"><div class="dg-me">🛡️</div><div class="dg-shot" style="--c:${col}">${TYPES[actor.d.type].icon}</div><div class="dg-arrow">${high?'↓':'↑'}</div></div>`);
+    const shot=g.ov.querySelector('.dg-shot'), lane=g.ov.querySelector('.dg-lane');
+    const dur=rnd(1100,1600), t0=performance.now()+250, T=t0+dur; let p0=null;
+    const judge=dir=>{ if(g.isClosed())return; if(dir!==want){g.end('miss',res,['DALLA PARTE SBAGLIATA!','#ff5a5f']);return;}
+      const left=T-performance.now(); lane.classList.add(want); g.end(left<480?'perfect':'good',res,left<480?['SCHIVATA PERFETTA!','#2fd46e']:['SCHIVATO','#ffc23a']); };
+    const loop=()=>{ if(g.isClosed())return; const k=(performance.now()-t0)/dur; shot.style.left=(100-Math.max(0,Math.min(1,k))*84)+'%';
+      if(performance.now()>=T){g.end('miss',res);return;} requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    const down=e=>{e.preventDefault(); p0=[e.clientX,e.clientY];};
+    const up=e=>{ if(!p0)return; const dy=e.clientY-p0[1]; p0=null; if(Math.abs(dy)<25)return; judge(dy>0?'down':'up'); };
+    const kd=e=>{ if(e.code==='ArrowDown'){e.preventDefault();judge('down');} else if(e.code==='ArrowUp'){e.preventDefault();judge('up');} };
+    g.later(()=>{g.on(g.ov,'pointerdown',down); g.on(window,'pointerup',up); g.on(window,'keydown',kd);},120);
+  });
+}
+
+// --- KO finale al rallentatore ---
+function finalBlow(t){
+  const f=fieldEl(); if(!f)return; const keep=SPEED; SPEED=.32; f.classList.add('finale'); camera(t,1.3);
+  setTimeout(()=>{ banner('K.O.!','#fff27a'); sfx('crit'); },250);
+  setTimeout(()=>{ f.classList.remove('finale'); SPEED=keep; },1500);
+}
+
+// --- frasi celebri (o leggendarie) urlate sulle mosse speciali ---
+const QUOTES={alessandro:"Nulla è impossibile per chi osa!",cesare:"Veni, vidi, vici!",leonida:"Venite a prenderle!",harald:"Per la Norvegia!",
+  spartaco:"Meglio liberi che in catene!",giovanna:"Non ho paura: sono nata per questo!",arminio:"Per la libertà della foresta!",ramses:"Io sono il sole d'Egitto!",
+  shaka:"Avanti, corna del bufalo!",riccardo:"Cuor di Leone non si arrende!",wallace:"Libertà!",boudicca:"Combatto per la mia gente!",takeko:"Per l'onore di Aizu!",
+  hanzo:"Un'ombra non si cattura!",cavallopazzo:"Hoka hey! Avanti!",barbanera:"All'arrembaggio!",tomoe:"Una freccia, un bersaglio!",lakshmi:"La mia Jhansi non la cedo!",
+  dartagnan:"Tutti per uno, uno per tutti!",gengis:"Il cielo eterno è con me!",musashi:"Vinci prima nella mente!",attila:"Dove passo io, l'erba non cresce!",
+  annibale:"Troverò una strada, o ne aprirò una!",saladino:"La generosità è la mia spada!",hatshepsut:"Il Nilo mi benedice!",bodhidharma:"Mente vuota, colpo pieno.",
+  artemisia:"Anche ritirarsi è un'arte!",freydis:"Il Nord non si arrende!",kabel:"Il giaguaro colpisce nell'ombra!",artu:"Per Camelot!",orlando:"Durlindana, non tradirmi!",
+  bradamante:"Nessuno mi disarciona!",robinhood:"Rubo ai ricchi per dare ai poveri!",tell:"Una freccia sola basta!",sigfrido:"Ho sconfitto il drago, tocca a te!",
+  beowulf:"A mani nude, se serve!",cuchulainn:"Il Mastino dell'Ulster è qui!",ilya:"Per la terra di Russia!",achille:"Gloria eterna!",ercole:"Nessuna fatica è troppo grande!",
+  ettore:"Per Troia e per la mia famiglia!",sunwukong:"Io sono il Grande Saggio pari al Cielo!",mulan:"Combatto al posto di mio padre!",momotaro:"Amici, all'attacco!",
+  kintaro:"Più forte di un orso!",gilgamesh:"Troverò l'immortalità!",rostam:"Rakhsh, al galoppo!",mwindo:"Il mio scettro mi protegge!",sindbad:"Un altro viaggio, un'altra avventura!",
+  sandokan:"Tigrotti, all'assalto!",corsaronero:"Nera come la notte è la mia lama!"};
+function shout(f){ const q=QUOTES[f.id], host=el(f); if(!q||!host)return; host.querySelectorAll('.speech').forEach(e=>e.remove());
+  const b=document.createElement('div'); b.className='speech '+(f.side==='A'?'sA':'sE'); b.textContent=q; host.appendChild(b); setTimeout(()=>b.remove(),2300); }
+
 function checkEnd(){
   if(!alive(B.enemies).length){victory();return true;}
   if(!alive(B.allies).length){defeat();return true;}
@@ -2509,6 +2678,7 @@ function resultOverlay(html){
   const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);
 }
 function victory(){
+  window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('victory'); setTimeout(()=>sfx('coin'),900);
   const first=B.n>S.cleared;
   const gold=Math.round((40+B.n*15+(B.boss?100:0))*(B.allies.some(f=>f.id==='barbanera')?1.25:1)), xp=25+B.n*12;
@@ -2534,6 +2704,7 @@ function victory(){
     ${B.n<MAX_STAGE?`<button class="btn gold" onclick="startBattle(${B.n+1})">Prossima ▶</button>`:''}</div></div>`),700);
 }
 function defeat(){
+  window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('defeat');
   const xp=10+B.n*4; S.team.forEach(id=>addXp(id,xp)); save();
   setTimeout(()=>resultOverlay(`<div class="rpanel"><div class="ribbon lose">SCONFITTA</div>
