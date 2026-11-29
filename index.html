@@ -480,7 +480,8 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .rays-bg{position:absolute;left:50%;top:40%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(#ffd75a1c 0 9deg,transparent 9deg 18deg);border-radius:50%;
   -webkit-mask-image:radial-gradient(circle,#000 10%,transparent 60%);mask-image:radial-gradient(circle,#000 10%,transparent 60%);animation:spin 18s linear infinite;pointer-events:none}
 .guide{max-width:640px;margin:0 auto;line-height:1.6;font-weight:700}
-.guide .gi{display:flex;gap:12px;align-items:flex-start;background:#ffffff10;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:inset 0 0 0 2px #ffffff18}
+.guide .ghead{font:400 20px 'Lilita One',sans-serif;color:#ffe58a;margin:14px 0 4px;text-shadow:0 2px 0 #0008}
+.gi{display:flex;gap:12px;align-items:flex-start;background:#ffffff10;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:inset 0 0 0 2px #ffffff18}
 .guide .gi .ic{font-size:28px;flex:none}
 
 /* parata con lo scudo */
@@ -1193,6 +1194,11 @@ function sfx(name){
     case 'pop': noise(.12,.4,'bandpass',1500,4000,0,2); [784,988,1175,1568].forEach((f,i)=>tone(f,.3,'triangle',.18,null,.05+i*.07)); break;
     case 'victory': [523,659,784,1046,784,1046].forEach((f,i)=>tone(f,i===5?.6:.18,'triangle',.22,null,i*.13)); break;
     case 'defeat': [392,349,311,262].forEach((f,i)=>tone(f,.35,'triangle',.2,null,i*.22)); break;
+    case 'clash': tone(1900,.35,'sawtooth',.14,1500); tone(2600,.25,'square',.08,2300); noise(.12,.4,'highpass',4000); break;
+    case 'thud': tone(90,.35,'sine',.6,38); noise(.2,.45,'lowpass',500,80); break;
+    case 'kofly': tone(420,.6,'sine',.22,1900); tone(840,.6,'triangle',.08,3600,.05); break;
+    case 'combo': [660,880,1175].forEach((f,i)=>tone(f,.14,'square',.12,null,i*.05)); break;
+    case 'cheer': noise(.9,.18,'bandpass',1200,2400,0,1.2); [784,988,1175,1568,1976].forEach((f,i)=>tone(f,.2,'triangle',.14,null,i*.08)); break;
     case 'boss': tone(65,1.2,'sawtooth',.25,55); noise(1.2,.2,'lowpass',300,60); [196,233,262].forEach((f,i)=>tone(f,.5,'square',.08,null,.3+i*.25)); break;
   }
 }
@@ -1327,6 +1333,14 @@ function teaser(force=false,overOverlay=false){
   t.onclick=()=>{close(); if(!document.querySelector('.overlay'))showBio(d.id);};
   setTimeout(close,8000);
 }
+function toggleLite(){ S.lite=!S.lite; S.liteAuto=1; save(); sfx('click'); home(); }
+// se all'inizio della battaglia il gioco va a scatti, passa da solo agli effetti leggeri (una volta sola)
+function watchFps(){
+  if(S.lite||S.liteAuto||window.DEMO||document.visibilityState!=='visible')return;
+  let n=0; const t0=performance.now(); const f=t=>{ n++; if(t-t0<4000){ if(document.visibilityState==='visible')requestAnimationFrame(f); return; }
+    const fps=n/((t-t0)/1000); if(fps<32&&document.visibilityState==='visible'){ S.lite=true; S.liteAuto=1; save(); banner('Effetti leggeri attivati','#9fe6ff'); } };
+  requestAnimationFrame(f);
+}
 // ===================== SCHERMATE =====================
 const KIND_ICON={dmg:'⚔️',all:'💥',heal:'💚',stun:'💫',drain:'🩸',combo:'⚡',burn:'🔥',shield:'🛡️',rage:'💢'};
 const CHAPTERS=['Capitolo I · Le Prime Sfide','Capitolo II · Imperi in Guerra','Capitolo III · La Vetta del Mondo','Capitolo IV · La Terra delle Nebbie','Capitolo V · Il Mare degli Dei','Capitolo VI · Il Palazzo tra le Nuvole'];
@@ -1392,6 +1406,7 @@ function home(){
         <button class="tile t-chest" onclick="openChest()"><span class="tic">🧰</span>Forziere${chestReady()?'<span class="dot">!</span>':''}<small>${chestReady()?'pronto!':'tra '+chestLeft()}</small></button>
         <button class="tile t-guide" onclick="howTo()"><span class="tic">📖</span>Guida<small>come si gioca</small></button>
       </div>
+      <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
   musicPlay('home'); setTimeout(()=>teaser(window.__afterBattle),1600); window.__afterBattle=false;
@@ -1429,17 +1444,27 @@ function mapScreen(){
   setTimeout(()=>teaser(),2200);
 }
 function howTo(){
-  const gi=(ic,t)=>`<div class="gi"><span class="ic">${ic}</span><div>${t}</div></div>`;
+  const gi=(ic,t)=>`<div class="gi"><span class="ic">${ic}</span><div>${t}</div></div>`, h=t=>`<div class="ghead">${t}</div>`;
   screen(`${hdr('Guida')}<div class="wrap guide">
-    ${gi('⚔️','Ogni battaglia è un duello: il tuo guerriero in campo contro quello nemico. Scegli una delle sue mosse.')}
-    ${gi('🗡️','Quando attacchi appare la <b>spada</b>: fermala (tocco o SPAZIO) sul <b style="color:#2fd46e">verde</b> per un CRITICO, sul <b style="color:#ffc23a">giallo</b> per un colpo normale.')}
-    ${gi('🛡️','Quando attacca il nemico compare il tuo <b>scudo</b>: un anello del colore del suo elemento si stringe verso di te. Tocca quando combacia con il bordo dorato per <b>parare</b>: parata perfetta, danni quasi azzerati.')}
-    ${gi('🔄','Tocca un ritratto in alto a sinistra per cambiare guerriero (usa il turno).')}
-    ${gi('🧭',`Ogni guerriero ha un elemento: ${typeBadge('WATER')} batte ${typeBadge('FIRE')} batte ${typeBadge('AIR')} batte ${typeBadge('BOLT')} batte ${typeBadge('WATER')} (danno x1.5). Le mosse speciali scatenano il potere dell'elemento.`)}
-    ${gi('⭐','Le mosse ★ hanno una ricarica; la mossa ★★ si sblocca al livello 3.')}
-    ${gi('📊','Ogni guerriero ha 5 caratteristiche: ⚔️ Attacco (colpo base), ✨ Speciale (mosse ★ e cure), 🛡️ Difesa (danni subiti), ❤️ Vita e 💨 Velocità (chi attacca per primo, schivate e colpi fortunati). E un ruolo: 🗡️ Assaltatore, 🛡️ Corazzato, 🧠 Stratega, 💨 Rapido o 💚 Sostegno.')}
-    ${gi('✦','Ognuno ha anche un\'abilità passiva ispirata alla sua storia: la trovi nella sua scheda (📜).')}
-    ${gi('🎁','Con le monete apri le Capsule per trovare nuovi guerrieri. I Boss ne regalano uno!')}</div>`);
+    ${h('⚔️ La battaglia')}
+    ${gi('👥','Ogni battaglia è tra due squadre di 3: un guerriero per parte è in campo. Quando il tuo va KO ne scegli un altro.')}
+    ${gi('💭','Sopra al nemico vedi la sua <b>prossima mossa</b>. Se è <b style="color:#ff6a5a">potente</b> puoi stordirlo 💫, cambiare guerriero o prepararti a parare.')}
+    ${gi('🗡️','Ogni mossa ha il suo minigioco: <b>spada</b> da fermare sul verde, <b>colpi a ritmo</b>, <b>carica</b> da rilasciare al momento giusto, <b>freccia</b> da seguire con il dito, <b>tocchi veloci</b> per le fiamme, <b>cuori</b> da raccogliere per curare.')}
+    ${gi('🛡️','Anche la difesa cambia: <b>anello</b> da fermare sullo scudo, <b>3 parate a ritmo</b> contro le raffiche, <b>tieni premuto</b> contro le onde d\'urto, <b>scorri su o giù</b> per schivare frecce e proiettili.')}
+    ${gi('✨','Una parata o schivata <b>perfetta</b> ti regala un <b>contrattacco</b>. Contro una mossa potente il contrattacco è fortissimo!')}
+    ${gi('⚔️','A volte le armi si incrociano: è lo <b>scontro di lame</b>, tocca più veloce che puoi per spingere via il nemico.')}
+    ${gi('💥','I tuoi colpi migliori riempiono la barra arancione della <b>guardia</b> del nemico: quando è piena la guardia si rompe, il nemico salta il turno e subisce più danni.')}
+    ${gi('🌪️','Con un <b>colpo critico</b> lanci il nemico in aria: quando compare <b>TOCCA!</b> colpiscilo ancora al volo!')}
+    ${gi('🔄','Tocca un ritratto in alto a sinistra per cambiare guerriero (usa il turno). Il pulsante ▶ in alto accelera la battaglia.')}
+    ${h('🧭 Guerrieri ed elementi')}
+    ${gi('🧭',`Ogni guerriero ha un elemento: ${typeBadge('WATER')} batte ${typeBadge('FIRE')} batte ${typeBadge('AIR')} batte ${typeBadge('BOLT')} batte ${typeBadge('WATER')} (danno x1.5).`)}
+    ${gi('⭐','La mossa ★ ha una ricarica; la mossa ★★ è <b>unica</b> per ogni guerriero e si sblocca al livello 3.')}
+    ${gi('📊','5 caratteristiche: ⚔️ Attacco, ✨ Speciale (mosse ★ e cure), 🛡️ Difesa, ❤️ Vita e 💨 Velocità (chi attacca per primo e schivate). Ognuno ha un ruolo e un\'<b>abilità passiva</b> ispirata alla sua storia (la trovi nella scheda 📜).')}
+    ${h('🗺️ Il viaggio')}
+    ${gi('👑','30 battaglie in due atti. Ogni 5 battaglie c\'è un <b>boss</b>: a metà vita entra nella <b>seconda fase</b> e diventa più forte. I boss regalano un guerriero!')}
+    ${gi('🎁','Con le monete apri le <b>capsule</b>: 🥉 Bronzo (100) per comuni e rari, 🥈 Argento (350) per rari, epici e qualche leggendario, 🥇 Oro (1000) solo epici e leggendari.')}
+    ${gi('◆','Se trovi un guerriero che hai già ricevi frammenti per farlo salire di <b>grado</b> e renderlo più forte.')}
+    ${gi('📱','Se sul telefono va a scatti, nella schermata iniziale puoi scegliere <b>Effetti: leggeri</b>.')}</div>`);
 }
 
 function cardHtml(d,extra='',inner=''){
@@ -1565,6 +1590,7 @@ const act=side=>side==='A'?B.allies[B.a]:B.enemies[B.e];
 const GRASS_COL={altopiano2:['#6aad3e','#82c450','#9bd665','#5a9c34'],fiume:['#62ae40','#7cc456','#98d86c','#52983a'],
   neve:['#dfeefc','#c4dcf2','#ffffff','#a9c6e0'],autunno:['#c98a2a','#e2a442','#a8681e','#7c9a32']};
 function grassInit(arena){
+  if(LITE())return;
   const c=document.getElementById('grass'); if(!c)return; const g=c.getContext('2d'), d=window.devicePixelRatio||1;
   const cols=GRASS_COL[arena]||GRASS_COL.altopiano2; let blades=[], W=0, H=0;
   const build=()=>{ const r=c.getBoundingClientRect(); W=r.width; H=r.height; c.width=W*d; c.height=H*d; g.setTransform(d,0,0,d,0,0);
@@ -1590,7 +1616,7 @@ function renderBattle(){
       <div class="arena"><div class="fa" id="slotA"></div><div class="fa enemy" id="slotE"></div></div><canvas id="grass"></canvas><canvas id="fx"></canvas>
     </div>
     <div class="panel"><div class="msg" id="msg"></div><div class="skills" id="moves"></div></div>`);
-  B.hudKey={}; if(PROVA){SPEED=S.fast?2:1.3; B.intent=null;}
+  B.hudKey={}; if(PROVA){SPEED=S.fast?2:1.3; B.intent=null;} setTimeout(watchFps,1500);
   refresh(); fxInit(); grassInit(stageArena(B.n)); musicPlay('battle');
 }
 function el(f){
@@ -1810,7 +1836,8 @@ function fxPoint(f,ry=.5){ // centro del guerriero (o del suo ritratto) in coord
   const t=(e.querySelector('.flip .wimg.on')||e.querySelector('.flip .wimg')||e).getBoundingClientRect(), c=FX.c.getBoundingClientRect();
   return {x:t.left+t.width/2-c.left, y:t.top+t.height*ry-c.top, h:t.height, w:t.width, bottom:t.bottom-c.top};
 }
-function P(o){FX.parts.push(Object.assign({life:0,max:.8,size:8,grav:0,drag:1,shrink:true,kind:'glow',a:1},o)); fxKick();}
+const LITE=()=>!!(typeof S!=='undefined'&&S.lite); // effetti leggeri per telefoni meno potenti
+function P(o){if(LITE()&&Math.random()<.6)return; FX.parts.push(Object.assign({life:0,max:.8,size:8,grav:0,drag:1,shrink:true,kind:'glow',a:1},o)); fxKick();}
 function fxKick(){ if(!FX.raf){FX.last=performance.now(); FX.raf=requestAnimationFrame(fxLoop);} }
 function fxLoop(){
   const t=performance.now(), dt=Math.max(0,Math.min(.05,(t-FX.last)/1000)); FX.last=t; const g=FX.ctx; if(!g){FX.raf=0;return;}
@@ -2359,7 +2386,7 @@ function bigIcon(f,emo,ms=1200){ const host=el(f); if(!host)return sleep(0); con
 function storm(kind,ms=1000){
   const host=fieldEl(); if(!host)return sleep(0); const d=document.createElement('div'); d.className='storm st-'+kind;
   const emo=kind==='petals'?['🌸','🌸','💮']:null;
-  for(let i=0;i<(kind==='sand'?60:28);i++){ const p=document.createElement('i'); if(emo)p.textContent=pick(emo);
+  for(let i=0;i<(kind==='sand'?60:28)*(LITE()?.4:1);i++){ const p=document.createElement('i'); if(emo)p.textContent=pick(emo);
     p.style.top=rnd(0,95)+'%'; p.style.animationDelay=rnd(0,ms*.6)+'ms'; p.style.animationDuration=rnd(ms*.5,ms*.9)+'ms'; p.style.fontSize=rnd(16,30)+'px'; d.appendChild(p); }
   host.appendChild(d); setTimeout(()=>d.remove(),ms+400); return sleep(ms*.7);
 }
@@ -2875,6 +2902,7 @@ function shout(f,txt){ const q=txt||QUOTES[f.id], host=el(f); if(!q||!host)retur
 // ===================== PIÙ MOVIMENTO: scie, impatti, parate visibili, telecamera =====================
 // scia luminosa dell'arma durante il fendente
 function smear(actor,dx,i=0){
+  if(LITE())return;
   const ar=document.querySelector('.arena'), b=bodyOf(actor); if(!ar||!b)return;
   const r=b.getBoundingClientRect(), a=ar.getBoundingClientRect(), s=actor.side==='A'?1:-1, col=TYPES[actor.d.type].color;
   const d=document.createElement('div'); d.className='smear'; d.style.setProperty('--c',col);
@@ -2947,6 +2975,7 @@ const STARFX={
 // --- effetti grafici ---
 function svgArrow(fire){ return `<svg viewBox="0 0 70 12" width="92" height="16"><line x1="6" y1="6" x2="58" y2="6" stroke="${fire?'#5a2a10':'#8a5a2a'}" stroke-width="3.2" stroke-linecap="round"/><polygon points="55,0.5 70,6 55,11.5" fill="${fire?'#ffb03a':'#eef0f6'}" stroke="#3c4252" stroke-width="1"/><polygon points="0,0.5 12,6 0,11.5 5,6" fill="${fire?'#ff5a2a':'#c03a3a'}"/></svg>`; }
 function rainOn(actor,kind,n){
+  if(LITE())n=Math.ceil(n*.4);
   const host=fieldEl(), t=act(actor.side==='A'?'E':'A'); if(!host||!t)return sleep(0); const p=fxPoint(t,.6), W=host.clientWidth, s=actor.side==='A'?1:-1;
   sfx('swoosh'); let lastEnd=0;
   for(let i=0;i<n;i++){
@@ -3060,7 +3089,7 @@ async function starMove(actor,target,m,fx){
 // ===================== PACCHETTO PICCHIADURO: movimento, entrate, KO, combo aeree, proiezioni, fumetti =====================
 // --- campo libero (leggero): mentre si sceglie la mossa i guerrieri si studiano muovendosi un po' ---
 setInterval(()=>{
-  if(!B||B.busy||B.phase!=='player'||!document.getElementById('slotA'))return;
+  if(!B||B.busy||B.phase!=='player'||LITE()||!document.getElementById('slotA'))return;
   ['A','E'].forEach(side=>{ const f=act(side), s=document.getElementById('slot'+side); if(!f||f.hp<=0||!s||Math.random()<.35)return;
     const dir=side==='A'?1:-1; s.style.translate=`${Math.round(dir*rnd(-30,24))}px 0`;
     if(Math.random()<.22){ const b=bodyOf(f); if(b&&!b.getAnimations().length){const an=b.animate([{transform:'none'},{transform:'translateY(-26px) scale(.96,1.05)',offset:.45},{transform:'translateY(0) scale(1.06,.94)',offset:.85},{transform:'none'}],{duration:420}); setTimeout(()=>an.cancel(),440);} } });
@@ -3072,7 +3101,7 @@ function stepBack(t,px){ const s=el(t); if(!s||t!==act(t.side))return; const dir
 function entrance(f){
   const b=bodyOf(f); if(!b)return; const dir=f.side==='A'?1:-1; let h=0; for(const ch of f.id)h+=ch.charCodeAt(0);
   const kind=['sky','run','roll','smoke'][h%4];
-  if(kind==='sky'){ const an=b.animate([{transform:'translateY(-460px) scale(.9,1.1)'},{transform:'translateY(0) scale(1.2,.78)',offset:.8},{transform:'none'}],{duration:620,easing:'ease-in'}); setTimeout(()=>{dust(f,12); shakeField(1); comic(f,'TUMP!','#ffe27a'); groundFx(f,1.2);},500); setTimeout(()=>an.cancel(),640); }
+  if(kind==='sky'){ const an=b.animate([{transform:'translateY(-460px) scale(.9,1.1)'},{transform:'translateY(0) scale(1.2,.78)',offset:.8},{transform:'none'}],{duration:620,easing:'ease-in'}); setTimeout(()=>{dust(f,12); shakeField(1); comic(f,'TUMP!','#ffe27a'); groundFx(f,1.2); sfx('thud');},500); setTimeout(()=>an.cancel(),640); }
   else if(kind==='run'){ const tr=setInterval(()=>ghost(f),40); const an=b.animate([{transform:`translateX(${-dir*420}px)`},{transform:`translateX(${dir*18}px) scale(1.1,.9)`,offset:.82},{transform:'none'}],{duration:560,easing:'ease-out'}); setTimeout(()=>{clearInterval(tr); dust(f,8);},480); setTimeout(()=>an.cancel(),580); }
   else if(kind==='roll'){ const an=b.animate([{transform:`translateX(${-dir*360}px) rotate(${-dir*720}deg) scale(.7)`},{transform:`translateX(${dir*10}px) rotate(0) scale(1.1,.9)`,offset:.85},{transform:'none'}],{duration:620,easing:'ease-out'}); setTimeout(()=>dust(f,8),520); setTimeout(()=>an.cancel(),640); }
   else { smoke(f); const an=b.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.1)',offset:.6},{opacity:1,transform:'none'}],{duration:520,easing:'ease-out'}); setTimeout(()=>an.cancel(),540); }
@@ -3081,7 +3110,7 @@ function entrance(f){
 // --- KO da cartone animato: il vinto vola via e diventa una stellina ---
 function koFly(t){
   const s=el(t); if(!s||t!==act(t.side))return; const dir=t.side==='A'?-1:1;
-  sfx('swoosh'); comic(t,pick(['BYE BYE!','K.O.!','VOLA!']),'#fff27a');
+  sfx('kofly'); comic(t,pick(['BYE BYE!','K.O.!','VOLA!']),'#fff27a');
   const an=s.animate([{transform:'none',opacity:1},{transform:`translate(${dir*160}px,-260px) rotate(${dir*400}deg) scale(.6)`,opacity:1,offset:.6},{transform:`translate(${dir*260}px,-460px) rotate(${dir*720}deg) scale(.15)`,opacity:0}],{duration:950,easing:'ease-out',fill:'forwards'});
   setTimeout(()=>{ const host=fieldEl(); if(!host)return; const r=host.getBoundingClientRect(), sr=s.getBoundingClientRect();
     const st=document.createElement('div'); st.className='kostar'; st.textContent='✨'; st.style.left=(sr.left-r.left+sr.width/2+dir*120)+'px'; st.style.top=Math.max(10,sr.top-r.top-240)+'px'; host.appendChild(st); sfx('pop'); setTimeout(()=>st.remove(),900); },820);
@@ -3094,7 +3123,7 @@ function celebrate(side){
   const an=b.animate([{transform:'none'},{transform:'translateY(12px) scale(1.15,.85)',offset:.15},{transform:'translateY(-120px) rotate(-360deg) scale(1.05)',offset:.6},{transform:'translateY(0) scale(1.15,.85)',offset:.85},{transform:'none'}],{duration:1000,easing:'ease-in-out'});
   setTimeout(()=>{an.cancel(); setPose(f,'idle');},1020);
   if(side==='A'){ const host=fieldEl(); if(host){ const W=host.clientWidth; const cols=['#ffd84a','#ff5a8a','#5ac8ff','#7fffb0','#b06aff'];
-    for(let i=0;i<70;i++)P({x:rnd(0,W),y:-10,vx:rnd(-60,60),vy:rnd(40,160),size:rnd(5,9),max:rnd(1.4,2.4),color:pick(cols),grav:120,shrink:false}); } sfx('perfect'); }
+    sfx('cheer'); for(let i=0;i<70;i++)P({x:rnd(0,W),y:-10,vx:rnd(-60,60),vy:rnd(40,160),size:rnd(5,9),max:rnd(1.4,2.4),color:pick(cols),grav:120,shrink:false}); } sfx('perfect'); }
 }
 
 // --- combo aerea: dopo un critico il nemico viene lanciato in aria, colpito al volo e schiantato a terra ---
@@ -3107,12 +3136,12 @@ async function airCombo(actor,t,bonusHit){
   await done(ab.animate([{transform:'none'},{transform:`translate(${dx*.85}px,-170px) rotate(${-Math.sign(dx)*10}deg)`}],{duration:380,easing:'ease-out',fill:'forwards'}),380);
   clearInterval(tr); setPose(actor,'attack'); smear(actor,dx*.85,0);
   let tapped=false;
-  if(actor.side==='A'&&bonusHit){ tapped=await tapPrompt(650); if(tapped){ bonusHit(); comic(t,'COMBO!','#ffd84a'); } }
+  if(actor.side==='A'&&bonusHit){ tapped=await tapPrompt(650); if(tapped){ bonusHit(); comic(t,'COMBO!','#ffd84a'); sfx('combo'); } }
   elemSparks(t,actor.d.type); sfx(tapped?'crit':'hit'); await hitStop(90);
   // schianto a terra
   up.cancel();
   const down=tb.animate([{transform:`translate(${dirT*30}px,-190px) rotate(${dirT*200}deg)`},{transform:`translate(${dirT*50}px,0) rotate(${dirT*360}deg) scale(1.15,.75)`,offset:.75},{transform:'none'}],{duration:420,easing:'ease-in'});
-  setTimeout(()=>{ shockwave(t); shakeField(2.2); groundFx(t,2,true); comic(t,'CRASH!','#ff9a3c'); dust(t,16); },300);
+  setTimeout(()=>{ shockwave(t); shakeField(2.2); groundFx(t,2,true); comic(t,'CRASH!','#ff9a3c'); dust(t,16); sfx('thud'); },300);
   await done(down,420); down.cancel(); if(t.hp>0)setPose(t,'idle');
   const air=`translate(${dx*.85}px,-170px)`; ab.getAnimations().forEach(a=>a.cancel());
   setPose(actor,'jump'); const land=ab.animate([{transform:air},{transform:`translate(${dx*.4}px,-90px) rotate(${-Math.sign(dx)*12}deg)`,offset:.45},{transform:'translateY(0) scale(1.12,.88)',offset:.85},{transform:'none'}],{duration:480,easing:'ease-in-out'});
@@ -3154,10 +3183,10 @@ async function dodgeRoll(t){
 function runClash(attacker){
   return new Promise(async res=>{
     const sA=document.getElementById('slotA'), sE=document.getElementById('slotE');
-    if(sA)sA.style.translate='70px 0'; if(sE)sE.style.translate='-70px 0'; sfx('crit'); await sleep(300);
+    if(sA)sA.style.translate='70px 0'; if(sE)sE.style.translate='-70px 0'; sfx('clash'); await sleep(300);
     const g=miniBase('mini-clash','⚔️ SCONTRO DI LAME!','Tocca più veloce che puoi per spingerlo via!',`<div class="clash-bar"><i></i><b></b></div><div class="clash-x">⚔️</div>`);
     const fill=g.ov.querySelector('.clash-bar i'), x=g.ov.querySelector('.clash-x'); let v=50; const t0=performance.now(), DUR=2200;
-    const tap=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); v=Math.min(100,v+6.5); sfx('block'); x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); elemSparks(act('E'),act('A').d.type); };
+    const tap=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); v=Math.min(100,v+6.5); sfx('clash'); x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); elemSparks(act('E'),act('A').d.type); };
     const loop=()=>{ if(g.isClosed())return; const k=(performance.now()-t0)/DUR; v=Math.max(0,v-.55); fill.style.width=v+'%';
       if(k>=1){ const r=v>=68?'perfect':v>=45?'good':'miss'; g.end(r,(rr)=>{ if(sA)sA.style.translate='0px 0'; if(sE)sE.style.translate='0px 0'; res(rr); },r==='perfect'?['VINTO LO SCONTRO!','#2fd46e']:r==='good'?['PARI!','#ffc23a']:['TI HA SPINTO VIA!','#ff5a5f']); return; }
       requestAnimationFrame(loop); };
@@ -3176,13 +3205,14 @@ function groundFx(t,power=1,crater=false){
   const n=Math.round(6+power*6);
   const kinds={altopiano2:['#6aad3e','#8a5a2a','#9bd665'],fiume:['#7fd0ff','#bfe8ff','#4aa8e8'],neve:['#ffffff','#e8f4ff','#cfe4f8'],autunno:['#e2a442','#c9682a','#8a5a2a']}[ar]||['#8a5a2a'];
   for(let i=0;i<n;i++)P({x:p.x+rnd(-40,40),y:p.bottom-6,vx:rnd(-160,160),vy:-rnd(120,320),size:rnd(4,9),max:rnd(.5,.9),color:pick(kinds),grav:900});
-  if(ar==='autunno'){ for(let i=0;i<5;i++){ const l=document.createElement('div'); l.className='leaf'; l.textContent=pick(['🍂','🍁']); l.style.left=(p.x+rnd(-40,40))+'px'; l.style.top=(p.bottom-20)+'px'; host.appendChild(l);
+  if(ar==='autunno'&&!LITE()){ for(let i=0;i<5;i++){ const l=document.createElement('div'); l.className='leaf'; l.textContent=pick(['🍂','🍁']); l.style.left=(p.x+rnd(-40,40))+'px'; l.style.top=(p.bottom-20)+'px'; host.appendChild(l);
     l.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${rnd(-120,120)}px,${-rnd(80,180)}px) rotate(${rnd(-300,300)}deg)`,opacity:0}],{duration:rnd(800,1300),easing:'ease-out'}); setTimeout(()=>l.remove(),1300); } }
-  if(power>=1.4||crater){ const c=document.createElement('div'); c.className='crack'+(crater?' crater':''); c.style.left=p.x+'px'; c.style.top=(p.bottom-10)+'px'; host.appendChild(c); setTimeout(()=>c.remove(),2200); }
+  if((power>=1.4||crater)&&!LITE()){ const c=document.createElement('div'); c.className='crack'+(crater?' crater':''); c.style.left=p.x+'px'; c.style.top=(p.bottom-10)+'px'; host.appendChild(c); setTimeout(()=>c.remove(),2200); }
 }
 
 // --- luce dell'elemento sulle mosse speciali ---
 function spotOn(actor){
+  if(LITE())return;
   const host=fieldEl(); if(!host)return; spotOff(); const p=fxPoint(actor,.5);
   const s=document.createElement('div'); s.className='spotlight'; s.style.setProperty('--c',TYPES[actor.d.type].color); s.style.left=p.x+'px'; s.style.top=p.y+'px'; host.appendChild(s);
   host.classList.add('spot');
