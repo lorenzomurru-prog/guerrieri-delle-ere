@@ -492,6 +492,40 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .atl-p .wimg{height:52px;width:auto}.atl-p.miss .wimg{filter:brightness(0) opacity(.45)}.atl-p.miss span{color:#ffffff70}
 .atl-tip{font:700 12px Nunito,sans-serif;color:#cfd6ff}.atl-done{font:800 13px Nunito,sans-serif;color:#7fffb0}
 @media(max-width:560px){.modes{gap:6px}.mode{font-size:13px}.mode span{font-size:20px}.mode small{font-size:9px}}
+/* ---- mostri e quiz ---- */
+.wimg.emo{display:inline-block;line-height:1;text-align:center;filter:hue-rotate(var(--hue)) drop-shadow(0 6px 4px #0007);height:auto!important;width:auto!important;max-width:none}
+.fa .wimg.emo{font-size:clamp(96px,17vw,160px)}
+.fa.giant .wimg.emo{font-size:clamp(150px,27vw,250px)}
+.fa.giant .body{transform-origin:bottom}
+.pt .head .wimg.emo{font-size:34px;display:grid;place-items:center;width:100%!important;height:100%!important;transform:none!important}
+.vs-img .wimg.emo{font-size:min(30vh,240px)}.bi-img .wimg.emo{font-size:180px}.cutin .cimg .wimg.emo{font-size:140px}
+.fa.stone .wimg{filter:grayscale(1) brightness(1.1) contrast(.9)!important}
+.modes{grid-template-columns:repeat(5,1fr)}
+.m-quiz{background:linear-gradient(180deg,#e05a9a,#8a2a5a)}
+.quizp{max-width:min(520px,92vw)}.quiz-q{font:800 clamp(16px,4.4vw,21px) Nunito,sans-serif;color:#fff;margin:12px 4px 14px;line-height:1.35}
+.quiz-a{display:flex;flex-direction:column;gap:8px}.quiz-a .btn{width:100%;font-size:16px}.quiz-a .btn.right{background:#2fd46e;color:#062}.quiz-a .btn.wrong{background:#e2483d;color:#fff}
+.act3{max-width:640px;margin:0 auto 20px;padding:0 10px}.a3grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.a3node{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;border:2px solid #ffffff2a;background:#2a1f63;color:#fff;font:400 20px 'Lilita One';cursor:pointer}
+.a3node small{font:800 10px Nunito,sans-serif;color:#cfd6ff}.a3node i{font-style:normal;font-size:10px;color:#ffd75a}
+.a3node.boss{background:linear-gradient(180deg,#7a2a8a,#3a1a5a);border-color:#ff8aff88}.a3node.cur{box-shadow:0 0 0 3px #ffd75a,0 0 16px #ffd75a}.a3node.locked{opacity:.45}.a3node.done{background:#1f4a3a}
+@media(max-width:560px){.mode small{display:none}.fa.giant .wimg.emo{font-size:clamp(120px,34vw,200px)}}
+/* ---- mappamondo ---- */
+.globe-wrap{position:relative;height:calc(100vh - 64px);min-height:460px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1a2a6a,#060818 70%)}
+#globe{position:absolute;inset:0;touch-action:none}#globe canvas{display:block;cursor:grab}
+#gnodes{position:absolute;inset:0;pointer-events:none}
+.gnode{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#3a3a8a;color:#fff;font:400 13px 'Lilita One',sans-serif;
+  display:grid;place-items:center;pointer-events:auto;cursor:pointer;box-shadow:0 3px 0 #0008;padding:0}
+.gnode.done{background:#e0a020;border-color:#fff3b0}.gnode.locked{background:#3a3a50;opacity:.7;font-size:11px}.gnode.boss{width:38px;height:38px;font-size:18px;background:#8a2a8a}
+.gnode.boss.done{background:#e0a020}.gnode.cur{animation:gpulse 1.2s infinite;box-shadow:0 0 0 3px #ffd75a,0 0 18px #ffd75a}.gnode.sel{outline:3px solid #7fffb0;outline-offset:2px}
+@keyframes gpulse{50%{transform:translate(-50%,-50%) scale(1.18)}}
+.gisle{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;animation:intBob 3s infinite}
+.gisle span{font-size:30px;filter:drop-shadow(0 0 10px #bfe6ff)}.gisle small{font:800 10px Nunito,sans-serif;color:#e6f0ff;text-shadow:0 1px 3px #000}
+.gtravel{position:absolute;transform:translate(-50%,-80%);font-size:28px;pointer-events:none;filter:drop-shadow(0 2px 3px #000)}
+.gzoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.gzoom button{width:38px;height:38px;border-radius:50%;border:2px solid #ffffff55;background:#0008;color:#fff;font-size:20px;cursor:pointer}
+.ginfo{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(460px,92vw);padding:10px 14px;border-radius:18px;background:linear-gradient(180deg,#2c2a6eee,#17153fee);border:2px solid #ffd75a66;color:#fff;box-shadow:0 8px 20px #000a;text-align:center}
+.gi-ch{font:800 11px Nunito,sans-serif;color:#ffe58a;letter-spacing:.4px}.gi-t{font:400 20px 'Lilita One',sans-serif}.gi-s{font:700 12px Nunito,sans-serif;color:#cfd6ff;margin:2px 0 8px}
+.gi-b{display:flex;gap:8px;justify-content:center;align-items:center}.gi-lock{font:800 13px Nunito,sans-serif;color:#ffb0a6}
+.gclassic{position:absolute;left:10px;top:10px;padding:6px 10px;border-radius:10px;border:1px solid #ffffff44;background:#0008;color:#fff;font:800 11px Nunito,sans-serif;cursor:pointer}
 /* ---- telefono: niente testi che escono dai bordi ---- */
 .banner{padding:0 4%;line-height:1.05;overflow-wrap:anywhere}
 .cutin .ctxt{min-width:0;overflow-wrap:break-word}
@@ -1122,6 +1156,34 @@ const RAR={alessandro:'L',cesare:'L',gengis:'L',annibale:'L',leonida:'L',musashi
   elcid:'L',zenobia:'L',cuauhtemoc:'L',amina:'E',khutulun:'E',benkei:'E',pachacutec:'E',amanirenas:'E',
   alboino:'R',batrieu:'R',viriato:'R',gajahmada:'R',geronimo:'R',idia:'R'};
 ROSTER.forEach(d=>d.rar=RAR[d.id]);
+// ===================== I MOSTRI DELL'ATTO III (segnaposto emoji finché non ci sono le immagini) =====================
+const MONSTERS=[
+  {id:'babayaga',name:'Baba Yaga',emo:'🧙‍♀️',title:'La Strega della Foresta',type:'AIR',r:'STR',s:[3,4,3,3,2],p:['Strega volante','Nella seconda fase diventa invisibile per un colpo.'],
+   moves:[M('Colpo di Scopa',1,'dmg'),M('Mortaio Volante',.8,'all',3),U('La Casa sulle Zampe',1.3,'all',4,'casa')]},
+  {id:'oni_rosso',name:'Oni Rosso',emo:'👹',hue:0,title:'Il Primo Orco',type:'FIRE',r:'ASS',s:[5,1,3,4,2],p:['Orco','Momotarō gli fa +50% danni.'],
+   moves:[M('Mazza Ferrata',1,'dmg'),M('Terremoto Orco',.8,'all',3),U('Spacca Scudi',1.4,'dmg',4,'spaccascudi')]},
+  {id:'oni_blu',name:'Oni Blu',emo:'👹',hue:200,title:'Il Secondo Orco',type:'WATER',r:'COR',s:[4,1,4,4,2],p:['Orco','Momotarō gli fa +50% danni.'],
+   moves:[M('Mazza Ferrata',1,'dmg'),M('Terremoto Orco',.8,'all',3),U('Spacca Scudi',1.4,'dmg',4,'spaccascudi')]},
+  {id:'oni_verde',name:'Oni Verde',emo:'👹',hue:100,title:'Il Re degli Orchi',type:'AIR',r:'ASS',s:[5,2,3,4,1],p:['Orco','Momotarō gli fa +50% danni.'],
+   moves:[M('Mazza Ferrata',1,'dmg'),M('Terremoto Orco',.8,'all',3),U('Spacca Scudi',1.4,'dmg',4,'spaccascudi')]},
+  {id:'kraken',name:'Kraken',emo:'🐙',title:'Il Mostro degli Abissi',type:'WATER',r:'COR',s:[4,3,3,4,1],p:['Tentacoli','Attacca con tutti i tentacoli: più lo ferisci, meno tentacoli gli restano.'],
+   moves:[U('Tentacoli',1,'dmg',0,'tentacoli'),M('Gorgo',.8,'all',3),U('Abbraccio degli Abissi',1.2,'dmg',4,'abissi')]},
+  {id:'medusa',name:'Medusa',emo:'🐍',title:'La Gorgone',type:'BOLT',r:'STR',s:[2,5,3,3,2],p:['Capelli di serpenti','I suoi colpi base possono avvelenare. Il suo sguardo pietrifica chi non para alla perfezione.'],
+   moves:[U('Morso dei Serpenti',1,'dmg',0,'serpenti'),M('Arco della Gorgone',1.6,'dmg',3),U('Sguardo di Pietra',.6,'dmg',4,'pietra')]},
+  {id:'idra',name:'Idra di Lerna',emo:'🐉',title:'Il Serpente dalle Molte Teste',type:'WATER',r:'COR',s:[3,3,3,5,1],p:['Teste che ricrescono','Ogni testa la rende più forte: se le tagli con il Fuoco non ricrescono, altrimenti ne ricresce una in più.'],
+   moves:[M('Morso',1,'dmg'),M('Veleno di Lerna',.9,'burn',3),U('Tutte le Teste',.35,'dmg',4,'teste')]},
+  {id:'sfinge',name:'Sfinge',emo:'🦁',title:"La Guardiana dell'Enigma",type:'FIRE',r:'STR',s:[3,4,4,3,1],p:["Custode dell'enigma",'Prima della battaglia pone un indovinello: rispondi giusto e parte già ferita.'],
+   moves:[M('Zampata',1,'dmg'),U('Sabbia negli Occhi',1.1,'dmg',3,'sabbia'),U('Il Grande Enigma',1.4,'dmg',4,'enigma_s')]},
+  {id:'minotauro',name:'Minotauro',emo:'🐂',title:'Il Signore del Labirinto',type:'BOLT',r:'ASS',s:[5,2,3,4,1],p:['Carica cieca','La sua carica va schivata: con una schivata perfetta sbatte contro il muro e resta stordito.'],
+   moves:[M('Ascia Bipenne',1,'dmg'),M('Cornata',1.7,'dmg',3),U('Carica del Labirinto',1.8,'dmg',4,'carica_min')]},
+];
+MONSTERS.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
+  d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.rar='L'; d.monster=d.id.startsWith('oni')?'oni':d.id; d.bio=d.title; d.era='Mostro delle leggende';});
+// battaglie dell'Atto III con un mostro: last = l'ultimo nemico è il mostro; team = tutta la squadra nemica
+const MONSTER_STAGES={33:{last:'babayaga',hp:.8},35:{team:['oni_rosso','oni_blu','oni_verde'],lv:2},38:{last:'kraken',hp:.85},40:{last:'medusa'},43:{last:'idra',hp:.72},44:{last:'sfinge',quiz:true,hp:.85},45:{last:'minotauro',hp:1.3}};
+function makeMonster(id,lvl,hpK=1){ const f=makeFighter(id,lvl,'E',true); const d=byId(id); f.title=d.title; if(hpK!==1)f.maxHp=f.hp=Math.round(f.maxHp*hpK);
+  if(id==='kraken')f.tent=4; if(id==='idra')f.heads=3; return f; }
+
 const MAX_GRADE=5, gradeCost=g=>g*10, gradeMult=g=>1+.08*((g||1)-1);
 const rarBadge=d=>`<span class="rarb r-${d.rar}">${RARITY[d.rar].n}</span>`;
 const gradeRow=g=>'◆'.repeat(g)+'<span class="soff">'+'◆'.repeat(MAX_GRADE-g)+'</span>';
@@ -1170,6 +1232,8 @@ function passiveOut(a,t,m,mi){
     if(hasP(a,'gajahmada')&&team.every(f=>f.hp>0))k*=1.25;
     if(a.pastoreBuff)k*=1.25; }
   const bf=B.buff&&B.buff[a.side]; if(bf&&bf.n>0)k*=bf.k;
+  if(t.d.monster==='oni'&&hasP(a,'momotaro'))k*=1.5; if(t.d.monster==='idra'&&hasP(a,'ercole'))k*=1.5;
+  if(a.heads)k*=1+.12*(a.heads-3);
   return k;
 }
 function passiveIn(t){
@@ -1201,10 +1265,10 @@ function onAllyKO(dead){
   team.forEach(f=>{ if(f.hp>0&&hasP(f,'pachacutec')){f.shield=f.shield?Math.min(f.shield,.55):.55; passiveTell(f,'Le pietre guerriere');} });
 }
 
-const byId=id=>ROSTER.find(r=>r.id===id);
+const byId=id=>ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id);
 
 // ===================== GRAFICA =====================
-const warriorImg=(d,cls='')=>`<img class="wimg ${cls}" src="assets/warriors/${d.id}.webp" alt="${d.name}" draggable="false">`;
+const warriorImg=(d,cls='')=>d.emo?`<span class="wimg emo ${cls}" style="--hue:${d.hue||0}deg">${d.emo}</span>`:`<img class="wimg ${cls}" src="assets/warriors/${d.id}.webp" alt="${d.name}" draggable="false">`;
 // guerrieri che hanno la posa di combattimento di tre quarti (rivolta a destra)
 // guerrieri con le 5 pose animate di tre quarti (assets/pose/<id>_<posa>.webp)
 const POSES=Object.fromEntries(ROSTER.map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
@@ -1225,7 +1289,7 @@ function load(){
 }
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
 const xpNeed=l=>40+l*30;
-const MAX_STAGE=30; // Atto I: 1–15 · Atto II «Le Leggende»: 16–30
+const MAX_STAGE=45; // Atto I: 1–15 · Atto II «Le Leggende»: 16–30 · Atto III «I Mostri»: 31–45
 
 // ===================== UTIL =====================
 const app=document.getElementById('app');
@@ -1335,6 +1399,9 @@ const ACH=[
   {id:'coll30',ic:'📜',t:'Colleziona 30 guerrieri',p:()=>[Object.keys(S.owned).length,30],r:300},
   {id:'artu',ic:'⚔️',t:'Sconfiggi Re Artù a Camelot',p:()=>[Math.min(S.cleared,20),20],r:300},
   {id:'fine',ic:'🐒',t:'Sconfiggi il Re Scimmia nel Palazzo tra le Nuvole',p:()=>[Math.min(S.cleared,30),30],r:600},
+  {id:'medusa',ic:'🐍',t:'Sconfiggi Medusa',p:()=>[Math.min(S.cleared,40),40],r:500},
+  {id:'minotauro',ic:'🐂',t:'Esci dal labirinto: sconfiggi il Minotauro',p:()=>[Math.min(S.cleared,45),45],r:900},
+  {id:'quiz10',ic:'❓',t:'Rispondi giusto a 10 domande del quiz',p:()=>[S.quizTot||0,10],r:200},
 ];
 const achReady=()=>ACH.filter(a=>!S.ach[a.id]&&a.p()[0]>=a.p()[1]).length;
 function achScreen(){
@@ -1433,7 +1500,7 @@ function watchFps(){
 }
 // ===================== SCHERMATE =====================
 const KIND_ICON={dmg:'⚔️',all:'💥',heal:'💚',stun:'💫',drain:'🩸',combo:'⚡',burn:'🔥',shield:'🛡️',rage:'💢'};
-const CHAPTERS=['Capitolo I · Le Prime Sfide','Capitolo II · Imperi in Guerra','Capitolo III · La Vetta del Mondo','Capitolo IV · La Terra delle Nebbie','Capitolo V · Il Mare degli Dei','Capitolo VI · Il Palazzo tra le Nuvole'];
+const CHAPTERS=['Capitolo I · Le Prime Sfide','Capitolo II · Imperi in Guerra','Capitolo III · La Vetta del Mondo','Capitolo IV · La Terra delle Nebbie','Capitolo V · Il Mare degli Dei','Capitolo VI · Il Palazzo tra le Nuvole','Capitolo VII · La Foresta e gli Orchi','Capitolo VIII · I Mari in Tempesta','Capitolo IX · Il Labirinto'];
 const coinChip=()=>`<span class="chip"><span class="coin">●</span>${S.gold}</span>`;
 function screen(html){SPEED=1; app.innerHTML=`<div class="screen">${html}</div>`;}
 function hdr(title,back=true){
@@ -1489,7 +1556,7 @@ function home(){
       <button class="playbtn" onclick="startBattle(${n})"><span>⚔️ GIOCA</span></button>
       <div class="nextchip">${boss?'👑 Boss':'⚔️ Battaglia'} ${n} <b>·</b> ${CHAPTERS[Math.floor((n-1)/5)]}</div>
       <div class="tiles">
-        <button class="tile t-map" onclick="mapScreen()"><span class="tic">🗺️</span>Mappa<small>${S.cleared} vittorie</small></button>
+        <button class="tile t-map" onclick="globeScreen()"><span class="tic">🗺️</span>Mappa<small>${S.cleared} vittorie</small></button>
         <button class="tile t-team" onclick="teamScreen()"><span class="tic">🛡️</span>Squadra<small>${Object.keys(S.owned).length}/${ROSTER.length} guerrieri</small></button>
         <button class="tile t-cap" onclick="tavern()"><span class="tic">🎁</span>Capsule${S.gold>=RECRUIT_COST?'<span class="dot">!</span>':''}<small>● ${RECRUIT_COST}</small></button>
         <button class="tile t-ach" onclick="achScreen()"><span class="tic">🏅</span>Obiettivi${achReady()?`<span class="dot">${achReady()}</span>`:''}<small>${Object.keys(S.ach).length}/${ACH.length} completati</small></button>
@@ -1500,6 +1567,7 @@ function home(){
         <button class="mode m-tower" onclick="towerScreen()"><span>🏆</span>Torneo<small>${S.tower&&S.tower.best?'record '+S.tower.best:'infinito'}</small></button>
         <button class="mode m-pvp" onclick="pvpSetup()"><span>👥</span>Sfida a 2<small>stesso telefono</small></button>
         <button class="mode m-link" onclick="shareChallenge()"><span>🔗</span>Sfida amico<small>manda un link</small></button>
+        <button class="mode m-quiz" onclick="quizScreen()"><span>❓</span>Quiz<small>monete</small></button>
         <button class="mode m-atlas" onclick="atlasScreen()"><span>🌍</span>Atlante<small>${ROSTER.filter(d=>S.owned[d.id]).length}/${ROSTER.length}</small></button>
       </div>
       ${S.pendingChal&&S.team.length?`<button class="chalwait" onclick="window.__chal=S.pendingChal;challengeScreen(S.pendingChal)">⚔️ ${S.pendingChal.n} ti ha sfidato! Accetta la sfida ▶</button>`:''}
@@ -1517,7 +1585,7 @@ function mapScreen(){
   let nodes='';
   const chapAt=[0,5,10,15,20,25];
   chapAt.forEach((k,i)=>{nodes+=`<div class="chap2" style="top:${MAP_CHAP[i]}%"><span>${CHAPTERS[i]}</span></div>`;});
-  for(let n=1;n<=MAX_STAGE;n++){
+  for(let n=1;n<=Math.min(30,MAX_STAGE);n++){
     const [x,y]=MAP_POS[n-1], boss=n%5===0, locked=n>S.cleared+1, done=n<=S.cleared, cur=n===S.cleared+1;
     const st=(S.stars&&S.stars[n])||0;
     nodes+=`<div class="node ${boss?'boss':''} ${locked?'locked':done?'done':''} ${cur?'cur':''}" style="left:${x}%;top:${y}%" ${locked?'':`onclick="startBattle(${n})"`}>
@@ -1525,6 +1593,9 @@ function mapScreen(){
       ${done?`<div class="nstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div>`:''}
       <div class="lbl">${boss?'BOSS · ':''}Liv. ${enemyLevel(n)}</div></div>`;
   }
+  const act3=[];for(let n=31;n<=MAX_STAGE;n++){ const locked=n>S.cleared+1, done=n<=S.cleared, cur=n===S.cleared+1, ms=MONSTER_STAGES[n], st=(S.stars&&S.stars[n])||0;
+    act3.push(`<button class="a3node ${locked?'locked':done?'done':''} ${cur?'cur':''} ${ms?'boss':''}" ${locked?'disabled':''} onclick="startBattle(${n})">${locked?'🔒':ms?(ms.team?'👹':byId(ms.last).emo):n}<small>${ms?(ms.team?'Oni':byId(ms.last).name.split(' ')[0]):'Liv. '+enemyLevel(n)}</small>${done?`<i>${'★'.repeat(st)}</i>`:''}</button>`); }
+  const act3html=act3.length?`<div class="act3"><div class="chap2" style="position:static;margin:14px 0 8px"><span>Atto III · I Mostri</span></div><div class="a3grid">${act3.join('')}</div></div>`:'';
   const poly=MAP_POS.map(p=>p.join(',')).join(' ');
   const doneUpto=MAP_POS.slice(0,Math.max(1,S.cleared+1)).map(p=>p.join(',')).join(' ');
   screen(`${hdr('Mappa')}
@@ -1536,7 +1607,7 @@ function mapScreen(){
         <polyline points="${doneUpto}" fill="none" stroke="#ffd75a" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       </svg>
       ${nodes}
-    </div>`);
+    </div>${act3html}`);
   const c=app.querySelector('.node.cur'); if(c)setTimeout(()=>c.scrollIntoView({block:'center',behavior:'smooth'}),300);
   setTimeout(()=>teaser(),2200);
 }
@@ -1651,7 +1722,7 @@ function addXp(id,xp){
 }
 
 // ===================== BATTAGLIA (duello 1 contro 1) =====================
-const enemyLevel=n=>Math.max(1,Math.round(n<=4?n*.8:(n<=15||n%5===0)?n:n*1.12)); // nell'Atto II i nemici crescono un po' più in fretta // prime battaglie più morbide, poi livello = numero della battaglia
+const enemyLevel=n=>Math.max(1,Math.round(n<=4?n*.8:(n<=15||n%5===0)?n:n<=30?n*1.12:n*1.02)); // nell'Atto II i nemici crescono un po' più in fretta // prime battaglie più morbide, poi livello = numero della battaglia
 let B=null, uid=0;
 function makeFighter(id,lvl,side,boss=false){
   const d=byId(id),m=boss?1.4:1;
@@ -1676,10 +1747,16 @@ function startBattle(n){
     const d=pool.splice(Math.floor(r()*pool.length),1)[0]; enemies.push(makeFighter(d.id,boss?Math.max(1,lvl-1):lvl,'E',boss&&i===nE-1));} // nelle battaglie col boss la scorta è di un livello più bassa
   B={n,boss,allies:S.team.map(id=>{const f=makeFighter(id,S.owned[id].lvl,'A'),g=gradeMult(S.owned[id].grade); f.maxHp=f.hp=Math.round(f.maxHp*g); f.atk*=g; f.spc*=g; f.grade=S.owned[id].grade||1; return f;}),enemies,
      a:0,e:0,shownA:null,shownE:null,phase:'player',busy:false};
+  const MS=MONSTER_STAGES[n]; // Atto III: i mostri
+  if(MS){ if(MS.team)B.enemies=MS.team.map((id,i)=>{const f=makeFighter(id,lvl+(MS.lv||0),'E',i===MS.team.length-1); f.title=byId(id).title; return f;});
+    else B.enemies[B.enemies.length-1]=makeMonster(MS.last,n,MS.hp||1); B.boss=true; }
   renderBattle(); B.phase='intro'; B.busy=true;
   const a0=B.allies[0], e0=B.enemies[0];
   const enemyFirst=S.cleared>0&&!hasP(a0,'gengis')&&(hasP(e0,'gengis')||e0.d.st.spd>a0.d.st.spd);
-  vsIntro().then(()=>{ banner(B.boss?'👑 BOSS!':'COMBATTI!');
+  vsIntro().then(async()=>{
+    if(MS&&MS.quiz){ const sf=B.enemies.find(f=>f.id==='sfinge'); const ok=await quizPopup(pick(RIDDLES),"🦁 L'ENIGMA DELLA SFINGE");
+      if(ok&&sf){sf.hp=Math.round(sf.maxHp*.7); banner('RISPOSTA GIUSTA! La Sfinge è ferita','#7fffb0'); refresh();} else banner('Risposta sbagliata…','#ff8a7a'); await sleep(900); }
+    banner(B.boss?'👑 BOSS!':'COMBATTI!');
     setTimeout(()=>{ if(enemyFirst){banner(`💨 ${e0.d.name.split(' ')[0]} è più veloce!`,'#9fe6ff'); setTimeout(()=>enemyTurn(),1000);} else playerTurn(); },900); });
 }
 const act=side=>side==='A'?B.allies[B.a]:B.enemies[B.e];
@@ -1739,7 +1816,7 @@ function refresh(){
     hud.querySelector('.hplag').style.width=p+'%';
     const gb=hud.querySelector('.gbar i'); if(gb){gb.style.width=(cur.broken>0?100:(cur.guard||0))+'%'; gb.parentNode.classList.toggle('broken',cur.broken>0);}
     hud.querySelector('.hpnum').textContent=`${Math.ceil(cur.hp)} / ${cur.maxHp}`;
-    hud.querySelector('.st').textContent=(cur.burn>0?'🔥':'')+(cur.shield?'🛡️':'')+(cur.rage>0?'💢':'')+(cur.stun>0?'💫':'');
+    hud.querySelector('.st').textContent=(cur.burn>0?'🔥':'')+(cur.shield?'🛡️':'')+(cur.rage>0?'💢':'')+(cur.stun>0?(cur.stone?'🗿':'💫'):'')+(cur.heads?' 🐍'+cur.heads:'')+(cur.tent?' 🦑'+cur.tent:'');
     team.forEach(f=>{const e=document.getElementById('p'+f.uid); if(!e)return;
       const pf=Math.max(0,f.hp/f.maxHp*100);
       e.querySelector('.mini div').style.width=pf+'%';
@@ -1753,7 +1830,7 @@ function refresh(){
       setTimeout(()=>entrance(cur),30);
     }
     slot.classList.toggle('stunned',cur.stun>0&&cur.hp>0);
-    slot.classList.toggle('boss',cur.boss);
+    slot.classList.toggle('boss',cur.boss); slot.classList.toggle('giant',!!cur.d.monster); slot.classList.toggle('stone',!!cur.stone&&cur.stun>0);
     slot.classList.toggle('ko',cur.hp<=0);
     slot.classList.toggle('burning',cur.burn>0&&cur.hp>0);
     slot.classList.toggle('shielded',!!cur.shield&&cur.hp>0);
@@ -1786,7 +1863,7 @@ async function playerTurn(skip){
   if(PROVA&&!B.pvp)planEnemy();
   const f=act('A');
   if(f.stun>0){
-    f.stun=0; B.busy=true; refresh(); setMoves('');
+    f.stun=0; f.stone=0; B.busy=true; refresh(); setMoves('');
     setMsg(`💫 ${f.d.name} è stordito e perde il turno!`);
     setTimeout(enemyTurn,1400); return;
   }
@@ -1876,7 +1953,7 @@ async function enemyTurn(skip){
     if(await tick('E'))return; }
   const actor=act('E'), foe=act('A');
   const it=PROVA&&B.intent&&B.intent.uid===actor.uid?B.intent:null; B.intent=null; if(PROVA)showIntent();
-  if(actor.stun>0){actor.stun=0;refresh();setMsg(`💫 ${actor.d.name} è stordito e perde il turno!${it?' Mossa interrotta!':''}`);await sleep(1300);playerTurn();return;}
+  if(actor.stun>0){actor.stun=0;actor.stone=0;refresh();setMsg(`💫 ${actor.d.name} è stordito e perde il turno!${it?' Mossa interrotta!':''}`);await sleep(1300);playerTurn();return;}
   // cambio tattico se in svantaggio di tipo (nella prova solo se annunciato)
   if(PROVA?(it&&it.sw!==undefined&&BEATS[foe.d.type]===actor.d.type):(!actor.chained&&BEATS[foe.d.type]===actor.d.type&&Math.random()<.35)){
     const nx=it&&B.enemies[it.sw]?.hp>0?it.sw:bestNext('E');
@@ -2267,6 +2344,31 @@ async function performAction(actor,m,mult,block){
 // Ogni mossa è un generatore: esegue la logica e fa "yield" delle animazioni.
 // Nel gioco le animazioni vengono attese; nel simulatore (tools/sim.js) non fanno nulla, così le regole sono le stesse.
 const UNIQ={
+  casa:{s:'La casa calpesta il campo',d:'La casa sulle zampe di gallina arriva di corsa e calpesta tutti i nemici.',
+    *run(A){ yield A.v.cast(); yield A.v.run('🛖'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.3:.6); A.v.quake(); }},
+  spaccascudi:{s:'Spezza gli scudi di tutti',d:'La mazza ferrata spezza gli scudi di tutta la squadra nemica e colpisce senza poter essere schivata.',
+    *run(A){ const dx=yield A.v.dash(); A.alive(A.foes).forEach(f=>{f.shield=0;}); yield A.v.strike(dx); A.hit(A.t,1.4,{sure:1}); A.v.float(A.t,'SCUDI SPEZZATI!','#ffb03a'); yield A.v.home(dx); }},
+  abissi:{s:'Afferra il nemico',d:'Un tentacolo afferra il nemico, che per 2 turni non può cambiare guerriero.',
+    *run(A){ yield A.v.run('🐙'); A.hit(A.t,1.2); if(A.t.hp>0&&!hasP(A.t,'fenrir')){A.t.chained=3; A.v.float(A.t,'AFFERRATO!','#7fd0ff');} }},
+  tentacoli:{s:'Un colpo per tentacolo',d:'Colpisce una volta per ogni tentacolo che gli resta.',
+    *run(A){ const n=A.actor.tent||4; const dx=yield A.v.dash(); for(let i=0;i<n&&A.t.hp>0;i++){ yield A.v.strike(dx,i); A.hit(A.t,.32); } yield A.v.home(dx); }},
+  serpenti:{s:'Può avvelenare',d:'I serpenti tra i capelli mordono e possono avvelenare.',
+    *run(A){ const dx=yield A.v.dash(); yield A.v.strike(dx); const d=A.hit(A.t,1);
+      if(d>0&&A.t.hp>0&&Math.random()<.35&&!hasP(A.t,'bodhidharma')){A.burn(A.t,.2); A.t.poison=1; A.v.float(A.t,'☠️ MORSO','#8fe05a');} yield A.v.home(dx); }},
+  pietra:{s:'Pietrifica chi non para bene',d:'Lo sguardo di pietra: chi non para alla perfezione resta pietrificato e salta il turno.',
+    *run(A){ yield A.v.cast(); A.v.banner('SGUARDO DI PIETRA!','#cfe0ff'); yield A.v.aura('#cfe0ff'); A.hit(A.t,.6);
+      if(A.t.hp>0&&A.block>.25&&!hasP(A.t,'perseo')){A.t.stun=1; A.t.stone=1; A.v.float(A.t,'🗿 PIETRIFICATO!','#cfe0ff');}
+      else if(A.t.hp>0)A.v.float(A.t,'SGUARDO EVITATO!','#7fffb0'); }},
+  teste:{s:'Un morso per testa',d:'Tutte le teste mordono, una dopo l\'altra.',
+    *run(A){ const n=A.actor.heads||3; yield A.v.cast(); for(let i=0;i<n&&A.t.hp>0;i++){ yield A.v.shoot('wave',{dur:220}); A.hit(A.t,.35); } }},
+  sabbia:{s:'Acceca il nemico',d:'Solleva la sabbia del deserto: il nemico resta accecato.',
+    *run(A){ yield A.v.cast(); yield A.v.storm('sand',800); A.hit(A.t,1.1); if(A.t.hp>0)A.t.blind=1; }},
+  enigma_s:{s:'Un enigma: se sbagli, colpisce',d:'Pone un indovinello: se rispondi giusto il colpo va a vuoto, se sbagli colpisce forte e acceca.',
+    *run(A){ yield A.v.cast(); const ok=(A.t.side==='A'&&!B.pvp)?yield A.v.quiz():Math.random()<.4;
+      if(ok){ A.v.banner('ENIGMA RISOLTO!','#7fffb0'); return; } A.hit(A.t,1.4); if(A.t.hp>0)A.t.blind=1; }},
+  carica_min:{s:'Carica da schivare',d:'Carica a testa bassa attraverso il campo: va schivata. Con una schivata perfetta sbatte contro il muro e resta stordito.',
+    *run(A){ yield A.v.cast(); const dx=yield A.v.chargeThrough(); A.hit(A.t,1.8);
+      if(A.block<=.25){A.actor.stun=1; A.v.float(A.actor,'💫 CONTRO IL MURO!','#ffd84a'); A.v.quake();} yield A.v.home(dx); }},
 
   mura:{s:'Scudo a tutta la squadra',d:'Le mura di Zaria: tutta la squadra riceve uno scudo e recupera un po\' di vita.',
     *run(A){ yield A.v.aura('#ffd84a'); A.alive(A.friends).forEach(f=>{f.shield=f.shield?Math.min(f.shield,.55):.55; A.heal(f,f.maxHp*.06);}); A.v.float(A.actor,'🧱 MURA DI ZARIA','#ffd84a'); }},
@@ -2482,6 +2584,10 @@ function resolveHit(actor,t,m,mult,block,mod=1,o={}){
   if(t.shield&&!o.sure)t.shield=0;
   if(t.hp>0&&guardFromHit(actor,t,r,mod))r.broke=true;
   // seconda fase dei boss: a metà vita si infuriano (+20% danni), recuperano un po' e ricaricano tutte le mosse
+  if(t.tent&&t.hp>0){ const nt=Math.max(1,Math.ceil(4*t.hp/t.maxHp)); if(nt<t.tent){t.tent=nt; r.tells.push([t,'Tentacolo spezzato!']);} }
+  if(t.heads&&t.hp>0&&r.dmg>=t.maxHp*.1){ if(actor.d.type==='FIRE'){ if(t.heads>1){t.heads--; r.tells.push([t,'Testa bruciata!']);} }
+    else if(t.heads<6){t.heads++; t.hp=Math.min(t.maxHp,t.hp+Math.round(t.maxHp*.04)); r.tells.push([t,'Ricrescono le teste!']);} }
+  if(t.boss&&!t.enraged&&t.hp>0&&t.hp<=t.maxHp*.5&&t.id==='babayaga')t.veil=1;
   if(t.boss&&!t.enraged&&t.hp>0&&t.hp<=t.maxHp*.5){t.enraged=1;t.hp=Math.min(t.maxHp,t.hp+Math.round(t.maxHp*.08));t.cd=t.cd.map(()=>0);t.stun=0;r.phase=true;}
   return r;
 }
@@ -2582,6 +2688,7 @@ function uniqueVis(actor,target){
     boom:t=>{elemBurst(t,'FIRE',1.4); shockwave(t); const f=fieldEl(); if(f){f.classList.remove('quake'); void f.offsetWidth; f.classList.add('quake');}},
     aura:c=>{setPose(actor,'cast'); return powerUp(actor,c).then(()=>setPose(actor,'idle'));},
     leave:()=>leaveField(actor),
+    quiz:()=>quizPopup(pick(RIDDLES),"🦁 L'ENIGMA DELLA SFINGE"),
     rain:(k,n)=>rainOn(actor,k,n),
     onSwap:f=>{ refresh(); if(PROVA&&f.side==='E')planEnemy(); refresh(); },
   };
@@ -2922,6 +3029,7 @@ const DEF_RANGED=['bow','shuriken','ice','sun','palm','wave'];
 const dangerMove=(actor,m,mi)=>m.p>=1.5||(actor.boss&&mi===1);
 async function runDefense(actor,m,mi){
   if(window.DEMO){ const r=await runShield(actor); return r; }
+  if(m.u==='carica_min'){ B.defKind='dodge'; await tutorial('d_dodge','<b>Schiva la carica!</b><br>Scorri su o giù come indica la freccia. Con una schivata perfetta il mostro sbatte contro il muro!'); return defDodge(actor); }
   const st=m.u?null:attackStyle(actor,mi,m);
   if(m.k==='combo'){ await tutorial('d_combo','<b>Para la raffica!</b><br>Il nemico colpisce <b>3 volte</b>: tocca (o SPAZIO) ogni volta che un anello si chiude sullo scudo.'); return defRhythm(actor); }
   if(m.k==='all'){ await tutorial('d_all','<b>Regge l\'urto!</b><br>Arriva un\'onda d\'urto: <b>tieni premuto</b> (o tieni SPAZIO) quando sta per colpire lo scudo, e non mollare finché non è passata.'); return defHold(actor); }
@@ -3550,6 +3658,236 @@ function atlasScreen(){
 }
 function claimRegion(id){ const R=REGIONS.find(r=>r.id===id); S.atlas=S.atlas||{}; if(!R||S.atlas[id]||!R.ids.every(x=>S.owned[x]))return; S.atlas[id]=1; S.gold+=R.r; save(); sfx('coin'); banner(`+${R.r} monete!`,'#ffd84a'); atlasScreen(); }
 
+// ===================== QUIZ E INDOVINELLI =====================
+// a[0] è la risposta giusta (le risposte vengono mescolate quando si mostrano)
+const QUIZ=[
+  ['Chi attraversò le Alpi con gli elefanti?',['Annibale','Giulio Cesare','Attila']],
+  ['Come si chiamava il cavallo di Alessandro Magno?',['Bucefalo','Pegaso','Lepre Rossa']],
+  ['Quale re spartano combatté alle Termopili?',['Leonida','Pericle','Ulisse']],
+  ['Chi disse «Veni, vidi, vici»?',['Giulio Cesare','Augusto','Annibale']],
+  ["Quale città liberò Giovanna d'Arco?",['Orléans','Parigi','Londra']],
+  ['Da quale paese veniva Miyamoto Musashi?',['Giappone','Cina','Corea']],
+  ['Chi guidò la grande rivolta degli schiavi contro Roma?',['Spartaco','Arminio','Viriato']],
+  ['Dove Arminio sconfisse tre legioni romane?',['Nella foresta di Teutoburgo','A Canne','A Hastings']],
+  ['Quale impero fondò Gengis Khan?',["L'impero mongolo","L'impero romano","L'impero persiano"]],
+  ['Per la libertà di quale paese combatté William Wallace?',['Scozia','Irlanda','Galles']],
+  ['Di quale popolo era regina Boudicca?',['Gli Iceni','I Vichinghi','I Franchi']],
+  ['Di quale paese era faraone Ramses II?',['Egitto','Persia','Grecia']],
+  ['Chi era Hatshepsut?',["Una regina-faraone d'Egitto",'Una regina vichinga',"Un'imperatrice cinese"]],
+  ['Quale città riconquistò il Saladino?',['Gerusalemme','Roma','Atene']],
+  ['Che cosa era Barbanera?',['Un famoso pirata','Un samurai','Un cavaliere']],
+  ["In quale libro compare D'Artagnan?",['I tre moschettieri','Il Corsaro Nero',"L'Odissea"]],
+  ['Di quale regno era regina Lakshmibai?',['Jhansi, in India','Kush','Palmira']],
+  ['Quale popolo guidava Shaka?',['Gli Zulu','Gli Hausa','I Maori']],
+  ['A quale popolo apparteneva Cavallo Pazzo?',['I Lakota','Gli Aztechi','Gli Inca']],
+  ['Come si chiama la spada di Re Artù?',['Excalibur','Durlindana','Tizona']],
+  ['Di chi era la spada Durlindana?',['Orlando','Re Artù','El Cid']],
+  ['Chi colpì una mela sulla testa del figlio con la balestra?',['Guglielmo Tell','Robin Hood','Ulisse']],
+  ['In quale foresta viveva Robin Hood?',['Sherwood','Teutoburgo','Brocéliande']],
+  ['Come viene chiamato Sun Wukong?',['Il Re Scimmia','Il Re Drago','Il Re Tigre']],
+  ['Da che cosa nacque Momotarō?',['Da una pesca','Da una mela','Da un uovo']],
+  ['Dove era vulnerabile Achille?',['Nel tallone','Nel gomito','Nel collo']],
+  ['Quante fatiche compì Ercole?',['12','7','10']],
+  ['Quale città difendeva Ettore?',['Troia','Sparta','Atene']],
+  ['Di quale città era re Gilgamesh?',['Uruk','Babilonia','Tebe']],
+  ['Quante volte viaggiò per mare Sindbad?',['Sette volte','Tre volte','Dieci volte']],
+  ['Sandokan è la Tigre della…',['Malesia','Mongolia','Persia']],
+  ['Chi scrisse i romanzi di Sandokan?',['Emilio Salgari','Carlo Collodi','Dante Alighieri']],
+  ['Al posto di chi combatté Mulan?',['Di suo padre','Di suo fratello','Di sua madre']],
+  ['Quale mostro sconfisse Beowulf?',['Grendel','Il Minotauro','Il Kraken']],
+  ['Di quale terra è eroe Cú Chulainn?',['Irlanda','Norvegia','Grecia']],
+  ['Quale città conquistò El Cid?',['Valencia','Madrid','Roma']],
+  ['Di quale città era regina Zenobia?',['Palmira','Cartagine','Kush']],
+  ['Come si chiama il giuramento di Gajah Mada?',['Il giuramento Palapa','Il giuramento di Troia','Il giuramento dei moschettieri']],
+  ['Di quale popolo era sovrano Pachacútec?',['Gli Inca','Gli Aztechi','I Maya']],
+  ["Di chi fu l'ultimo imperatore Cuauhtémoc?",['Degli Aztechi','Degli Inca','Dei Mongoli']],
+  ['Di quale popolo era capo Geronimo?',['Gli Apache','Gli Zulu','I Vichinghi']],
+  ['Di quale regno era regina Amanirenas?',['Kush, in Nubia','Palmira','Jhansi']],
+  ['Di quale regno era regina madre Idia?',['Il Benin','Il Mali',"L'Egitto"]],
+  ['Dove guidò i Longobardi Alboino?',['In Italia','In Spagna','In Inghilterra']],
+  ['Per che cosa era famosa Khutulun?',['Per la lotta','Per la pirateria','Per la magia']],
+  ['Che cosa difese da solo Benkei?',['Un ponte','Una torre','Una nave']],
+  ['Contro chi combatté Viriato?',['I Romani','I Mongoli','I Vichinghi']],
+  ['Su che cosa cavalcava Bà Triệu nella leggenda?',['Un elefante','Un drago','Un cammello']],
+  ['Che cosa fece costruire Amina di Zazzau?',['Mura attorno alle città','Grandi navi','Piramidi']],
+  ['Dove vive il Kraken?',['Nel mare','Nel deserto','Nel bosco']],
+  ['Come pietrificava Medusa?',['Con lo sguardo','Con il canto','Con il tocco']],
+  ['Dove viveva il Minotauro?',['Nel labirinto','In un vulcano','In un castello']],
+  ['Quale eroe greco sconfisse il Minotauro?',['Teseo','Perseo','Achille']],
+  ['Quale eroe sconfisse Medusa?',['Perseo','Ercole','Giasone']],
+  ['Nel gioco, quale elemento batte il Fuoco?',["L'Acqua","L'Aria",'Il Fulmine']],
+  ['In quale monastero si dice che Bodhidharma portò le arti marziali?',['Shaolin','Kyoto','Lhasa']],
+  ['Chi era Tomoe Gozen?',['Una guerriera samurai','Una regina vichinga','Una piratessa']],
+  ['Chi era Hattori Hanzō?',['Un famoso ninja','Un pirata','Un faraone']],
+  ['In quale battaglia navale combatté Artemisia?',['Salamina','Lepanto','Trafalgar']],
+  ['Chi guidò i Vichinghi dalla Norvegia e morì a Stamford Bridge?',['Harald Hardrada','Ragnar Lodbrok','Re Artù']],
+];
+const RIDDLES=[
+  ['Che cosa cammina con quattro zampe al mattino, con due a mezzogiorno e con tre la sera?',["L'uomo",'Il gatto','Il ragno']],
+  ['Più ne togli, più diventa grande. Che cos\'è?',['Una buca','Una montagna','Un fiume']],
+  ['Ha i denti ma non morde mai. Che cos\'è?',['Il pettine','Il lupo','Lo squalo']],
+  ['Ha un letto ma non dorme mai, ha una bocca ma non parla. Che cos\'è?',['Il fiume','Il drago','La casa']],
+  ['Ha le lancette ma non punge. Che cos\'è?',["L'orologio",'Il riccio','La spada']],
+  ['Si rompe appena lo nomini. Che cos\'è?',['Il silenzio','Il vetro','La promessa']],
+  ['Va su e giù ma resta sempre ferma. Che cos\'è?',['La scala',"L'ascensore",'Il mare']],
+  ['Più ne fai, più ne lasci dietro di te. Che cosa sono?',['I passi','Le monete','Le parole']],
+  ['Ha tante chiavi ma non apre nessuna porta. Che cos\'è?',['Il pianoforte','Il carceriere','Il forziere']],
+];
+function quizPopup(item,title='❓ INDOVINA!'){
+  return new Promise(res=>{
+    const [q,ans]=item, opts=ans.map((a,i)=>({a,ok:i===0})).sort(()=>Math.random()-.5);
+    if(window.DEMO){ return res(Math.random()<.6); }
+    const o=document.createElement('div'); o.className='overlay quiz-ov';
+    o.innerHTML=`<div class="rpanel quizp"><div class="ribbon">${title}</div><div class="quiz-q">${q}</div><div class="quiz-a">${opts.map((x,i)=>`<button class="btn" data-i="${i}">${x.a}</button>`).join('')}</div></div>`;
+    document.body.appendChild(o); sfx('pop');
+    o.querySelectorAll('.quiz-a button').forEach(b=>b.onclick=()=>{ const x=opts[+b.dataset.i];
+      o.querySelectorAll('.quiz-a button').forEach((bb,i)=>{bb.disabled=true; if(opts[i].ok)bb.classList.add('right');});
+      if(!x.ok)b.classList.add('wrong'); sfx(x.ok?'perfect':'broken'); setTimeout(()=>{o.remove(); res(x.ok);},1100); });
+  });
+}
+// quiz tra una battaglia e l'altra: 5 domande al giorno, 20 monete per ogni risposta giusta
+function quizScreen(){
+  const today=new Date().toISOString().slice(0,10); S.quiz=S.quiz&&S.quiz.day===today?S.quiz:{day:today,n:0,ok:0}; save();
+  const left=5-S.quiz.n;
+  screen(`${hdr('Quiz della storia')}<div class="wrap tower"><div class="tw-trophy">❓</div>
+    <div class="tw-best">Domande di oggi: <b>${S.quiz.n}/5</b> · giuste <b>${S.quiz.ok}</b></div>
+    <div class="subt">Domande su guerrieri, leggende e storia. Ogni risposta giusta vale <b>20 monete</b>. Domani arrivano 5 domande nuove!</div>
+    <div class="rbtns"><button class="btn gold big" ${left>0?'':'disabled'} onclick="quizNext()">${left>0?'Rispondi':'Torna domani!'}</button></div></div>`);
+}
+async function quizNext(){
+  if(!S.quiz||S.quiz.n>=5)return quizScreen(); S.quiz.used=S.quiz.used||[];
+  const pool=QUIZ.map((x,i)=>i).filter(i=>!S.quiz.used.includes(i)); const k=pick(pool.length?pool:QUIZ.map((x,i)=>i)); S.quiz.used.push(k);
+  const ok=await quizPopup(QUIZ[k],`❓ DOMANDA ${S.quiz.n+1}/5`); S.quiz.n++; if(ok){S.quiz.ok++; S.quizTot=(S.quizTot||0)+1; S.gold+=20; sfx('coin');} save();
+  if(S.quiz.n<5)quizNext(); else quizScreen();
+}
+
+// ===================== MAPPAMONDO 3D =====================
+// tappe nei luoghi delle battaglie: [latitudine, longitudine, luogo]
+const STAGE_GEO=[
+  [38.7,-9.1,'Lisbona'],[48.9,2.3,'Parigi'],[54.5,9.5,'Foreste del Nord'],[36.8,10.2,'Cartagine'],[41.9,12.5,'Roma'],
+  [38.8,22.5,'Termopili'],[41.0,29.0,'Costantinopoli'],[31.8,35.2,'Gerusalemme'],[29.9,52.9,'Persepoli'],[47.2,102.8,'Karakorum'],
+  [39.6,67.0,'Samarcanda'],[25.4,78.6,'Jhansi'],[28.0,86.9,'Himalaya'],[42.5,44.0,'Caucaso'],[47.5,19.0,'Pannonia'],
+  [57.3,-4.6,'Highlands'],[53.2,-8.4,'Irlanda'],[61.0,8.0,'Norvegia'],[48.1,-2.4,'Brocéliande'],[50.6,-4.9,'Camelot'],
+  [39.9,26.2,'Troia'],[38.4,20.7,'Itaca'],[37.7,15.0,'Etna'],[40.1,22.4,'Olimpo'],[37.1,22.4,'Sparta'],
+  [36.3,59.6,'Persia'],[33.3,44.4,'Baghdad'],[19.0,73.0,'India'],[29.6,103.3,'Monti del Sichuan'],[34.6,119.2,'Monte dei Fiori e dei Frutti'],
+  [55.7,37.6,'Foresta russa'],[56.0,92.0,'Siberia'],[62.0,120.0,'Taiga di Baba Yaga'],[37.5,127.0,'Corea'],[34.4,134.0,"Isola degli Oni"],
+  [64.9,-18.0,'Islanda'],[61.5,5.0,'Fiordi'],[45.0,-30.0,'Abissi dell\'Atlantico'],[36.0,-5.5,'Gibilterra'],[33.5,17.0,'Isola di Medusa'],
+  [35.0,33.0,'Cipro'],[36.2,28.0,'Rodi'],[37.6,22.7,'Palude di Lerna'],[29.98,31.13,'Giza'],[35.3,25.2,'Cnosso, il labirinto'],
+];
+// continenti disegnati a mano (contorni semplificati, [lon,lat]) per la mappa provvisoria
+const LANDS=[
+  [[-168,65],[-140,70],[-95,72],[-75,68],[-62,58],[-55,49],[-66,44],[-70,41],[-76,35],[-81,25],[-81,31],[-90,30],[-97,26],[-97,21],[-105,20],[-95,16],[-87,13],[-83,9],[-78,8],[-80,7],[-86,12],[-92,15],[-106,23],[-112,30],[-118,34],[-124,40],[-124,48],[-133,56],[-146,60],[-158,58],[-166,62]],
+  [[-55,60],[-44,60],[-22,70],[-19,80],[-40,83],[-62,82],[-73,78],[-56,70]],
+  [[-78,8],[-72,12],[-62,11],[-51,4],[-50,0],[-35,-5],[-39,-15],[-41,-23],[-48,-28],[-53,-34],[-58,-38],[-65,-42],[-66,-48],[-68,-55],[-73,-50],[-73,-40],[-71,-30],[-70,-18],[-76,-12],[-81,-5],[-80,0]],
+  [[-10,36],[-9,43],[-2,43.5],[-1.5,46],[-5,48.5],[-1,49.5],[2,51],[5,53],[8,54],[8,57],[5,58],[5,62],[11,64],[15,68],[20,70],[28,71],[34,69],[41,67],[44,63],[40,56],[38,48],[30,46],[29,41],[26,40],[24,38],[22,36.5],[20,40],[18,40],[16,38],[15.5,40],[12,44],[13.5,45.5],[10,44],[7,43.5],[3,43],[3,41.5],[0,39],[-0.5,37.5],[-5,36]],
+  [[-5.5,50],[1.5,51],[1.7,53],[-0.5,54.5],[-2,56],[-1.8,57.5],[-3,58.6],[-5,58.5],[-6,57],[-5.5,55],[-3.2,54],[-4.6,53],[-4.3,51.7]],
+  [[-10,51.6],[-6,52],[-6,54.3],[-7.5,55.3],[-10,54.3]],
+  [[-24,63.5],[-13.5,64.5],[-15,66.5],[-22,66.5]],
+  [[-17,21],[-16,14],[-17,12],[-13,8],[-8,4.5],[-2,5],[5,6],[9,4],[10,-1],[12,-6],[13,-12],[12,-18],[15,-27],[18,-34],[22,-34],[27,-33.5],[32,-29],[35,-22],[40,-15],[40,-10],[39,-4],[43,0],[51,11],[44,11],[42,13],[38,18],[35,24],[33,31],[29,31],[20,32],[11,33.5],[10,37],[3,37],[-2,35.5],[-6,35.8],[-10,30]],
+  [[44,-25],[47,-25],[50,-16],[49,-12],[44,-17]],
+  [[26,40],[28,41],[36,36],[35.5,32],[34,28],[39,21],[43,13],[45,12.5],[52,16],[58,22],[59,25.5],[56,26.5],[51,24],[48,30],[52,28],[56,27],[61,25.2],[67,24],[70,21],[73,16],[77,8],[80,13],[80,15.5],[87,21],[90,22],[92,20],[94,16],[98,16],[98,8],[100,6],[103,1.5],[104,1.5],[103,8],[100,13],[103,12.5],[106,9],[109,12],[108,16],[106,20],[110,21],[117,23],[121,28],[122,31],[120,35],[122,37],[118,38],[121,40],[125,39.5],[126,37],[127,34.8],[129,35.5],[129,38],[128,40],[130,42.5],[135,44],[141,48],[141,53],[137,54],[141,59],[155,59],[163,61],[171,65],[180,66],[180,72],[150,72],[140,73],[113,74],[104,78],[90,75],[80,73],[73,72],[66,69],[60,69],[52,68],[44,68],[41,66],[44,63],[40,56],[38,48],[47,46],[48,41],[41,41]],
+  [[130,31],[132,33.5],[135.5,34],[139,35],[141,37.5],[141.5,40],[141.5,42],[145.5,43.5],[143,44.6],[141.5,45.5],[140,42.5],[139.5,38],[137,37],[133,35.5],[130,34]],
+  [[95,5.5],[98,4],[104,-2],[106,-6],[103,-5],[100,-1],[97,2]],
+  [[109,1.5],[113,3],[117,7],[119,5],[118,1],[116,-4],[111,-3]],
+  [[105.5,-6.5],[111,-6.5],[115,-8],[110,-8]],
+  [[120,18],[122,18.5],[124,14],[126,7],[124,6],[122,9],[120,14]],
+  [[131,-1],[138,-2],[146,-5],[151,-10],[143,-9],[138,-8],[132,-4]],
+  [[114,-22],[121,-19],[126,-14],[131,-12],[136,-12],[137,-15],[141,-17],[142,-11],[145,-15],[146,-19],[150,-22],[153,-25],[153,-29],[151,-34],[146,-39],[141,-38],[138,-35],[135,-35],[131,-31.5],[124,-34],[118,-35],[115,-34],[114,-29]],
+  [[172.5,-34.5],[175,-37],[178,-38],[176,-41],[174.5,-41.5],[173,-39]],[[172.5,-41],[174,-41.5],[171,-44],[168,-46.5],[166.5,-46],[170,-43]],
+  [[80,6],[82,7],[81.8,9],[80,9.6]],
+];
+const DESERTS=[[[-16,26],[-5,30],[10,31],[25,30],[33,28],[34,21],[25,16],[10,17],[-5,17],[-16,20]],[[36,30],[40,32],[48,29],[55,22],[52,17],[44,14],[38,20]],[[116,-22],[130,-21],[138,-26],[132,-30],[120,-28]],[[90,42],[105,45],[112,42],[100,38],[88,38]]];
+const LEGEND_ISLES=[[58,-14,'🏝️','Avalon'],[70,15,'🏰','Asgard'],[45,30,'⛰️','Olimpo'],[40,125,'☁️','Palazzo del Re Scimmia']];
+function paintWorld(W,H){
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  const X=lon=>(lon+180)/360*W, Y=lat=>(90-lat)/180*H;
+  const sea=g.createLinearGradient(0,0,0,H); sea.addColorStop(0,'#3f8fd8'); sea.addColorStop(.5,'#2fb0d8'); sea.addColorStop(1,'#3f8fd8'); g.fillStyle=sea; g.fillRect(0,0,W,H);
+  for(let i=0;i<260;i++){ g.fillStyle=`rgba(255,255,255,${Math.random()*.06})`; g.beginPath(); g.ellipse(Math.random()*W,Math.random()*H,rnd(20,80),rnd(4,12),0,0,7); g.fill(); }
+  const poly=(pts,fill,stroke,lw)=>{ g.beginPath(); pts.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la))); g.closePath(); if(fill){g.fillStyle=fill;g.fill();} if(stroke){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke();} };
+  LANDS.forEach(p=>poly(p,null,'#e8d9a0',14));           // spiagge
+  LANDS.forEach(p=>poly(p,'#6cbf4a','#4f9a36',3));       // terre
+  DESERTS.forEach(p=>poly(p,'rgba(232,196,120,.85)'));
+  g.save(); g.beginPath(); LANDS.forEach(p=>{p.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la))); g.closePath();}); g.clip();
+  for(let i=0;i<900;i++){ const x=Math.random()*W, y=Math.random()*H; g.fillStyle=Math.random()<.5?'rgba(40,110,40,.35)':'rgba(140,210,90,.3)'; g.beginPath(); g.arc(x,y,rnd(3,9),0,7); g.fill(); }
+  [[86,28],[8,46],[-70,-20],[-110,45],[44,42],[100,35],[38,0]].forEach(([lo,la])=>{ for(let k=0;k<7;k++){ const x=X(lo+rnd(-6,6)),y=Y(la+rnd(-3,3)); g.fillStyle='#8a7a6a'; g.beginPath(); g.moveTo(x,y-14); g.lineTo(x+11,y+6); g.lineTo(x-11,y+6); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.moveTo(x,y-14); g.lineTo(x+4,y-7); g.lineTo(x-4,y-7); g.fill(); } });
+  g.restore();
+  g.fillStyle='#f4fbff'; g.fillRect(0,0,W,Y(80)); g.fillRect(0,Y(-68),W,H-Y(-68));
+  return c;
+}
+function paintClouds(W,H){ const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  for(let i=0;i<70;i++){ const x=Math.random()*W, y=H*rnd(.12,.88); for(let k=0;k<6;k++){ g.fillStyle='rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(x+rnd(-40,40),y+rnd(-10,10),rnd(18,46),rnd(9,18),0,0,7); g.fill(); } }
+  return c; }
+let GLOBE=null;
+async function globeScreen(){
+  if(LITE()||!window.WebGLRenderingContext){ return mapScreen(); }
+  const sel0=Math.min(S.cleared+1,MAX_STAGE);
+  screen(`${hdr('Mappa del mondo')}<div class="globe-wrap"><div id="globe"></div><div id="gnodes"></div>
+    <div class="gzoom"><button onclick="globeZoom(-1)">＋</button><button onclick="globeZoom(1)">－</button></div>
+    <div class="ginfo" id="ginfo"></div><button class="gclassic" onclick="mapScreen()">Mappa classica</button></div>`);
+  let THREE; try{ THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }catch(e){ return mapScreen(); }
+  const host=document.getElementById('globe'); if(!host)return;
+  const W=host.clientWidth, H=host.clientHeight;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(W,H); host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,W/H,.1,100); cam.position.set(0,0,3.1);
+  scene.add(new THREE.AmbientLight(0xffffff,.75)); const sun=new THREE.DirectionalLight(0xffffff,1.15); sun.position.set(-3,2,4); scene.add(sun);
+  const world=new THREE.Group(); scene.add(world);
+  const tex=new THREE.CanvasTexture(paintWorld(2048,1024)); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(1,72,72),new THREE.MeshStandardMaterial({map:tex,roughness:.9,metalness:0})));
+  const ctex=new THREE.CanvasTexture(paintClouds(1024,512)); const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.025,48,48),new THREE.MeshStandardMaterial({map:ctex,transparent:true,depthWrite:false,opacity:.75}));
+  world.add(clouds);
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.09,48,48),new THREE.MeshBasicMaterial({color:0x7fd0ff,transparent:true,opacity:.12,side:THREE.BackSide})));
+  const sg=new THREE.BufferGeometry(), sp=[]; for(let i=0;i<900;i++){const v=new THREE.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).normalize().multiplyScalar(rnd(18,30)); sp.push(v.x,v.y,v.z);} sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.08})));
+  const ll=(lat,lon,r=1)=>{ const ph=(90-lat)*Math.PI/180, th=(lon+180)*Math.PI/180; return new THREE.Vector3(-r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)); };
+  // archi tra le tappe
+  for(let n=1;n<MAX_STAGE;n++){ const a=ll(STAGE_GEO[n-1][0],STAGE_GEO[n-1][1]), b=ll(STAGE_GEO[n][0],STAGE_GEO[n][1]), pts=[];
+    const ang=a.angleTo(b); for(let k=0;k<=32;k++){ const t=k/32; const v=a.clone().lerp(b,t).normalize().multiplyScalar(1.006+Math.sin(t*Math.PI)*Math.min(.25,ang*.35)); pts.push(v); }
+    const done=n<=S.cleared, geo=new THREE.BufferGeometry().setFromPoints(pts);
+    const line=done?new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffd75a})):new THREE.Line(geo,new THREE.LineDashedMaterial({color:0xffffff,dashSize:.02,gapSize:.018,transparent:true,opacity:.7}));
+    if(!done)line.computeLineDistances(); world.add(line); }
+  // nodi (sopra in HTML, così si toccano facilmente)
+  const layer=document.getElementById('gnodes'); const nodes=[];
+  for(let n=1;n<=MAX_STAGE;n++){ const [la,lo,name]=STAGE_GEO[n-1], ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, locked=n>S.cleared+1, done=n<=S.cleared;
+    const el2=document.createElement('button'); el2.className=`gnode ${boss?'boss':''} ${locked?'locked':done?'done':''} ${n===S.cleared+1?'cur':''}`;
+    el2.innerHTML=locked?'🔒':ms?(ms.team?'👹':byId(ms.last).emo):boss?'👑':n; el2.onclick=()=>globeSelect(n,true); layer.appendChild(el2); nodes.push({n,el:el2,v:ll(la,lo,1.012)}); }
+  LEGEND_ISLES.forEach(([la,lo,ic,name])=>{ const el2=document.createElement('div'); el2.className='gisle'; el2.innerHTML=`<span>${ic}</span><small>${name}</small>`; layer.appendChild(el2); nodes.push({isle:1,el:el2,v:ll(la,lo,1.28)}); });
+  // viaggio dopo una vittoria
+  const trav=document.createElement('div'); trav.className='gtravel'; layer.appendChild(trav);
+  const from=Math.max(1,Math.min(S.mapSeen||S.cleared,MAX_STAGE)), to=sel0; const travelling=(S.mapSeen||0)<S.cleared&&S.cleared>0;
+  GLOBE={THREE,renderer,scene,cam,world,clouds,nodes,ll,target:{x:0,y:0},dist:2.35,drag:null,sel:sel0,t0:performance.now(),trav,travel:travelling?{a:ll(STAGE_GEO[from-1][0],STAGE_GEO[from-1][1]),b:ll(STAGE_GEO[to-1][0],STAGE_GEO[to-1][1]),t0:performance.now()+700}:null};
+  S.mapSeen=S.cleared; save();
+  globeSelect(travelling?from:sel0,false); world.rotation.x=GLOBE.target.x; world.rotation.y=GLOBE.target.y; if(travelling)setTimeout(()=>globeSelect(to,false),900);
+  // rotazione con il dito, zoom con la rotella
+  const dom=renderer.domElement;
+  dom.addEventListener('pointerdown',e=>{GLOBE.drag={x:e.clientX,y:e.clientY,tx:GLOBE.target.x,ty:GLOBE.target.y}; dom.setPointerCapture(e.pointerId);});
+  dom.addEventListener('pointermove',e=>{ const d=GLOBE.drag; if(!d)return; GLOBE.target.y=d.ty+(e.clientX-d.x)*.006; GLOBE.target.x=Math.max(-1.2,Math.min(1.2,d.tx+(e.clientY-d.y)*.006)); });
+  dom.addEventListener('pointerup',()=>{GLOBE.drag=null;});
+  dom.addEventListener('wheel',e=>{e.preventDefault(); globeZoom(Math.sign(e.deltaY));},{passive:false});
+  const tmp=new THREE.Vector3(), camDir=new THREE.Vector3();
+  const loop=()=>{ if(!document.getElementById('globe')){ renderer.dispose(); GLOBE=null; return; } requestAnimationFrame(loop);
+    const G=GLOBE; world.rotation.x+=(G.target.x-world.rotation.x)*.08; world.rotation.y+=(G.target.y-world.rotation.y)*.08; clouds.rotation.y+=.0006;
+    cam.position.z+=(G.dist-cam.position.z)*.1; renderer.render(scene,cam);
+    const rect=dom.getBoundingClientRect(); camDir.copy(cam.position).normalize();
+    nodes.forEach(o=>{ tmp.copy(o.v).applyMatrix4(world.matrixWorld); const vis=tmp.clone().normalize().dot(camDir)>(o.isle?-.1:.12); const p=tmp.project(cam);
+      o.el.style.display=vis?'':'none'; if(vis){o.el.style.left=((p.x+1)/2*rect.width)+'px'; o.el.style.top=((1-p.y)/2*rect.height)+'px';} });
+    if(G.travel){ const k=Math.min(1,Math.max(0,(performance.now()-G.travel.t0)/1600)); const v=G.travel.a.clone().lerp(G.travel.b,k).normalize().multiplyScalar(1.02+Math.sin(k*Math.PI)*.12).applyMatrix4(world.matrixWorld); const p=v.project(cam);
+      trav.style.display=''; trav.textContent=k<1?'⛵':''; trav.style.left=((p.x+1)/2*rect.width)+'px'; trav.style.top=((1-p.y)/2*rect.height)+'px'; if(k>=1)G.travel=null; } else trav.style.display='none'; };
+  loop();
+}
+function globeSelect(n,manual){
+  const G=GLOBE; if(!G)return; G.sel=n; const [la,lo,name]=STAGE_GEO[n-1];
+  G.target.y=-(lo+90)*Math.PI/180; G.target.x=Math.max(-1.2,Math.min(1.2,la*Math.PI/180)); if(manual)sfx('click');
+  const locked=n>S.cleared+1, ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, st=(S.stars&&S.stars[n])||0;
+  const who=ms?(ms.team?'gli Oni':byId(ms.last).name):BOSSES[n]?byId(BOSSES[n].id).name:'';
+  document.querySelectorAll('.gnode').forEach((b,i)=>b.classList.toggle('sel',i===n-1));
+  const info=document.getElementById('ginfo'); if(!info)return;
+  info.innerHTML=`<div class="gi-ch">${CHAPTERS[Math.floor((n-1)/5)]}</div><div class="gi-t">${boss?'👑 ':''}Battaglia ${n} · ${name}</div>
+    <div class="gi-s">${who?'Boss: <b>'+who+'</b> · ':''}Livello nemici ${enemyLevel(n)} ${n<=S.cleared?'· '+'★'.repeat(st)+'☆'.repeat(3-st):''}</div>
+    <div class="gi-b">${locked?'<span class="gi-lock">🔒 Vinci le battaglie precedenti</span>':`<button class="btn gold" onclick="startBattle(${n})">⚔️ ${n<=S.cleared?'Rigioca':'Combatti'}</button>`}
+    <button class="btn small ghost" onclick="globeSelect(Math.max(1,GLOBE.sel-1),true)">◀</button><button class="btn small ghost" onclick="globeSelect(Math.min(MAX_STAGE,GLOBE.sel+1),true)">▶</button></div>`;
+}
+function globeZoom(d){ if(GLOBE)GLOBE.dist=Math.max(1.55,Math.min(3.4,GLOBE.dist+d*.3)); }
+
 function checkEnd(){
   if(!alive(B.enemies).length){victory();return true;}
   if(!alive(B.allies).length){defeat();return true;}
@@ -3572,7 +3910,7 @@ function victory(){
   if(B.allies.length===3&&B.allies.every(f=>f.d.type===B.allies[0].d.type))S.stats.mono=1;
   const ups=S.team.filter(id=>addXp(id,xp)).map(id=>byId(id).name);
   let bonus='';
-  if(B.boss&&first){
+  if(B.boss&&first&&B.n%5===0){
     const missing=ROSTER.filter(r=>!S.owned[r.id]);
     const d=missing.length?pick(missing):pick(ROSTER); const isNew=grantWarrior(d.id);
     bonus=`${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`;
@@ -3605,8 +3943,8 @@ window.addEventListener('hashchange',()=>location.reload());
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
 (function(){const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
-  if(h==='torneo'){towerScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='duesfida'){pvpSetup();return;}
-  if(h==='mappa')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
+  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='duesfida'){pvpSetup();return;}
+  if(h==='mappa')globeScreen(); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
   else if(h.startsWith('scheda')){home(); showBio(h.split('-')[1]||'leonida');}
   else if(h.startsWith('boss')){const n=+h.split('-')[1]||5; window.DEMO=true; startBattle(n); setTimeout(()=>{B.e=B.enemies.length-1;B.shownE=null;B.hudKey={};refresh();bossIntro(act('E'));},1200);}

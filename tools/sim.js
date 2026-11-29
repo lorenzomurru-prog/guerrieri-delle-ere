@@ -146,7 +146,7 @@ function campagna(runs=200){
           const w=simBattle('campagna');
           if(w==='A'){ const first=n>S.cleared; if(n===15&&!S.at15){const q={C:0,R:0,E:0,L:0}; Object.keys(S.owned).forEach(id=>q[byId(id).rar]++); S.at15=q;} S.gold+=Math.round((40+n*15+(B.boss?100:0))*(B.allies.some(f=>f.id==='barbanera')?1.25:1));
             S.team.forEach(id=>addXp(id,25+n*12)); if(first)S.cleared=n;
-            if(B.boss&&first){const miss=ROSTER.filter(x=>!S.owned[x.id]); grantWarrior((miss.length?pick(miss):pick(ROSTER)).id);}
+            if(B.boss&&first&&n%5===0){const miss=ROSTER.filter(x=>!S.owned[x.id]); grantWarrior((miss.length?pick(miss):pick(ROSTER)).id);}
             log.push({n,tries,lv,tsz}); shop(); break; }
           else { S.team.forEach(id=>addXp(id,10+n*4)); shop(); }
         } }
