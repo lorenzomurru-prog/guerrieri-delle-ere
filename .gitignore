@@ -1,0 +1,24 @@
+# si pubblica solo ciò che serve al gioco
+/*
+!/index.html
+!/prova.html
+!/manifest.json
+!/sw.js
+!/README.md
+!/.gitignore
+!/.nojekyll
+!/tools/
+/tools/*_urls.txt
+!/assets/
+/assets/*
+!/assets/arenas/
+!/assets/audio/
+!/assets/icons/
+!/assets/map/
+/assets/map/*.png
+!/assets/pose/
+!/assets/ui/
+!/assets/vfx/
+/assets/vfx/src/
+!/assets/warriors/
+.DS_Store
