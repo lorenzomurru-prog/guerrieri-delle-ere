@@ -1181,6 +1181,110 @@ MONSTERS.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; 
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.rar='L'; d.monster=d.id.startsWith('oni')?'oni':d.id; d.bio=d.title; d.era='Mostro delle leggende';});
 // battaglie dell'Atto III con un mostro: last = l'ultimo nemico è il mostro; team = tutta la squadra nemica
 const MONSTER_STAGES={33:{last:'babayaga',hp:.8},35:{team:['oni_rosso','oni_blu','oni_verde'],lv:2},38:{last:'kraken',hp:.85},40:{last:'medusa'},43:{last:'idra',hp:.72},44:{last:'sfinge',quiz:true,hp:.85},45:{last:'minotauro',hp:1.3}};
+// ===================== I 23 NUOVI EROI (nascosti finché non arrivano le immagini) =====================
+// Per farne comparire uno nel gioco: metti l'immagine in assets/warriors/<id>.webp e le pose in assets/pose/, poi aggiungi l'id a NUOVI_PRONTI.
+// Per provarli tutti subito con un segnaposto: apri il gioco con ?nuovi nell'indirizzo (es. index.html?nuovi#scheda-ragnar).
+const NUOVI_PRONTI=[];
+const NUOVI=[
+  {id:'ragnar',name:'Ragnar Lodbrok',emo:'🪓',era:'Scandinavia · IX secolo',type:'WATER',r:'ASS',s:[5,2,3,3,2],rar:'L',w:'heavy',
+   bio:"Re vichingo, tra storia e leggenda, che guidò le sue navi fino a Parigi. Il soprannome Lodbrok vuol dire «calzoni pelosi»: si diceva che lo proteggessero persino dal morso dei serpenti.",
+   p:['Calzoni pelosi','Non può essere avvelenato né bruciato. +50% danni contro il Kraken.'],quote:"Il mare è la nostra strada!",fx:{t:'ships',e:['⛵','⛵','⛵']},
+   moves:[M('Ascia del Nord',1,'dmg'),M('Incursione dal Mare',.8,'all',3),U('Il Corvo di Odino',1.1,'dmg',4,'corvo')]},
+  {id:'perseo',name:'Perseo',emo:'🪞',era:'Mito greco',type:'AIR',r:'RAP',s:[3,3,2,2,5],rar:'L',
+   bio:"Figlio di Zeus, sconfisse Medusa guardandola nel riflesso dello scudo di Atena, con i calzari alati di Ermes ai piedi.",
+   p:['Scudo di Atena','Il primo colpo speciale che riceve gli fa metà danni e l\'altra metà torna al nemico. Non può essere pietrificato; +50% contro Medusa.'],quote:"Non guardare… lo scudo!",fx:{t:'leap'},
+   moves:[M('Harpe',1,'dmg'),M('Calzari Alati',1.8,'dmg',3),U('Lo Sguardo di Pietra',1.05,'stun',4,'specchio')]},
+  {id:'ulisse',name:'Ulisse',emo:'🐴',era:'Odissea · Grecia',type:'BOLT',r:'STR',s:[3,4,3,3,2],rar:'L',w:'bow',
+   bio:"Re di Itaca, il più astuto degli eroi greci: inventò il cavallo di Troia e tornò a casa dopo dieci anni di avventure per mare.",
+   p:['Il più astuto','+30% danni quando il nemico ha una mossa speciale pronta. La sua ★ non si può schivare.'],quote:"Nessuno è più furbo di me!",fx:{t:'multishot',n:2,single:1},
+   moves:[M('Spada di Itaca',1,'dmg'),M("L'Arco di Ulisse",1.6,'dmg',3),U('Il Cavallo di Troia',1.3,'all',4,'cavallo')]},
+  {id:'ippolita',name:'Ippolita',emo:'🏹',era:'Regina delle Amazzoni · mito greco',type:'FIRE',r:'ASS',s:[4,2,3,3,3],rar:'E',w:'heavy',
+   bio:"La regina delle guerriere Amazzoni, famosa per la sua cintura magica, dono del dio della guerra.",
+   p:['La Cintura della Regina','Il primo colpo critico che riceve le fa metà danni.'],quote:"Le Amazzoni non si arrendono!",fx:{t:'stampede',e:'🐎',n:4,ride:true},
+   moves:[M('Ascia Bipenne',1,'dmg'),M('Carica delle Amazzoni',.8,'all',3),U('Grido di Temiscira',0,'rage',4,'temiscira')]},
+  {id:'chirone',name:'Chirone',emo:'🐎',era:'Il centauro · mito greco',type:'WATER',r:'SOS',s:[2,4,3,3,3],rar:'E',w:'bow',
+   bio:"Il più saggio dei centauri: insegnò a combattere, a curare e a tirare con l'arco ad Achille, Ercole e Giasone.",
+   p:['Maestro degli eroi','I compagni che entrano in campo fanno +20% danni al loro primo colpo.'],quote:"Un vero eroe impara sempre.",fx:{t:'rain',p:'arrow',n:30},
+   moves:[M('Zoccolata',1,'dmg'),M('Frecce del Sagittario',.75,'all',3),U('Le Erbe del Centauro',0,'heal',4,'erbe')]},
+  {id:'anansi',name:'Anansi',emo:'🕷️',era:'Fiabe del popolo akan · Ghana',type:'AIR',r:'RAP',s:[3,3,2,2,5],rar:'E',w:'quick',
+   bio:"L'uomo-ragno più furbo delle fiabe africane: comprò dal dio del cielo tutte le storie del mondo, vincendo con l'ingegno.",
+   p:['Ragnatela','Chi lo colpisce con un colpo base ha il 25% di probabilità di restare impigliato e non poter cambiare guerriero.'],quote:"Una storia vale più di mille spade!",fx:{t:'bolt',icon:'🕸️'},
+   moves:[M('Zampata Veloce',1,'dmg'),M('Filo di Seta',1.2,'stun',3),U('Tutte le Storie del Mondo',1.3,'dmg',4,'storie')]},
+  {id:'nahual',name:'Nahual',emo:'🐆',era:'Leggende del Messico antico',type:'FIRE',r:'RAP',s:[4,3,2,2,4],rar:'E',w:'quick',
+   bio:"Nelle leggende del Messico antico il nahual è uno stregone che può trasformarsi nel suo animale guida: il giaguaro.",
+   p:['Trasformazione','Sotto metà vita diventa giaguaro: +25% danni e +15% di schivata.'],quote:"Il giaguaro caccia nell'ombra!",fx:{t:'combo3',labels:['🐾','🐾','GIAGUARO!']},
+   moves:[M('Artigli di Ossidiana',1,'dmg'),M('Artigli della Notte',.55,'combo',3),U('Lo Spirito Giaguaro',0,'rage',4,'giaguaro')]},
+  {id:'lamassu',name:'Lamassu',emo:'🐂',era:'Assiria · guardiano dei palazzi',type:'AIR',r:'COR',s:[3,2,5,4,1],rar:'E',w:'heavy',
+   bio:"Il guardiano delle porte dei palazzi assiri: corpo di toro, ali d'aquila e volto umano con la barba riccia.",
+   p:['Guardiano della porta','Finché è vivo, i compagni in panchina subiscono metà danni.'],quote:"Nessuno passa questa porta!",fx:{t:'shieldwall',icon:'🪽'},
+   moves:[M('Carica del Toro',1,'dmg'),M('Ali di Pietra',0,'shield',4),U('La Porta di Nimrud',0,'shield',4,'porta')]},
+  {id:'maui',name:'Māui',emo:'🪝',era:'Leggende della Polinesia',type:'WATER',r:'STR',s:[3,4,3,3,2],rar:'L',w:'heavy',
+   bio:"Il semidio burlone delle isole del Pacifico: pescò le isole dal fondo del mare con il suo amo magico e rallentò il sole.",
+   p:['Pescatore di isole','Nell\'arena del fiume fa +20% danni.'],quote:"Ho pescato le isole, posso pescare anche te!",fx:{t:'grab'},
+   moves:[M('Mazza di Legno',1,'dmg'),M("L'Amo Magico",1.3,'drain',3),U('Lacciare il Sole',.9,'stun',4,'sole')]},
+  {id:'merlino',name:'Merlino',emo:'🧙',era:'Leggende di Re Artù',type:'BOLT',r:'STR',s:[1,5,3,3,3],rar:'L',w:'palm',
+   bio:"Il più grande mago delle leggende di Re Artù: consigliere del re, conosceva il futuro e sapeva trasformare le persone in animali.",
+   p:['Profezia','Ogni 3 turni in campo lancia gratis un incantesimo a caso: piccola cura, scudo o scintilla.'],quote:"Il futuro? L'ho già visto.",fx:{t:'bolt',icon:'⚡'},
+   moves:[M('Bastone del Druido',1,'dmg'),M('Fulmine del Druido',1.2,'stun',3),U('Trasformazione',.7,'stun',4,'rana')]},
+  {id:'quetzal',name:'Quetzalcóatl',emo:'🪶',era:'Miti della Mesoamerica',type:'AIR',r:'STR',s:[3,4,3,3,2],rar:'L',w:'palm',
+   bio:"Il serpente piumato dei miti mesoamericani, portatore del vento e della stella del mattino. Qui è uno spirito-guerriero del vento con le ali piumate.",
+   p:['Piume del vento','+10% di schivata.'],quote:"Il vento porta il mattino!",fx:{t:'storm',s:'feathers',spin:true},
+   moves:[M('Coda Piumata',1,'dmg'),M('Vento Piumato',.8,'all',3),U('La Stella del Mattino',1.4,'dmg',4,'stella')]},
+  {id:'fenrir',name:'Fenrir',emo:'🐺',era:'Leggende norrene',type:'WATER',r:'ASS',s:[5,1,3,4,2],rar:'L',
+   bio:"Il lupo enorme delle leggende norrene, così forte che gli dei dovettero legarlo con una catena magica.",
+   p:['La catena spezzata','Non può essere incatenato né stordito. La sua ★ indebolisce i nemici.'],quote:"Nessuna catena mi tiene!",fx:{t:'wave',icon:'🐺'},
+   moves:[M('Morso',1,'dmg'),M('Ululato',.7,'all',3),U('Le Fauci del Ragnarök',1.6,'dmg',4,'fauci')]},
+  {id:'teseo',name:'Teseo',emo:'🧶',era:'Atene · mito greco',type:'FIRE',r:'ASS',s:[4,2,3,3,3],rar:'E',ss:{1:'heavy'},
+   bio:"L'eroe che entrò nel labirinto di Creta, sconfisse il Minotauro e ne uscì seguendo il filo di Arianna.",
+   p:['Il filo di Arianna','Non può essere accecato. +50% danni contro il Minotauro.'],quote:"Seguirò il filo fino alla fine!",fx:{t:'leap'},
+   moves:[M('Spada di Atene',1,'dmg'),M('La Clava di Perifete',1.8,'dmg',3),U('Il Labirinto',1.1,'dmg',4,'labirinto')]},
+  {id:'edipo',name:'Edipo',emo:'❓',era:'Tebe · mito greco',type:'BOLT',r:'STR',s:[2,5,2,3,3],rar:'R',w:'palm',
+   bio:"Il viandante che risolse l'enigma della Sfinge e liberò la città di Tebe.",
+   p:['Il risolutore di enigmi','Non può essere accecato. +50% danni contro la Sfinge.'],quote:"Ogni enigma ha una risposta!",fx:{t:'bolt',icon:'💡'},
+   moves:[M('Bastone del Viandante',1,'dmg'),M('Pensiero Lampo',1.2,'stun',3),U("L'Enigma",1.4,'dmg',4,'enigma_e')]},
+  {id:'vasilisa',name:'Vasilisa la Saggia',emo:'🪆',era:'Fiaba russa',type:'WATER',r:'SOS',s:[2,4,3,3,3],rar:'R',w:'palm',
+   bio:"La ragazza coraggiosa che andò nella foresta dalla strega Baba Yaga con una bambolina magica in tasca e tornò sana e salva.",
+   p:['La bambolina magica','La prima volta che un colpo la manderebbe KO, resta in piedi. +50% contro Baba Yaga.'],quote:"Chi è gentile non è mai solo!",fx:{t:'bolt',icon:'🏮'},
+   moves:[M("Fuso d'Argento",1,'dmg'),M('La Lanterna Incantata',.9,'burn',3),U('I Tre Cavalieri',1.5,'dmg',4,'cavalieri')]},
+  {id:'bellerofonte',name:'Bellerofonte e Pegaso',emo:'🦄',era:'Corinto · mito greco',type:'AIR',r:'RAP',s:[4,2,2,3,4],rar:'E',w:'spear',
+   bio:"L'eroe greco che domò Pegaso, il cavallo alato, e con lui sconfisse la Chimera.",
+   p:['In sella a Pegaso','Vola: i colpi ad area gli fanno metà danni.'],quote:"Vola, Pegaso!",fx:{t:'leap',fly:'🐎'},
+   moves:[M('Lancia Piumata',1,'dmg'),M('La Picchiata Alata',1.8,'dmg',3),U('Contro la Chimera',1.5,'dmg',4,'chimera')]},
+  {id:'brunilde',name:'Brunilde',emo:'🛡️',era:'Leggende nordiche · la valchiria',type:'BOLT',r:'ASS',s:[4,3,3,3,2],rar:'E',w:'spear',
+   bio:"La più forte delle valchirie, le guerriere alate che nelle leggende nordiche cavalcano sopra i campi di battaglia.",
+   p:['La scelta delle valchirie','Quando un compagno va KO recupera il 20% della vita e fa +20% danni.'],quote:"Le valchirie vegliano su di voi!",fx:{t:'leap',fly:'🦅'},
+   moves:[M('Lancia di Odino',1,'dmg'),M('Picchiata della Valchiria',1.8,'dmg',3),U('Il Cerchio di Fuoco',0,'shield',4,'cerchio')]},
+  {id:'sundiata',name:'Sundiata Keita',emo:'🦁',era:'Impero del Mali · XIII secolo',type:'FIRE',r:'COR',s:[3,3,4,4,1],rar:'L',w:'heavy',
+   bio:"Il «re leone» del Mali: da bambino non riusciva a camminare, ma crebbe forte e fondò uno dei più grandi imperi d'Africa.",
+   p:['Il bambino che si alzò','La prima volta che scende sotto il 25% di vita recupera il 20%. La sua ★ indebolisce i nemici.'],quote:"Anche un leone comincia da cucciolo!",fx:{t:'wave',icon:'🦁'},
+   moves:[M('Bastone di Ferro',1,'dmg'),M('Il Ruggito del Mali',.7,'all',3),U('La Battaglia di Kirina',0,'rage',4,'kirina')]},
+  {id:'guanyu',name:'Guan Yu',emo:'🌙',era:'Cina · III secolo',type:'FIRE',r:'ASS',s:[5,2,3,3,2],rar:'L',w:'spear',ss:{1:'wave'},
+   bio:"Il generale dalla barba lunghissima, famoso per la sua lealtà, in sella al cavallo Lepre Rossa e con la lama a mezzaluna.",
+   p:['Barba magnifica','I suoi colpi critici fanno +25% danni.'],quote:"La lealtà è la lama più affilata!",fx:{t:'wave',icon:'🌙'},
+   moves:[M('Lama del Drago Verde',1,'dmg'),M('Mezzaluna',1.8,'dmg',3),U('Lepre Rossa',1.3,'all',4,'lepre')]},
+  {id:'tengu',name:'Tengu',emo:'🐦‍⬛',era:'Leggende dei monti del Giappone',type:'AIR',r:'RAP',s:[4,3,2,2,4],rar:'E',w:'quick',
+   bio:"Lo spirito dei monti con ali e becco di corvo, maestro di spada: secondo la leggenda insegnò a combattere al giovane Yoshitsune.",
+   p:['Maestro di spada','Ogni colpo base critico ricarica di un turno la sua mossa ★.'],quote:"Prima impara a volare, poi a combattere!",fx:{t:'storm',s:'feathers',spin:true},
+   moves:[M('Spada del Monte',1,'dmg'),M('Il Ventaglio del Vento',.8,'all',3),U('La Lezione',1.5,'dmg',4,'lezione')]},
+  {id:'enkidu',name:'Enkidu',emo:'🦌',era:'Epopea di Gilgamesh · Mesopotamia',type:'FIRE',r:'COR',s:[4,1,4,5,1],rar:'R',w:'heavy',
+   bio:"L'uomo selvaggio cresciuto con gli animali della steppa, che divenne il migliore amico del re Gilgamesh.",
+   p:['Amico di Gilgamesh','+25% danni e −20% danni subiti se Gilgamesh è nella sua squadra.'],quote:"La steppa combatte con me!",fx:{t:'stampede',e:'🐂',n:1,big:2},
+   moves:[M('Pugno di Pietra',1,'dmg'),M('La Lotta col Toro',1.2,'stun',3),U('Il Cuore Selvaggio',1.2,'all',4,'cuore')]},
+  {id:'issunboshi',name:'Issun-bōshi',emo:'🪡',era:'Fiaba giapponese',type:'WATER',r:'RAP',s:[3,3,2,2,5],rar:'R',w:'quick',
+   bio:"Il ragazzino alto un pollice che viaggiò in una scodella usata come barca, con un ago per spada, e sconfisse un orco.",
+   p:['Alto un pollice','+20% di schivata. +50% danni contro gli Oni.'],quote:"Piccolo sì, debole mai!",fx:{t:'combo3',labels:['🪡','🪡','MILLE PUNTURE!']},
+   moves:[M('Ago-Spada',1,'dmg'),M('Mille Punture',.55,'combo',3),U('Il Martello Magico',0,'rage',4,'martello')]},
+  {id:'uccello',name:"L'Uccello di Fuoco",emo:'🐦‍🔥',era:'Fiaba russa',type:'FIRE',r:'SOS',s:[2,4,3,3,3],rar:'E',w:'palm',
+   bio:"L'uccello magico dalle piume luminose come fiamme: una sola piuma illumina una stanza intera.",
+   p:['La piuma luminosa','All\'inizio di ogni suo turno in campo cura del 2% il compagno più ferito.'],quote:"La mia luce non si spegne!",fx:{t:'rain',p:'fire',n:24},
+   moves:[M('Becco Ardente',1,'dmg'),M('Pioggia di Piume',1,'burn',3),U("Il Canto dell'Alba",0,'heal',5,'alba')]},
+];
+NUOVI.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
+  d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.nuovo=1;});
+{ const tutti=!!window.SIM_NUOVI||/nuovi/.test((typeof location!=='undefined'&&location.search)||'');
+  NUOVI.forEach(d=>{ const pronto=NUOVI_PRONTI.includes(d.id); if(pronto)delete d.emo; if(pronto||tutti)ROSTER.push(d); }); }
+// nemici storici dei mostri: +50% danni
+const NEMESI={oni:['momotaro','issunboshi'],idra:['ercole'],medusa:['perseo'],minotauro:['teseo'],sfinge:['edipo'],babayaga:['vasilisa'],kraken:['ragnar','sindbad']};
 function makeMonster(id,lvl,hpK=1){ const f=makeFighter(id,lvl,'E',true); const d=byId(id); f.title=d.title; if(hpK!==1)f.maxHp=f.hp=Math.round(f.maxHp*hpK);
   if(id==='kraken')f.tent=4; if(id==='idra')f.heads=3; return f; }
 
@@ -1204,10 +1308,10 @@ const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class=
 const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}</span>`;
 // --- formule ---
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
-const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15};
-const dodgeChance=t=>(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0);
+const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2};
+const dodgeChance=t=>(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
-const critMult=f=>hasP(f,'wallace')?2:1.5;
+const critMult=f=>hasP(f,'wallace')?2:hasP(f,'guanyu')?1.875:1.5;
 function passiveOut(a,t,m,mi){
   const team=a.side==='A'?B.allies:B.enemies; let k=1;
   if(hasP(a,'harald')&&a.hp<a.maxHp*.5)k*=1.25;
@@ -1232,7 +1336,12 @@ function passiveOut(a,t,m,mi){
     if(hasP(a,'gajahmada')&&team.every(f=>f.hp>0))k*=1.25;
     if(a.pastoreBuff)k*=1.25; }
   const bf=B.buff&&B.buff[a.side]; if(bf&&bf.n>0)k*=bf.k;
-  if(t.d.monster==='oni'&&hasP(a,'momotaro'))k*=1.5; if(t.d.monster==='idra'&&hasP(a,'ercole'))k*=1.5;
+  { const nem=NEMESI[t.d.monster]; if(nem&&nem.includes(a.id))k*=1.5; }
+  if(hasP(a,'ulisse')&&t.cd&&t.cd.some((c,i)=>i>0&&c===0))k*=1.3;
+  if(hasP(a,'nahual')&&(a.jaguar||a.hp<a.maxHp*.5))k*=1.25;
+  if(hasP(a,'maui')&&B.n&&stageArena(B.n)==='fiume')k*=1.2;
+  if(hasP(a,'enkidu')&&team.some(f=>f.id==='gilgamesh'))k*=1.25;
+  if(a.valk)k*=1.2; if(a.giant>0)k*=1.35; if(a.maestro)k*=1.2;
   if(a.heads)k*=1+.12*(a.heads-3);
   return k;
 }
@@ -1243,6 +1352,11 @@ function passiveIn(t){
   if(hasP(t,'bradamante')&&!t.armorUsed){t.armorUsed=1;k*=.5;}
   if(hasP(t,'sigfrido')&&Math.random()<.2)k*=.5;
   if(hasP(t,'kintaro')&&t.hp>t.maxHp*.5)k*=.85;
+  if(t!==act(t.side)&&team.some(f=>f.id==='lamassu'&&f.hp>0))k*=.5;
+  if(B.porta&&B.porta[t.side]>0)k*=.6;
+  { const rg=B.ring&&B.ring[t.side]; if(rg&&rg.n>0)k*=.85; }
+  if(t.frog>0)k*=1.3; if(t.giant>0)k*=.7;
+  if(hasP(t,'enkidu')&&team.some(f=>f.id==='gilgamesh'))k*=.8;
   return k;
 }
 function passiveTell(f,txt){ setTimeout(()=>floatTxt(f,'✦ '+txt,'#ffe58a','big'),200); }
@@ -1251,6 +1365,7 @@ function onEnter(f){
   { const team=f.side==='A'?B.allies:B.enemies;
     if(hasP(f,'amina')&&!f.walled){f.walled=1; f.shield=f.shield?Math.min(f.shield,.6):.6; passiveTell(f,'Mura di Zaria');}
     if(hasP(f,'zenobia')){team.forEach(x=>{if(x.hp>0)x.cd=x.cd.map((c,i)=>i?Math.max(0,c-1):c);}); passiveTell(f,"Regina d'Oriente");}
+    if(f.id!=='chirone'&&team.some(x=>x.id==='chirone'&&x.hp>0))f.maestro=1;
     if(hasP(f,'idia')){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){w.hp=Math.min(w.maxHp,w.hp+Math.round(w.maxHp*.15)); passiveTell(f,'Madre del re');}} }
   if(hasP(f,'giovanna')){const team=f.side==='A'?B.allies:B.enemies; let any=false;
     team.forEach(x=>{if(x.hp>0&&x.hp<x.maxHp){x.hp=Math.min(x.maxHp,x.hp+Math.round(x.maxHp*.12));any=true;}});
@@ -1262,22 +1377,23 @@ function onEnter(f){
 function onAllyKO(dead){
   const team=dead.side==='A'?B.allies:B.enemies;
   team.forEach(f=>{ if(f.hp>0&&hasP(f,'boudicca')&&!f.vendetta){f.vendetta=true; passiveTell(f,'Vendetta!');} });
+  team.forEach(f=>{ if(f.hp>0&&hasP(f,'brunilde')){f.valk=1; f.hp=Math.min(f.maxHp,f.hp+Math.round(f.maxHp*.2)); passiveTell(f,'La scelta delle valchirie');} });
   team.forEach(f=>{ if(f.hp>0&&hasP(f,'pachacutec')){f.shield=f.shield?Math.min(f.shield,.55):.55; passiveTell(f,'Le pietre guerriere');} });
 }
 
-const byId=id=>ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id);
+const byId=id=>ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id)||NUOVI.find(r=>r.id===id);
 
 // ===================== GRAFICA =====================
 const warriorImg=(d,cls='')=>d.emo?`<span class="wimg emo ${cls}" style="--hue:${d.hue||0}deg">${d.emo}</span>`:`<img class="wimg ${cls}" src="assets/warriors/${d.id}.webp" alt="${d.name}" draggable="false">`;
 // guerrieri che hanno la posa di combattimento di tre quarti (rivolta a destra)
 // guerrieri con le 5 pose animate di tre quarti (assets/pose/<id>_<posa>.webp)
-const POSES=Object.fromEntries(ROSTER.map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
+const POSES=Object.fromEntries(ROSTER.filter(d=>!d.emo).map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
 const POSE=new Set(Object.keys(POSES));
 const battleImg=d=>POSES[d.id]?['idle','idle2','idle3','attack','jump','hurt','cast'].map(p=>`<img class="wimg pz ${p==='idle'?'on':''}" data-p="${p}" src="assets/pose/${d.id}_${p}.webp" alt="${d.name}" draggable="false" ${p.startsWith('idle')&&p!=='idle'?'onerror="this.remove()"':''}>`).join(''):POSE.has(d.id)?`<img class="wimg" src="assets/pose/${d.id}.webp" alt="${d.name}" draggable="false">`:warriorImg(d);
 const ARENAS=['altopiano2','fiume','neve','autunno']; // arene nella natura, a rotazione
 const KIND_TXT={dmg:'Colpo',all:'Colpisce anche la panchina',heal:'Cura la squadra',stun:'Stordisce',drain:'Ruba vita',combo:'3 colpi rapidi',burn:'Brucia per 3 turni',shield:'Scudo sul prossimo colpo',rage:'Furia: +40% attacco'};
 // precarica le immagini
-ROSTER.forEach(d=>{const i=new Image();i.src=`assets/warriors/${d.id}.webp`;});
+ROSTER.forEach(d=>{if(d.emo)return; const i=new Image();i.src=`assets/warriors/${d.id}.webp`;});
 ARENAS.forEach(a=>{const i=new Image();i.src=`assets/arenas/${a}.webp`;});
 
 // ===================== SALVATAGGIO =====================
@@ -1830,7 +1946,7 @@ function refresh(){
       setTimeout(()=>entrance(cur),30);
     }
     slot.classList.toggle('stunned',cur.stun>0&&cur.hp>0);
-    slot.classList.toggle('boss',cur.boss); slot.classList.toggle('giant',!!cur.d.monster); slot.classList.toggle('stone',!!cur.stone&&cur.stun>0);
+    slot.classList.toggle('boss',cur.boss); slot.classList.toggle('giant',!!cur.d.monster||cur.giant>0); slot.classList.toggle('stone',!!cur.stone&&cur.stun>0);
     slot.classList.toggle('ko',cur.hp<=0);
     slot.classList.toggle('burning',cur.burn>0&&cur.hp>0);
     slot.classList.toggle('shielded',!!cur.shield&&cur.hp>0);
@@ -1982,7 +2098,7 @@ async function enemyTurn(skip){
 function calcDmg(actor,target,m,mult,block,pierce){
   let t=1; if(BEATS[actor.d.type]===target.d.type)t=1.5; else if(BEATS[target.d.type]===actor.d.type)t=.75;
   const mi=actor.d.moves.indexOf(m), base=mi>0?effSpc(actor):effAtk(actor);
-  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target)*rnd(.9,1.1);
+  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*(hasP(target,'bellerofonte')&&m.k==='all'?.5:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target)*rnd(.9,1.1);
   return {dmg:Math.max(1,Math.round(k)),eff:t};
 }
 function floatTxt(f,txt,color,size=''){
@@ -2205,12 +2321,12 @@ async function slam(actor,dx){
 async function returnHome(actor,dx){
   const b=bodyOf(actor); if(!b)return; setPose(actor,'jump');
   await ANIM(b,[{transform:`translateX(${dx}px)`},{transform:`translateX(${dx*.45}px) translateY(-80px) rotate(${Math.sign(dx)*-8}deg)`,offset:.5},{transform:'translateY(0) scale(1.1,.9)',offset:.88},{transform:'none'}],{duration:440,easing:'ease-in-out'});
-  b.getAnimations().forEach(x=>x.cancel()); dust(actor,6); setPose(actor,'idle');
+  if(b)b.getAnimations().forEach(x=>x.cancel()); dust(actor,6); setPose(actor,'idle');
 }
 async function hop(actor,ms=650){
   const b=bodyOf(actor);
   await ANIM(b,[{transform:'none'},{transform:'translateY(8px) scale(1.1,.86)',offset:.25},{transform:'translateY(-34px) scale(.96,1.06)',offset:.6},{transform:'translateY(-20px)',offset:.8},{transform:'none'}],{duration:ms,easing:'ease-in-out'});
-  b.getAnimations().forEach(x=>x.cancel());
+  if(b)b.getAnimations().forEach(x=>x.cancel());
 }
 async function impact(t,mult,o={}){
   if(o.throw){camera(t,1.16); birds(); return throwBack(t);} if(o.weak)return stagger(t);
@@ -2234,7 +2350,7 @@ async function powerUp(actor,color){
     p.style.left=rnd(20,80)+'%';p.style.top='85%';p.style.setProperty('--dx',rnd(-20,20)+'px');p.style.setProperty('--dy',-rnd(120,240)+'px');
     p.style.animationDuration=rnd(.6,1)+'s';host.appendChild(p);setTimeout(()=>p.remove(),1000);}
   await ANIM(b,[{transform:'none'},{transform:'translateY(10px) scale(1.1,.85)',offset:.2},{transform:'translateY(-50px) scale(.95,1.08)',offset:.55},{transform:'none'}],{duration:620,easing:'ease-in-out'});
-  b.getAnimations().forEach(x=>x.cancel());
+  if(b)b.getAnimations().forEach(x=>x.cancel());
 }
 async function cutIn(actor,m){
   const host=fieldEl(); if(!host)return;
@@ -2540,6 +2656,68 @@ const UNIQ={
     *run(A){ yield A.v.cast(); yield A.v.storm('rain',1100);
       for(const f of A.alive(A.foes)){ const d=A.hit(f,.6); if(d>0&&f.hp>0&&f===act(f.side)&&A.canStun()&&!hasP(f,'bodhidharma')&&Math.random()<.35){f.stun=1; A.v.float(f,'STORDITO!','#ffd84a');} } }},
 };
+// mosse ★★ dei 23 nuovi eroi
+Object.assign(UNIQ,{
+  corvo:{s:'Squadra +20% danni e colpo critico',d:"Issa lo stendardo del corvo: per 3 turni tutta la squadra fa +20% danni, poi colpisce con un colpo critico.",
+    *run(A){ yield A.v.aura('#3a3a4a'); yield A.v.icon(A.actor,'🐦‍⬛',900); B.buff=B.buff||{}; B.buff[A.actor.side]={n:3,k:1.2}; A.v.float(A.actor,'IL CORVO DI ODINO','#dfe4ec'); const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.1,{crit:1}); yield A.v.home(dx); }},
+  specchio:{s:'Pietrifica: salta il turno, +35% danni',d:"Mostra lo scudo a specchio: il nemico resta pietrificato, salta il turno e per 2 turni subisce il 35% di danni in più.",
+    *run(A){ yield A.v.cast(); A.v.banner('LO SGUARDO DI PIETRA!','#cfe0ff'); yield A.v.icon(A.actor,'🪞',900); A.hit(A.t,1.05);
+      if(A.t.hp>0&&A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){A.t.stun=1; A.t.stone=1; A.t.broken=3; A.v.float(A.t,'🗿 PIETRIFICATO!','#cfe0ff');} }},
+  cavallo:{s:'Colpisce tutti, attraversa gli scudi',d:"Un grande cavallo di legno entra in campo: ne escono i guerrieri e colpiscono tutti i nemici attraversando gli scudi.",
+    *run(A){ yield A.v.cast(); yield A.v.run('🐴'); yield A.v.clones(4); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.3:.6,{sure:1}); A.v.quake(); }},
+  temiscira:{s:'Furia a tutta la squadra e scudo',d:"Il grido di Temiscira: tutta la squadra entra in furia per 3 turni e Ippolita riceve uno scudo.",
+    *run(A){ yield A.v.aura('#ff5a2a'); A.alive(A.friends).forEach(f=>{f.rage=Math.max(f.rage||0,4);}); A.actor.shield=A.actor.shield?Math.min(A.actor.shield,.55):.55; A.v.float(A.actor,'💢 GRIDO DI TEMISCIRA','#ff6a4a'); }},
+  erbe:{s:'Cura tutti del 18% e purifica',d:"Le erbe del centauro: cura tutta la squadra del 18% e toglie fiamme, veleno e stordimento.",
+    *run(A){ yield A.v.icon(A.actor,'🌿',1100); A.alive(A.friends).forEach(f=>{A.heal(f,f.maxHp*.18); f.burn=0;f.poison=0;f.stun=0;f.stone=0;}); }},
+  storie:{s:'Ruba la ★ del nemico e la usa',d:"Tutte le storie del mondo: «ruba» la mossa ★ del nemico, la usa subito contro di lui e gliela lascia scarica.",
+    *run(A){ const tm=A.t.d.moves[1]; yield A.v.cast(); A.v.banner('STORIA RUBATA: '+tm.n.toUpperCase()+'!','#ffd84a'); yield A.v.shoot('wave',{dur:320});
+      if(['heal','shield','rage'].includes(tm.k)){ if(tm.k==='heal')A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.15)); if(tm.k==='shield')A.actor.shield=.55; if(tm.k==='rage')A.actor.rage=3; A.hit(A.t,1); }
+      else { const p=Math.min(1.8,Math.max(1.45,tm.k==='combo'?tm.p*3:tm.p)); const d=A.hit(A.t,p);
+        if(d>0&&A.t.hp>0){ if(tm.k==='stun'&&A.canStun()&&!hasP(A.t,'bodhidharma'))A.t.stun=1; if(tm.k==='burn')A.burn(A.t,.35); }
+        if(d>0&&tm.k==='drain')A.heal(A.actor,d*.5); if(tm.k==='all')A.bench(A.foes).forEach(f=>A.hit(f,.5)); }
+      A.t.cd[1]=Math.max(A.t.cd[1]||0,2); }},
+  giaguaro:{s:'Diventa giaguaro: furia e colpo sicuro',d:"Lo spirito giaguaro: si trasforma subito, entra in furia per 3 turni e il suo prossimo colpo non si può schivare.",
+    *run(A){ yield A.v.aura('#ffb03a'); yield A.v.icon(A.actor,'🐆',900); A.actor.jaguar=1; A.actor.rage=4; A.actor.sureNext=1; A.v.float(A.actor,'🐆 SPIRITO GIAGUARO','#ffb03a'); }},
+  porta:{s:'Squadra −40% danni per 3 turni',d:"La porta di Nimrud: per 3 turni tutta la squadra subisce il 40% di danni in meno e recupera un po' di vita.",
+    *run(A){ yield A.v.aura('#e8d39a'); B.porta=B.porta||{}; B.porta[A.actor.side]=4; A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.08)); A.v.float(A.actor,'🏛️ LA PORTA DI NIMRUD','#ffe0a0'); }},
+  sole:{s:'Salta il turno, ricariche più lente',d:"Lacciare il sole: il nemico rallenta, salta un turno e le sue mosse speciali si ricaricano 2 turni dopo.",
+    *run(A){ yield A.v.cast(); yield A.v.icon(A.t,'☀️',900); A.hit(A.t,.9);
+      if(A.t.hp>0){ if(A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir'))A.t.stun=1; A.t.cd=A.t.cd.map((c,i)=>i?c+2:c); A.v.float(A.t,'☀️ RALLENTATO!','#ffd84a'); } }},
+  rana:{s:'Ranocchio: salta il turno, +30% danni',d:"Trasformazione: il nemico diventa un ranocchio per un turno: lo salta e subisce il 30% di danni in più.",
+    *run(A){ yield A.v.cast(); A.hit(A.t,.7);
+      if(A.t.hp>0&&A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){ A.t.stun=1; A.t.frog=2; yield A.v.icon(A.t,'🐸',1100); A.v.float(A.t,'🐸 RANOCCHIO!','#8fe05a'); } }},
+  stella:{s:'Raggio sicuro e cura la squadra',d:"La stella del mattino: un raggio di luce che non si può schivare, poi cura la squadra dell'8%.",
+    *run(A){ yield A.v.cast(); A.v.banner('LA STELLA DEL MATTINO!','#fff3b0'); yield A.v.shoot('wave',{dur:320}); A.hit(A.t,1.4,{sure:1}); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.08)); }},
+  fauci:{s:'Sotto il 30% di vita: KO',d:"Le fauci del Ragnarök: un morso fortissimo; se il nemico resta sotto il 30% di vita va subito KO (non sui boss).",
+    *run(A){ const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.6);
+      if(A.t.hp>0&&A.t.hp<A.t.maxHp*.3&&!A.t.boss){ A.v.banner('RAGNARÖK!','#bfe0ff'); A.hit(A.t,60,{sure:1}); } yield A.v.home(dx); }},
+  labirinto:{s:'Incatenato e accecato',d:"Il labirinto: chiude il nemico nel labirinto, che resta incatenato per 2 turni e accecato.",
+    *run(A){ yield A.v.cast(); yield A.v.icon(A.t,'🌀',1000); A.hit(A.t,1.1);
+      if(A.t.hp>0&&!hasP(A.t,'fenrir')){A.t.chained=3; A.t.blind=1; A.v.float(A.t,'NEL LABIRINTO!','#ffd84a');} }},
+  enigma_e:{s:'Rispondi giusto: colpo fortissimo',d:"L'enigma: compare un indovinello o una domanda di storia; se rispondi giusto il colpo è fortissimo, se sbagli è debole.",
+    *run(A){ yield A.v.cast(); let ok=(A.actor.side==='A'&&!B.pvp)?yield A.v.quiz2():Math.random()<.6; if(ok!==true&&ok!==false)ok=Math.random()<.6;
+      A.v.banner(ok?'RISPOSTA GIUSTA!':'RISPOSTA SBAGLIATA…',ok?'#7fffb0':'#ff9a8a'); yield A.v.shoot('wave',{dur:300}); A.hit(A.t,ok?2.4:1); }},
+  cavalieri:{s:'3 cavalieri: stordisce, brucia, acceca',d:"I tre cavalieri: il bianco, il rosso e il nero colpiscono uno dopo l'altro; possono stordire, bruciare e accecare.",
+    *run(A){ for(const [c,k] of [['⚪','stun'],['🔴','burn'],['⚫','blind']]){ if(A.t.hp<=0)break; yield A.v.run('🐎'); const d=A.hit(A.t,.42);
+      if(d>0&&A.t.hp>0){ if(k==='stun'&&A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')&&Math.random()<.35)A.t.stun=1; if(k==='burn')A.burn(A.t,.2); if(k==='blind'&&Math.random()<.5)A.t.blind=1; A.v.float(A.t,c+' CAVALIERE','#fff'); } } }},
+  chimera:{s:'3 picchiate e fiamme',d:"Contro la Chimera: tre passaggi in volo, tre colpi dall'alto che lasciano il nemico in fiamme.",
+    *run(A){ for(let i=0;i<3&&A.t.hp>0;i++){ yield A.v.run('🐎'); A.hit(A.t,.5); } if(A.t.hp>0)A.burn(A.t,.35); }},
+  cerchio:{s:'Squadra protetta, chi colpisce brucia',d:"Il cerchio di fuoco protegge la squadra per 3 turni: subisce meno danni e chi la colpisce con un colpo base prende fuoco.",
+    *run(A){ yield A.v.aura('#ff7a2a'); B.ring=B.ring||{}; B.ring[A.actor.side]={n:4,dmg:Math.max(1,Math.round(effSpc(A.actor)*.3))}; A.v.float(A.actor,'🔥 CERCHIO DI FUOCO','#ff7a2a'); }},
+  kirina:{s:'Squadra +30% danni, scudi spezzati',d:"La battaglia di Kirina: per 3 turni la squadra fa +30% danni e i nemici perdono lo scudo.",
+    *run(A){ yield A.v.aura('#ffb03a'); B.buff=B.buff||{}; B.buff[A.actor.side]={n:3,k:1.3}; A.alive(A.foes).forEach(f=>{f.shield=0;}); A.v.float(A.actor,'🦁 BATTAGLIA DI KIRINA','#ffd84a'); }},
+  lepre:{s:'Carica su tutti, poi critico',d:"Lepre Rossa: una carica a cavallo che travolge tutti i nemici; il suo colpo successivo è critico.",
+    *run(A){ yield A.v.run('🐎'); A.hit(A.t,1.3); A.bench(A.foes).forEach(f=>A.hit(f,.6)); A.actor.nextCrit=true; A.v.float(A.actor,'PROSSIMO COLPO CRITICO','#ffd84a'); }},
+  lezione:{s:'Colpo sicuro, il compagno impara',d:"La lezione: un colpo che non si può schivare; un compagno in panchina impara e fa +20% al suo prossimo colpo.",
+    *run(A){ const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.5,{sure:1}); yield A.v.home(dx);
+      const b=A.bench(A.friends); if(b.length){ const f=pick(b); f.maestro=1; A.v.float(f,'+20% DANNI','#ffd84a'); } }},
+  cuore:{s:'Gli animali travolgono tutti',d:"Il cuore selvaggio: leoni e gazzelle della steppa travolgono tutti i nemici.",
+    *run(A){ yield A.v.run('🦁'); yield A.v.run('🦌'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.2:.6); A.v.quake(); }},
+  martello:{s:'Gigante: +35% danni, −30% subiti',d:"Il martello magico: diventa gigante per 2 turni, con +35% di danni e il 30% di danni subiti in meno.",
+    *run(A){ yield A.v.icon(A.actor,'🔨',900); A.actor.giant=3; A.v.float(A.actor,'⬆️ GIGANTE!','#ffd84a'); }},
+  alba:{s:'Cura tutti e incendia i nemici',d:"Il canto dell'alba: cura tutta la squadra del 12% e incendia tutti i nemici.",
+    *run(A){ yield A.v.cast(); yield A.v.icon(A.actor,'🌅',1000); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.12)); A.alive(A.foes).forEach(f=>A.burn(f,.15)); }},
+});
 const moveTxt=m=>m.u&&UNIQ[m.u]?UNIQ[m.u].s:KIND_TXT[m.k];
 function uniqueApi(actor,target,m,mult,block,hit,v){
   const foes=actor.side==='A'?B.enemies:B.allies, friends=actor.side==='A'?B.allies:B.enemies;
@@ -2561,11 +2739,13 @@ function resolveHit(actor,t,m,mult,block,mod=1,o={}){
   if(t!==guard&&hasP(guard,'ettore')&&guard.hp>0){r.miss='PROTETTO!';return r;}
   if(!o.sure){
     if(t.veil>0){t.veil--;t.justEntered=false;r.miss='SVANITO!';return r;}
-    if(actor.blind&&Math.random()<.5){t.justEntered=false;r.miss='MANCATO!';return r;}
-    if(!actor.sure&&!(hasP(actor,'tell')&&base0)&&Math.random()<dodgeChance(t)){t.justEntered=false;r.miss='SCHIVATO!';return r;}
+    if(actor.blind&&!hasP(actor,'teseo')&&!hasP(actor,'edipo')&&Math.random()<.5){t.justEntered=false;r.miss='MANCATO!';return r;}
+    if(!actor.sure&&!(hasP(actor,'tell')&&base0)&&!(hasP(actor,'ulisse')&&actor.d.moves.indexOf(m)===1)&&Math.random()<dodgeChance(t)){t.justEntered=false;r.miss='SCHIVATO!';return r;}
     if(hasP(t,'benkei')&&Math.random()<.1){t.justEntered=false;r.miss='PARATO!';return r;}
   }
   const c=calcDmg(actor,t,m,r.mult*mod,block,o.sure); r.dmg=c.dmg; r.eff=c.eff; t.justEntered=false;
+  if(hasP(t,'ippolita')&&r.mult>=1.5&&!t.belt){t.belt=1; r.dmg=Math.max(1,Math.round(r.dmg*.5)); r.tells.push([t,'La Cintura della Regina']);}
+  if(hasP(t,'perseo')&&!base0&&!t.mirror&&actor.hp>0){t.mirror=1; const back=Math.round(r.dmg*.5); r.dmg=Math.max(1,r.dmg-back); actor.hp=Math.max(0,actor.hp-back); r.tells.push([actor,'Scudo di Atena -'+back]); if(actor.hp<=0)onAllyKO(actor);}
   if(t.reflect){t.reflect=0;r.reflect=true;actor.hp=Math.max(0,actor.hp-r.dmg);if(actor.hp<=0)onAllyKO(actor);return r;}
   if(t.ponte>0){t.ponte--; r.dmg=Math.max(1,Math.round(r.dmg*.5)); const back=Math.round(r.dmg*.4); actor.hp=Math.max(0,actor.hp-back); r.tells.push([actor,'Ponte di Gojo -'+back]); if(actor.hp<=0)onAllyKO(actor);}
   t.hp=Math.max(0,t.hp-r.dmg);
@@ -2573,6 +2753,12 @@ function resolveHit(actor,t,m,mult,block,mod=1,o={}){
   if(hasP(actor,'amanirenas')&&base0&&r.dmg>0&&t.hp>0&&Math.random()<.25){t.blind=1;r.tells.push([t,'Accecato!']);}
   if(hasP(actor,'cuauhtemoc')&&r.mult>=1.5&&r.dmg>0){actor.hp=Math.min(actor.maxHp,actor.hp+Math.round(actor.maxHp*.06));}
   if(t.hp<=0&&hasP(t,'riccardo')&&!t.saved){t.hp=1;t.saved=true;r.saved=true;}
+  if(t.hp<=0&&hasP(t,'vasilisa')&&!t.saved){t.hp=1;t.saved=true;r.saved=true;}
+  if(t.hp>0&&t.hp<t.maxHp*.25&&hasP(t,'sundiata')&&!t.risen){t.risen=1;t.hp=Math.min(t.maxHp,t.hp+Math.round(t.maxHp*.2));r.tells.push([t,'Il bambino che si alzò']);}
+  if(hasP(t,'anansi')&&base0&&r.dmg>0&&actor.hp>0&&!hasP(actor,'fenrir')&&Math.random()<.25){actor.chained=3;r.tells.push([actor,'Nella ragnatela!']);}
+  if((hasP(actor,'fenrir')||hasP(actor,'sundiata'))&&actor.d.moves.indexOf(m)===1&&r.dmg>0&&t.hp>0)t.weak=3;
+  if(hasP(actor,'tengu')&&base0&&r.mult>=1.5&&actor.cd)actor.cd[1]=Math.max(0,(actor.cd[1]||0)-1);
+  { const rg=B.ring&&B.ring[t.side]; if(rg&&rg.n>0&&base0&&r.dmg>0&&actor.hp>0&&!hasP(actor,'bodhidharma')&&!hasP(actor,'ragnar')){actor.burn=3;actor.burnDmg=rg.dmg;r.tells.push([actor,'Cerchio di fuoco!']);} }
   if(t.hp<=0&&hasP(t,'mwindo')&&!t.saved){t.hp=Math.round(t.maxHp*.15);t.saved=true;r.saved=true;}
   if(t.hp>0&&t.hp<t.maxHp*.3&&hasP(t,'gilgamesh')&&!t.immortal){t.immortal=1;t.hp=Math.min(t.maxHp,t.hp+Math.round(t.maxHp*.2));r.tells.push([t,"Cerca l'immortalità"]);}
   if(t.hp>0&&t.hp<t.maxHp*.5&&hasP(t,'cuchulainn')&&!t.riastrad){t.riastrad=1;t.rage=4;r.tells.push([t,'Furia di battaglia!']);}
@@ -2597,7 +2783,15 @@ const actEnd=a=>{ a.sure=0; a.blind=0; a.fresh=0; a.pastoreBuff=0; if(hasP(a,'vi
 // effetti che scorrono all'inizio del turno di una squadra; ritorna le cure per mostrarle
 function statusTick(side){
   const team=side==='A'?B.allies:B.enemies, out=[];
-  team.forEach(f=>{ if(f.hp<=0)return; if(f.weak>0)f.weak--; if(f.chained>0)f.chained--; if(f.broken>0)f.broken--; if(f===act(side))f.onField=(f.onField||0)+1; });
+  team.forEach(f=>{ if(f.hp<=0)return; if(f.weak>0)f.weak--; if(f.chained>0)f.chained--; if(f.broken>0)f.broken--; if(f===act(side))f.onField=(f.onField||0)+1;
+    if(hasP(f,'ragnar')){f.burn=0;f.poison=0;} if(hasP(f,'fenrir')){f.stun=0;f.stone=0;f.chained=0;} if(f.frog>0)f.frog--; if(f.giant>0)f.giant--; });
+  if(B.porta&&B.porta[side]>0)B.porta[side]--; { const rg=B.ring&&B.ring[side]; if(rg&&rg.n>0)rg.n--; }
+  { const cur=act(side);
+    if(hasP(cur,'uccello')&&cur.hp>0){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){const h=Math.round(w.maxHp*.02); w.hp=Math.min(w.maxHp,w.hp+h); out.push([w,h]);}}
+    if(hasP(cur,'merlino')&&cur.hp>0&&cur.onField>0&&cur.onField%3===0){ const q=Math.floor(Math.random()*3);
+      if(q===0){const h=Math.round(cur.maxHp*.1); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
+      else if(q===1)cur.shield=cur.shield?Math.min(cur.shield,.6):.6;
+      else {const foe=act(side==='A'?'E':'A'); if(foe&&foe.hp>1)foe.hp=Math.max(1,foe.hp-Math.round(foe.maxHp*.08));} } }
   const bf=B.buff&&B.buff[side]; if(bf&&bf.n>0)bf.n--;
   const rg=B.regen&&B.regen[side];
   if(rg&&rg.n>0){ rg.n--; team.forEach(f=>{ if(f.hp>0&&f.hp<f.maxHp){const h=Math.round(f.maxHp*rg.p); f.hp=Math.min(f.maxHp,f.hp+h); out.push([f,h]);} }); }
@@ -2608,7 +2802,7 @@ function statusTick(side){
 function bigIcon(f,emo,ms=1200){ const host=el(f); if(!host)return sleep(0); const d=document.createElement('div'); d.className='bigicon'; d.textContent=emo; host.appendChild(d); setTimeout(()=>d.remove(),ms); return sleep(Math.min(ms,700)); }
 function storm(kind,ms=1000){
   const host=fieldEl(); if(!host)return sleep(0); const d=document.createElement('div'); d.className='storm st-'+kind;
-  const emo=kind==='petals'?['🌸','🌸','💮']:null;
+  const emo=kind==='petals'?['🌸','🌸','💮']:kind==='feathers'?['🪶','🍃','🪶']:null;
   for(let i=0;i<(kind==='sand'?60:28)*(LITE()?.4:1);i++){ const p=document.createElement('i'); if(emo)p.textContent=pick(emo);
     p.style.top=rnd(0,95)+'%'; p.style.animationDelay=rnd(0,ms*.6)+'ms'; p.style.animationDuration=rnd(ms*.5,ms*.9)+'ms'; p.style.fontSize=rnd(16,30)+'px'; d.appendChild(p); }
   host.appendChild(d); setTimeout(()=>d.remove(),ms+400); return sleep(ms*.7);
@@ -2689,6 +2883,7 @@ function uniqueVis(actor,target){
     aura:c=>{setPose(actor,'cast'); return powerUp(actor,c).then(()=>setPose(actor,'idle'));},
     leave:()=>leaveField(actor),
     quiz:()=>quizPopup(pick(RIDDLES),"🦁 L'ENIGMA DELLA SFINGE"),
+    quiz2:()=>quizPopup(Math.random()<.5?pick(RIDDLES):pick(QUIZ),"❓ L'ENIGMA DI EDIPO"),
     rain:(k,n)=>rainOn(actor,k,n),
     onSwap:f=>{ refresh(); if(PROVA&&f.side==='E')planEnemy(); refresh(); },
   };
@@ -2757,7 +2952,7 @@ async function blinkTo(actor,dx){ const b=bodyOf(actor);
   await ANIM(b,[{opacity:0,transform:`translateX(${dx}px) scale(1.2,.8)`},{opacity:1,transform:`translateX(${dx}px)`}],{duration:110}); dust(actor,6); }
 async function blinkBack(actor,dx){ const b=bodyOf(actor); if(!b)return;
   await ANIM(b,[{opacity:1,transform:`translateX(${dx}px)`},{opacity:0,transform:`translateX(${dx}px) scale(.6,1.2)`}],{duration:110});
-  b.getAnimations().forEach(x=>x.cancel()); setPose(actor,'idle'); await ANIM(b,[{opacity:0},{opacity:1}],{duration:130}); b.getAnimations().forEach(x=>x.cancel()); }
+  if(b)b.getAnimations().forEach(x=>x.cancel()); setPose(actor,'idle'); await ANIM(b,[{opacity:0},{opacity:1}],{duration:130}); if(b)b.getAnimations().forEach(x=>x.cancel()); }
 async function spearThrust(actor,dx){ const b=bodyOf(actor), s=Math.sign(dx)||1; setPose(actor,'attack');
   await ANIM(b,[{transform:`translateX(${dx}px)`},{transform:`translateX(${dx-s*40}px) scale(1.08,.92)`,offset:.45},{transform:`translateX(${dx+s*60}px) scale(1.18,.88)`}],{duration:200,easing:'cubic-bezier(.5,0,.2,1)'}); }
 async function chargeThrough(actor,dx){ const b=bodyOf(actor), s=Math.sign(dx)||1;
@@ -3197,6 +3392,7 @@ const STARFX={
   elcid:{t:'charge',aura:'#ff5a2a'}, zenobia:{t:'stampede',e:'🐎',n:3}, gajahmada:{t:'ships',e:['⛵','⛵']}, pachacutec:{t:'beam',icon:'☀️'},
   cuauhtemoc:{t:'leap',fly:'🦅'}, geronimo:{t:'rain',p:'arrow',n:20}, amanirenas:{t:'rain',p:'arrow',n:30}, idia:{t:'heal',icon:'🌿'},
 };
+NUOVI.forEach(d=>{ QUOTES[d.id]=d.quote; if(d.w)WEAPON[d.id]=d.w; if(d.fx)STARFX[d.id]=d.fx; if(d.ss)SPECIAL_STYLE[d.id]=d.ss; });
 // --- effetti grafici ---
 function svgArrow(fire){ return `<svg viewBox="0 0 70 12" width="92" height="16"><line x1="6" y1="6" x2="58" y2="6" stroke="${fire?'#5a2a10':'#8a5a2a'}" stroke-width="3.2" stroke-linecap="round"/><polygon points="55,0.5 70,6 55,11.5" fill="${fire?'#ffb03a':'#eef0f6'}" stroke="#3c4252" stroke-width="1"/><polygon points="0,0.5 12,6 0,11.5 5,6" fill="${fire?'#ff5a2a':'#c03a3a'}"/></svg>`; }
 function rainOn(actor,kind,n){

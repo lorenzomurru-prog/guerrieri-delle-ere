@@ -13,7 +13,7 @@ const ctx={console,Math,JSON,Date,Promise,Object,Array,Number,String,Set,Map,Sym
   document:fake(),navigator:{vibrate:()=>{}},location:{hash:'',protocol:'file:',reload:()=>{}},
   Image:function(){return fake();},Audio:function(){return fake();},confirm:()=>true,alert:()=>{},getComputedStyle:()=>fake(),devicePixelRatio:1,innerWidth:1000,innerHeight:900};
 ctx.window=ctx; ctx.addEventListener=()=>{}; ctx.self=ctx;
-ctx.SIM_PROVA=true; vm.createContext(ctx); // contrattacco sempre attivo (gioco ufficiale)
+ctx.SIM_PROVA=true; ctx.SIM_NUOVI=!!process.env.NUOVI; vm.createContext(ctx); // contrattacco sempre attivo (gioco ufficiale)
 vm.runInContext(code,ctx); ctx.ROSTER=vm.runInContext("ROSTER",ctx);
 
 // --- logica di battaglia senza animazioni (stesse formule del gioco) ---
