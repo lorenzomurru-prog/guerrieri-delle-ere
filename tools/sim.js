@@ -13,7 +13,7 @@ const ctx={console,Math,JSON,Date,Promise,Object,Array,Number,String,Set,Map,Sym
   document:fake(),navigator:{vibrate:()=>{}},location:{hash:'',protocol:'file:',reload:()=>{}},
   Image:function(){return fake();},Audio:function(){return fake();},confirm:()=>true,alert:()=>{},getComputedStyle:()=>fake(),devicePixelRatio:1,innerWidth:1000,innerHeight:900};
 ctx.window=ctx; ctx.addEventListener=()=>{}; ctx.self=ctx;
-ctx.SIM_PROVA=!!process.env.PROVA; vm.createContext(ctx);
+ctx.SIM_PROVA=true; vm.createContext(ctx); // contrattacco sempre attivo (gioco ufficiale)
 vm.runInContext(code,ctx); ctx.ROSTER=vm.runInContext("ROSTER",ctx);
 
 // --- logica di battaglia senza animazioni (stesse formule del gioco) ---
@@ -128,7 +128,7 @@ function squadre(N=20000,lvl=5){
 }
 // --- CAMPAGNA: dalla scelta del primo guerriero fino al boss finale ---
 function campagna(runs=200){
-  const stages=Array.from({length:15},()=>({tries:0,wins:0,lvl:0,team:0}));
+  const NST=vm.runInContext('MAX_STAGE',ctx); const stages=Array.from({length:NST},()=>({tries:0,wins:0,lvl:0,team:0}));
   let done=0, battlesTot=0, stuckAt={}, finalOwned=0;
   for(let r=0;r<runs;r++){
     const out=vm.runInContext(String.raw`(()=>{
@@ -139,7 +139,7 @@ function campagna(runs=200){
         for(const [id,o] of Object.entries(S.owned)) while(o.grade<MAX_GRADE&&o.shards>=gradeCost(o.grade)){o.shards-=gradeCost(o.grade);o.grade++;}
         S.team=Object.keys(S.owned).sort((a,b)=>(S.owned[b].lvl*gradeMult(S.owned[b].grade))-(S.owned[a].lvl*gradeMult(S.owned[a].grade))).slice(0,3); };
       shop();
-      for(let n=1;n<=15;n++){ let tries=0;
+      for(let n=1;n<=MAX_STAGE;n++){ let tries=0;
         while(true){ tries++; battles++; if(tries>40)return {stuck:n,log,battles,owned:Object.keys(S.owned).length};
           startBattle(n); const lv=B.allies.reduce((a,f)=>a+f.lvl,0)/B.allies.length, tsz=B.allies.length;
           const w=simBattle('campagna');
