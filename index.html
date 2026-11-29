@@ -371,6 +371,15 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tz-txt p{margin:3px 0 2px;font-size:12.5px;line-height:1.3;color:#e6e9ff}
 .tz-txt em{font-style:normal;font-size:12px;font-weight:800;color:#7fffb0}
 .tz-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff9;font-size:16px;cursor:pointer}
+.smear{position:absolute;width:150px;height:150px;border-radius:50%;border-top:9px solid var(--c);border-right:4px solid transparent;transform-origin:50% 50%;z-index:4;pointer-events:none;filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 2px #fff)}
+.pshield{position:absolute;left:50%;top:22%;font-size:96px;z-index:7;pointer-events:none;transform:translateX(-50%);animation:pshIn .5s ease-out forwards;filter:drop-shadow(0 0 12px #bfe6ff)}
+.pshield.perf{filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 40px #7fffb0)}
+#slotA .pshield{left:72%}#slotE .pshield{left:28%}
+@keyframes pshIn{0%{transform:translateX(-50%) scale(.3);opacity:0}25%{transform:translateX(-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateX(-50%) scale(1);opacity:0}}
+.fa{transition:left .35s ease-out;left:0}#slotA.ready{left:16px}#slotE.ready{left:-16px}
+.field2 .fa .wimg{animation:fightBob .9s ease-in-out infinite}#slotE .wimg{animation-delay:-.45s}
+.field2 .fa.ko .wimg{animation:none}.field2 .fa.stunned .wimg{animation-duration:2.2s}
+@keyframes fightBob{0%,100%{transform:none}30%{transform:translateY(-5px) scale(.985,1.025)}65%{transform:translateY(1px) scale(1.035,.965)}}
 /* ---- minigiochi ---- */
 .mini-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;cursor:pointer;background:radial-gradient(circle at 50% 55%,#0002,#0009);touch-action:none;user-select:none;-webkit-user-select:none}
 .mini-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -1536,7 +1545,7 @@ async function playerTurn(skip){
 }
 function showMoves(){
   refresh();
-  const f=act('A');
+  const f=act('A'); readyStep('A'); maybeTaunt();
   setMsg(`<span class="turnhead">${warriorImg(f.d)}</span><span>Tocca a <b>${f.d.name}</b>! Scegli una mossa</span>`);
   B.turns=(B.turns||0)+1;
   setTimeout(()=>{
@@ -1602,7 +1611,7 @@ async function afterHit(){
   return false;
 }
 async function enemyTurn(skip){
-  B.phase='enemy'; B.busy=true; refresh();
+  B.phase='enemy'; B.busy=true; refresh(); readyStep('E');
   if(!skip){ B.enemies.forEach(f=>f.cd=f.cd.map(c=>Math.max(0,c-1)));
     if(await tick('E'))return; }
   const actor=act('E'), foe=act('A');
@@ -1625,7 +1634,7 @@ async function enemyTurn(skip){
   let block=1;
   if(!['heal','shield','rage'].includes(m.k)){const r=await runDefense(actor,m,mi); if(r==='perfect'){S.stats.perfects++; if(addGuard(actor,15))showGuardBreak(actor);} block={perfect:.25,good:.6,miss:1}[r];}
   let emult=1; if(actor.nextCrit||Math.random()<luckChance(actor)*.6){emult=critMult(actor);} actor.nextCrit=false;
-  const pa=await performAction(actor,m,emult,block);
+  const pa=await performAction(actor,m,emult,block); B.defKind=null;
   if(m.cd)actor.cd[mi]=m.cd+1-(hasP(actor,'takeko')?1:0);
   if(PROVA&&block===.25&&act('A').hp>0&&actor.hp>0&&actor===act('E'))await counterAttack(act('A'),dangerMove(actor,m,mi)?1.2:.7);
   const r=await afterHit(); if(r)return;
@@ -1813,10 +1822,12 @@ function camera(target,z){
   const r=el(target).getBoundingClientRect(), a=ar.getBoundingClientRect(), f=fieldEl().getBoundingClientRect();
   const cx=r.left+r.width/2, cy=r.top+r.height/2;
   ar.style.transformOrigin=`${cx-a.left}px ${cy-a.top}px`; bg.style.transformOrigin=`${cx-f.left}px ${cy-f.top}px`;
-  ar.animate([{transform:'scale(1)'},{transform:`scale(${z})`,offset:.2},{transform:'scale(1)'}],{duration:650,easing:'ease-out'});
-  bg.animate([{transform:'scale(1)'},{transform:`scale(${1+(z-1)*.5})`,offset:.2},{transform:'scale(1)'}],{duration:650,easing:'ease-out'});
+  ar.animate([{transform:'scale(1)'},{transform:`scale(${z})`,offset:.2},{transform:'scale(1)'}],{duration:650,easing:'ease-out',composite:'add'});
+  bg.animate([{transform:'scale(1)'},{transform:`scale(${1+(z-1)*.5})`,offset:.2},{transform:'scale(1)'}],{duration:650,easing:'ease-out',composite:'add'});
 }
-async function hitStop(ms=70){ await sleep(ms); } // breve pausa all'impatto
+async function hitStop(ms=70){ // fermo immagine all'impatto
+  const ar=document.querySelector('.arena'), an=ar?ar.getAnimations({subtree:true}).filter(a=>a.playState==='running'):[];
+  an.forEach(a=>{try{a.pause()}catch(e){}}); await sleep(ms); an.forEach(a=>{try{if(a.playState==='paused')a.play()}catch(e){}}); }
 // pose animate: guerrieri con il set completo (idle, attack, jump, hurt, cast)
 // attesa "viva": la guardia si alterna con respiro e battito di palpebre (fotogrammi Higgsfield)
 const IDLE_SEQ=['idle','idle2','idle','idle','idle3','idle','idle2','idle'];
@@ -1837,7 +1848,7 @@ async function dashTo(actor){
 }
 async function strikeAnim(actor,dx,i=0){
   const b=bodyOf(actor), s=Math.sign(dx)||1, rot=(i%2?-1:1)*s*10;
-  setPose(actor,'attack');
+  setPose(actor,'attack'); setTimeout(()=>smear(actor,dx,i),50);
   await ANIM(b,[{transform:`translateX(${dx}px) scale(1.12,.9)`},{transform:`translateX(${dx-s*22}px) rotate(${-rot}deg) scale(1.04)`,offset:.4},{transform:`translateX(${dx+s*36}px) rotate(${rot}deg) scale(1.16)`}],{duration:160});
 }
 async function slam(actor,dx){
@@ -1860,8 +1871,9 @@ async function hop(actor,ms=650){
 async function impact(t,mult){
   const b=bodyOf(t); if(!b)return; const dir=t.side==='E'?1:-1;
   setPose(t,'hurt'); camera(t,mult>=1.5?1.16:1.07);
-  const an=b.animate([{transform:'none',filter:'brightness(1.9) saturate(.7)'},{transform:`translateX(${dir*55}px) rotate(${dir*9}deg) scale(.95,1.05)`,filter:'brightness(1.3)',offset:.25},{transform:`translateX(${dir*20}px) rotate(${-dir*3}deg)`,offset:.6},{transform:'none',filter:'none'}],{duration:520,easing:'ease-out'});
-  await done(an,520); an.cancel();
+  const kb=mult>=1.5?95:62; shakeField(mult); setTimeout(()=>dust(t,mult>=1.5?12:7),120);
+  const an=b.animate([{transform:'none',filter:'brightness(3) saturate(0)'},{transform:`translateX(${dir*kb}px) rotate(${dir*10}deg) scale(.94,1.06)`,filter:'brightness(1.4)',offset:.22},{transform:`translateX(${dir*kb*.75}px) rotate(${dir*2}deg) scale(1.04,.96)`,filter:'none',offset:.5},{transform:`translateX(${dir*14}px) rotate(${-dir*3}deg)`,offset:.78},{transform:'none',filter:'none'}],{duration:560,easing:'ease-out'});
+  await done(an,560); an.cancel();
   if(t.hp>0)setPose(t,'idle');
 }
 function shockwave(t){
@@ -1888,6 +1900,7 @@ async function cutIn(actor,m){
 async function performAction(actor,m,mult,block){
   const mi=actor.d.moves.indexOf(m), E=actor.d.type; let ret={}; actStart(actor);
   if(mi>0) await cutIn(actor,m);
+  camFollow(actor);
   const foes=actor.side==='A'?B.enemies:B.allies, friends=actor.side==='A'?B.allies:B.enemies;
   const target=act(actor.side==='A'?'E':'A');
   const hitOne=(t,mod=1,o={})=>{
@@ -1900,7 +1913,7 @@ async function performAction(actor,m,mult,block){
     if(t.hp<=0&&!alive(t.side==='A'?B.allies:B.enemies).length)finalBlow(t);
     if(r.phase)setTimeout(()=>{banner('👑 SECONDA FASE!','#ff6a5a'); floatTxt(t,'FURIOSO!','#ff4a4a','big'); sfx('crit'); if(t===act(t.side))powerUp(t,'#ff3a3a'); refresh();},500);
     if(r.saved)passiveTell(t,t.d.passive.n); if(r.cesare)passiveTell(actor,'Veni, vidi, vici'); r.tells.forEach(([f,x])=>passiveTell(f,x));
-    if(t===act(t.side))impact(t,mm); else shake(t);
+    if(t===act(t.side)){ if(t.side==='A'&&block<1&&B.defKind==='dodge')dodgeAnim(t,B.defDir==='up'); else if(t.side==='A'&&block<1)guardAnim(t,actor,block<=.25); else impact(t,mm); } else shake(t);
     sfx(mm>=1.5?'crit':'hit'); if(t.hp<=0)setTimeout(()=>sfx('ko'),250);
     if(t.side==='A')buzz(mm>=1.3?[60,40,90]:50); else if(r.mult>=1.5)buzz(30);
     hitFx(t,r.mult,r.eff);
@@ -1953,7 +1966,7 @@ async function performAction(actor,m,mult,block){
     await sleep(220);
     await returnHome(actor,dx);
   }
-  actEnd(actor);
+  actEnd(actor); camReset();
   refresh();
   await sleep(450);
   return ret;
@@ -2583,7 +2596,8 @@ async function runDefense(actor,m,mi){
   const st=m.u?null:attackStyle(actor,mi,m);
   if(m.k==='combo'){ await tutorial('d_combo','<b>Para la raffica!</b><br>Il nemico colpisce <b>3 volte</b>: tocca (o SPAZIO) ogni volta che un anello si chiude sullo scudo.'); return defRhythm(actor); }
   if(m.k==='all'){ await tutorial('d_all','<b>Regge l\'urto!</b><br>Arriva un\'onda d\'urto: <b>tieni premuto</b> (o tieni SPAZIO) quando sta per colpire lo scudo, e non mollare finché non è passata.'); return defHold(actor); }
-  if(DEF_RANGED.includes(st)||(mi>0&&['burn','stun','drain'].includes(m.k)&&st==='sword')){ await tutorial('d_dodge','<b>Schiva!</b><br>Arriva un colpo da lontano: se arriva <b>in alto</b> abbassati scorrendo <b>giù</b>, se arriva <b>in basso</b> salta scorrendo <b>su</b> (o usa le frecce). Aspetta l\'ultimo momento per una schivata perfetta!'); return defDodge(actor); }
+  B.defKind='shield';
+  if(DEF_RANGED.includes(st)||(mi>0&&['burn','stun','drain'].includes(m.k)&&st==='sword')){ B.defKind='dodge'; await tutorial('d_dodge','<b>Schiva!</b><br>Arriva un colpo da lontano: se arriva <b>in alto</b> abbassati scorrendo <b>giù</b>, se arriva <b>in basso</b> salta scorrendo <b>su</b> (o usa le frecce). Aspetta l\'ultimo momento per una schivata perfetta!'); return defDodge(actor); }
   if(dangerMove(actor,m,mi)){ await tutorial('d_danger','<b>Mossa potente!</b><br>L\'anello si stringe più in fretta… ma una <b>parata perfetta</b> la respinge con un contrattacco fortissimo!'); return runShield(actor,true); }
   await tutorial('shield','<b>Il nemico attacca!</b><br>Comparirà il tuo <b>scudo</b>: un anello del colore del suo elemento si stringe. Tocca quando combacia con il <b style="color:#ffd75a">bordo dorato</b> per parare.');
   return runShield(actor);
@@ -2629,7 +2643,7 @@ function defHold(actor){
 // colpo da lontano: abbassati o salta all'ultimo momento
 function defDodge(actor){
   return new Promise(res=>{
-    const high=Math.random()<.5, col=TYPES[actor.d.type].color, want=high?'down':'up';
+    const high=Math.random()<.5, col=TYPES[actor.d.type].color, want=high?'down':'up'; B.defDir=want;
     const g=defBase('def-dg','💨 SCHIVA!',high?'Arriva in ALTO: scorri GIÙ (↓) per abbassarti':'Arriva in BASSO: scorri SU (↑) per saltare',
       `<div class="dg-lane ${high?'hi':'lo'}"><div class="dg-me">🛡️</div><div class="dg-shot" style="--c:${col}">${TYPES[actor.d.type].icon}</div><div class="dg-arrow">${high?'↓':'↑'}</div></div>`);
     const shot=g.ov.querySelector('.dg-shot'), lane=g.ov.querySelector('.dg-lane');
@@ -2666,8 +2680,58 @@ const QUOTES={alessandro:"Nulla è impossibile per chi osa!",cesare:"Veni, vidi,
   ettore:"Per Troia e per la mia famiglia!",sunwukong:"Io sono il Grande Saggio pari al Cielo!",mulan:"Combatto al posto di mio padre!",momotaro:"Amici, all'attacco!",
   kintaro:"Più forte di un orso!",gilgamesh:"Troverò l'immortalità!",rostam:"Rakhsh, al galoppo!",mwindo:"Il mio scettro mi protegge!",sindbad:"Un altro viaggio, un'altra avventura!",
   sandokan:"Tigrotti, all'assalto!",corsaronero:"Nera come la notte è la mia lama!"};
-function shout(f){ const q=QUOTES[f.id], host=el(f); if(!q||!host)return; host.querySelectorAll('.speech').forEach(e=>e.remove());
+function shout(f,txt){ const q=txt||QUOTES[f.id], host=el(f); if(!q||!host)return; host.querySelectorAll('.speech').forEach(e=>e.remove());
   const b=document.createElement('div'); b.className='speech '+(f.side==='A'?'sA':'sE'); b.textContent=q; host.appendChild(b); setTimeout(()=>b.remove(),2300); }
+
+// ===================== PIÙ MOVIMENTO: scie, impatti, parate visibili, telecamera =====================
+// scia luminosa dell'arma durante il fendente
+function smear(actor,dx,i=0){
+  const ar=document.querySelector('.arena'), b=bodyOf(actor); if(!ar||!b)return;
+  const r=b.getBoundingClientRect(), a=ar.getBoundingClientRect(), s=actor.side==='A'?1:-1, col=TYPES[actor.d.type].color;
+  const d=document.createElement('div'); d.className='smear'; d.style.setProperty('--c',col);
+  Object.assign(d.style,{left:(r.left-a.left+r.width*(s>0?.62:.38))+'px',top:(r.top-a.top+r.height*.18)+'px'});
+  ar.appendChild(d); const flip=s>0?1:-1, up=i%2?-1:1;
+  d.animate([{transform:`translate(-50%,0) scaleX(${flip}) rotate(${-70*up}deg)`,opacity:0},{opacity:1,offset:.25},{transform:`translate(-50%,0) scaleX(${flip}) rotate(${50*up}deg)`,opacity:0}],{duration:240,easing:'ease-out'});
+  setTimeout(()=>d.remove(),260);
+}
+// piccola scossa dello schermo proporzionale alla forza del colpo
+function shakeField(power=1){
+  const f=fieldEl(); if(!f)return; const a=Math.min(12,3+power*4);
+  f.animate([{transform:'none'},{transform:`translate(${-a}px,${a*.4}px)`},{transform:`translate(${a*.8}px,${-a*.3}px)`},{transform:`translate(${-a*.4}px,0)`},{transform:'none'}],{duration:200,composite:'add'});
+}
+// parata visibile: lo scudo si alza davvero davanti al guerriero, chi attacca rimbalza indietro
+async function guardAnim(t,attacker,perfect){
+  const host=el(t), b=bodyOf(t); if(!host||!b)return; const dir=t.side==='A'?-1:1;
+  const sh=document.createElement('div'); sh.className='pshield'+(perfect?' perf':''); sh.textContent='🛡️'; host.appendChild(sh); setTimeout(()=>sh.remove(),520);
+  elemSparks(t,attacker.d.type); sfx(perfect?'perfect':'block'); shakeField(.4);
+  if(perfect){ const keep=SPEED; SPEED=.4; banner('CLANG!','#e8f4ff'); setTimeout(()=>{SPEED=keep;},380); }
+  const ab=bodyOf(attacker); if(ab&&attacker===act(attacker.side)){ const s=attacker.side==='A'?1:-1; ab.animate([{transform:'translateX(0)'},{transform:`translateX(${-s*(perfect?60:30)}px) rotate(${-s*6}deg)`,offset:.35},{transform:'translateX(0)'}],{duration:320,composite:'add',easing:'ease-out'}); }
+  const an=b.animate([{transform:'none'},{transform:`translateX(${dir*(perfect?8:20)}px) scale(1.04,.96)`,offset:.3},{transform:'none'}],{duration:300,easing:'ease-out'});
+  await done(an,300); an.cancel();
+}
+// schivata visibile: salta o si abbassa davvero
+async function dodgeAnim(t,dirUp){
+  const b=bodyOf(t); if(!b)return; setPose(t,dirUp?'jump':'hurt'); sfx('swoosh'); ghost(t);
+  const kf=dirUp?[{transform:'none'},{transform:'translateY(-95px) scale(.96,1.05)',offset:.45},{transform:'translateY(0) scale(1.08,.92)',offset:.85},{transform:'none'}]
+                :[{transform:'none'},{transform:'translateY(20px) scale(1.15,.62)',offset:.35},{transform:'translateY(14px) scale(1.12,.68)',offset:.7},{transform:'none'}];
+  const an=b.animate(kf,{duration:430,easing:'ease-in-out'}); await done(an,430); an.cancel(); if(t.hp>0)setPose(t,'idle');
+}
+// telecamera: si sposta verso l'azione e torna al centro
+function camFollow(actor){
+  const ar=document.querySelector('.arena'), bg=document.querySelector('.bgl'); if(!ar||!bg)return;
+  camReset(true); const dir=actor.side==='A'?-1:1;
+  B.cam=[ar.animate([{transform:'none'},{transform:`translateX(${dir*34}px) scale(1.05)`}],{duration:380,easing:'ease-out',fill:'forwards'}),
+         bg.animate([{transform:'none'},{transform:`translateX(${dir*14}px) scale(1.025)`}],{duration:380,easing:'ease-out',fill:'forwards'})];
+}
+function camReset(now=false){
+  const c=B&&B.cam; if(!c)return; B.cam=null;
+  if(now){c.forEach(a=>a.cancel());return;}
+  c.forEach(a=>{const tf=getComputedStyle(a.effect.target).transform; const back=a.effect.target.animate([{transform:tf==='none'?'none':tf},{transform:'none'}],{duration:420,easing:'ease-in-out'}); a.cancel(); setTimeout(()=>back.cancel(),440);});
+}
+// chi è di turno fa un passo avanti; ogni tanto il nemico provoca
+const TAUNTS=['Tutto qui?','Fatti sotto!','Non mi fai paura!','Ti aspettavo!','Sei lento!','Prova a colpirmi!'];
+function readyStep(side){ ['A','E'].forEach(s=>document.getElementById('slot'+s)?.classList.toggle('ready',s===side)); }
+function maybeTaunt(){ const e=act('E'); if(!e||e.hp<=0||Math.random()>.18)return; setTimeout(()=>{ shout(e,pick(TAUNTS)); const b=bodyOf(e); if(b){const an=b.animate([{transform:'none'},{transform:'translateY(-18px) scale(.97,1.04)',offset:.4},{transform:'none'}],{duration:380}); setTimeout(()=>an.cancel(),400);} },700); }
 
 function checkEnd(){
   if(!alive(B.enemies).length){victory();return true;}
