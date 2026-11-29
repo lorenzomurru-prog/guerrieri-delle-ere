@@ -423,6 +423,27 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .clash-bar i{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#4aa8ff,#9fe6ff);box-shadow:0 0 14px #9fe6ff}
 .clash-bar b{position:absolute;left:68%;top:0;bottom:0;width:3px;background:#2fd46e}
 .clash-x{font-size:90px;filter:drop-shadow(0 0 16px #ffe27a)}.clash-x.pop{animation:clashPop .15s}@keyframes clashPop{50%{transform:scale(1.25) rotate(8deg)}}
+/* ---- telefono: niente testi che escono dai bordi ---- */
+.banner{padding:0 4%;line-height:1.05;overflow-wrap:anywhere}
+.cutin .ctxt{min-width:0;overflow-wrap:break-word}
+.intent .itx{white-space:normal;line-height:1.1}
+.speech{max-width:min(230px,46vw)}
+@media(max-width:560px){
+  .banner{font-size:clamp(28px,10vw,66px)}
+  .cutin .band{height:104px;gap:10px;padding:0 6%;top:30%}
+  .cutin .cimg .wimg{height:150px;margin-top:-26px}
+  .cutin .ctxt{font-size:clamp(20px,7.2vw,48px)}.cutin .ctxt small{font-size:12px;letter-spacing:1px}.cutin .ctxt em{font-size:11px}
+  .intent{max-width:46vw;font-size:13px;padding:4px 9px 4px 5px;gap:5px}.intent .iic{font-size:18px;width:24px;height:24px}.intent small{font-size:8.5px}
+  .comic{font-size:clamp(22px,8vw,40px);-webkit-text-stroke:2px #1d1a3a}
+  .combolbl{font-size:clamp(20px,7.5vw,38px)}
+  .meter-title{font-size:clamp(20px,7vw,34px);text-align:center;padding:0 4%}
+  .result{font-size:clamp(20px,7vw,34px);text-align:center;padding:0 4%;height:auto;min-height:30px}
+  .hint{text-align:center;padding:0 6%}
+  .tapnow{font-size:clamp(32px,11vw,54px)}
+  .speech{font-size:12px;margin-bottom:36px}
+  .kostar{font-size:34px}
+  .hped .hname{max-width:31vw;font-size:12px;padding:3px 8px 3px 3px;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hped .hname small{display:none}
+}
 /* ---- minigiochi ---- */
 .mini-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;cursor:pointer;background:radial-gradient(circle at 50% 55%,#0002,#0009);touch-action:none;user-select:none;-webkit-user-select:none}
 .mini-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -3113,7 +3134,7 @@ function koFly(t){
   sfx('kofly'); comic(t,pick(['BYE BYE!','K.O.!','VOLA!']),'#fff27a');
   const an=s.animate([{transform:'none',opacity:1},{transform:`translate(${dir*160}px,-260px) rotate(${dir*400}deg) scale(.6)`,opacity:1,offset:.6},{transform:`translate(${dir*260}px,-460px) rotate(${dir*720}deg) scale(.15)`,opacity:0}],{duration:950,easing:'ease-out',fill:'forwards'});
   setTimeout(()=>{ const host=fieldEl(); if(!host)return; const r=host.getBoundingClientRect(), sr=s.getBoundingClientRect();
-    const st=document.createElement('div'); st.className='kostar'; st.textContent='✨'; st.style.left=(sr.left-r.left+sr.width/2+dir*120)+'px'; st.style.top=Math.max(10,sr.top-r.top-240)+'px'; host.appendChild(st); sfx('pop'); setTimeout(()=>st.remove(),900); },820);
+    const st=document.createElement('div'); st.className='kostar'; st.textContent='✨'; st.style.left=Math.max(10,Math.min(r.width-50,sr.left-r.left+sr.width/2+dir*120))+'px'; st.style.top=Math.max(10,sr.top-r.top-240)+'px'; host.appendChild(st); sfx('pop'); setTimeout(()=>st.remove(),900); },820);
   t._flown=an;
 }
 // --- posa di vittoria ---
@@ -3197,7 +3218,7 @@ function runClash(attacker){
 
 // --- scritte da fumetto ---
 function comic(f,txt,col='#fff'){ const host=el(f); if(!host)return; const d=document.createElement('div'); d.className='comic'; d.textContent=txt; d.style.setProperty('--c',col);
-  d.style.left=rnd(20,70)+'%'; d.style.setProperty('--r',rnd(-16,16)+'deg'); host.appendChild(d); setTimeout(()=>d.remove(),900); }
+  d.style.left=rnd(10,40)+'%'; d.style.setProperty('--r',rnd(-14,14)+'deg'); host.appendChild(d); const fr=fieldEl()?.getBoundingClientRect(), r=d.getBoundingClientRect(); if(fr&&r.right>fr.right-4)d.style.left=Math.max(0,parseFloat(d.style.left)-((r.right-fr.right+8)/host.clientWidth*100))+'%'; if(fr&&r.left<fr.left+4)d.style.left='0%'; setTimeout(()=>d.remove(),900); }
 
 // --- il terreno reagisce: crepe e detriti diversi in ogni arena ---
 function groundFx(t,power=1,crater=false){
