@@ -465,6 +465,33 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .vs-skip{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:800 13px Nunito,sans-serif;color:#ffffffaa;animation:intBob 1.2s infinite}
 @keyframes vsInA{from{transform:translateX(-100%)}}@keyframes vsInE{from{transform:translateX(100%)}}@keyframes vsMid{from{transform:translate(-50%,-50%) scale(4) rotate(-20deg);opacity:0}}@keyframes vsBg{from{opacity:0}}
 @media(max-width:560px){.fa .wimg{height:clamp(92px,27vw,150px)}.fa .flip.pose .wimg{height:clamp(104px,29vw,160px)}.arena{gap:clamp(56px,20vw,120px)}}
+/* ---- modalità ---- */
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px auto 0;max-width:640px}
+.mode{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px 7px;border-radius:16px;border:2px solid #ffffff2a;color:#fff;cursor:pointer;font:400 15px 'Lilita One',sans-serif;box-shadow:0 4px 0 #0006}
+.mode span{font-size:24px}.mode small{font:800 10.5px Nunito,sans-serif;color:#ffffffc0}
+.m-tower{background:linear-gradient(180deg,#d08a1a,#8a5208)}.m-pvp{background:linear-gradient(180deg,#3a6aff,#ff4a3a)}.m-link{background:linear-gradient(180deg,#2aa87a,#146a4a)}.m-atlas{background:linear-gradient(180deg,#6a4ad8,#3a2a8a)}
+.chalwait{display:block;margin:10px auto 0;padding:10px 16px;border-radius:14px;border:2px solid #ffd75a;background:#2a1f63;color:#ffe58a;font:400 16px 'Lilita One',sans-serif;cursor:pointer;animation:intBob 1.6s infinite}
+.pvptop{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 4px}.pvpteam b{display:block;text-align:center;font:400 16px 'Lilita One',sans-serif}
+.pvpteam>div{display:flex;gap:6px;justify-content:center}.pvpvs{font:400 34px 'Lilita One',sans-serif;color:#fff27a;text-shadow:0 3px 0 #000}
+.pvpslot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font:400 20px 'Lilita One';color:#fff8;background:#0006}
+.pvpslot.blu{box-shadow:0 0 0 3px #4a8aff}.pvpslot.rosso{box-shadow:0 0 0 3px #ff5a4a}.pvpslot .wimg{width:120%;height:auto;margin-top:18%}
+.pvpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.pvpcard{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:14px;border:2px solid #ffffff22;background:#ffffff12;color:#fff;cursor:pointer;font:800 11px Nunito,sans-serif}
+.pvpcard .wimg{height:72px;width:auto}.pvpcard span{margin-top:2px;text-align:center;line-height:1.1}.pvpcard i{position:absolute;top:4px;right:6px;font-style:normal}
+.pvpcard.taken{opacity:.25;filter:grayscale(1);cursor:default}
+.chal-link{width:min(420px,84vw);padding:10px;border-radius:10px;border:2px solid #ffd75a;background:#0b0e2c;color:#fff;font:700 12px monospace;margin:8px 0}
+.chalcards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}.chalcards .card{width:150px}
+.tower{text-align:center}.tw-trophy{font-size:84px;filter:drop-shadow(0 0 20px #ffd23a);animation:intBob 2s infinite}.tw-best{font:400 26px 'Lilita One',sans-serif;color:#ffe58a;margin:4px 0 8px}
+.tw-rules{display:inline-flex;flex-direction:column;gap:6px;margin:10px auto 16px;text-align:left;font:800 14px Nunito,sans-serif;color:#e6e9ff}
+.atl{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.atl-reg{border-radius:18px;padding:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 35%,#141238),#141238);border:2px solid color-mix(in srgb,var(--rc) 60%,transparent)}
+.atl-head{display:flex;align-items:center;gap:8px;font:400 19px 'Lilita One',sans-serif}.atl-ic{font-size:26px}.atl-n{margin-left:auto;font:800 14px Nunito,sans-serif;color:#ffe58a}
+.atl-bar{height:8px;border-radius:4px;background:#0007;margin:8px 0 10px;overflow:hidden}.atl-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rc),#fff)}
+.atl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-bottom:8px}
+.atl-p{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:12px;border:0;background:#ffffff14;color:#fff;cursor:pointer;font:800 10px Nunito,sans-serif}
+.atl-p .wimg{height:52px;width:auto}.atl-p.miss .wimg{filter:brightness(0) opacity(.45)}.atl-p.miss span{color:#ffffff70}
+.atl-tip{font:700 12px Nunito,sans-serif;color:#cfd6ff}.atl-done{font:800 13px Nunito,sans-serif;color:#7fffb0}
+@media(max-width:560px){.modes{gap:6px}.mode{font-size:13px}.mode span{font-size:20px}.mode small{font-size:9px}}
 /* ---- telefono: niente testi che escono dai bordi ---- */
 .banner{padding:0 4%;line-height:1.05;overflow-wrap:anywhere}
 .cutin .ctxt{min-width:0;overflow-wrap:break-word}
@@ -1469,6 +1496,13 @@ function home(){
         <button class="tile t-chest" onclick="openChest()"><span class="tic">🧰</span>Forziere${chestReady()?'<span class="dot">!</span>':''}<small>${chestReady()?'pronto!':'tra '+chestLeft()}</small></button>
         <button class="tile t-guide" onclick="howTo()"><span class="tic">📖</span>Guida<small>come si gioca</small></button>
       </div>
+      <div class="modes">
+        <button class="mode m-tower" onclick="towerScreen()"><span>🏆</span>Torneo<small>${S.tower&&S.tower.best?'record '+S.tower.best:'infinito'}</small></button>
+        <button class="mode m-pvp" onclick="pvpSetup()"><span>👥</span>Sfida a 2<small>stesso telefono</small></button>
+        <button class="mode m-link" onclick="shareChallenge()"><span>🔗</span>Sfida amico<small>manda un link</small></button>
+        <button class="mode m-atlas" onclick="atlasScreen()"><span>🌍</span>Atlante<small>${ROSTER.filter(d=>S.owned[d.id]).length}/${ROSTER.length}</small></button>
+      </div>
+      ${S.pendingChal&&S.team.length?`<button class="chalwait" onclick="window.__chal=S.pendingChal;challengeScreen(S.pendingChal)">⚔️ ${S.pendingChal.n} ti ha sfidato! Accetta la sfida ▶</button>`:''}
       <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
@@ -1698,7 +1732,7 @@ function refresh(){
       hud.innerHTML=`<div class="hmain ${cur.boss?'bosshud':''}"><div class="hname">${cur.boss?'👑 ':''}${cur.d.name}</div>${cur.title?`<div class="htitle">${cur.title}</div>`:''}
         <div class="hrow"><span class="tchip t-${cur.d.type}">${TYPES[cur.d.type].icon}</span><span class="lvl">Lv ${cur.lvl}</span><span class="st"></span><span class="hpnum"></span></div>
         <div class="hpbar"><div class="hplag"></div><div class="hpfill"></div></div>${side==='E'?'<div class="gbar" title="Guardia"><i></i></div>':''}</div>
-        <div class="bench">${team.map((f,i)=>`<div class="pt" id="p${f.uid}" ${side==='A'?`onclick="switchTo(${i})"`:''}><div class="head">${warriorImg(f.d)}</div><div class="mini"><div></div></div></div>`).join('')}</div>`;
+        <div class="bench">${team.map((f,i)=>`<div class="pt" id="p${f.uid}" ${side==='A'?`onclick="switchTo(${i})"`:B.pvp?`onclick="switchTo(${i},'E')"`:''}><div class="head">${warriorImg(f.d)}</div><div class="mini"><div></div></div></div>`).join('')}</div>`;
     }
     const p=Math.max(0,cur.hp/cur.maxHp*100);
     const fill=hud.querySelector('.hpfill'); fill.style.width=p+'%'; fill.className='hpfill '+hpClass(p);
@@ -1749,7 +1783,7 @@ async function playerTurn(skip){
     B.phase='tick'; B.busy=true; if(await tick('A'))return;
   }
   B.inTick=false; B.phase='player'; B.busy=false;
-  if(PROVA)planEnemy();
+  if(PROVA&&!B.pvp)planEnemy();
   const f=act('A');
   if(f.stun>0){
     f.stun=0; B.busy=true; refresh(); setMoves('');
@@ -1759,24 +1793,29 @@ async function playerTurn(skip){
   showMoves();
   if(window.DEMO){const f=act('A'); const order=[0,1,0,2]; B.demoI=(B.demoI||0)+1; let i=order[B.demoI%order.length]; if(f.cd[i]||!moveUnlocked(f,i))i=0; setTimeout(()=>chooseMove(i),700);}
 }
-function showMoves(){
+function showMoves(side='A'){
   refresh();
-  const f=act('A'); readyStep('A'); maybeTaunt();
-  setMsg(`<span class="turnhead">${warriorImg(f.d)}</span><span>Tocca a <b>${f.d.name}</b>! Scegli una mossa</span>`);
+  const f=act(side); readyStep(side); if(!B.pvp)maybeTaunt();
+  setMsg(`<span class="turnhead">${warriorImg(f.d)}</span><span>${B.pvp?(side==='A'?'<b style="color:#7fb8ff">🔵 Giocatore 1</b> · ':'<b style="color:#ff8a7a">🔴 Giocatore 2</b> · '):''}Tocca a <b>${f.d.name}</b>! Scegli una mossa</span>`);
   B.turns=(B.turns||0)+1;
-  setTimeout(()=>{
+  if(!B.pvp)setTimeout(()=>{
     if(B.turns===1) tutorial('moves','<b>Benvenuto nell\'Arena del Tempo!</b><br>Questo è il tuo turno. La prima mossa è un colpo semplice, la ★ è la mossa speciale del suo elemento (poi deve ricaricarsi), la ★★ si sblocca al livello 3.<br>Scegli una mossa!','.panel');
     else if(B.turns===2&&B.allies.length>1) tutorial('switch','<b>Cambio guerriero</b><br>Tocca un ritratto qui in alto per mandare in campo un altro guerriero. Attenzione: usa il tuo turno!','#hudA .bench');
     else if(B.turns===3) tutorial('element',`<b>Gli elementi</b><br>${typeBadge('WATER')} batte ${typeBadge('FIRE')} batte ${typeBadge('AIR')} batte ${typeBadge('BOLT')} batte ${typeBadge('WATER')}.<br>Colpire l\'elemento giusto fa danni x1.5! Guarda l\'icona vicino al nome del nemico.`,'#hudE .hmain');
   },350);
   setMoves(f.d.moves.map((m,i)=>{const cd=f.cd[i], lock=!moveUnlocked(f,i), max=m.cd||1;
-    return `<button class="skill s${i} ${i?'el-'+f.d.type:'el-BASE'}" ${cd||lock?'disabled':''} onclick="chooseMove(${i})">
+    return `<button class="skill s${i} ${i?'el-'+f.d.type:'el-BASE'}" ${cd||lock?'disabled':''} onclick="chooseMove(${i},'${side}')">
       ${m.p?`<span class="kpow">${Math.round(m.p*100)}</span>`:''}
       <span class="kic" style="--cdp:${cd?Math.round(cd/(max+1)*100):0}%"><span class="kicon">${KIND_ICON[m.k]}</span>${cd?`<b class="kcd">${cd}</b>`:''}${lock?'<b class="kcd">🔒</b>':''}</span>
       <span class="kn">${i?'<span class="kel">'+TYPES[f.d.type].icon+'</span> ':''}${m.n}</span>
       <span class="kd">${lock?'Si sblocca al livello 3':cd?`Pronta tra ${cd} turn${cd>1?'i':'o'}`:moveTxt(m)}</span></button>`;}).join(''));
 }
-async function switchTo(i){
+async function switchTo(i,side='A'){
+  if(side==='E'){ // sfida a due: cambio del giocatore 2
+    if(!B.pvp||B.busy||B.phase!=='p2')return; const g=B.enemies[i]; if(!g||g.hp<=0||i===B.e)return;
+    const out=act('E'); if(out.chained>0){setMsg(`⛓️ <b>${out.d.name}</b> è incatenato e non può uscire dal campo!`); sfx('broken'); return;}
+    if(hasP(out,'artemisia')&&out.hp>0&&out.hp<out.maxHp)out.hp=Math.min(out.maxHp,out.hp+Math.round(out.maxHp*.3));
+    B.busy=true; B.e=i; B.phase='anim'; setMoves(''); refresh(); setMsg(`🔄 ${g.d.name} entra in campo!`); await sleep(800); playerTurn(); return; }
   if(B.busy||(B.phase!=='player'&&B.phase!=='forced'))return;
   const f=B.allies[i]; if(!f||f.hp<=0||i===B.a)return;
   const forced=B.phase==='forced';
@@ -1787,10 +1826,10 @@ async function switchTo(i){
   await sleep(800);
   if(forced){const sk=B.inTick;B.inTick=false;playerTurn(sk);} else enemyTurn();
 }
-async function chooseMove(i){
-  if(B.busy||B.phase!=='player'||!moveUnlocked(act('A'),i)||act('A').cd[i])return;
+async function chooseMove(i,side='A'){
+  if(B.busy||B.phase!==(side==='A'?'player':'p2')||!moveUnlocked(act(side),i)||act(side).cd[i])return;
   B.busy=true; B.phase='anim'; setMoves(''); refresh();
-  const actor=act('A'), m=actor.d.moves[i];
+  const actor=act(side), m=actor.d.moves[i], other=side==='A'?'E':'A';
   setMsg(`${actor.d.name} usa <b>${m.n}</b>!`);
   await tutorial('attack','<b>Ferma la spada!</b><br>Tocca (o premi SPAZIO) quando l\'indicatore è sul <b style="color:#2fd46e">verde</b> per un colpo critico. Sul giallo fai un colpo normale.');
   let res=PROVA?await runMini(actor,m):await runMeter('attack');
@@ -1799,11 +1838,15 @@ async function chooseMove(i){
   actor.nextCrit=false; if(res==='perfect'&&!PROVA){S.stats.crits++;}
   const pm=B.comboHits?(m.u?B.comboHits.reduce((a,b)=>a+b,0)/B.comboHits.length:1):{perfect:critMult(actor),good:1,miss:.5}[res];
   if(m.u)B.comboHits=null;
-  const pa=await performAction(actor,m,pm,1); B.comboHits=null;
+  let block=1;
+  if(B.pvp&&!['heal','shield','rage'].includes(m.k)){ banner(side==='A'?'🔴 GIOCATORE 2 PARA!':'🔵 GIOCATORE 1 PARA!',side==='A'?'#ff8a7a':'#7fb8ff'); await sleep(650);
+    const rr=await runDefense(actor,m,i); block={perfect:.25,good:.6,miss:1}[rr]; }
+  const pa=await performAction(actor,m,pm,block); B.comboHits=null; B.defKind=null;
   if(m.cd)actor.cd[i]=m.cd+1-(hasP(actor,'takeko')?1:0); // +1: scala subito all'inizio del prossimo turno
+  if(B.pvp&&block===.25&&act(other).hp>0&&actor.hp>0&&actor===act(side))await counterAttack(act(other),dangerMove(actor,m,i)?1.2:.7);
   const r=await afterHit(); if(r)return;
-  if(pa.extra&&act('A').hp>0){banner('ANCORA UN TURNO!','#9fe6ff'); await sleep(600); playerTurn(true); return;}
-  await sleep(300); enemyTurn();
+  if(pa.extra&&act(side).hp>0){banner('ANCORA UN TURNO!','#9fe6ff'); await sleep(600); side==='A'?playerTurn(true):pvpTurnE(true); return;}
+  await sleep(300); side==='A'?enemyTurn():playerTurn();
 }
 function bestNext(side){
   const team=side==='E'?B.enemies:B.allies, foe=act(side==='E'?'A':'E'), cur=side==='E'?B.e:B.a;
@@ -1827,6 +1870,7 @@ async function afterHit(){
   return false;
 }
 async function enemyTurn(skip){
+  if(B.pvp)return pvpTurnE(skip);
   B.phase='enemy'; B.busy=true; refresh(); readyStep('E');
   if(!skip){ B.enemies.forEach(f=>f.cd=f.cd.map(c=>Math.max(0,c-1)));
     if(await tick('E'))return; }
@@ -2012,7 +2056,7 @@ function elemSparks(f,e){const p=fxPoint(f,.5); const vf=VFX[e]; if(vf&&p.h)vfx(
 // ---------- coreografia della battaglia ----------
 // le animazioni vanno avanti anche se il browser le sospende (scheda nascosta)
 const done=(a,ms)=>Promise.race([a.finished.catch(()=>{}),sleep(ms+60)]);
-const ANIM=(e,kf,opt)=>{const o={fill:'forwards',easing:'ease-out',...opt};return done(e.animate(kf,o),(o.duration||300)+(o.delay||0));};
+const ANIM=(e,kf,opt)=>{if(!e)return Promise.resolve(); const o={fill:'forwards',easing:'ease-out',...opt};return done(e.animate(kf,o),(o.duration||300)+(o.delay||0));};
 const bodyOf=f=>{const e=f&&B?el(f):null; return e?e.querySelector('.body'):null;};
 const fieldEl=()=>document.querySelector('.field2');
 function dashDist(actor){
@@ -2141,7 +2185,7 @@ async function performAction(actor,m,mult,block){
     if(r.saved)passiveTell(t,t.d.passive.n); if(r.cesare)passiveTell(actor,'Veni, vidi, vici'); r.tells.forEach(([f,x])=>passiveTell(f,x));
     const single=!['all','combo'].includes(m.k)&&!m.u, juggle=mm>=1.5&&t.hp>0&&t===act(t.side)&&single&&actor===act(actor.side)&&!B.juggle;
     if(juggle)B.juggle={t};
-    if(t===act(t.side)){ if(t.side==='A'&&block<1&&B.defKind==='dodge')dodgeAnim(t,B.defDir==='up'); else if(t.side==='A'&&block<1)guardAnim(t,actor,block<=.25); else impact(t,mm,{throw:mm>=1.5&&!juggle&&t.hp>0,weak:mm<=.5,react:t.hp>0?reactKind(actor,m,mi):null}); } else shake(t);
+    if(t===act(t.side)){ if(block<1&&B.defKind==='dodge')dodgeAnim(t,B.defDir==='up'); else if(block<1)guardAnim(t,actor,block<=.25); else impact(t,mm,{throw:mm>=1.5&&!juggle&&t.hp>0,weak:mm<=.5,react:t.hp>0?reactKind(actor,m,mi):null}); } else shake(t);
     portraitFx(t,'ouch'); if(mm>=1.5){ (actor.side==='A'?B.allies:B.enemies).forEach(f=>{ if(f.hp>0)portraitFx(f,f===actor?'happy':'cheer'); }); }
     if(t===act(t.side)&&!juggle&&mm<1.5){ if(m.k==='all')comic(t,'KABOOM!','#ff9a3c'); else if(Math.random()<.35)comic(t,pick(['PAF!','TUD!','BAM!','POW!']),'#fff'); }
     if(t.hp<=0&&t===act(t.side))setTimeout(()=>koFly(t),420);
@@ -2729,7 +2773,7 @@ function showIntent(){
 }
 // parata perfetta = contrattacco gratuito
 async function counterAttack(f,power=.7){
-  const foe=act('E'); if(!foe||foe.hp<=0)return;
+  const foe=act(f.side==='A'?'E':'A'); if(!foe||foe.hp<=0)return;
   banner(power>1?'RESPINTO! CONTRATTACCO!':'CONTRATTACCO!','#7fffb0'); sfx('perfect'); await sleep(350);
   await performAction(f,f.d.moves[0],power,1);
 }
@@ -2862,7 +2906,7 @@ async function miniHearts(actor){
 // ===================== DIFESE, GUARDIA, KO AL RALLENTATORE, FRASI CELEBRI =====================
 // --- guardia dei nemici: si riempie con i tuoi colpi migliori; piena = guardia rotta (salta il turno, +35% danni) ---
 function addGuard(t,g){
-  if(!t||t.side!=='E'||t.hp<=0||t.broken>0)return false;
+  if(!t||t.side!=='E'||t.hp<=0||t.broken>0||(B&&B.pvp))return false;
   t.guard=Math.min(100,(t.guard||0)+g*(t.boss?.55:1));
   if(t.guard>=100){ t.guard=0; t.broken=2; if(!hasP(t,'bodhidharma'))t.stun=1; return true; }
   return false;
@@ -3209,7 +3253,7 @@ async function airCombo(actor,t,bonusHit){
   await done(ab.animate([{transform:'none'},{transform:`translate(${dx*.85}px,-170px) rotate(${-Math.sign(dx)*10}deg)`}],{duration:380,easing:'ease-out',fill:'forwards'}),380);
   clearInterval(tr); setPose(actor,'attack'); smear(actor,dx*.85,0);
   let tapped=false;
-  if(actor.side==='A'&&bonusHit){ tapped=await tapPrompt(650); if(tapped){ bonusHit(); comic(t,'COMBO!','#ffd84a'); sfx('combo'); } }
+  if((actor.side==='A'||B.pvp)&&bonusHit){ tapped=await tapPrompt(650); if(tapped){ bonusHit(); comic(t,'COMBO!','#ffd84a'); sfx('combo'); } }
   elemSparks(t,actor.d.type); sfx(tapped?'crit':'hit'); await hitStop(90);
   // schianto a terra
   up.cancel();
@@ -3380,6 +3424,132 @@ async function finisher(actor,dx){
   await ANIM(b,[{transform:`translateX(${dx-s*10}px) translateY(-46px) rotate(${-s*14}deg)`},{transform:`translateX(${dx+s*34}px) translateY(0) rotate(${s*10}deg) scale(1.18,.86)`}],{duration:150,easing:'ease-in'});
 }
 
+// ===================== MODALITÀ: sfida a due, sfida con link, torneo infinito, atlante =====================
+const PVP_LVL=10;
+function teamFighters(ids,side,lvlOf){ return ids.map(x=>{ const [id,l,g]=Array.isArray(x)?x:[x,lvlOf?lvlOf(x):PVP_LVL,1]; const f=makeFighter(id,l,side), k=gradeMult(g||1); f.maxHp=f.hp=Math.round(f.maxHp*k); f.atk*=k; f.spc*=k; f.grade=g||1; return f; }); }
+function launchMode(mode,allies,enemies,n,extra={}){
+  B=Object.assign({mode,n,boss:false,allies,enemies,a:0,e:0,shownA:null,shownE:null,phase:'intro',busy:true},extra);
+  if(mode==='pvp')B.pvp=true;
+  renderBattle();
+  vsIntro().then(()=>{ banner(mode==='pvp'?'🔵 GIOCATORE 1!':mode==='tower'?`🏆 PIANO ${B.floor}`:'COMBATTI!', mode==='pvp'?'#7fb8ff':'#ffd84a'); setTimeout(()=>playerTurn(),900); });
+}
+function modeEnd(win){
+  const m=B.mode; let html='';
+  if(m==='pvp'){ const who=win?1:2; sfx('victory');
+    html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon" style="background:${win?'#3a6aff':'#ff4a3a'}">VINCE IL GIOCATORE ${who}!</div>
+      <div class="subt">${win?'🔵':'🔴'} Che battaglia!</div>
+      <div class="rbtns"><button class="btn gold" onclick="pvpRematch()">Rivincita</button><button class="btn" onclick="pvpSetup()">Nuove squadre</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
+  else if(m==='friend'){ const c=B.chal; let bonus='';
+    if(win){ S.chWins=S.chWins||{}; if(!S.chWins[c.key]){S.chWins[c.key]=1; S.gold+=100; bonus='<div class="reward"><span class="coin">●</span> +100<small>prima vittoria</small></div>';} save(); }
+    html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA VINTA!':'SFIDA PERSA'}</div>
+      <div class="subt">${win?`Hai battuto la squadra di <b>${c.n}</b>!`:`La squadra di <b>${c.n}</b> ha vinto questa volta.`}</div><div class="rewards">${bonus}</div>
+      <div class="rbtns"><button class="btn gold" onclick="shareChallenge()">🔗 ${win?'Rispondi con la tua sfida':'Sfidalo tu'}</button><button class="btn" onclick="friendBattle(B.chal)">Riprova</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
+  else if(m==='tower'){ const f=B.floor; S.tower=S.tower||{best:0};
+    if(win){ const gold=25+f*6+(f%5===0?120:0); S.gold+=gold; S.tower.best=Math.max(S.tower.best,f); S.team.forEach(id=>S.owned[id]&&addXp(id,10+f*3)); save();
+      html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">PIANO ${f} SUPERATO!</div>
+        <div class="rewards"><div class="reward"><span class="coin">●</span> +${gold}<small>monete</small></div><div class="reward">🏆 ${S.tower.best}<small>record</small></div></div>
+        <div class="rbtns"><button class="btn gold" onclick="startTower(${f+1})">Piano ${f+1} ▶</button><button class="btn ghost" onclick="towerScreen()">Mi ritiro</button></div></div>`; }
+    else { save(); html=`<div class="rpanel"><div class="ribbon lose">TORNEO FINITO</div><div class="subt">Sei arrivato al piano <b>${f}</b> · record <b>${S.tower.best}</b></div>
+        <div class="rbtns"><button class="btn gold" onclick="startTower(1)">Riprova dal piano 1</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; } }
+  setTimeout(()=>resultOverlay(html),win||m==='pvp'?1900:1700);
+}
+
+// ---------- 1 · sfida a due sullo stesso telefono ----------
+let PVP=null;
+function pvpSetup(){
+  PVP={A:[],E:[],order:['A','E','E','A','A','E'],k:0};
+  pvpDraw();
+}
+function pvpDraw(){
+  const side=PVP.order[PVP.k], who=side==='A'?1:2, col=side==='A'?'#7fb8ff':'#ff8a7a';
+  const taken=new Set([...PVP.A,...PVP.E]);
+  const slot=(s)=>[0,1,2].map(i=>{const id=PVP[s][i]; return `<div class="pvpslot ${s==='A'?'blu':'rosso'}">${id?warriorImg(byId(id)):'?'}</div>`;}).join('');
+  const grid=ROSTER.map(d=>`<button class="pvpcard ${taken.has(d.id)?'taken':''} t-${d.type}" ${taken.has(d.id)?'disabled':''} onclick="pvpPick('${d.id}')">${warriorImg(d)}<span>${d.name}</span><i>${TYPES[d.type].icon}</i></button>`).join('');
+  screen(`${hdr('Sfida a due')}<div class="wrap">
+    <div class="pvptop"><div class="pvpteam"><b style="color:#7fb8ff">🔵 Giocatore 1</b><div>${slot('A')}</div></div><div class="pvpvs">VS</div><div class="pvpteam"><b style="color:#ff8a7a">🔴 Giocatore 2</b><div>${slot('E')}</div></div></div>
+    <div class="subt" style="color:${col};font-size:17px"><b>${side==='A'?'🔵':'🔴'} Giocatore ${who}</b>: scegli un guerriero (${PVP[side].length+1}/3) · tutti al livello ${PVP_LVL}</div>
+    <div class="rbtns" style="margin:6px 0 10px"><button class="btn small" onclick="pvpRandom()">🎲 Squadre a caso</button></div>
+    <div class="pvpgrid">${grid}</div></div>`);
+}
+function pvpPick(id){ const side=PVP.order[PVP.k]; if(PVP.A.includes(id)||PVP.E.includes(id))return; PVP[side].push(id); PVP.k++; sfx('pop');
+  if(PVP.k>=PVP.order.length)return pvpStart(); pvpDraw(); }
+function pvpRandom(){ const pool=ROSTER.map(d=>d.id).filter(id=>!PVP.A.includes(id)&&!PVP.E.includes(id)).sort(()=>Math.random()-.5);
+  while(PVP.A.length<3)PVP.A.push(pool.pop()); while(PVP.E.length<3)PVP.E.push(pool.pop()); PVP.k=PVP.order.length; pvpStart(); }
+function pvpStart(){ PVP.last={A:[...PVP.A],E:[...PVP.E]}; launchMode('pvp',teamFighters(PVP.A,'A'),teamFighters(PVP.E,'E'),1+Math.floor(Math.random()*30)); }
+function pvpRematch(){ if(!PVP||!PVP.last)return pvpSetup(); launchMode('pvp',teamFighters(PVP.last.A,'A'),teamFighters(PVP.last.E,'E'),1+Math.floor(Math.random()*30)); }
+// turno del giocatore 2 (squadra rossa)
+async function pvpTurnE(skip){
+  if(!skip){ B.enemies.forEach(f=>f.cd=f.cd.map(c=>Math.max(0,c-1))); B.phase='tick'; B.busy=true; if(await tick('E'))return; }
+  B.inTick=false; B.phase='p2'; B.busy=false; const f=act('E');
+  if(f.stun>0){ f.stun=0; B.busy=true; refresh(); setMoves(''); setMsg(`💫 ${f.d.name} è stordito e perde il turno!`); setTimeout(()=>playerTurn(),1400); return; }
+  banner('🔴 GIOCATORE 2!','#ff8a7a'); showMoves('E');
+}
+
+// ---------- 2 · sfida un amico con un link ----------
+function encodeChal(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function decodeChal(s){ try{ s=s.replace(/-/g,'+').replace(/_/g,'/'); const o=JSON.parse(decodeURIComponent(escape(atob(s)))); if(!o||!Array.isArray(o.t)||!o.t.length)return null;
+  o.t=o.t.filter(x=>Array.isArray(x)&&byId(x[0])).slice(0,3).map(([id,l,g])=>[id,Math.max(1,Math.min(60,+l||1)),Math.max(1,Math.min(MAX_GRADE,+g||1))]); o.n=String(o.n||'Un amico').slice(0,20); o.key=s.slice(0,40); return o.t.length?o:null; }catch(e){ return null; } }
+async function shareChallenge(){
+  if(!S.team.length){ banner('Prima scegli la tua squadra!','#ffd84a'); return; }
+  if(!S.nick){ const n=(prompt('Come vuoi firmare la sfida? (il tuo nome o soprannome)','')||'').trim().slice(0,20); if(!n)return; S.nick=n; save(); }
+  const code=encodeChal({n:S.nick,t:S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1])});
+  const url=location.origin+location.pathname+'#sfida='+code, text=`${S.nick} ti sfida a Guerrieri delle Ere! Riesci a battere la mia squadra?`;
+  try{ if(navigator.share){ await navigator.share({title:'Guerrieri delle Ere · Sfida',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError')return; }
+  let copied=false; try{ await navigator.clipboard.writeText(url); copied=true; }catch(e){}
+  resultOverlay(`<div class="rpanel"><div class="ribbon">🔗 LA TUA SFIDA</div><div class="subt">${copied?'Link copiato! Mandalo a un amico.':'Copia questo link e mandalo a un amico:'}</div>
+    <input class="chal-link" readonly value="${url}" onclick="this.select()"><div class="rbtns"><button class="btn ghost" onclick="this.closest('.overlay').remove()">Chiudi</button></div></div>`);
+}
+function challengeScreen(c){
+  const cards=c.t.map(([id,l,g])=>cardHtml(byId(id),'',`<div class="sub">Lv ${l} · ${'◆'.repeat(g)}</div>`)).join('');
+  const mine=S.team.length?S.team.map(id=>`<div class="pvpslot blu">${warriorImg(byId(id))}</div>`).join(''):'';
+  screen(`${hdr('Sfida di un amico')}<div class="wrap"><div class="ribbon" style="margin:6px auto 10px">⚔️ ${c.n} TI SFIDA!</div>
+    <div class="subt">Riesci a battere la sua squadra?</div><div class="chalcards">${cards}</div>
+    ${S.team.length?`<div class="subt">La tua squadra</div><div class="pvpteam" style="justify-content:center;display:flex">${mine}</div>
+      <div class="rbtns" style="margin-top:14px"><button class="btn gold big" onclick="friendBattle(window.__chal)">Accetta la sfida</button></div>`
+     :`<div class="subt">Prima scegli il tuo primo guerriero, poi torna qui dalla schermata iniziale!</div><div class="rbtns"><button class="btn gold" onclick="starterScreen()">Inizia</button></div>`}</div>`);
+}
+function friendBattle(c){ if(!c||!S.team.length)return home(); S.pendingChal=null; save();
+  launchMode('friend',teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A'),teamFighters(c.t,'E'),7,{chal:c}); }
+
+// ---------- 6 · torneo infinito ----------
+function towerScreen(){
+  S.tower=S.tower||{best:0}; const avg=S.team.length?Math.round(S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length):1;
+  screen(`${hdr('Torneo infinito')}<div class="wrap tower">
+    <div class="tw-trophy">🏆</div><div class="tw-best">Record: <b>piano ${S.tower.best}</b></div>
+    <div class="subt">Battaglie una dopo l'altra, sempre più difficili. Ogni 5 piani un <b>boss leggendario</b>. Se perdi il torneo ricomincia, ma le monete guadagnate restano!</div>
+    <div class="tw-rules"><div>⚔️ Monete a ogni piano superato</div><div>👑 +120 monete sui piani dei boss</div><div>⭐ Esperienza per la tua squadra (livello medio ${avg})</div></div>
+    <div class="rbtns"><button class="btn gold big" ${S.team.length?'':'disabled'} onclick="startTower(1)">Inizia dal piano 1</button></div></div>`);
+}
+function startTower(floor){
+  if(!S.team.length)return home(); S.tower=S.tower||{best:0};
+  const avg=S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length, lvl=Math.max(1,Math.round(avg*.85+floor*.7)), boss=floor%5===0;
+  const pool=ROSTER.map(d=>d.id).sort(()=>Math.random()-.5), ids=pool.slice(0,3);
+  const enemies=teamFighters(ids.map(id=>[id,lvl,1+Math.min(4,Math.floor(floor/6))]),'E');
+  if(boss){ const L=ROSTER.filter(d=>d.rar==='L'); const bd=pick(L); const bf=makeFighter(bd.id,lvl+1,'E',true); bf.title='Campione del piano '+floor; enemies[2]=bf; }
+  launchMode('tower',teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A'),enemies,floor,{floor,boss});
+}
+
+// ---------- 3 · atlante dei guerrieri ----------
+const REGIONS=[
+  {id:'europa',n:'Europa',ic:'🏰',col:'#4a7aff',r:300,ids:['harald','spartaco','giovanna','arminio','riccardo','wallace','boudicca','freydis','dartagnan','alboino','viriato','elcid']},
+  {id:'medi',n:'Mediterraneo e Medio Oriente',ic:'🏛️',col:'#e0a040',r:300,ids:['alessandro','cesare','leonida','annibale','artemisia','saladino','zenobia']},
+  {id:'africa',n:'Africa',ic:'🌍',col:'#e06a3a',r:300,ids:['ramses','hatshepsut','shaka','amina','amanirenas','idia']},
+  {id:'asia',n:'Asia',ic:'🐉',col:'#d04a6a',r:300,ids:['gengis','attila','khutulun','lakshmi','bodhidharma','gajahmada','batrieu']},
+  {id:'giappone',n:'Giappone',ic:'🗾',col:'#ff6a9a',r:300,ids:['takeko','hanzo','tomoe','musashi','benkei']},
+  {id:'americhe',n:'Americhe e Caraibi',ic:'🦅',col:'#3ab07a',r:300,ids:['cavallopazzo','kabel','pachacutec','cuauhtemoc','geronimo','barbanera']},
+  {id:'leggende',n:'Leggende e racconti',ic:'📜',col:'#a06aff',r:1000,ids:['artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore','sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero']},
+];
+function atlasScreen(){
+  S.atlas=S.atlas||{}; const tot=ROSTER.filter(d=>S.owned[d.id]).length;
+  const regs=REGIONS.map(R=>{ const have=R.ids.filter(id=>S.owned[id]).length, done=have===R.ids.length, claimed=S.atlas[R.id];
+    const ports=R.ids.map(id=>{const d=byId(id), own=!!S.owned[id]; return `<button class="atl-p ${own?'':'miss'}" onclick="${own?`showBio('${id}')`:`banner('Non l\\'hai ancora: cercalo nelle capsule!','#ffd84a')`}" title="${own?d.name:'???'}">${warriorImg(d)}<span>${own?d.name.split(' ')[0]:'?'}</span></button>`;}).join('');
+    return `<div class="atl-reg" style="--rc:${R.col}"><div class="atl-head"><span class="atl-ic">${R.ic}</span><b>${R.n}</b><span class="atl-n">${have}/${R.ids.length}</span></div>
+      <div class="atl-bar"><i style="width:${have/R.ids.length*100}%"></i></div><div class="atl-grid">${ports}</div>
+      ${done?(claimed?'<div class="atl-done">✅ Regione completata</div>':`<button class="btn gold small" onclick="claimRegion('${R.id}')">Ritira premio · ● ${R.r}</button>`):`<div class="atl-tip">Completa la regione per ricevere <b>${R.r}</b> monete</div>`}</div>`; }).join('');
+  screen(`${hdr('Atlante dei guerrieri')}<div class="wrap"><div class="subt">Hai trovato <b>${tot}</b> guerrieri su <b>${ROSTER.length}</b>. Completa ogni regione del mondo per un premio!</div><div class="atl">${regs}</div></div>`);
+}
+function claimRegion(id){ const R=REGIONS.find(r=>r.id===id); S.atlas=S.atlas||{}; if(!R||S.atlas[id]||!R.ids.every(x=>S.owned[x]))return; S.atlas[id]=1; S.gold+=R.r; save(); sfx('coin'); banner(`+${R.r} monete!`,'#ffd84a'); atlasScreen(); }
+
 function checkEnd(){
   if(!alive(B.enemies).length){victory();return true;}
   if(!alive(B.allies).length){defeat();return true;}
@@ -3389,7 +3559,7 @@ function resultOverlay(html){
   const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);
 }
 function victory(){
-  celebrate('A');
+  celebrate('A'); if(B.mode){modeEnd(true);return;}
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('victory'); setTimeout(()=>sfx('coin'),900);
   const first=B.n>S.cleared;
@@ -3416,7 +3586,7 @@ function victory(){
     ${B.n<MAX_STAGE?`<button class="btn gold" onclick="startBattle(${B.n+1})">Prossima ▶</button>`:''}</div></div>`),1900);
 }
 function defeat(){
-  celebrate('E');
+  celebrate('E'); if(B.mode){modeEnd(false);return;}
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('defeat');
   const xp=10+B.n*4; S.team.forEach(id=>addXp(id,xp)); save();
@@ -3434,6 +3604,8 @@ const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}c
 window.addEventListener('hashchange',()=>location.reload());
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
 (function(){const h=location.hash.slice(1);
+  if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
+  if(h==='torneo'){towerScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='duesfida'){pvpSetup();return;}
   if(h==='mappa')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
   else if(h.startsWith('scheda')){home(); showBio(h.split('-')[1]||'leonida');}
