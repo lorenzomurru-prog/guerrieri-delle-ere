@@ -380,6 +380,20 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .field2 .fa .wimg{animation:fightBob .9s ease-in-out infinite}#slotE .wimg{animation-delay:-.45s}
 .field2 .fa.ko .wimg{animation:none}.field2 .fa.stunned .wimg{animation-duration:2.2s}
 @keyframes fightBob{0%,100%{transform:none}30%{transform:translateY(-5px) scale(.985,1.025)}65%{transform:translateY(1px) scale(1.035,.965)}}
+.proj.rain{z-index:14;filter:drop-shadow(0 3px 3px #0008)}.proj.p-firerain{filter:drop-shadow(0 0 6px #ff7a2a) drop-shadow(0 0 2px #ffd23a)}
+.spirit.stamp{opacity:1;filter:drop-shadow(0 8px 6px #0007);z-index:6}
+.spirit.ship{font-size:110px;opacity:1;filter:drop-shadow(0 6px 6px #0006);z-index:6}
+.spirit.whale{font-size:220px;opacity:1;filter:drop-shadow(0 0 20px #6ac8ff);z-index:6}
+.beam.fbeam{height:40px;margin-top:-20px;border-radius:20px;background:linear-gradient(180deg,transparent,#ff5a1a 20%,#ffd23a 45%,#fff 50%,#ffd23a 55%,#ff5a1a 80%,transparent);box-shadow:0 0 40px #ff6a1a,0 0 80px #ff3a0a}
+.lantern{position:absolute;bottom:20%;font-size:30px;z-index:6;pointer-events:none;filter:drop-shadow(0 0 10px #ffb03a)}
+.wallsh{position:absolute;font-size:70px;z-index:6;pointer-events:none;animation:wallIn .3s cubic-bezier(.3,1.7,.5,1),wallOut .4s 1.1s forwards;filter:drop-shadow(0 0 10px #bfe6ff)}
+@keyframes wallIn{from{transform:scale(.2) translateY(30px);opacity:0}}@keyframes wallOut{to{opacity:0;transform:translateY(-20px)}}
+.combolbl{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:9;pointer-events:none;font:400 38px "Lilita One",sans-serif;color:#ffe27a;text-shadow:0 4px 0 #7a3a00,0 0 16px #000;white-space:nowrap;animation:clIn .7s ease-out forwards}
+@keyframes clIn{0%{transform:translateX(-50%) scale(2.2);opacity:0}25%{transform:translateX(-50%) scale(1);opacity:1}80%{opacity:1}100%{transform:translateX(-50%) translateY(-20px);opacity:0}}
+.mount{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:110px;z-index:-1;pointer-events:none}
+.mount.cloud{bottom:-40px;font-size:150px;filter:drop-shadow(0 0 12px #fff)}
+.storm.st-snow{background:#e8f4ff33;animation:stormFade 1.4s ease-in-out forwards}.storm.st-snow i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+.storm.st-rain{background:#2a4a7a33;animation:stormFade 1.1s ease-in-out forwards}.storm.st-rain i{width:22px;height:2px;background:#bfe0ff}
 /* ---- minigiochi ---- */
 .mini-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;cursor:pointer;background:radial-gradient(circle at 50% 55%,#0002,#0009);touch-action:none;user-select:none;-webkit-user-select:none}
 .mini-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -1931,8 +1945,22 @@ async function performAction(actor,m,mult,block){
     if(d>0&&target.hp>0&&hasP(actor,'freydis')&&mi>0&&!target.stun&&!hasP(target,'bodhidharma')&&Math.random()<.25){target.stun=1;passiveTell(target,'Gelo: stordito!');}
     actor.firstDone=true;
   };
+  const fx={ // effetto della mossa secondo il suo tipo (le regole non cambiano, cambia solo la scena)
+    apply:()=>{
+      if(m.k==='all'){hitOne(target,1.5); alive(foes).filter(f=>f!==target).forEach(f=>hitOne(f,.5));}
+      else if(m.k==='heal'){sfx('heal');const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
+      else if(m.k==='shield'){actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; floatTxt(actor,'🛡️ SCUDO','#7fd8ff','big');}
+      else if(m.k==='rage'){actor.rage=mult>=1.5?5:4; floatTxt(actor,'💢 FURIA!','#ff4a4a','big');}
+      else if(m.k==='combo'){for(let i=0;i<3&&target.hp>0;i++)hitOne(target,B.comboHits?B.comboHits[i]:1);}
+      else {const d=hitOne(target); extras(d);}
+      refresh(); },
+    hit:i=>{ if(target.hp>0)hitOne(target,B.comboHits?B.comboHits[i]:1); }
+  };
   if(m.u&&UNIQ[m.u]){
     ret=await runUnique(actor,target,m,mult,block,hitOne);
+  } else if(mi===1&&STARFX[actor.id]){
+    await starMove(actor,target,m,fx); actor.firstDone=true;
+    if(actor===act(actor.side)){const b=bodyOf(actor); if(b){b.getAnimations().forEach(x=>x.cancel()); b.style.opacity='';} setPose(actor,'idle');}
   } else if(['heal','shield','rage'].includes(m.k)){
     actor.firstDone=true;
     setPose(actor,'cast'); elemCharge(actor,E,700);
@@ -2732,6 +2760,137 @@ function camReset(now=false){
 const TAUNTS=['Tutto qui?','Fatti sotto!','Non mi fai paura!','Ti aspettavo!','Sei lento!','Prova a colpirmi!'];
 function readyStep(side){ ['A','E'].forEach(s=>document.getElementById('slot'+s)?.classList.toggle('ready',s===side)); }
 function maybeTaunt(){ const e=act('E'); if(!e||e.hp<=0||Math.random()>.18)return; setTimeout(()=>{ shout(e,pick(TAUNTS)); const b=bodyOf(e); if(b){const an=b.animate([{transform:'none'},{transform:'translateY(-18px) scale(.97,1.04)',offset:.4},{transform:'none'}],{duration:380}); setTimeout(()=>an.cancel(),400);} },700); }
+
+// ===================== MOSSE ★ A TEMA: si vede quello che dice il nome =====================
+// Cambia solo la scena: i danni li fa sempre fx.apply()/fx.hit(i), con le stesse regole di prima.
+const STARFX={
+  harald:{t:'leap',storm:'snow'}, spartaco:{t:'clones',n:5,label:'RIVOLTA!'}, giovanna:{t:'banner',icon:'🚩'},
+  arminio:{t:'clones',n:4,back:true,label:'IMBOSCATA!'}, ramses:{t:'stampede',e:'🐎',n:4,ride:true}, shaka:{t:'clones',n:4,both:true,label:'CORNA DI BUFALO!'},
+  leonida:{t:'shieldwall'}, riccardo:{t:'wave',icon:'🦁'}, wallace:{t:'clones',n:4,label:'STIRLING!'}, boudicca:{t:'stampede',e:'🐎',n:2,ride:true},
+  takeko:{t:'storm',s:'petals',spin:true}, hanzo:{t:'phantom'}, cavallopazzo:{t:'stampede',e:'🐎',n:5,ride:true}, barbanera:{t:'board',e:'⛵'},
+  tomoe:{t:'spin'}, lakshmi:{t:'stampede',e:'🐎',n:3,ride:true}, dartagnan:{t:'heal',icon:'🤺'}, gengis:{t:'rain',p:'arrow',n:38},
+  musashi:{t:'combo3',labels:['⚔️','⚔️','NITEN ICHI!']}, attila:{t:'rain',p:'fire',n:30}, alessandro:{t:'stampede',e:'🐎',n:4,ride:true},
+  annibale:{t:'stampede',e:'🐘',n:4,big:1}, cesare:{t:'combo3',labels:['VENI','VIDI','VICI!']}, saladino:{t:'stampede',e:'🐎',n:5,ride:true},
+  hatshepsut:{t:'heal',icon:'🌊',water:1}, bodhidharma:{t:'vital'}, artemisia:{t:'ships',e:['⛵','🚢','⛵']}, freydis:{t:'storm',s:'snow'},
+  kabel:{t:'pounce',e:'🐆'}, artu:{t:'wave',icon:'💧'}, orlando:{t:'clones',n:4,icon:'📯',label:'RONCISVALLE!'}, bradamante:{t:'leap',fly:'🦅'},
+  robinhood:{t:'multishot',n:3,split:1}, tell:{t:'multishot',n:2,single:1}, sigfrido:{t:'beam',icon:'🐉'}, beowulf:{t:'grab'},
+  cuchulainn:{t:'leap'}, ilya:{t:'charge',quake:1}, achille:{t:'charge',aura:'#ff5a2a'}, ercole:{t:'shieldwall',icon:'🦁'},
+  ettore:{t:'flurry'}, sunwukong:{t:'cloud'}, mulan:{t:'heal',icon:'🏮',lanterns:1}, momotaro:{t:'wave',icon:'🍑'},
+  kintaro:{t:'pounce',e:'🐻'}, gilgamesh:{t:'stampede',e:'🐂',n:1,big:2}, rostam:{t:'combo3',labels:['1ª PROVA','2ª PROVA','7ª PROVA!']},
+  mwindo:{t:'bolt',icon:'🎵'}, sindbad:{t:'whale'}, sandokan:{t:'combo3',clones:1,labels:['TIGROTTI!','',"ALL'ASSALTO!"]}, corsaronero:{t:'board',e:'🏴‍☠️'},
+};
+// --- effetti grafici ---
+function svgArrow(fire){ return `<svg viewBox="0 0 70 12" width="92" height="16"><line x1="6" y1="6" x2="58" y2="6" stroke="${fire?'#5a2a10':'#8a5a2a'}" stroke-width="3.2" stroke-linecap="round"/><polygon points="55,0.5 70,6 55,11.5" fill="${fire?'#ffb03a':'#eef0f6'}" stroke="#3c4252" stroke-width="1"/><polygon points="0,0.5 12,6 0,11.5 5,6" fill="${fire?'#ff5a2a':'#c03a3a'}"/></svg>`; }
+function rainOn(actor,kind,n){
+  const host=fieldEl(), t=act(actor.side==='A'?'E':'A'); if(!host||!t)return sleep(0); const p=fxPoint(t,.6), W=host.clientWidth, s=actor.side==='A'?1:-1;
+  sfx('swoosh'); let lastEnd=0;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div'); d.className='proj rain'+(kind==='fire'?' p-firerain':''); d.innerHTML=svgArrow(kind==='fire');
+    const x1=p.x+rnd(-W*.18,W*.22), y1=p.y+rnd(-10,p.h?p.h*.4:60), x0=x1-s*rnd(70,130), y0=rnd(70,150), ang=Math.atan2(y1-y0,x1-x0)*180/Math.PI, dur=rnd(330,460), del=i*rnd(18,30);
+    d.style.left='0px'; d.style.top='0px'; host.appendChild(d); lastEnd=Math.max(lastEnd,dur+del);
+    d.animate([{transform:`translate(${x0}px,${y0}px) rotate(${ang}deg)`,opacity:.2},{transform:`translate(${x1}px,${y1}px) rotate(${ang}deg)`,opacity:1}],{duration:dur,delay:del,easing:'ease-in',fill:'forwards'});
+    setTimeout(()=>{ d.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:700,fill:'forwards'}); if(Math.random()<.35)P({x:x1,y:y1,vx:rnd(-40,40),vy:-rnd(40,90),size:rnd(4,8),max:.35,color:kind==='fire'?'#ff9a3a':'#e8dcc0',grav:300}); setTimeout(()=>d.remove(),720/SPEED); },(dur+del)/SPEED);
+  }
+  return sleep(lastEnd*.6);
+}
+function stampede(actor,emo,n,{big=0}={}){
+  const host=fieldEl(), t=act(actor.side==='A'?'E':'A'); if(!host||!t)return sleep(0);
+  const W=host.clientWidth, pt=fxPoint(t,.85), s=actor.side==='A'?1:-1, size=big===2?230:big?150:120, dur=1250;
+  const x0=s>0?-size:W+size, x1=s>0?W+size:-size; sfx('swoosh');
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div'); d.className='spirit stamp'; d.textContent=emo; d.style.fontSize=size+'px';
+    const y=pt.y-size*.45+(i%2?-18:14)+rnd(-8,8); d.style.left='0px'; d.style.top=y+'px'; host.appendChild(d);
+    const kf=[0,.25,.5,.75,1].map(k=>({transform:`translateX(${x0+(x1-x0)*k}px) translateY(${k%.5===0?0:-14}px) scaleX(${-s})`}));
+    d.animate(kf,{duration:dur,delay:i*150,easing:'linear',fill:'forwards'}); setTimeout(()=>d.remove(),(dur+i*150+40)/SPEED);
+    for(let k=1;k<5;k++)setTimeout(()=>{ if(t===act(t.side))dust(t,3); },i*150+k*220);
+  }
+  const reach=Math.abs((pt.x-x0)/(x1-x0))*dur; return sleep(reach);
+}
+function ships(actor,emos){
+  const host=fieldEl(), t=act(actor.side==='A'?'E':'A'); if(!host||!t)return sleep(0);
+  const W=host.clientWidth, pt=fxPoint(t,.95), s=actor.side==='A'?1:-1, dur=1500, x0=s>0?-160:W+160, x1=s>0?W+160:-160;
+  emos.forEach((e,i)=>{ const d=document.createElement('div'); d.className='spirit ship'; d.textContent=e; d.style.left='0px'; d.style.top=(pt.y-70+i*22)+'px'; host.appendChild(d);
+    d.animate([{transform:`translateX(${x0}px) rotate(-4deg) scaleX(${s>0?1:-1})`},{transform:`translateX(${(x0+x1)/2}px) rotate(4deg) scaleX(${s>0?1:-1})`},{transform:`translateX(${x1}px) rotate(-4deg) scaleX(${s>0?1:-1})`}],{duration:dur,delay:i*220,fill:'forwards'}); setTimeout(()=>d.remove(),dur+i*220+40); });
+  sfx('swoosh'); return sleep(Math.abs((pt.x-x0)/(x1-x0))*dur);
+}
+async function whaleRise(t){
+  const host=fieldEl(); if(!host)return; const p=fxPoint(t,.9); const d=document.createElement('div'); d.className='spirit whale'; d.textContent='🐋';
+  d.style.left=(p.x-110)+'px'; d.style.top=(p.y-60)+'px'; host.appendChild(d); sfx('WATER');
+  await done(d.animate([{transform:'translateY(260px) rotate(-20deg)',opacity:0},{transform:'translateY(-90px) rotate(8deg)',opacity:1,offset:.55},{transform:'translateY(40px) rotate(18deg)',opacity:.9}],{duration:900,easing:'ease-out',fill:'forwards'}),500);
+  elemBurst(t,'WATER',1.5); setTimeout(()=>d.remove(),450);
+}
+async function fireBeam(actor,t,col){
+  const host=fieldEl(); if(!host)return; const p0=fxPoint(actor,.4), p1=fxPoint(t,.5), dx=p1.x-p0.x, dy=p1.y-p0.y;
+  const b=document.createElement('div'); b.className='beam fbeam'; b.style.setProperty('--c',col); Object.assign(b.style,{left:p0.x+'px',top:p0.y+'px',width:Math.hypot(dx,dy)+'px',transform:`rotate(${Math.atan2(dy,dx)*180/Math.PI}deg)`}); host.appendChild(b);
+  sfx('FIRE'); await done(b.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:260,easing:'ease-out',fill:'forwards'}),260);
+  b.animate([{opacity:1},{opacity:0}],{duration:500,delay:300,fill:'forwards'}); setTimeout(()=>b.remove(),850);
+}
+function lanterns(actor){ const host=el(actor); if(!host)return; for(let i=0;i<9;i++){ const l=document.createElement('div'); l.className='lantern'; l.textContent='🏮'; l.style.left=rnd(5,95)+'%'; host.appendChild(l);
+  l.animate([{transform:'translateY(0) scale(.6)',opacity:0},{opacity:1,offset:.2},{transform:`translate(${rnd(-40,40)}px,-${rnd(200,320)}px) scale(1)`,opacity:0}],{duration:rnd(1400,2000),delay:i*90,easing:'ease-out'}); setTimeout(()=>l.remove(),2200); } }
+async function shieldWall(actor,icon){
+  const host=el(actor); if(!host)return; sfx('block');
+  for(let i=0;i<3;i++){ const s=document.createElement('div'); s.className='wallsh'; s.textContent='🛡️'; s.style.left=(actor.side==='A'?62+i*14:10+i*14)+'%'; s.style.bottom=(8+i*6)+'%'; host.appendChild(s); setTimeout(()=>s.remove(),1500); await sleep(120); }
+  if(icon)bigIcon(actor,icon,1300); await sleep(350);
+}
+function comboLabel(t,txt){ if(!txt)return; const host=el(t); if(!host)return; const d=document.createElement('div'); d.className='combolbl'; d.textContent=txt; host.appendChild(d); setTimeout(()=>d.remove(),700); }
+async function leapAttack(actor,{fly}={}){
+  const b=bodyOf(actor); if(!b)return 0; const dx=dashDist(actor), s=Math.sign(dx)||1; setPose(actor,'jump'); sfx('swoosh');
+  let bird=null; if(fly){ bird=document.createElement('div'); bird.className='mount'; bird.textContent=fly; b.appendChild(bird); }
+  await ANIM(b,[{transform:'none'},{transform:`translateY(14px) scale(1.12,.85)`}],{duration:140});
+  const tr=setInterval(()=>ghost(actor),40);
+  await ANIM(b,[{transform:`translateY(14px) scale(1.12,.85)`},{transform:`translateX(${dx*.35}px) translateY(-300px) rotate(${-s*12}deg)`,offset:.55},{transform:`translateX(${dx*.8}px) translateY(-220px) rotate(${s*20}deg)`,offset:.8},{transform:`translateX(${dx}px) translateY(0) scale(1.25,.8)`}],{duration:620,easing:'ease-in-out'});
+  clearInterval(tr); if(bird)bird.remove(); setPose(actor,'attack'); dust(actor,16); shockwave(act(actor.side==='A'?'E':'A'));
+  return dx;
+}
+async function clonesFrom(actor,n,far){
+  const host=fieldEl(), t=act(actor.side==='A'?'E':'A'), b=bodyOf(actor); if(!host||!b||!t)return;
+  const r=b.getBoundingClientRect(), f=host.getBoundingClientRect(), tb=el(t).getBoundingClientRect(), s=actor.side==='A'?1:-1;
+  for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='clone'; c.innerHTML=b.querySelector('.flip').outerHTML;
+    const startX=far?(tb.left-f.left+s*(160+i*40)):(r.left-f.left-s*(40+i*45)), endX=tb.left-f.left-s*30;
+    if(far)c.querySelector('.flip').style.transform=(actor.side==='A')===POSE.has(actor.d.id)?'scaleX(-1)':'none';
+    Object.assign(c.style,{left:startX+'px',top:(r.top-f.top-24+(i%3)*14)+'px',width:r.width+'px'}); host.appendChild(c);
+    c.animate([{transform:'translateX(0)',opacity:0},{opacity:.9,offset:.3},{transform:`translateX(${endX-startX}px)`,opacity:.7,offset:.85},{transform:`translateX(${endX-startX}px)`,opacity:0}],{duration:760,delay:i*110,easing:'ease-in'}); setTimeout(()=>c.remove(),760+i*110+40); }
+  sfx('swoosh'); await sleep(520+n*40);
+}
+// --- regie delle mosse ---
+async function starMove(actor,target,m,fx){
+  const c=STARFX[actor.id], v=uniqueVis(actor,target), E=actor.d.type, home=dx=>returnHome(actor,dx);
+  const cast=()=>v.cast();
+  switch(c.t){
+    case 'rain': await cast(); await rainOn(actor,c.p,c.n); fx.apply(); elemBurst(target,E,1.3); await sleep(450); break;
+    case 'stampede': { if(c.ride){ setPose(actor,'cast'); elemCharge(actor,E,450); await sleep(250); const p=stampede(actor,c.e,c.n,{big:c.big}); const dx=dashDist(actor); await chargeThrough(actor,dx); await p; fx.apply(); camera(target,1.12); await sleep(300); await home(dx*1.05); }
+      else { await cast(); await stampede(actor,c.e,c.n,{big:c.big}); fx.apply(); camera(target,1.15); shakeField(2); await sleep(600); } break; }
+    case 'ships': await cast(); await ships(actor,c.e); fx.apply(); elemBurst(target,'WATER',1.3); await sleep(500); break;
+    case 'whale': await cast(); await whaleRise(target); fx.apply(); await sleep(400); break;
+    case 'beam': await cast(); bigIcon(actor,c.icon,1200); await fireBeam(actor,target,'#ff7a2a'); fx.apply(); elemBurst(target,'FIRE',1.3); await sleep(300); break;
+    case 'bolt': await cast(); bigIcon(actor,c.icon,1200); await sleep(250); elemBurst(target,'BOLT',1.6); fx.apply(); shakeField(1.5); await sleep(400); break;
+    case 'storm': { await cast(); storm(c.s,1300); let dx=0; if(c.spin){dx=await v.blink(); for(let i=0;i<2;i++)await spinAt(actor,dx);} else await sleep(600);
+      elemBurst(target,E,1.5); fx.apply(); await sleep(350); if(c.spin)await blinkBack(actor,dx); break; }
+    case 'spin': { const dx=await dashTo(actor); for(let i=0;i<3;i++)await spinAt(actor,dx); elemBurst(target,E,1.5); fx.apply(); await sleep(250); await home(dx); break; }
+    case 'leap': { if(c.storm)storm(c.storm,1100); const dx=await leapAttack(actor,{fly:c.fly}); fx.apply(); elemBurst(target,E,1.2); await hitStop(110); await sleep(250); await home(dx); break; }
+    case 'clones': { if(c.icon)bigIcon(actor,c.icon,1000); if(c.label)banner(c.label,'#ffd84a'); if(c.both){clonesFrom(actor,Math.ceil(c.n/2),false); await clonesFrom(actor,Math.floor(c.n/2),true);} else await clonesFrom(actor,c.n,!!c.back);
+      const dx=await dashTo(actor); await strikeAnim(actor,dx); fx.apply(); elemBurst(target,E,1.3); await hitStop(100); await sleep(200); await home(dx); break; }
+    case 'shieldwall': setPose(actor,'cast'); await shieldWall(actor,c.icon); fx.apply(); setPose(actor,'idle'); break;
+    case 'banner': setPose(actor,'cast'); bigIcon(actor,c.icon,1500); await powerUp(actor,'#ffd84a'); fx.apply(); setPose(actor,'idle'); break;
+    case 'heal': setPose(actor,'cast'); if(c.lanterns)lanterns(actor); else if(c.water){elemBurst(actor,'WATER',1.3);} bigIcon(actor,c.icon,1300); await powerUp(actor,'#3fd65a'); fx.apply(); setPose(actor,'idle'); break;
+    case 'wave': await cast(); bigIcon(actor,c.icon,1100); await v.slashWave(); fx.apply(); elemBurst(target,E,1.3); await sleep(300); break;
+    case 'pounce': await cast(); await runAcross(actor,c.e); fx.apply(); elemBurst(target,E,1.2); await sleep(350); break;
+    case 'charge': { if(c.aura)await powerUp(actor,c.aura); const dx=dashDist(actor); await chargeThrough(actor,dx); fx.apply(); if(c.quake)shakeField(2.5); camera(target,1.14); await sleep(250); await home(dx*1.05); break; }
+    case 'cloud': { const b=bodyOf(actor); const cl=document.createElement('div'); cl.className='mount cloud'; cl.textContent='☁️'; if(b)b.appendChild(cl);
+      const dx=dashDist(actor); await chargeThrough(actor,dx); fx.apply(); elemBurst(target,E,1.2); await sleep(250); cl.remove(); await home(dx*1.05); break; }
+    case 'board': { await cast(); const p=ships(actor,[c.e]); await sleep(350); const dx=await leapAttack(actor); fx.apply(); elemBurst(target,E,1.2); await p; await sleep(150); await home(dx); break; }
+    case 'phantom': { await smoke(actor); const dx=await v.blink(); await strikeAnim(actor,dx); fx.apply(); elemBurst(target,E,1.2); await hitStop(100); await blinkBack(actor,dx); break; }
+    case 'vital': { await cast(); bigIcon(target,'✴️',1000); await sleep(350); const dx=await v.blink(); await strikeAnim(actor,dx); shockwave(target); fx.apply(); await hitStop(140); await blinkBack(actor,dx); break; }
+    case 'grab': { const dx=await dashTo(actor); storm('rain',900); for(let i=0;i<3;i++){ await ANIM(bodyOf(target)||bodyOf(actor),[{transform:'none'},{transform:`translateY(-12px) rotate(${i%2?6:-6}deg)`},{transform:'none'}],{duration:160}); }
+      elemBurst(target,'WATER',1.2); fx.apply(); await sleep(250); await home(dx); break; }
+    case 'flurry': { const dx=await dashTo(actor); for(let i=0;i<3;i++){await strikeAnim(actor,dx,i); elemSparks(target,E); await sleep(60);} fx.apply(); await hitStop(110); await home(dx); break; }
+    case 'multishot': { for(let i=0;i<c.n;i++){ await recoil(actor); setPose(actor,'attack'); const last=i===c.n-1;
+        if(c.split&&last){ shoot(actor,target,'arrow',{dur:260}); shoot(actor,target,'arrow',{dur:280,arc:30}); await shoot(actor,target,'arrow',{dur:300,arc:-30}); } else await shoot(actor,target,'arrow',{dur:260});
+        if(c.single){ if(last)fx.apply(); } else fx.hit(i); elemSparks(target,E); } await sleep(300); setPose(actor,'idle'); break; }
+    case 'combo3': { const dx=await dashTo(actor); for(let i=0;i<3&&target.hp>0;i++){ if(c.clones)clonesFrom(actor,1,i%2===1); await strikeAnim(actor,dx,i); comboLabel(target,c.labels[i]); elemSparks(target,E); fx.hit(i); await hitStop(70); await sleep(110); } await sleep(150); await home(dx); break; }
+    default: fx.apply();
+  }
+}
 
 function checkEnd(){
   if(!alive(B.enemies).length){victory();return true;}
