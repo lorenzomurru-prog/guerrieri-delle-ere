@@ -26,7 +26,8 @@ def squash(im,f,split=.55):
 SQUASH_FORTE={'spartaco','arminio','ramses','shaka','giovanna','riccardo','artemisia','freydis','takeko'}
 # eroi delle leggende: generati già con la testa grande, non vanno accorciati
 EROI={'artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore',
-      'sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero'}
+      'sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero',
+      'amina','alboino','khutulun','batrieu','benkei','viriato','elcid','zenobia','gajahmada','pachacutec','cuauhtemoc','geronimo','amanirenas','idia'}
 def squash_factor(wid):
     if wid in ('alessandro','cesare') or wid in EROI: return 1.0
     return .72 if wid in SQUASH_FORTE else .85

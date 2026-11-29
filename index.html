@@ -852,6 +852,49 @@ const ROSTER=[
  {id:'corsaronero',name:'Il Corsaro Nero',era:'Romanzi di Emilio Salgari · 1898',
   bio:"Il nobile pirata vestito di nero dei romanzi di Salgari. Spadaccino imbattibile, solcava i Caraibi nelle notti di tempesta.",
   moves:[M('Sciabola',1,'dmg'),M('Abbordaggio',1.3,'drain',3),U("Tempesta sul Mare",.6,'all',4,'tempesta')]},
+ // ---------- STORICI 2: nuove regioni del mondo ----------
+ {id:'amina',name:'Amina di Zazzau',era:'Zazzau (Nigeria) · XVI secolo',
+  bio:"Regina guerriera del popolo hausa. Guidò i suoi cavalieri in molte campagne e fece costruire grandi mura di terra attorno alle città, ancora oggi chiamate «le mura di Amina».",
+  moves:[M('Lancia di Zazzau',1,'dmg'),M('Carica dei Cavalieri',1.8,'dmg',3),U("Le Mura di Zaria",0,'shield',4,'mura')]},
+ {id:'alboino',name:'Alboino',era:'Longobardi · VI secolo',
+  bio:"Re dei Longobardi che nel 568 attraversò le Alpi e conquistò gran parte dell'Italia, fondando un regno con capitale Pavia.",
+  moves:[M('Spada Longobarda',1,'dmg'),M('Discesa delle Alpi',.8,'all',3),U("Corona Ferrea",1.5,'dmg',4,'corona')]},
+ {id:'khutulun',name:'Khutulun',era:'Impero mongolo · XIII secolo',
+  bio:"Pronipote di Gengis Khan, era la lottatrice più forte delle steppe: sfidava chi voleva sposarla e, se vinceva, si faceva dare dei cavalli. Ne vinse migliaia!",
+  moves:[M('Presa della Steppa',1,'dmg'),M('Frecce a Cavallo',.75,'all',3),U("Lotta Mongola",1.4,'dmg',4,'lotta')]},
+ {id:'batrieu',name:'Bà Triệu',era:'Vietnam · III secolo',
+  bio:"Giovane eroina vietnamita che guidò una rivolta contro i dominatori stranieri. La leggenda la descrive in armatura dorata, in sella a un elefante.",
+  moves:[M('Spade Gemelle',1,'dmg'),M('Danza delle Due Lame',.55,'combo',3),U("Carica dell'Elefante",1.4,'all',4,'elefante')]},
+ {id:'benkei',name:'Benkei',era:'Giappone · XII secolo',
+  bio:"Monaco guerriero gigantesco, fedele compagno del samurai Yoshitsune. Si racconta che difese da solo un ponte e che avesse raccolto 999 spade sconfiggendo altrettanti duellanti.",
+  moves:[M('Naginata del Monaco',1,'dmg'),M('Mille Spade',.55,'combo',3),U("Il Ponte di Gojo",0,'shield',4,'ponte')]},
+ {id:'viriato',name:'Viriato',era:'Lusitania (Portogallo) · II secolo a.C.',
+  bio:"Pastore diventato condottiero, per anni sconfisse le legioni romane con imboscate e ritirate improvvise tra i monti.",
+  moves:[M('Falcata',1,'dmg'),M('Imboscata sui Monti',1.2,'stun',3),U("Il Pastore Guerriero",1.1,'dmg',4,'pastore')]},
+ {id:'elcid',name:'El Cid',era:'Castiglia (Spagna) · XI secolo',
+  bio:"Rodrigo Díaz de Vivar, detto el Cid Campeador: cavaliere invincibile, conquistò Valencia. Le sue spade si chiamavano Tizona e Colada.",
+  moves:[M('Tizona',1,'dmg'),M('Carica del Campeador',1.8,'dmg',3),U("Colada",1.2,'dmg',4,'campeador')]},
+ {id:'zenobia',name:'Zenobia',era:'Palmira (Siria) · III secolo',
+  bio:"Regina colta e coraggiosa, sfidò l'Impero romano e per qualche anno governò un regno che andava dall'Egitto all'Asia Minore.",
+  moves:[M('Lancia di Palmira',1,'dmg'),M('Catafratti di Palmira',.8,'all',3),U("Sfida a Roma",1.4,'dmg',5,'sfida')]},
+ {id:'gajahmada',name:'Gajah Mada',era:'Majapahit (Giava) · XIV secolo',
+  bio:"Grande generale e primo ministro dell'impero di Majapahit. Giurò di non godersi alcun piacere finché non avesse unito le isole dell'arcipelago: il «giuramento Palapa».",
+  moves:[M('Kris',1,'dmg'),M('Flotta di Majapahit',.8,'all',3),U("Giuramento Palapa",0,'rage',5,'palapa')]},
+ {id:'pachacutec',name:'Pachacútec',era:'Impero inca · XV secolo',
+  bio:"Il sovrano che trasformò Cusco nel cuore di un grande impero sulle Ande. La leggenda dice che, in battaglia, persino le pietre si trasformarono in guerrieri per aiutarlo.",
+  moves:[M('Mazza Stellata',1,'dmg'),M('Raggio di Inti',1.1,'burn',4),U("Pururauca",1.2,'all',4,'pururauca')]},
+ {id:'cuauhtemoc',name:'Cuauhtémoc',era:'Impero azteco · 1497–1525',
+  bio:"L'ultimo tlatoani degli Aztechi difese Tenochtitlan fino alla fine. Il suo nome significa «aquila che scende».",
+  moves:[M('Macuahuitl',1,'dmg'),M("Picchiata dell'Aquila",1.8,'dmg',3),U("L'Ultimo Difensore",1.3,'dmg',4,'difensore')]},
+ {id:'geronimo',name:'Geronimo',era:'Apache · 1829–1909',
+  bio:"Capo e guerriero apache famoso per il coraggio e per l'abilità di sparire tra le montagne, sfuggendo per anni a chi lo inseguiva.",
+  moves:[M('Freccia Apache',1,'dmg'),M('Mille Sentieri',.75,'all',3),U("Sparisce tra le Rocce",1.2,'dmg',4,'rocce')]},
+ {id:'amanirenas',name:'Amanirenas',era:'Regno di Kush (Nubia) · I secolo a.C.',
+  bio:"Regina guerriera di Kush che combatté contro Roma. I suoi soldati portarono via la testa di bronzo di una statua dell'imperatore Augusto.",
+  moves:[M('Lancia di Meroe',1,'dmg'),M('Arcieri di Ta-Seti',.75,'all',3),U("La Terra dell'Arco",1.5,'all',4,'taseti')]},
+ {id:'idia',name:'Idia',era:'Regno del Benin · XVI secolo',
+  bio:"Regina madre del Benin, famosa per la saggezza in guerra: aiutò il figlio, l'oba Esigie, a vincere grandi battaglie. Le sue maschere d'avorio sono celebri in tutto il mondo.",
+  moves:[M('Spada Eben',1,'dmg'),M('Medicina del Benin',1.3,'heal',4),U("Corona di Corallo",1,'dmg',4,'corallo')]},
 ];
 const ELEM={
   alessandro:'FIRE',spartaco:'FIRE',boudicca:'FIRE',attila:'FIRE',barbanera:'FIRE',annibale:'FIRE',ramses:'FIRE',shaka:'FIRE',
@@ -861,7 +904,9 @@ const ELEM={
   orlando:'FIRE',sigfrido:'FIRE',achille:'FIRE',momotaro:'FIRE',gilgamesh:'FIRE',sandokan:'FIRE',
   bradamante:'WATER',beowulf:'WATER',ettore:'WATER',mulan:'WATER',sindbad:'WATER',corsaronero:'WATER',
   robinhood:'AIR',tell:'AIR',ilya:'AIR',sunwukong:'AIR',mwindo:'AIR',
-  artu:'BOLT',cuchulainn:'BOLT',ercole:'BOLT',kintaro:'BOLT',rostam:'BOLT'};
+  artu:'BOLT',cuchulainn:'BOLT',ercole:'BOLT',kintaro:'BOLT',rostam:'BOLT',
+  batrieu:'FIRE',elcid:'FIRE',pachacutec:'FIRE',alboino:'WATER',benkei:'WATER',gajahmada:'WATER',idia:'WATER',
+  amina:'AIR',khutulun:'AIR',geronimo:'AIR',amanirenas:'AIR',viriato:'BOLT',zenobia:'BOLT',cuauhtemoc:'BOLT'};
 ROSTER.forEach(d=>d.type=ELEM[d.id]);
 // ===================== CARATTERISTICHE, RUOLI E ABILITÀ PASSIVE =====================
 // statistiche da 1 a 5 stelle: [Attacco, Speciale, Difesa, Vita, Velocità] — totale 15 per tutti
@@ -926,6 +971,20 @@ const CHAR={
   sindbad:     {r:'RAP',s:[3,3,2,3,4],p:['Sette viaggi','Dopo ogni suo attacco ha il 50% di probabilità di accorciare di un turno le ricariche.']},
   sandokan:    {r:'ASS',s:[4,3,2,3,3],p:['Tigre della Malesia','+25% danni contro nemici sotto metà vita.']},
   corsaronero: {r:'RAP',s:[4,3,2,2,4],p:['Spadaccino della notte','+15% di schivata.']},
+  amina:       {r:'COR',s:[3,2,4,4,2],p:['Mura di Zaria','Inizia ogni battaglia con uno scudo.']},
+  alboino:     {r:'ASS',s:[4,2,3,3,3],p:['Re conquistatore','Ogni nemico che mette KO gli restituisce il 25% della vita.']},
+  khutulun:    {r:'ASS',s:[4,1,4,4,2],p:['Mai sconfitta','I suoi colpi base spezzano scudo e furia del nemico.']},
+  batrieu:     {r:'ASS',s:[4,3,2,3,3],p:['Coraggio di Triệu','+25% danni quando la sua squadra ha meno guerrieri in piedi.']},
+  benkei:      {r:'COR',s:[3,2,5,4,1],p:['Il monaco del ponte','10% di probabilità di parare del tutto un colpo.']},
+  viriato:     {r:'RAP',s:[3,2,2,3,5],p:['Guerriglia','Dopo ogni suo attacco ha +20% di schivata fino al turno dopo.']},
+  elcid:       {r:'ASS',s:[4,2,3,3,3],p:['Campeador','+12% danni per ogni nemico già sconfitto.']},
+  zenobia:     {r:'STR',s:[2,5,3,3,2],p:["Regina d'Oriente",'Quando entra in campo, le mosse speciali della squadra si ricaricano di un turno.']},
+  gajahmada:   {r:'STR',s:[3,4,2,3,3],p:['Giuramento Palapa','+25% danni finché tutta la sua squadra è in piedi.']},
+  pachacutec:  {r:'STR',s:[3,4,3,3,2],p:['Le pietre guerriere','Quando un alleato va KO, riceve uno scudo.']},
+  cuauhtemoc:  {r:'ASS',s:[4,3,2,3,3],p:['Aquila che scende','I suoi colpi critici gli curano il 6% della vita.']},
+  geronimo:    {r:'RAP',s:[3,3,2,2,5],p:['Imprendibile','+15% di schivata.']},
+  amanirenas:  {r:'STR',s:[3,4,3,3,2],p:['Regina di Kush','I suoi colpi base hanno il 25% di probabilità di accecare.']},
+  idia:        {r:'SOS',s:[2,4,3,3,3],p:['Madre del re','Quando entra in campo cura del 15% il compagno più ferito.']},
 };
 // i valori di base derivano dalle stelle
 ROSTER.forEach(d=>{const c=CHAR[d.id]; const [atk,spc,def,hp,spd]=c.s;
@@ -939,7 +998,9 @@ const RAR={alessandro:'L',cesare:'L',gengis:'L',annibale:'L',leonida:'L',musashi
   harald:'C',takeko:'C',arminio:'C',freydis:'C',kabel:'C',cavallopazzo:'C',dartagnan:'C',
   artu:'L',achille:'L',ercole:'L',sunwukong:'L',gilgamesh:'L',
   orlando:'E',sigfrido:'E',beowulf:'E',cuchulainn:'E',mulan:'E',rostam:'E',mwindo:'E',sandokan:'E',
-  bradamante:'R',robinhood:'R',tell:'R',ilya:'R',ettore:'R',momotaro:'R',sindbad:'R',corsaronero:'R',kintaro:'C'};
+  bradamante:'R',robinhood:'R',tell:'R',ilya:'R',ettore:'R',momotaro:'R',sindbad:'R',corsaronero:'R',kintaro:'C',
+  elcid:'L',zenobia:'L',cuauhtemoc:'L',amina:'E',khutulun:'E',benkei:'E',pachacutec:'E',amanirenas:'E',
+  alboino:'R',batrieu:'R',viriato:'R',gajahmada:'R',geronimo:'R',idia:'R'};
 ROSTER.forEach(d=>d.rar=RAR[d.id]);
 const MAX_GRADE=5, gradeCost=g=>g*10, gradeMult=g=>1+.08*((g||1)-1);
 const rarBadge=d=>`<span class="rarb r-${d.rar}">${RARITY[d.rar].n}</span>`;
@@ -955,8 +1016,8 @@ const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class=
 const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}</span>`;
 // --- formule ---
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
-const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15};
-const dodgeChance=t=>(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0);
+const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15};
+const dodgeChance=t=>(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
 const critMult=f=>hasP(f,'wallace')?2:1.5;
 function passiveOut(a,t,m,mi){
@@ -977,6 +1038,11 @@ function passiveOut(a,t,m,mi){
   if(hasP(a,'mulan')&&a.fresh)k*=1.5;
   if(hasP(a,'momotaro'))k*=1+.1*team.filter(f=>f.hp>0&&f!==a).length;
   if(hasP(a,'sandokan')&&t.hp<t.maxHp*.5)k*=1.25;
+  { const foes=a.side==='A'?B.enemies:B.allies;
+    if(hasP(a,'batrieu')&&team.filter(f=>f.hp>0).length<foes.filter(f=>f.hp>0).length)k*=1.25;
+    if(hasP(a,'elcid'))k*=1+.12*foes.filter(f=>f.hp<=0).length;
+    if(hasP(a,'gajahmada')&&team.every(f=>f.hp>0))k*=1.25;
+    if(a.pastoreBuff)k*=1.25; }
   const bf=B.buff&&B.buff[a.side]; if(bf&&bf.n>0)k*=bf.k;
   return k;
 }
@@ -992,6 +1058,10 @@ function passiveIn(t){
 function passiveTell(f,txt){ setTimeout(()=>floatTxt(f,'✦ '+txt,'#ffe58a','big'),200); }
 function onEnter(f){
   if(!B||f.hp<=0)return; f.justEntered=true; f.onField=0; if(hasP(f,'mulan'))f.fresh=1;
+  { const team=f.side==='A'?B.allies:B.enemies;
+    if(hasP(f,'amina')&&!f.walled){f.walled=1; f.shield=f.shield?Math.min(f.shield,.6):.6; passiveTell(f,'Mura di Zaria');}
+    if(hasP(f,'zenobia')){team.forEach(x=>{if(x.hp>0)x.cd=x.cd.map((c,i)=>i?Math.max(0,c-1):c);}); passiveTell(f,"Regina d'Oriente");}
+    if(hasP(f,'idia')){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){w.hp=Math.min(w.maxHp,w.hp+Math.round(w.maxHp*.15)); passiveTell(f,'Madre del re');}} }
   if(hasP(f,'giovanna')){const team=f.side==='A'?B.allies:B.enemies; let any=false;
     team.forEach(x=>{if(x.hp>0&&x.hp<x.maxHp){x.hp=Math.min(x.maxHp,x.hp+Math.round(x.maxHp*.12));any=true;}});
     if(any){passiveTell(f,'Ispirazione'); sfx('heal');}}
@@ -1002,6 +1072,7 @@ function onEnter(f){
 function onAllyKO(dead){
   const team=dead.side==='A'?B.allies:B.enemies;
   team.forEach(f=>{ if(f.hp>0&&hasP(f,'boudicca')&&!f.vendetta){f.vendetta=true; passiveTell(f,'Vendetta!');} });
+  team.forEach(f=>{ if(f.hp>0&&hasP(f,'pachacutec')){f.shield=f.shield?Math.min(f.shield,.55):.55; passiveTell(f,'Le pietre guerriere');} });
 }
 
 const byId=id=>ROSTER.find(r=>r.id===id);
@@ -2003,6 +2074,36 @@ async function performAction(actor,m,mult,block){
 // Ogni mossa è un generatore: esegue la logica e fa "yield" delle animazioni.
 // Nel gioco le animazioni vengono attese; nel simulatore (tools/sim.js) non fanno nulla, così le regole sono le stesse.
 const UNIQ={
+
+  mura:{s:'Scudo a tutta la squadra',d:'Le mura di Zaria: tutta la squadra riceve uno scudo e recupera un po\' di vita.',
+    *run(A){ yield A.v.aura('#ffd84a'); A.alive(A.friends).forEach(f=>{f.shield=f.shield?Math.min(f.shield,.55):.55; A.heal(f,f.maxHp*.06);}); A.v.float(A.actor,'🧱 MURA DI ZARIA','#ffd84a'); }},
+  corona:{s:'Se mette KO si incorona',d:'Corona Ferrea: se mette KO il nemico si incorona e per il resto della battaglia fa il 20% di danni in più.',
+    *run(A){ const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.5); if(A.t.hp<=0&&!A.actor.enraged){A.actor.enraged=1; A.v.float(A.actor,'👑 INCORONATO!','#ffd84a'); A.v.icon(A.actor,'👑');} yield A.v.home(dx); }},
+  lotta:{s:'Lo atterra: stordito e indebolito',d:'Lotta mongola: afferra il nemico e lo atterra; resta stordito e per 2 turni fa meno danni.',
+    *run(A){ const dx=yield A.v.dash(); yield A.v.kick(A.t); A.v.quake(); A.hit(A.t,1.4); if(A.t.hp>0){ if(A.canStun()&&!hasP(A.t,'bodhidharma'))A.t.stun=1; A.t.weak=3; A.v.float(A.t,'ATTERRATO!','#ffd84a');} yield A.v.home(dx); }},
+  elefante:{s:'Carica sull\'elefante',d:"In sella al suo elefante travolge il nemico e la panchina; il nemico in campo resta stordito.",
+    *run(A){ yield A.v.run('🐘'); A.hit(A.t,1.4); A.bench(A.foes).forEach(f=>A.hit(f,.6)); if(A.t.hp>0&&A.canStun()&&!hasP(A.t,'bodhidharma'))A.t.stun=1; A.v.quake(); }},
+  ponte:{s:'Dimezza e respinge 2 colpi',d:'Il ponte di Gojo: i prossimi 2 colpi gli fanno metà danni e chi lo colpisce viene respinto.',
+    *run(A){ A.actor.ponte=2; yield A.v.aura('#cfe8ff'); A.v.float(A.actor,'🌉 PONTE DI GOJO','#cfe8ff'); }},
+  pastore:{s:'Colpisce e lascia il posto',d:'Colpisce e sparisce tra i monti: al suo posto entra il compagno più in forma, con +25% danni.',
+    *run(A){ const dx=yield A.v.blink(); yield A.v.strike(dx); A.hit(A.t,1.1); yield A.v.blinkBack(dx);
+      const others=A.bench(A.friends); if(others.length&&A.actor.hp>0){const nx=others.reduce((a,b)=>b.hp/b.maxHp>a.hp/a.maxHp?b:a); yield A.v.leave(); A.swapTo(nx); nx.pastoreBuff=1; A.v.float(nx,'+25% DANNI','#ffd84a');} }},
+  campeador:{s:'Doppio contro i feriti',d:'Colada: contro un nemico già sotto metà vita il colpo fa il doppio dei danni.',
+    *run(A){ const ferito=A.t.hp<A.t.maxHp*.5; const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,ferito?2.4:1.2); if(ferito)A.v.float(A.t,'COLPO DEL CAMPEADOR!','#ffd84a'); yield A.v.home(dx); }},
+  sfida:{s:'Ricarica le mosse della squadra',d:'Sfida a Roma: colpisce e tutte le mosse speciali della squadra sono subito pronte.',
+    *run(A){ yield A.v.cast(); yield A.v.shoot('spear',{dur:300}); A.hit(A.t,1.4); A.alive(A.friends).forEach(f=>{f.cd=f.cd.map(()=>0);}); A.v.float(A.actor,'⚡ MOSSE PRONTE!','#9fe6ff'); }},
+  palapa:{s:'Furia a tutta la squadra',d:'Il giuramento Palapa: tutta la squadra entra in furia (+40% attacco).',
+    *run(A){ yield A.v.aura('#ff3a3a'); A.alive(A.friends).forEach(f=>{f.rage=4;}); A.v.float(A.actor,'💢 GIURAMENTO!','#ff4a4a'); }},
+  pururauca:{s:'Le pietre diventano guerrieri',d:'Pururauca: le pietre si trasformano in guerrieri e travolgono il nemico e la sua panchina.',
+    *run(A){ yield A.v.clones(4); A.hit(A.t,1.2); A.bench(A.foes).forEach(f=>A.hit(f,.7)); A.v.quake(); }},
+  difensore:{s:'Fortissimo se è l\'ultimo',d:"L'ultimo difensore: se è l'ultimo della squadra rimasto in piedi colpisce fortissimo e si cura.",
+    *run(A){ const last=A.alive(A.friends).length===1; const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,last?1.55:1.3); if(last){A.heal(A.actor,A.actor.maxHp*.1); A.v.float(A.actor,'🦅 ULTIMO DIFENSORE','#ffd84a');} yield A.v.home(dx); }},
+  rocce:{s:'3 frecce, poi sparisce',d:'Tre frecce da tre direzioni che non si possono schivare, poi sparisce tra le rocce: il prossimo colpo nemico va a vuoto.',
+    *run(A){ for(let i=0;i<3;i++){ yield A.v.recoil(); yield A.v.shoot('arrow',{dur:240,arc:i===1?40:0}); A.hit(A.t,.4,{sure:1}); } yield A.v.smoke(A.actor); A.actor.veil=1; A.v.float(A.actor,'SPARITO!','#dfe4ec'); }},
+  taseti:{s:'Pioggia di frecce che acceca',d:"La terra dell'arco: una pioggia di frecce colpisce i nemici e può accecarli.",
+    *run(A){ yield A.v.cast(); yield A.v.rain('arrow',30); for(let i=0;i<5;i++){ const al=A.alive(A.foes); if(!al.length)break; const f=pick(al); A.hit(f,.3); if(f.hp>0&&Math.random()<.3)f.blind=1; } }},
+  corallo:{s:'Indebolisce e acceca',d:'La corona di corallo: il nemico colpito resta accecato e per 2 turni fa meno danni.',
+    *run(A){ yield A.v.cast(); yield A.v.elemShot(); A.hit(A.t,1); if(A.t.hp>0){A.t.weak=3; A.t.blind=1; A.v.float(A.t,'MALEDETTO!','#ff9ac0');} }},
   boomerang:{s:'Colpisce andata e ritorno',d:"Lancia l'ascia: colpisce all'andata e di nuovo al ritorno.",
     *run(A){ yield A.v.cast(); yield A.v.shoot('axe',{dur:380,spin:1}); A.hit(A.t,.75); A.v.burst(A.t,.8);
       yield A.v.shootBack('axe',{dur:380,spin:1}); A.hit(A.t,.75); A.v.burst(A.t,.8); }},
@@ -2167,10 +2268,15 @@ function resolveHit(actor,t,m,mult,block,mod=1,o={}){
     if(t.veil>0){t.veil--;t.justEntered=false;r.miss='SVANITO!';return r;}
     if(actor.blind&&Math.random()<.5){t.justEntered=false;r.miss='MANCATO!';return r;}
     if(!actor.sure&&!(hasP(actor,'tell')&&base0)&&Math.random()<dodgeChance(t)){t.justEntered=false;r.miss='SCHIVATO!';return r;}
+    if(hasP(t,'benkei')&&Math.random()<.1){t.justEntered=false;r.miss='PARATO!';return r;}
   }
   const c=calcDmg(actor,t,m,r.mult*mod,block,o.sure); r.dmg=c.dmg; r.eff=c.eff; t.justEntered=false;
   if(t.reflect){t.reflect=0;r.reflect=true;actor.hp=Math.max(0,actor.hp-r.dmg);if(actor.hp<=0)onAllyKO(actor);return r;}
+  if(t.ponte>0){t.ponte--; r.dmg=Math.max(1,Math.round(r.dmg*.5)); const back=Math.round(r.dmg*.4); actor.hp=Math.max(0,actor.hp-back); r.tells.push([actor,'Ponte di Gojo -'+back]); if(actor.hp<=0)onAllyKO(actor);}
   t.hp=Math.max(0,t.hp-r.dmg);
+  if(hasP(actor,'khutulun')&&base0&&r.dmg>0){t.rage=0;}
+  if(hasP(actor,'amanirenas')&&base0&&r.dmg>0&&t.hp>0&&Math.random()<.25){t.blind=1;r.tells.push([t,'Accecato!']);}
+  if(hasP(actor,'cuauhtemoc')&&r.mult>=1.5&&r.dmg>0){actor.hp=Math.min(actor.maxHp,actor.hp+Math.round(actor.maxHp*.06));}
   if(t.hp<=0&&hasP(t,'riccardo')&&!t.saved){t.hp=1;t.saved=true;r.saved=true;}
   if(t.hp<=0&&hasP(t,'mwindo')&&!t.saved){t.hp=Math.round(t.maxHp*.15);t.saved=true;r.saved=true;}
   if(t.hp>0&&t.hp<t.maxHp*.3&&hasP(t,'gilgamesh')&&!t.immortal){t.immortal=1;t.hp=Math.min(t.maxHp,t.hp+Math.round(t.maxHp*.2));r.tells.push([t,"Cerca l'immortalità"]);}
@@ -2179,15 +2285,15 @@ function resolveHit(actor,t,m,mult,block,mod=1,o={}){
   if(hasP(actor,'robinhood')&&r.dmg>0){const fr=(actor.side==='A'?B.allies:B.enemies).filter(f=>f.hp>0&&f.hp<f.maxHp);
     if(fr.length){const w=fr.reduce((a,b)=>b.hp/b.maxHp<a.hp/a.maxHp?b:a); w.hp=Math.min(w.maxHp,w.hp+Math.round(r.dmg*.2));}}
   if(hasP(actor,'saladino')&&r.dmg>0)actor.hp=Math.min(actor.maxHp,actor.hp+Math.round(r.dmg*.1));
-  if(t.hp<=0){onAllyKO(t); if(hasP(actor,'cesare')){actor.nextCrit=true;r.cesare=true;}}
+  if(t.hp<=0){onAllyKO(t); if(hasP(actor,'cesare')){actor.nextCrit=true;r.cesare=true;} if(hasP(actor,'alboino')&&actor.hp>0){actor.hp=Math.min(actor.maxHp,actor.hp+Math.round(actor.maxHp*.25));r.tells.push([actor,'Re conquistatore']);}}
   if(t.shield&&!o.sure)t.shield=0;
   if(t.hp>0&&guardFromHit(actor,t,r,mod))r.broke=true;
   // seconda fase dei boss: a metà vita si infuriano (+20% danni), recuperano un po' e ricaricano tutte le mosse
   if(t.boss&&!t.enraged&&t.hp>0&&t.hp<=t.maxHp*.5){t.enraged=1;t.hp=Math.min(t.maxHp,t.hp+Math.round(t.maxHp*.08));t.cd=t.cd.map(()=>0);t.stun=0;r.phase=true;}
   return r;
 }
-const actStart=a=>{ if(a.sureNext){a.sure=1;a.sureNext=0;} };
-const actEnd=a=>{ a.sure=0; a.blind=0; a.fresh=0;
+const actStart=a=>{ if(a.sureNext){a.sure=1;a.sureNext=0;} a.guerr=0; };
+const actEnd=a=>{ a.sure=0; a.blind=0; a.fresh=0; a.pastoreBuff=0; if(hasP(a,'viriato'))a.guerr=1;
   if(hasP(a,'sindbad')&&Math.random()<.5)a.cd=a.cd.map((c,i)=>i?Math.max(0,c-1):c); };
 // effetti che scorrono all'inizio del turno di una squadra; ritorna le cure per mostrarle
 function statusTick(side){
@@ -2283,6 +2389,7 @@ function uniqueVis(actor,target){
     boom:t=>{elemBurst(t,'FIRE',1.4); shockwave(t); const f=fieldEl(); if(f){f.classList.remove('quake'); void f.offsetWidth; f.classList.add('quake');}},
     aura:c=>{setPose(actor,'cast'); return powerUp(actor,c).then(()=>setPose(actor,'idle'));},
     leave:()=>leaveField(actor),
+    rain:(k,n)=>rainOn(actor,k,n),
     onSwap:f=>{ refresh(); if(PROVA&&f.side==='E')planEnemy(); refresh(); },
   };
 }
@@ -2301,7 +2408,8 @@ const WEAPON={harald:'heavy',giovanna:'heavy',arminio:'heavy',wallace:'heavy',
   cavallopazzo:'bow',gengis:'bow',attila:'bow',hanzo:'shuriken',freydis:'ice',hatshepsut:'sun',bodhidharma:'palm',
   orlando:'heavy',beowulf:'heavy',ilya:'heavy',ercole:'heavy',kintaro:'heavy',gilgamesh:'heavy',rostam:'heavy',
   bradamante:'spear',cuchulainn:'spear',achille:'spear',ettore:'spear',sunwukong:'quick',sandokan:'quick',corsaronero:'quick',
-  robinhood:'bow',tell:'bow',mwindo:'palm'}; // gli altri: spada
+  robinhood:'bow',tell:'bow',mwindo:'palm',
+  amina:'spear',benkei:'spear',zenobia:'spear',amanirenas:'spear',khutulun:'heavy',pachacutec:'heavy',batrieu:'quick',gajahmada:'quick',geronimo:'bow',idia:'palm'}; // gli altri: spada
 // mosse speciali con un movimento tutto loro
 const SPECIAL_STYLE={musashi:{2:'wave'},riccardo:{1:'wave'},alessandro:{1:'charge'},ramses:{1:'charge'},cavallopazzo:{1:'charge'},
   saladino:{1:'charge'},harald:{1:'heavy'},hanzo:{1:'quick'},kabel:{1:'heavy'},cesare:{2:'wave'},wallace:{2:'wave'},barbanera:{1:'quick'},
@@ -2443,7 +2551,7 @@ function toggleSpeed(){ S.fast=!S.fast; save(); SPEED=S.fast?2:1.3; const b=docu
 function enemySpecials(actor,slack){
   const fr=actor.side==='A'?B.allies:B.enemies;
   return [1,2].filter(i=>actor.d.moves[i]&&actor.cd[i]<=slack&&moveUnlocked(actor,i)).filter(i=>{const mv=actor.d.moves[i], k=mv.k;
-    if(mv.u==='ritirata')return fr.some(f=>f.hp>0&&f!==actor)&&actor.hp<actor.maxHp*.6; if(mv.u==='riflesso')return !actor.reflect;
+    if(mv.u==='ritirata')return fr.some(f=>f.hp>0&&f!==actor)&&actor.hp<actor.maxHp*.6; if(mv.u==='riflesso')return !actor.reflect; if(mv.u==='ponte')return !actor.ponte; if(mv.u==='palapa')return !actor.rage; if(mv.u==='pastore')return fr.some(f=>f.hp>0&&f!==actor);
     if(mv.u==='tarnhelm')return !actor.veil; if(mv.u==='rianima')return fr.some(f=>f.hp<=0)||alive(fr).some(f=>f.hp<f.maxHp*.65);
     if(k==='heal')return alive(fr).some(f=>f.hp<f.maxHp*.65); if(k==='shield')return !actor.shield; if(k==='rage')return !actor.rage; return true;});
 }
@@ -2707,7 +2815,11 @@ const QUOTES={alessandro:"Nulla è impossibile per chi osa!",cesare:"Veni, vidi,
   beowulf:"A mani nude, se serve!",cuchulainn:"Il Mastino dell'Ulster è qui!",ilya:"Per la terra di Russia!",achille:"Gloria eterna!",ercole:"Nessuna fatica è troppo grande!",
   ettore:"Per Troia e per la mia famiglia!",sunwukong:"Io sono il Grande Saggio pari al Cielo!",mulan:"Combatto al posto di mio padre!",momotaro:"Amici, all'attacco!",
   kintaro:"Più forte di un orso!",gilgamesh:"Troverò l'immortalità!",rostam:"Rakhsh, al galoppo!",mwindo:"Il mio scettro mi protegge!",sindbad:"Un altro viaggio, un'altra avventura!",
-  sandokan:"Tigrotti, all'assalto!",corsaronero:"Nera come la notte è la mia lama!"};
+  sandokan:"Tigrotti, all'assalto!",corsaronero:"Nera come la notte è la mia lama!",
+  amina:"Le mura proteggono, la lancia vince!",alboino:"L'Italia è nostra!",khutulun:"Nessuno mi ha mai battuta!",batrieu:"Cavalco la tempesta!",
+  benkei:"Questo ponte non lo passi!",viriato:"I monti sono miei alleati!",elcid:"Per Castiglia, Tizona!",zenobia:"Una regina non si inchina!",
+  gajahmada:"Unirò tutte le isole!",pachacutec:"Anche le pietre combattono con me!",cuauhtemoc:"L'aquila scende!",geronimo:"Le montagne mi nascondono!",
+  amanirenas:"Kush non si arrende!",idia:"Per mio figlio e per il Benin!"};
 function shout(f,txt){ const q=txt||QUOTES[f.id], host=el(f); if(!q||!host)return; host.querySelectorAll('.speech').forEach(e=>e.remove());
   const b=document.createElement('div'); b.className='speech '+(f.side==='A'?'sA':'sE'); b.textContent=q; host.appendChild(b); setTimeout(()=>b.remove(),2300); }
 
@@ -2778,6 +2890,10 @@ const STARFX={
   ettore:{t:'flurry'}, sunwukong:{t:'cloud'}, mulan:{t:'heal',icon:'🏮',lanterns:1}, momotaro:{t:'wave',icon:'🍑'},
   kintaro:{t:'pounce',e:'🐻'}, gilgamesh:{t:'stampede',e:'🐂',n:1,big:2}, rostam:{t:'combo3',labels:['1ª PROVA','2ª PROVA','7ª PROVA!']},
   mwindo:{t:'bolt',icon:'🎵'}, sindbad:{t:'whale'}, sandokan:{t:'combo3',clones:1,labels:['TIGROTTI!','',"ALL'ASSALTO!"]}, corsaronero:{t:'board',e:'🏴‍☠️'},
+  amina:{t:'stampede',e:'🐎',n:3,ride:true}, alboino:{t:'clones',n:4,label:'DISCESA!'}, khutulun:{t:'rain',p:'arrow',n:24},
+  batrieu:{t:'combo3',labels:['⚔️','⚔️','TRIỆU!']}, benkei:{t:'combo3',labels:['','','MILLE SPADE!']}, viriato:{t:'phantom'},
+  elcid:{t:'charge',aura:'#ff5a2a'}, zenobia:{t:'stampede',e:'🐎',n:3}, gajahmada:{t:'ships',e:['⛵','⛵']}, pachacutec:{t:'beam',icon:'☀️'},
+  cuauhtemoc:{t:'leap',fly:'🦅'}, geronimo:{t:'rain',p:'arrow',n:20}, amanirenas:{t:'rain',p:'arrow',n:30}, idia:{t:'heal',icon:'🌿'},
 };
 // --- effetti grafici ---
 function svgArrow(fire){ return `<svg viewBox="0 0 70 12" width="92" height="16"><line x1="6" y1="6" x2="58" y2="6" stroke="${fire?'#5a2a10':'#8a5a2a'}" stroke-width="3.2" stroke-linecap="round"/><polygon points="55,0.5 70,6 55,11.5" fill="${fire?'#ffb03a':'#eef0f6'}" stroke="#3c4252" stroke-width="1"/><polygon points="0,0.5 12,6 0,11.5 5,6" fill="${fire?'#ff5a2a':'#c03a3a'}"/></svg>`; }
