@@ -154,6 +154,12 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .capsule{position:relative;width:180px;height:180px;filter:drop-shadow(0 16px 14px #000a)}
 .capsule .ctop,.capsule .cbot{position:absolute;left:0;right:0;height:50%;transition:transform .5s cubic-bezier(.5,-0.4,.5,1.4),opacity .5s}
 .capsule .ctop{top:0;border-radius:90px 90px 0 0;background:radial-gradient(circle at 35% 30%,#fff 0,#ffb3c8 18%,#ff5a8a 55%,#c42060)}
+.capsule[style] .ctop{background:radial-gradient(circle at 35% 30%,#fff 0,var(--top) 22%,var(--deep) 95%)}
+.capsule.cap-oro{filter:drop-shadow(0 16px 14px #000a) drop-shadow(0 0 26px #ffd23a)}.capsule.cap-argento{filter:drop-shadow(0 16px 14px #000a) drop-shadow(0 0 16px #cfe0ff)}
+.captabs{display:flex;gap:10px;justify-content:center;margin:4px 0 10px;flex-wrap:wrap}
+.captab{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px;padding:10px 10px 8px;border-radius:16px;border:2px solid #ffffff30;background:#ffffff12;color:#fff;cursor:pointer;font:400 15px 'Lilita One',sans-serif}
+.captab small{font:800 13px Nunito,sans-serif;color:#ffe58a}.captab.on{border-color:var(--top);background:#ffffff26;box-shadow:0 0 18px var(--top)}
+.minicap{width:40px;height:40px;border-radius:50%;background:linear-gradient(180deg,var(--top) 0 50%,#e8e4ff 50%);box-shadow:inset 0 -4px 0 #0003,0 3px 6px #0006}
 .capsule .cbot{bottom:0;border-radius:0 0 90px 90px;background:radial-gradient(circle at 40% 0%,#ffffff,#e8e4ff 40%,#a49ad8)}
 .capsule .cband{position:absolute;left:-4px;right:-4px;top:calc(50% - 8px);height:16px;border-radius:9px;background:linear-gradient(#ffe58a,#e09000);box-shadow:0 3px 0 #8a5000}
 .capsule .cq{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-family:"Lilita One",sans-serif;font-size:56px;color:#fff;text-shadow:0 4px 0 #8a1d4a}
@@ -1005,8 +1011,14 @@ ROSTER.forEach(d=>d.rar=RAR[d.id]);
 const MAX_GRADE=5, gradeCost=g=>g*10, gradeMult=g=>1+.08*((g||1)-1);
 const rarBadge=d=>`<span class="rarb r-${d.rar}">${RARITY[d.rar].n}</span>`;
 const gradeRow=g=>'◆'.repeat(g)+'<span class="soff">'+'◆'.repeat(MAX_GRADE-g)+'</span>';
-function pickByRarity(){ const tot=Object.values(RARITY).reduce((a,r)=>a+r.w,0); let x=Math.random()*tot, k='C';
-  for(const [kk,r] of Object.entries(RARITY)){ if((x-=r.w)<0){k=kk;break;} } return pick(ROSTER.filter(d=>d.rar===k)); }
+// tre capsule: più costano, più è facile trovare epici e leggendari
+const CAPSULES=[
+  {id:'bronzo',n:'Capsula di Bronzo',cost:100,w:{C:72,R:25,E:3,L:0},top:'#e0a060',deep:'#8a4a1a',d:'Guerrieri comuni e rari'},
+  {id:'argento',n:"Capsula d'Argento",cost:350,w:{C:0,R:55,E:38,L:7},top:'#e6eef8',deep:'#6a7a96',d:'Niente comuni: rari, epici e a volte leggendari'},
+  {id:'oro',n:"Capsula d'Oro",cost:1000,w:{C:0,R:0,E:70,L:30},top:'#ffe27a',deep:'#b07a00',d:'Solo epici e leggendari!'}];
+function pickByRarity(w){ w=w||Object.fromEntries(Object.entries(RARITY).map(([k,r])=>[k,r.w]));
+  const tot=Object.values(w).reduce((a,b)=>a+b,0); let x=Math.random()*tot, k='C';
+  for(const [kk,v] of Object.entries(w)){ if(v>0&&(x-=v)<0){k=kk;break;} } return pick(ROSTER.filter(d=>d.rar===k)); }
 function promote(id){ const o=S.owned[id]; if(!o||o.grade>=MAX_GRADE||o.shards<gradeCost(o.grade))return;
   o.shards-=gradeCost(o.grade); o.grade++; save(); sfx('pop'); banner2(`${byId(id).name}: grado ${o.grade}!`);
   document.querySelector('.overlay')?.remove(); showBio(id); }
@@ -1241,7 +1253,7 @@ const BOSSES={
   10:{id:'gengis',title:'Il Signore delle Steppe',move:M("Orda delle Steppe",1.45,'all',3)},
   15:{id:'attila',title:'Il Flagello di Dio',move:M('Tempesta degli Unni',1.5,'all',3)},
   20:{id:'artu',title:'Il Re di Camelot',move:M('Spada nella Roccia',1.3,'all',3),hp:.8}, // la sua scorta è già fortissima
-  25:{id:'achille',title:"L'Invincibile",move:M('Ira del Pelide',1.5,'all',3)},
+  25:{id:'achille',title:"L'Invincibile",move:M('Ira del Pelide',1.35,'all',3),hp:.9},
   30:{id:'sunwukong',title:'Il Grande Saggio pari al Cielo',move:M('Bastone che Cresce',1.65,'all',3),hp:1.15}, // boss finale
 };
 function makeBoss(n,lvl){
@@ -1452,14 +1464,18 @@ function showBio(id){
   app.appendChild(ov);
 }
 
-const RECRUIT_COST=100;
-function tavern(){
+const RECRUIT_COST=100; // la capsula più economica
+function tavern(sel){
+  if(sel!==undefined)S.capSel=sel; const ci=S.capSel||0, c=CAPSULES[ci], can=S.gold>=c.cost;
+  const tabs=CAPSULES.map((k,i)=>`<button class="captab ${i===ci?'on':''}" style="--top:${k.top};--deep:${k.deep}" onclick="tavern(${i})">
+      <span class="minicap"></span><b>${k.n.replace('Capsula ','')}</b><small><span class="coin">●</span> ${k.cost}</small></button>`).join('');
   screen(`${hdr('Capsule del Tempo')}<div class="wrap">
-    <div class="subt">Ogni capsula contiene un guerriero a sorpresa. Se lo hai già, ricevi frammenti per farlo salire di grado.<br><span class="rates">${Object.values(RARITY).map(r=>`<b style="color:${r.col}">${r.n} ${r.w}%</b>`).join(' · ')}</span></div>
+    <div class="captabs">${tabs}</div>
+    <div class="subt"><b>${c.n}</b> · ${c.d}<br><span class="rates">${Object.entries(c.w).filter(([k,v])=>v>0).map(([k,v])=>`<b style="color:${RARITY[k].col}">${RARITY[k].n} ${v}%</b>`).join(' · ')}</span><br><small>Se hai già il guerriero ricevi frammenti per farlo salire di grado.</small></div>
     <div class="machine" id="machine">
-      <div class="capwrap"><div class="rays"></div><div class="capsule" id="cap"><div class="ctop"></div><div class="cbot"></div><div class="cband"></div><div class="cq">?</div></div></div>
-      <button class="btn gold big" id="capBtn" ${S.gold<RECRUIT_COST?'disabled':''} onclick="recruit()">Apri · <span class="coin" style="vertical-align:middle">●</span> ${RECRUIT_COST}</button>
-      ${S.gold<RECRUIT_COST?'<div class="subt">Vinci battaglie per guadagnare monete!</div>':''}
+      <div class="capwrap"><div class="rays"></div><div class="capsule cap-${c.id}" id="cap" style="--top:${c.top};--deep:${c.deep}"><div class="ctop"></div><div class="cbot"></div><div class="cband"></div><div class="cq">?</div></div></div>
+      <button class="btn gold big" id="capBtn" ${can?'':'disabled'} onclick="recruit()">Apri · <span class="coin" style="vertical-align:middle">●</span> ${c.cost}</button>
+      ${can?'':`<div class="subt">Ti mancano <b>${c.cost-S.gold}</b> monete: vinci battaglie per guadagnarle!</div>`}
     </div></div>`);
 }
 function grantWarrior(id){
@@ -1469,9 +1485,9 @@ function grantWarrior(id){
   return true;
 }
 async function recruit(){
-  if(S.gold<RECRUIT_COST)return;
-  S.gold-=RECRUIT_COST;
-  const d=pickByRarity(), isNew=grantWarrior(d.id); save();
+  const c=CAPSULES[S.capSel||0]; if(S.gold<c.cost)return;
+  S.gold-=c.cost;
+  const d=pickByRarity(c.w), isNew=grantWarrior(d.id); save();
   const btn=document.getElementById('capBtn'); btn.disabled=true;
   const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); sfx('pop');
   cap.classList.remove('shake'); cap.classList.add('open'); await sleep(350);
@@ -1480,7 +1496,7 @@ async function recruit(){
       <div class="reveal">${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}
       <div class="stamp ${isNew?'new':'dup'}">${isNew?'NUOVO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>${rarBadge(d)}</div></div>
     <p style="max-width:460px;text-align:center;color:#e8defc;font-size:14px;line-height:1.5;font-weight:700">${d.bio}</p>
-    <div class="rbtns"><button class="btn gold" ${S.gold<RECRUIT_COST?'disabled':''} onclick="tavern()">Un'altra · ● ${RECRUIT_COST}</button><button class="btn ghost" onclick="teamScreen()">Vai alla squadra</button></div>`;
+    <div class="rbtns"><button class="btn gold" ${S.gold<c.cost?'disabled':''} onclick="tavern()">Un'altra · ● ${c.cost}</button><button class="btn ghost" onclick="teamScreen()">Vai alla squadra</button></div>`;
   app.querySelector('.chip').innerHTML=`<span class="coin">●</span>${S.gold}`;
 }
 function addXp(id,xp){

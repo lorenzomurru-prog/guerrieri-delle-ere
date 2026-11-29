@@ -129,13 +129,14 @@ function squadre(N=20000,lvl=5){
 // --- CAMPAGNA: dalla scelta del primo guerriero fino al boss finale ---
 function campagna(runs=200){
   const NST=vm.runInContext('MAX_STAGE',ctx); const stages=Array.from({length:NST},()=>({tries:0,wins:0,lvl:0,team:0}));
-  let done=0, battlesTot=0, stuckAt={}, finalOwned=0;
+  let done=0, battlesTot=0, stuckAt={}, finalOwned=0; const RR=[], R15=[];
   for(let r=0;r<runs;r++){
     const out=vm.runInContext(String.raw`(()=>{
       S={gold:120,stage:1,cleared:0,owned:{},team:[]}; ensureProgress();
       const commons=ROSTER.filter(d=>d.rar==='C'); const st=pick(commons).id; S.owned[st]={lvl:1,xp:0,grade:1,shards:0}; S.team=[st];
       const log=[]; let battles=0;
-      const shop=()=>{ while(S.gold>=RECRUIT_COST){S.gold-=RECRUIT_COST; grantWarrior(pickByRarity().id);}
+      const shop=()=>{ // giocatore medio: bronzo finché ha pochi guerrieri, poi risparmia per argento e oro
+        for(;;){ const own=Object.keys(S.owned).length, c=CAPSULES[own<8?0:own<22?1:2]; if(S.gold<c.cost)break; S.gold-=c.cost; grantWarrior(pickByRarity(c.w).id); }
         for(const [id,o] of Object.entries(S.owned)) while(o.grade<MAX_GRADE&&o.shards>=gradeCost(o.grade)){o.shards-=gradeCost(o.grade);o.grade++;}
         S.team=Object.keys(S.owned).sort((a,b)=>(S.owned[b].lvl*gradeMult(S.owned[b].grade))-(S.owned[a].lvl*gradeMult(S.owned[a].grade))).slice(0,3); };
       shop();
@@ -143,21 +144,23 @@ function campagna(runs=200){
         while(true){ tries++; battles++; if(tries>40)return {stuck:n,log,battles,owned:Object.keys(S.owned).length};
           startBattle(n); const lv=B.allies.reduce((a,f)=>a+f.lvl,0)/B.allies.length, tsz=B.allies.length;
           const w=simBattle('campagna');
-          if(w==='A'){ const first=n>S.cleared; S.gold+=Math.round((40+n*15+(B.boss?100:0))*(B.allies.some(f=>f.id==='barbanera')?1.25:1));
+          if(w==='A'){ const first=n>S.cleared; if(n===15&&!S.at15){const q={C:0,R:0,E:0,L:0}; Object.keys(S.owned).forEach(id=>q[byId(id).rar]++); S.at15=q;} S.gold+=Math.round((40+n*15+(B.boss?100:0))*(B.allies.some(f=>f.id==='barbanera')?1.25:1));
             S.team.forEach(id=>addXp(id,25+n*12)); if(first)S.cleared=n;
             if(B.boss&&first){const miss=ROSTER.filter(x=>!S.owned[x.id]); grantWarrior((miss.length?pick(miss):pick(ROSTER)).id);}
             log.push({n,tries,lv,tsz}); shop(); break; }
           else { S.team.forEach(id=>addXp(id,10+n*4)); shop(); }
         } }
-      return {stuck:0,log,battles,owned:Object.keys(S.owned).length};
+      const rr={C:0,R:0,E:0,L:0}; Object.keys(S.owned).forEach(id=>rr[byId(id).rar]++); return {stuck:0,log,battles,owned:Object.keys(S.owned).length,rr,at15:S.at15};
     })()`,ctx);
-    battlesTot+=out.battles; finalOwned+=out.owned;
+    battlesTot+=out.battles; finalOwned+=out.owned; if(out.rr){RR.push(out.rr); if(out.at15)R15.push(out.at15);}
     if(out.stuck)stuckAt[out.stuck]=(stuckAt[out.stuck]||0)+1; else done++;
     out.log.forEach(e=>{const s=stages[e.n-1]; s.tries+=e.tries; s.wins++; s.lvl+=e.lv; s.team+=e.tsz;});
   }
   console.log(`\n=== CAMPAGNA (${runs} partite simulate, giocatore medio) ===`);
   console.log(`completate: ${(done/runs*100).toFixed(0)}%   battaglie giocate in media: ${(battlesTot/runs).toFixed(1)}   guerrieri posseduti alla fine: ${(finalOwned/runs).toFixed(1)}`);
   if(Object.keys(stuckAt).length)console.log('bloccati alla battaglia:',JSON.stringify(stuckAt));
+  const avg=(L,k)=>(L.reduce((a,o)=>a+o[k],0)/Math.max(1,L.length)).toFixed(1);
+  console.log('rarità possedute dopo la battaglia 15: '+['C','R','E','L'].map(k=>k+' '+avg(R15,k)).join(' · ')+'   alla fine: '+['C','R','E','L'].map(k=>k+' '+avg(RR,k)).join(' · '));
   console.log('batt. | tentativi medi | % vittoria | livello medio squadra | guerrieri in squadra');
   stages.forEach((s,i)=>{ if(!s.wins)return; console.log(`${String(i+1).padStart(4)}${i%5===4?'B':' '} | ${(s.tries/s.wins).toFixed(2).padStart(6)} | ${(s.wins/s.tries*100).toFixed(0).padStart(4)}% | ${(s.lvl/s.wins).toFixed(1).padStart(5)} | ${(s.team/s.wins).toFixed(1)}`); });
 }
