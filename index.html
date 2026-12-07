@@ -226,6 +226,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa .body{position:relative}
 .fa .body::before{content:"";position:absolute;left:10%;right:10%;bottom:-10px;height:30px;border-radius:50%;background:radial-gradient(ellipse,#000b 0%,#0000 70%)}
 .fa .flip{position:relative}
+.spr{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;z-index:1}.flip.anim .spr{display:block}.flip.anim .pz{visibility:hidden}.trail .spr{display:none}
 #slotA .flip{transform:scaleX(-1)}
 #slotA .flip.pose{transform:none}
 #slotE .flip.pose{transform:scaleX(-1)}
@@ -1389,7 +1390,7 @@ const warriorImg=(d,cls='')=>d.emo?`<span class="wimg emo ${cls}" style="--hue:$
 // guerrieri con le 5 pose animate di tre quarti (assets/pose/<id>_<posa>.webp)
 const POSES=Object.fromEntries(ROSTER.filter(d=>!d.emo).map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
 const POSE=new Set(Object.keys(POSES));
-const battleImg=d=>POSES[d.id]?['idle','idle2','idle3','attack','jump','hurt','cast'].map(p=>`<img class="wimg pz ${p==='idle'?'on':''}" data-p="${p}" src="assets/pose/${d.id}_${p}.webp" alt="${d.name}" draggable="false" ${p.startsWith('idle')&&p!=='idle'?'onerror="this.remove()"':''}>`).join(''):POSE.has(d.id)?`<img class="wimg" src="assets/pose/${d.id}.webp" alt="${d.name}" draggable="false">`:warriorImg(d);
+const battleImg=d=>POSES[d.id]?['idle','idle2','idle3','attack','jump','hurt','cast'].map(p=>`<img class="wimg pz ${p==='idle'?'on':''}" data-p="${p}" src="assets/pose/${d.id}_${p}.webp" alt="${d.name}" draggable="false" ${p.startsWith('idle')&&p!=='idle'?'onerror="this.remove()"':''}>`).join('')+sprHtml(d).replace('<div class="spr">',`<div class="spr" data-id="${d.id}">`):POSE.has(d.id)?`<img class="wimg" src="assets/pose/${d.id}.webp" alt="${d.name}" draggable="false">`:warriorImg(d);
 const ARENAS=['altopiano2','fiume','neve','autunno']; // arene nella natura, a rotazione
 const KIND_TXT={dmg:'Colpo',all:'Colpisce anche la panchina',heal:'Cura la squadra',stun:'Stordisce',drain:'Ruba vita',combo:'3 colpi rapidi',burn:'Brucia per 3 turni',shield:'Scudo sul prossimo colpo',rage:'Furia: +40% attacco'};
 // precarica le immagini
@@ -2291,7 +2292,43 @@ setInterval(()=>{ document.querySelectorAll('.fa .flip.pose').forEach(fl=>{
   const st=(+(fl.dataset.it??Math.floor(Math.random()*IDLE_SEQ.length)))+1; fl.dataset.it=st;
   const t=fl.querySelector(`.pz[data-p="${IDLE_SEQ[st%IDLE_SEQ.length]}"]`)||fl.querySelector('.pz[data-p="idle"]');
   fl.querySelectorAll('.pz').forEach(i=>i.classList.toggle('on',i===t)); }); },360);
-function setPose(f,p){ if(!f||!POSES[f.d.id])return; const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); }
+function setPose(f,p){ if(!f||!POSES[f.d.id])return; const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); if(ANIMS&&ANIMS[f.d.id])sprMode(e.querySelector('.flip'),f.d.id,p); }
+// ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
+// attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
+let ANIMS=null; fetch('assets/anim/anim.json').then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
+const ANIM_PRE={};
+function sprHtml(d){ const a=ANIMS&&ANIMS[d.id]; if(!a)return '';
+  for(const k of ['idle','attack'])if(a[k]&&!ANIM_PRE[d.id+k]){const i=new Image(); i.src=`assets/anim/${d.id}_${k}.webp`; ANIM_PRE[d.id+k]=i;}
+  return `<div class="spr"></div>`; }
+function sprPlace(sp,fl){ const img=fl.querySelector('.pz.on')||fl.querySelector('.pz'); if(!img||!img.offsetHeight)return false; const m=ANIMS._m;
+  sp.style.left=(img.offsetLeft-m.l*img.offsetWidth)+'px'; sp.style.top=(img.offsetTop-m.t*img.offsetHeight)+'px';
+  sp.style.width=(img.offsetWidth*(1+m.l+m.r))+'px'; sp.style.height=(img.offsetHeight*(1+m.t+m.b))+'px'; return true; }
+function sprMode(fl,id,p){ const sp=fl&&fl.querySelector('.spr'); if(!sp)return; const a=ANIMS[id];
+  const kind=p.startsWith('idle')?'idle':p==='attack'?'attack':null;
+  if(!kind||!a[kind]){ fl.classList.remove('anim'); sp._k=null; return; }
+  if(sp._k===kind&&kind==='idle')return;
+  const m=a[kind], rows=Math.ceil(m.n/m.c);
+  sp._k=kind; sp._m=m; sp._r=rows; sp._t0=performance.now(); sp._f=-1;
+  sp.style.backgroundImage=`url(assets/anim/${id}_${kind}.webp)`; sp.style.backgroundSize=`${m.c*100}% ${rows*100}%`;
+  if(!sprPlace(sp,fl)){ sp._k=null; return; }
+  fl.classList.add('anim'); sprDraw(sp,performance.now()); sprKick(); }
+function sprDraw(sp,now){ const m=sp._m; if(!m)return; const el=now-sp._t0; let i;
+  if(sp._k==='attack') i=Math.min(m.n-1,Math.floor(el/(620/SPEED)*m.n));
+  else { const k=Math.floor(el/1000*m.fps), L=Math.max(1,2*m.n-2); i=k%L; if(i>=m.n)i=L-i; }
+  if(i===sp._f)return; sp._f=i; const c=i%m.c, r=Math.floor(i/m.c);
+  sp.style.backgroundPosition=`${m.c>1?c/(m.c-1)*100:0}% ${sp._r>1?r/(sp._r-1)*100:0}%`; }
+let SPR_RAF=0;
+function sprKick(){ if(!SPR_RAF)SPR_RAF=setTimeout(()=>sprLoop(performance.now()),33); }
+function sprLoop(now){ SPR_RAF=0; const all=document.querySelectorAll('.fa .flip .spr'); if(!all.length||!ANIMS)return;
+  all.forEach(sp=>{ const fl=sp.parentElement;
+    if(!sp._k){ const on=fl.querySelector('.pz.on'); const id=sp.dataset.id; if(on&&on.dataset.p.startsWith('idle')&&id)sprMode(fl,id,'idle'); return; }
+    sprDraw(sp,now); });
+  SPR_RAF=setTimeout(()=>sprLoop(performance.now()),33); }
+// se la battaglia è comparsa prima che arrivasse l'elenco delle animazioni, aggiunge l'animazione dopo
+setInterval(()=>{ if(!ANIMS)return; document.querySelectorAll('.fa .flip.pose').forEach(fl=>{ if(fl.querySelector('.spr'))return;
+  const im=fl.querySelector('.pz'); const m=im&&/pose\/(\w+)_\w+\.webp/.exec(im.getAttribute('src')||''); const d=m&&byId(m[1]);
+  if(d&&ANIMS[d.id])fl.insertAdjacentHTML('beforeend',sprHtml(d).replace('<div class="spr">',`<div class="spr" data-id="${d.id}">`)); });
+  if(document.querySelector('.fa .flip .spr'))sprKick(); },500);
 async function dashTo(actor){ // corsa vera: i rapidi scattano, i corazzati avanzano a passi pesanti
   const b=bodyOf(actor), dx=dashDist(actor), s=Math.sign(dx)||1, role=actor.d.role, heavy=role==='COR', fast=role==='RAP';
   await ANIM(b,[{transform:'none'},{transform:`translateX(${-s*16}px) scale(1.1,.86)`}],{duration:120,easing:'ease-in'});
