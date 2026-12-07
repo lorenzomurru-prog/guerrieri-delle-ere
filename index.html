@@ -2295,7 +2295,7 @@ setInterval(()=>{ document.querySelectorAll('.fa .flip.pose').forEach(fl=>{
 function setPose(f,p){ if(!f||!POSES[f.d.id])return; const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); if(ANIMS&&ANIMS[f.d.id])sprMode(e.querySelector('.flip'),f.d.id,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
-let ANIMS=null; fetch('assets/anim/anim.json').then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
+let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json').then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const a=ANIMS&&ANIMS[d.id]; if(!a)return '';
   for(const k of ['idle','attack'])if(a[k]&&!ANIM_PRE[d.id+k]){const i=new Image(); i.src=`assets/anim/${d.id}_${k}.webp`; ANIM_PRE[d.id+k]=i;}
