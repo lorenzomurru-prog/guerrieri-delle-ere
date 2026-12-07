@@ -1185,7 +1185,8 @@ const MONSTER_STAGES={33:{last:'babayaga',hp:.8},35:{team:['oni_rosso','oni_blu'
 // ===================== I 23 NUOVI EROI (nascosti finché non arrivano le immagini) =====================
 // Per farne comparire uno nel gioco: metti l'immagine in assets/warriors/<id>.webp e le pose in assets/pose/, poi aggiungi l'id a NUOVI_PRONTI.
 // Per provarli tutti subito con un segnaposto: apri il gioco con ?nuovi nell'indirizzo (es. index.html?nuovi#scheda-ragnar).
-const NUOVI_PRONTI=[];
+const NUOVI_PRONTI=['ragnar','perseo','ulisse','ippolita','chirone','anansi','nahual','lamassu','maui','merlino','quetzal','fenrir',
+  'teseo','edipo','vasilisa','bellerofonte','brunilde','sundiata','guanyu','tengu','enkidu','issunboshi','uccello'];
 const NUOVI=[
   {id:'ragnar',name:'Ragnar Lodbrok',emo:'🪓',era:'Scandinavia · IX secolo',type:'WATER',r:'ASS',s:[5,2,3,3,2],rar:'L',w:'heavy',
    bio:"Re vichingo, tra storia e leggenda, che guidò le sue navi fino a Parigi. Il soprannome Lodbrok vuol dire «calzoni pelosi»: si diceva che lo proteggessero persino dal morso dei serpenti.",
@@ -1278,7 +1279,7 @@ const NUOVI=[
   {id:'uccello',name:"L'Uccello di Fuoco",emo:'🐦‍🔥',era:'Fiaba russa',type:'FIRE',r:'SOS',s:[2,4,3,3,3],rar:'E',w:'palm',
    bio:"L'uccello magico dalle piume luminose come fiamme: una sola piuma illumina una stanza intera.",
    p:['La piuma luminosa','All\'inizio di ogni suo turno in campo cura del 2% il compagno più ferito.'],quote:"La mia luce non si spegne!",fx:{t:'rain',p:'fire',n:24},
-   moves:[M('Becco Ardente',1,'dmg'),M('Pioggia di Piume',1,'burn',3),U("Il Canto dell'Alba",0,'heal',5,'alba')]},
+   moves:[M('Becco Ardente',1,'dmg'),M('Pioggia di Piume',.85,'burn',3),U("Il Canto dell'Alba",0,'heal',5,'alba')]},
 ];
 NUOVI.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.nuovo=1;});

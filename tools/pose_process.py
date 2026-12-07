@@ -27,7 +27,9 @@ SQUASH_FORTE={'spartaco','arminio','ramses','shaka','giovanna','riccardo','artem
 # eroi delle leggende: generati già con la testa grande, non vanno accorciati
 EROI={'artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore',
       'sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero',
-      'amina','alboino','khutulun','batrieu','benkei','viriato','elcid','zenobia','gajahmada','pachacutec','cuauhtemoc','geronimo','amanirenas','idia'}
+      'amina','alboino','khutulun','batrieu','benkei','viriato','elcid','zenobia','gajahmada','pachacutec','cuauhtemoc','geronimo','amanirenas','idia',
+      'ragnar','perseo','ulisse','ippolita','chirone','anansi','nahual','lamassu','maui','merlino','quetzal','fenrir',
+      'teseo','edipo','vasilisa','bellerofonte','brunilde','sundiata','guanyu','tengu','enkidu','issunboshi','uccello'}
 def squash_factor(wid):
     if wid in ('alessandro','cesare') or wid in EROI: return 1.0
     return .72 if wid in SQUASH_FORTE else .85
