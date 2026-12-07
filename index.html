@@ -4069,8 +4069,11 @@ async function globeScreen(){
   scene.add(new THREE.AmbientLight(0xffffff,.75)); const sun=new THREE.DirectionalLight(0xffffff,1.15); sun.position.set(-3,2,4); scene.add(sun);
   const world=new THREE.Group(); scene.add(world);
   const tex=new THREE.CanvasTexture(paintWorld(2048,1024)); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
-  world.add(new THREE.Mesh(new THREE.SphereGeometry(1,72,72),new THREE.MeshStandardMaterial({map:tex,roughness:.9,metalness:0})));
-  const ctex=new THREE.CanvasTexture(paintClouds(1024,512)); const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.025,48,48),new THREE.MeshStandardMaterial({map:ctex,transparent:true,depthWrite:false,opacity:.75}));
+  const wmat=new THREE.MeshStandardMaterial({map:tex,roughness:.9,metalness:0});
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(1,72,72),wmat));
+  // il mondo dipinto (stessa mappa, ridisegnata nello stile del gioco); se non si carica resta quello disegnato dal codice
+  new THREE.TextureLoader().load('assets/map/world.webp',t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; wmat.map=t; wmat.needsUpdate=true; });
+  const ctex=new THREE.CanvasTexture(paintClouds(1024,512)); const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.025,48,48),new THREE.MeshStandardMaterial({map:ctex,transparent:true,depthWrite:false,opacity:.55}));
   world.add(clouds);
   scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.09,48,48),new THREE.MeshBasicMaterial({color:0x7fd0ff,transparent:true,opacity:.12,side:THREE.BackSide})));
   const sg=new THREE.BufferGeometry(), sp=[]; for(let i=0;i<900;i++){const v=new THREE.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).normalize().multiplyScalar(rnd(18,30)); sp.push(v.x,v.y,v.z);} sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
