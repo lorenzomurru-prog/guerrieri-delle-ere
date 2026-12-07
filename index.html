@@ -226,6 +226,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa .body{position:relative}
 .fa .body::before{content:"";position:absolute;left:10%;right:10%;bottom:-10px;height:30px;border-radius:50%;background:radial-gradient(ellipse,#000b 0%,#0000 70%)}
 .fa .flip{position:relative}
+.emoimg{width:1.25em;height:1.25em;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}
 .spr{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;z-index:1}.flip.anim .spr{display:block}.flip.anim .pz{visibility:hidden}.trail .spr{display:none}
 #slotA .flip{transform:scaleX(-1)}
 #slotA .flip.pose{transform:none}
@@ -2840,7 +2841,12 @@ function statusTick(side){
 }
 
 // ---------- animazioni delle mosse uniche ----------
-function bigIcon(f,emo,ms=1200){ const host=el(f); if(!host)return sleep(0); const d=document.createElement('div'); d.className='bigicon'; d.textContent=emo; host.appendChild(d); setTimeout(()=>d.remove(),ms); return sleep(Math.min(ms,700)); }
+// creature dipinte al posto delle emoji (assets/vfx/fx_*.webp, rivolte a sinistra come le emoji)
+const EMO_IMG={'🐎':'horse','🐴':'woodhorse','🐘':'elephant','🐂':'bull','🦁':'lion','🦌':'deer','🦅':'eagle','🐻':'bear','🐅':'tiger','🐆':'leopard',
+  '🐕':'dog','🐒':'monkey','🐦':'pheasant','🐙':'octopus','🛖':'hut','⛵':'ship','🚢':'bigship','🏴‍☠️':'pirateship','🐋':'whale','🐉':'dragon','🐺':'wolf'};
+Object.values(EMO_IMG).forEach(n=>{const i=new Image(); i.src=`assets/vfx/fx_${n}.webp`;});
+const emoHtml=e=>EMO_IMG[e]?`<img class="emoimg" src="assets/vfx/fx_${EMO_IMG[e]}.webp" alt="" draggable="false">`:e;
+function bigIcon(f,emo,ms=1200){ const host=el(f); if(!host)return sleep(0); const d=document.createElement('div'); d.className='bigicon'; d.innerHTML=emoHtml(emo); host.appendChild(d); setTimeout(()=>d.remove(),ms); return sleep(Math.min(ms,700)); }
 function storm(kind,ms=1000){
   const host=fieldEl(); if(!host)return sleep(0); const d=document.createElement('div'); d.className='storm st-'+kind;
   const emo=kind==='petals'?['🌸','🌸','💮']:kind==='feathers'?['🪶','🍃','🪶']:null;
@@ -2855,7 +2861,7 @@ function smoke(f){ const host=el(f); if(!host)return sleep(0); sfx('swoosh');
 }
 async function runAcross(actor,emo){
   const host=fieldEl(); if(!host)return; const p0=fxPoint(actor,.6), t=act(actor.side==='A'?'E':'A'), p1=fxPoint(t,.6), s=actor.side==='A'?1:-1;
-  const d=document.createElement('div'); d.className='spirit'; d.textContent=emo; d.style.left=p0.x+'px'; d.style.top=p0.y+'px'; host.appendChild(d); sfx('swoosh');
+  const d=document.createElement('div'); d.className='spirit'; d.innerHTML=emoHtml(emo); d.style.left=p0.x+'px'; d.style.top=p0.y+'px'; host.appendChild(d); sfx('swoosh');
   const far=(p1.x-p0.x)*1.5;
   const an=d.animate([{transform:`translate(-50%,-50%) scaleX(${-s}) scale(.6)`,opacity:0},{transform:`translate(calc(-50% + ${far*.15}px),-50%) scaleX(${-s})`,opacity:1,offset:.15},{transform:`translate(calc(-50% + ${far}px),-50%) scaleX(${-s}) scale(1.1)`,opacity:0}],{duration:900,easing:'ease-in'});
   setTimeout(()=>d.remove(),950); await sleep(560); camera(t,1.12);
@@ -3454,7 +3460,7 @@ function stampede(actor,emo,n,{big=0}={}){
   const W=host.clientWidth, pt=fxPoint(t,.85), s=actor.side==='A'?1:-1, size=big===2?230:big?150:120, dur=1250;
   const x0=s>0?-size:W+size, x1=s>0?W+size:-size; sfx('swoosh');
   for(let i=0;i<n;i++){
-    const d=document.createElement('div'); d.className='spirit stamp'; d.textContent=emo; d.style.fontSize=size+'px';
+    const d=document.createElement('div'); d.className='spirit stamp'; d.innerHTML=emoHtml(emo); d.style.fontSize=size+'px';
     const y=pt.y-size*.45+(i%2?-18:14)+rnd(-8,8); d.style.left='0px'; d.style.top=y+'px'; host.appendChild(d);
     const kf=[0,.25,.5,.75,1].map(k=>({transform:`translateX(${x0+(x1-x0)*k}px) translateY(${k%.5===0?0:-14}px) scaleX(${-s})`}));
     d.animate(kf,{duration:dur,delay:i*150,easing:'linear',fill:'forwards'}); setTimeout(()=>d.remove(),(dur+i*150+40)/SPEED);
@@ -3465,12 +3471,12 @@ function stampede(actor,emo,n,{big=0}={}){
 function ships(actor,emos){
   const host=fieldEl(), t=act(actor.side==='A'?'E':'A'); if(!host||!t)return sleep(0);
   const W=host.clientWidth, pt=fxPoint(t,.95), s=actor.side==='A'?1:-1, dur=1500, x0=s>0?-160:W+160, x1=s>0?W+160:-160;
-  emos.forEach((e,i)=>{ const d=document.createElement('div'); d.className='spirit ship'; d.textContent=e; d.style.left='0px'; d.style.top=(pt.y-70+i*22)+'px'; host.appendChild(d);
+  emos.forEach((e,i)=>{ const d=document.createElement('div'); d.className='spirit ship'; d.innerHTML=emoHtml(e); d.style.left='0px'; d.style.top=(pt.y-70+i*22)+'px'; host.appendChild(d);
     d.animate([{transform:`translateX(${x0}px) rotate(-4deg) scaleX(${s>0?1:-1})`},{transform:`translateX(${(x0+x1)/2}px) rotate(4deg) scaleX(${s>0?1:-1})`},{transform:`translateX(${x1}px) rotate(-4deg) scaleX(${s>0?1:-1})`}],{duration:dur,delay:i*220,fill:'forwards'}); setTimeout(()=>d.remove(),dur+i*220+40); });
   sfx('swoosh'); return sleep(Math.abs((pt.x-x0)/(x1-x0))*dur);
 }
 async function whaleRise(t){
-  const host=fieldEl(); if(!host)return; const p=fxPoint(t,.9); const d=document.createElement('div'); d.className='spirit whale'; d.textContent='🐋';
+  const host=fieldEl(); if(!host)return; const p=fxPoint(t,.9); const d=document.createElement('div'); d.className='spirit whale'; d.innerHTML=emoHtml('🐋');
   d.style.left=(p.x-110)+'px'; d.style.top=(p.y-60)+'px'; host.appendChild(d); sfx('WATER');
   await done(d.animate([{transform:'translateY(260px) rotate(-20deg)',opacity:0},{transform:'translateY(-90px) rotate(8deg)',opacity:1,offset:.55},{transform:'translateY(40px) rotate(18deg)',opacity:.9}],{duration:900,easing:'ease-out',fill:'forwards'}),500);
   elemBurst(t,'WATER',1.5); setTimeout(()=>d.remove(),450);
@@ -3491,7 +3497,7 @@ async function shieldWall(actor,icon){
 function comboLabel(t,txt){ if(!txt)return; const host=el(t); if(!host)return; const d=document.createElement('div'); d.className='combolbl'; d.textContent=txt; host.appendChild(d); setTimeout(()=>d.remove(),700); }
 async function leapAttack(actor,{fly}={}){
   const b=bodyOf(actor); if(!b)return 0; const dx=dashDist(actor), s=Math.sign(dx)||1; setPose(actor,'jump'); sfx('swoosh');
-  let bird=null; if(fly){ bird=document.createElement('div'); bird.className='mount'; bird.textContent=fly; b.appendChild(bird); }
+  let bird=null; if(fly){ bird=document.createElement('div'); bird.className='mount'; bird.innerHTML=emoHtml(fly); b.appendChild(bird); }
   await ANIM(b,[{transform:'none'},{transform:`translateY(14px) scale(1.12,.85)`}],{duration:140});
   const tr=setInterval(()=>ghost(actor),40);
   await ANIM(b,[{transform:`translateY(14px) scale(1.12,.85)`},{transform:`translateX(${dx*.35}px) translateY(-300px) rotate(${-s*12}deg)`,offset:.55},{transform:`translateX(${dx*.8}px) translateY(-220px) rotate(${s*20}deg)`,offset:.8},{transform:`translateX(${dx}px) translateY(0) scale(1.25,.8)`}],{duration:620,easing:'ease-in-out'});
