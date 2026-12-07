@@ -29,7 +29,8 @@ EROI={'artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuc
       'sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero',
       'amina','alboino','khutulun','batrieu','benkei','viriato','elcid','zenobia','gajahmada','pachacutec','cuauhtemoc','geronimo','amanirenas','idia',
       'ragnar','perseo','ulisse','ippolita','chirone','anansi','nahual','lamassu','maui','merlino','quetzal','fenrir',
-      'teseo','edipo','vasilisa','bellerofonte','brunilde','sundiata','guanyu','tengu','enkidu','issunboshi','uccello'}
+      'teseo','edipo','vasilisa','bellerofonte','brunilde','sundiata','guanyu','tengu','enkidu','issunboshi','uccello',
+      'babayaga','oni_rosso','oni_blu','oni_verde','kraken','medusa','idra','sfinge','minotauro'}
 def squash_factor(wid):
     if wid in ('alessandro','cesare') or wid in EROI: return 1.0
     return .72 if wid in SQUASH_FORTE else .85

@@ -1180,6 +1180,9 @@ const MONSTERS=[
 ];
 MONSTERS.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.rar='L'; d.monster=d.id.startsWith('oni')?'oni':d.id; d.bio=d.title; d.era='Mostro delle leggende';});
+// mostri che hanno già disegno e pose (assets/warriors e assets/pose): niente più emoji
+const MOSTRI_PRONTI=['babayaga','oni_rosso','oni_blu','oni_verde','kraken','medusa','idra','sfinge','minotauro'];
+MONSTERS.forEach(d=>{ if(MOSTRI_PRONTI.includes(d.id))delete d.emo; });
 // battaglie dell'Atto III con un mostro: last = l'ultimo nemico è il mostro; team = tutta la squadra nemica
 const MONSTER_STAGES={33:{last:'babayaga',hp:.8},35:{team:['oni_rosso','oni_blu','oni_verde'],lv:2},38:{last:'kraken',hp:.85},40:{last:'medusa'},43:{last:'idra',hp:.72},44:{last:'sfinge',quiz:true,hp:.85},45:{last:'minotauro',hp:1.3}};
 // ===================== I 23 NUOVI EROI (nascosti finché non arrivano le immagini) =====================
@@ -1389,7 +1392,7 @@ const byId=id=>ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id)||NUOVI.fin
 const warriorImg=(d,cls='')=>d.emo?`<span class="wimg emo ${cls}" style="--hue:${d.hue||0}deg">${d.emo}</span>`:`<img class="wimg ${cls}" src="assets/warriors/${d.id}.webp" alt="${d.name}" draggable="false">`;
 // guerrieri che hanno la posa di combattimento di tre quarti (rivolta a destra)
 // guerrieri con le 5 pose animate di tre quarti (assets/pose/<id>_<posa>.webp)
-const POSES=Object.fromEntries(ROSTER.filter(d=>!d.emo).map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
+const POSES=Object.fromEntries([...ROSTER,...MONSTERS].filter(d=>!d.emo).map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
 const POSE=new Set(Object.keys(POSES));
 const battleImg=d=>POSES[d.id]?['idle','idle2','idle3','attack','jump','hurt','cast'].map(p=>`<img class="wimg pz ${p==='idle'?'on':''}" data-p="${p}" src="assets/pose/${d.id}_${p}.webp" alt="${d.name}" draggable="false" ${p.startsWith('idle')&&p!=='idle'?'onerror="this.remove()"':''}>`).join('')+sprHtml(d).replace('<div class="spr">',`<div class="spr" data-id="${d.id}">`):POSE.has(d.id)?`<img class="wimg" src="assets/pose/${d.id}.webp" alt="${d.name}" draggable="false">`:warriorImg(d);
 const ARENAS=['altopiano2','fiume','neve','autunno']; // arene nella natura, a rotazione
