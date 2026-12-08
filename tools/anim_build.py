@@ -1,4 +1,4 @@
-# Animazioni vere dei guerrieri (attacco e attesa) dai video su sfondo verde.
+# Animazioni vere dei guerrieri (attacco, attesa, mossa speciale, colpito) dai video su sfondo verde.
 # 1) i video si generano partendo da tools/anim_start/<id>.jpg (la posa "idle" su verde, vedi sotto)
 # 2) i fotogrammi si estraggono con: swift tools/frames.swift video.mp4 <cartella>/<id>_<tipo> 12
 # 3) python3 tools/anim_build.py <cartella_fotogrammi> [id ...]
@@ -106,10 +106,10 @@ meta = json.load(open(mf)) if os.path.exists(mf) else {}
 for folder in sorted(glob.glob(os.path.join(SRC, '*_*'))):
     name = os.path.basename(folder); wid, kind = name.rsplit('_', 1)
     if ONLY and wid not in ONLY: continue
-    if kind not in ('attack', 'idle') or not os.path.exists(f'assets/pose/{wid}_idle.webp'): continue
+    if kind not in ('attack', 'idle', 'special', 'hurt') or not os.path.exists(f'assets/pose/{wid}_idle.webp'): continue
     fr, fw, fh = frames_for(folder, wid)
     fps = 12
-    if kind == 'attack':
+    if kind in ('attack', 'special', 'hurt'):
         fr = trim_attack(fr)
         if len(fr) > 24: fr = fr[::2]   # nel gioco l'attacco dura ~0,6 s: metà fotogrammi bastano
     else: fr = fr[::2]; fps = 6          # l'attesa a 6 fotogrammi al secondo basta e pesa la metà

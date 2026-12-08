@@ -226,6 +226,24 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa .body{position:relative}
 .fa .body::before{content:"";position:absolute;left:10%;right:10%;bottom:-10px;height:30px;border-radius:50%;background:radial-gradient(ellipse,#000b 0%,#0000 70%)}
 .fa .flip{position:relative}
+.wwrap{max-width:520px;margin:0 auto;padding:0 8px 16px}
+.wmap{position:relative;width:min(100%,calc(66vh*9/16));aspect-ratio:9/16;margin:0 auto;background-size:cover;background-position:center;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #0006}
+.wmap svg{position:absolute;inset:0;width:100%;height:100%}
+.wmap .node{width:58px;height:58px;margin:-29px 0 0 -29px;font-size:22px}.wmap .node.boss{width:76px;height:76px;margin:-38px 0 0 -38px;font-size:28px}
+.wmap .node .lbl{white-space:nowrap}
+.wnode.sel{outline:4px solid #fff;outline-offset:3px}
+.wnface{width:120%;height:120%;object-fit:contain;margin-top:-10%;filter:drop-shadow(0 2px 2px #0006)}
+.wtitle{color:#fff;text-align:center;margin:2px 0 8px}
+.wtitle small{display:block;font-size:11px;opacity:.8}.wtitle b{display:block;font-size:17px}.wtitle span{font-size:12px;color:#ffd75a}
+.winfo{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;margin:10px auto 0;width:min(100%,460px)!important}
+.wnav{display:flex;gap:8px;justify-content:space-between;margin-top:10px}.wnav .btn{flex:1}
+.gworld{width:auto!important;min-width:46px;padding:4px 8px!important;border-radius:14px!important;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.gworld.far{min-width:0;width:12px!important;height:12px!important;padding:0!important;border-radius:50%!important;opacity:.6}
+.gworld span{font-size:20px}.gworld small{font-size:10px;white-space:nowrap;font-weight:700}
+.wlist{display:grid;gap:10px}
+.wcard{display:flex;align-items:center;gap:12px;min-height:84px;border:0;border-radius:16px;padding:10px 14px;color:#fff;background-size:cover;background-position:center;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 999px #0007,0 4px 10px #0005;font:inherit}
+.wcard.locked{filter:grayscale(.8);opacity:.7}.wcard.cur{outline:3px solid #ffd75a}
+.wc-n{font-size:30px}.wc-t{flex:1}.wc-t small{display:block;opacity:.8;font-size:11px}.wc-t b{display:block;font-size:17px}.wc-t em{font-size:12px;opacity:.85}.wc-p{font-weight:800;color:#ffd75a}
 .emoimg{width:1.25em;height:1.25em;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}
 .spr{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;z-index:1}.flip.anim .spr{display:block}.flip.anim .pz{visibility:hidden}.trail .spr{display:none}
 #slotA .flip{transform:scaleX(-1)}
@@ -1203,7 +1221,7 @@ const NUOVI=[
   {id:'ulisse',name:'Ulisse',emo:'🐴',era:'Odissea · Grecia',type:'BOLT',r:'STR',s:[3,4,3,3,2],rar:'L',w:'bow',
    bio:"Re di Itaca, il più astuto degli eroi greci: inventò il cavallo di Troia e tornò a casa dopo dieci anni di avventure per mare.",
    p:['Il più astuto','+30% danni quando il nemico ha una mossa speciale pronta. La sua ★ non si può schivare.'],quote:"Nessuno è più furbo di me!",fx:{t:'multishot',n:2,single:1},
-   moves:[M('Spada di Itaca',1,'dmg'),M("L'Arco di Ulisse",1.6,'dmg',3),U('Il Cavallo di Troia',1.3,'all',4,'cavallo')]},
+   moves:[M('Spada di Itaca',1,'dmg'),M("L'Arco di Ulisse",1.6,'dmg',3),U('Il Cavallo di Troia',1.3,'all',4,'troia')]},
   {id:'ippolita',name:'Ippolita',emo:'🏹',era:'Regina delle Amazzoni · mito greco',type:'FIRE',r:'ASS',s:[4,2,3,3,3],rar:'E',w:'heavy',
    bio:"La regina delle guerriere Amazzoni, famosa per la sua cintura magica, dono del dio della guerra.",
    p:['La Cintura della Regina','Il primo colpo critico che riceve le fa metà danni.'],quote:"Le Amazzoni non si arrendono!",fx:{t:'stampede',e:'🐎',n:4,ride:true},
@@ -1631,7 +1649,14 @@ function hdr(title,back=true){
 }
 const logoHtml=()=>`<img class="logo" src="assets/ui/logo.webp" alt="Guerrieri delle Ere" onerror="this.outerHTML='<div class=&quot;logo-txt&quot;>GUERRIERI<br>DELLE ERE</div>'">`;
 const nextStage=()=>Math.min(S.cleared+1,MAX_STAGE);
-const stageArena=n=>ARENAS[(n-1)%ARENAS.length];
+// arena di ogni battaglia, scelta in base al luogo della tappa (le altre modalità ruotano le arene nella natura)
+const STAGE_ARENA=['altopiano2','autunno','vichinghi','deserto','colosseo','altopiano','tempio','deserto','egitto','altopiano2',
+  'deserto','fiume','neve','altopiano','autunno','altopiano','fiume','vichinghi','autunno','camelot',
+  'tempio','fiume','altopiano','isola','tempio','deserto','egitto','fiume','giappone','isola',
+  'foresta','neve','foresta','giappone','isola_oni','neve','vichinghi','mare','mare','medusa',
+  'tempio','tempio','palude','egitto','labirinto'];
+const GRASSY=['altopiano2','fiume','autunno','altopiano','foresta','palude','neve'];
+const stageArena=n=>STAGE_ARENA[n-1]||ARENAS[((n||1)-1)%ARENAS.length];
 
 // ---------- scelta del primo guerriero: 3 comuni a caso ----------
 function starterScreen(){
@@ -1678,7 +1703,7 @@ function home(){
       <button class="playbtn" onclick="startBattle(${n})"><span>⚔️ GIOCA</span></button>
       <div class="nextchip">${boss?'👑 Boss':'⚔️ Battaglia'} ${n} <b>·</b> ${CHAPTERS[Math.floor((n-1)/5)]}</div>
       <div class="tiles">
-        <button class="tile t-map" onclick="globeScreen()"><span class="tic">🗺️</span>Mappa<small>${S.cleared} vittorie</small></button>
+        <button class="tile t-map" onclick="worldScreen()"><span class="tic">🗺️</span>Mappa<small>Mondo ${curWorld()+1} di 9</small></button>
         <button class="tile t-team" onclick="teamScreen()"><span class="tic">🛡️</span>Squadra<small>${Object.keys(S.owned).length}/${ROSTER.length} guerrieri</small></button>
         <button class="tile t-cap" onclick="tavern()"><span class="tic">🎁</span>Capsule${S.gold>=RECRUIT_COST?'<span class="dot">!</span>':''}<small>● ${RECRUIT_COST}</small></button>
         <button class="tile t-ach" onclick="achScreen()"><span class="tic">🏅</span>Obiettivi${achReady()?`<span class="dot">${achReady()}</span>`:''}<small>${Object.keys(S.ach).length}/${ACH.length} completati</small></button>
@@ -1887,7 +1912,7 @@ const act=side=>side==='A'?B.allies[B.a]:B.enemies[B.e];
 const GRASS_COL={altopiano2:['#6aad3e','#82c450','#9bd665','#5a9c34'],fiume:['#62ae40','#7cc456','#98d86c','#52983a'],
   neve:['#dfeefc','#c4dcf2','#ffffff','#a9c6e0'],autunno:['#c98a2a','#e2a442','#a8681e','#7c9a32']};
 function grassInit(arena){
-  if(LITE())return;
+  if(LITE()||!GRASSY.includes(arena))return;
   const c=document.getElementById('grass'); if(!c)return; const g=c.getContext('2d'), d=window.devicePixelRatio||1;
   const cols=GRASS_COL[arena]||GRASS_COL.altopiano2; let blades=[], W=0, H=0;
   const build=()=>{ const r=c.getBoundingClientRect(); W=r.width; H=r.height; c.width=W*d; c.height=H*d; g.setTransform(d,0,0,d,0,0);
@@ -2303,22 +2328,25 @@ function setPose(f,p){ if(!f||!POSES[f.d.id])return; const e=el(f); if(!e)return
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json').then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const a=ANIMS&&ANIMS[d.id]; if(!a)return '';
-  for(const k of ['idle','attack'])if(a[k]&&!ANIM_PRE[d.id+k]){const i=new Image(); i.src=`assets/anim/${d.id}_${k}.webp`; ANIM_PRE[d.id+k]=i;}
+  for(const k of ['idle','attack','special','hurt'])if(a[k]&&!ANIM_PRE[d.id+k]){const i=new Image(); i.src=`assets/anim/${d.id}_${k}.webp`; ANIM_PRE[d.id+k]=i;}
   return `<div class="spr"></div>`; }
 function sprPlace(sp,fl){ const img=fl.querySelector('.pz.on')||fl.querySelector('.pz'); if(!img||!img.offsetHeight)return false; const m=ANIMS._m;
   sp.style.left=(img.offsetLeft-m.l*img.offsetWidth)+'px'; sp.style.top=(img.offsetTop-m.t*img.offsetHeight)+'px';
   sp.style.width=(img.offsetWidth*(1+m.l+m.r))+'px'; sp.style.height=(img.offsetHeight*(1+m.t+m.b))+'px'; return true; }
 function sprMode(fl,id,p){ const sp=fl&&fl.querySelector('.spr'); if(!sp)return; const a=ANIMS[id];
-  const kind=p.startsWith('idle')?'idle':p==='attack'?'attack':null;
+  const kind=p.startsWith('idle')?'idle':p==='attack'?'attack':p==='cast'?'special':p==='hurt'?'hurt':null;
   if(!kind||!a[kind]){ fl.classList.remove('anim'); sp._k=null; return; }
   if(sp._k===kind&&kind==='idle')return;
+  // finché l'immagine dell'animazione non è scaricata resta la posa ferma (prima il guerriero spariva per qualche secondo)
+  let im=ANIM_PRE[id+kind]; if(!im){ im=new Image(); im.src=`assets/anim/${id}_${kind}.webp`; ANIM_PRE[id+kind]=im; }
+  if(!im.complete||!im.naturalWidth){ fl.classList.remove('anim'); sp._k=null; return; }
   const m=a[kind], rows=Math.ceil(m.n/m.c);
   sp._k=kind; sp._m=m; sp._r=rows; sp._t0=performance.now(); sp._f=-1;
   sp.style.backgroundImage=`url(assets/anim/${id}_${kind}.webp)`; sp.style.backgroundSize=`${m.c*100}% ${rows*100}%`;
-  if(!sprPlace(sp,fl)){ sp._k=null; return; }
+  if(!sprPlace(sp,fl)){ sp._k=null; fl.classList.remove('anim'); return; }
   fl.classList.add('anim'); sprDraw(sp,performance.now()); sprKick(); }
 function sprDraw(sp,now){ const m=sp._m; if(!m)return; const el=now-sp._t0; let i;
-  if(sp._k==='attack') i=Math.min(m.n-1,Math.floor(el/(620/SPEED)*m.n));
+  if(sp._k!=='idle'){ const dur={attack:620,special:880,hurt:520}[sp._k]||620; i=Math.min(m.n-1,Math.floor(el/(dur/SPEED)*m.n)); }
   else { const k=Math.floor(el/1000*m.fps), L=Math.max(1,2*m.n-2); i=k%L; if(i>=m.n)i=L-i; }
   if(i===sp._f)return; sp._f=i; const c=i%m.c, r=Math.floor(i/m.c);
   sp.style.backgroundPosition=`${m.c>1?c/(m.c-1)*100:0}% ${sp._r>1?r/(sp._r-1)*100:0}%`; }
@@ -2705,7 +2733,7 @@ Object.assign(UNIQ,{
   specchio:{s:'Pietrifica: salta il turno, +35% danni',d:"Mostra lo scudo a specchio: il nemico resta pietrificato, salta il turno e per 2 turni subisce il 35% di danni in più.",
     *run(A){ yield A.v.cast(); A.v.banner('LO SGUARDO DI PIETRA!','#cfe0ff'); yield A.v.icon(A.actor,'🪞',900); A.hit(A.t,1.05);
       if(A.t.hp>0&&A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){A.t.stun=1; A.t.stone=1; A.t.broken=3; A.v.float(A.t,'🗿 PIETRIFICATO!','#cfe0ff');} }},
-  cavallo:{s:'Colpisce tutti, attraversa gli scudi',d:"Un grande cavallo di legno entra in campo: ne escono i guerrieri e colpiscono tutti i nemici attraversando gli scudi.",
+  troia:{s:'Colpisce tutti, attraversa gli scudi',d:"Un grande cavallo di legno entra in campo: ne escono i guerrieri e colpiscono tutti i nemici attraversando gli scudi.",
     *run(A){ yield A.v.cast(); yield A.v.run('🐴'); yield A.v.clones(4); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.3:.6,{sure:1}); A.v.quake(); }},
   temiscira:{s:'Furia a tutta la squadra e scudo',d:"Il grido di Temiscira: tutta la squadra entra in furia per 3 turni e Ippolita riceve uno scudo.",
     *run(A){ yield A.v.aura('#ff5a2a'); A.alive(A.friends).forEach(f=>{f.rage=Math.max(f.rage||0,4);}); A.actor.shield=A.actor.shield?Math.min(A.actor.shield,.55):.55; A.v.float(A.actor,'💢 GRIDO DI TEMISCIRA','#ff6a4a'); }},
@@ -2897,7 +2925,7 @@ async function leaveField(actor){ const b=bodyOf(actor); if(!b)return; const s=a
 function uniqueVis(actor,target){
   const E=actor.d.type;
   return {
-    cast:async()=>{setPose(actor,'cast'); elemCharge(actor,E,550); await hop(actor,550); setPose(actor,'attack');},
+    cast:async()=>{const sp=ANIMS&&ANIMS[actor.d.id]&&ANIMS[actor.d.id].special, ms=sp?900:550; setPose(actor,'cast'); elemCharge(actor,E,ms); await hop(actor,ms); setPose(actor,'attack');},
     dash:()=>dashTo(actor),
     strike:async(dx,i=0)=>{await strikeAnim(actor,dx,i); elemSparks(target,E);},
     home:dx=>returnHome(actor,dx),
@@ -4061,13 +4089,69 @@ function paintClouds(W,H){ const c=document.createElement('canvas'); c.width=W; 
   for(let i=0;i<70;i++){ const x=Math.random()*W, y=H*rnd(.12,.88); for(let k=0;k<6;k++){ g.fillStyle='rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(x+rnd(-40,40),y+rnd(-10,10),rnd(18,46),rnd(9,18),0,0,7); g.fill(); } }
   return c; }
 let GLOBE=null;
+// ===================== I 9 MONDI: un mondo per capitolo, 5 battaglie su un sentiero chiaro =====================
+// Il mappamondo mostra solo i 9 mondi, in fila; dentro ogni mondo c'è la sua mappa dipinta (assets/map/w1..w9.webp).
+const WORLDS=[
+  {geo:[46,4],ic:'🏛️',name:'Europa'},{geo:[34,44],ic:'🏺',name:'Imperi d\'Oriente'},{geo:[36,76],ic:'🏔️',name:'Tetto del Mondo'},
+  {geo:[56,-5],ic:'🏰',name:'Terre delle Nebbie'},{geo:[38,22],ic:'⛩️',name:'Mare degli Dei'},{geo:[29,106],ic:'☁️',name:'Palazzo tra le Nuvole'},
+  {geo:[56,92],ic:'🌲',name:'Foresta degli Orchi'},{geo:[54,-24],ic:'🌊',name:'Mari in Tempesta'},{geo:[33,30],ic:'🌀',name:'Il Labirinto'}];
+// posizione delle 5 tappe sulla mappa del mondo (in % di larghezza e altezza), dal basso verso l'alto
+const WPATH=[[30,86],[70,69],[30,52],[69,35],[50,16]];
+const worldOf=n=>Math.floor((n-1)/5);                  // 0..8
+const curWorld=()=>Math.min(8,worldOf(Math.min(S.cleared+1,MAX_STAGE)));
+const worldDone=w=>Math.max(0,Math.min(5,S.cleared-w*5));
+const worldOpen=w=>S.cleared>=w*5;
+function worldScreen(w){
+  w=Math.max(0,Math.min(8,w??curWorld())); S.mapSeenW=Math.max(S.mapSeenW||0,w); save();
+  const first=w*5+1, pts=WPATH.map(([x,y])=>[x,y]);
+  // sentiero morbido (curve) tra le tappe
+  const path=pts.map((p,i)=>i?`S ${(p[0]+pts[i-1][0])/2} ${(p[1]+pts[i-1][1])/2+(i%2?6:-6)} ${p[0]} ${p[1]}`:`M ${p[0]} ${p[1]}`).join(' ');
+  const done=worldDone(w);
+  let nodes='';
+  for(let k=0;k<5;k++){ const n=first+k, [x,y]=WPATH[k], ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, locked=n>S.cleared+1, ok=n<=S.cleared, cur=n===S.cleared+1, st=(S.stars&&S.stars[n])||0;
+    const face=locked?'🔒':ms?`<img class="wnface" src="assets/warriors/${ms.team?'oni_verde':ms.last}.webp" alt="">`:BOSSES[n]?`<img class="wnface" src="assets/warriors/${BOSSES[n].id}.webp" alt="">`:n;
+    nodes+=`<div class="node wnode ${boss?'boss':''} ${locked?'locked':ok?'done':''} ${cur?'cur':''}" style="left:${x}%;top:${y}%" onclick="worldSel(${n})">
+      ${face}${ok?`<div class="nstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div>`:''}
+      <div class="lbl">${STAGE_GEO[n-1][2]}</div></div>`; }
+  const prev=w>0, next=w<8&&worldOpen(w+1);
+  screen(`${hdr(CHAPTERS[w].replace(/^Capitolo /,'').replace(' · ',' · '))}
+    <div class="wwrap"><div class="wtitle"><small>Mondo ${w+1} di 9</small><b>${WORLDS[w].ic} ${WORLDS[w].name}</b><span>${done}/5 battaglie vinte</span></div>
+    <div class="wmap" style="background-image:url(assets/map/w${w+1}.webp)">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="${path}" fill="none" stroke="#5a3a1a" stroke-opacity=".35" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path d="${path}" fill="none" stroke="#fff6dc" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path d="${path}" fill="none" stroke="#ffd75a" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="100" style="stroke-dasharray:${done*25} 999"/>
+      </svg>
+      ${nodes}
+    </div>
+    <div class="ginfo winfo" id="winfo"></div>
+    <div class="wnav"><button class="btn small ghost" ${prev?'':'disabled'} onclick="worldScreen(${w-1})">◀ Mondo ${w}</button>
+      <button class="btn small" onclick="globeScreen()">🌍 Tutti i mondi</button>
+      <button class="btn small ghost" ${next?'':'disabled'} onclick="worldScreen(${w+1})">Mondo ${w+2} ▶</button></div></div>`);
+  worldSel(Math.min(Math.max(first,S.cleared+1),first+4),true);
+}
+function worldSel(n,silent){
+  const info=document.getElementById('winfo'); if(!info)return; if(!silent)sfx('click');
+  document.querySelectorAll('.wnode').forEach((b,i)=>b.classList.toggle('sel',i===(n-1)%5));
+  const locked=n>S.cleared+1, ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, st=(S.stars&&S.stars[n])||0;
+  const who=ms?(ms.team?'gli Oni':byId(ms.last).name):BOSSES[n]?byId(BOSSES[n].id).name:'';
+  info.innerHTML=`<div class="gi-t">${boss?'👑 ':''}Battaglia ${n} · ${STAGE_GEO[n-1][2]}</div>
+    <div class="gi-s">${who?'Boss: <b>'+who+'</b> · ':''}Livello nemici ${enemyLevel(n)} ${n<=S.cleared?'· '+'★'.repeat(st)+'☆'.repeat(3-st):''}</div>
+    <div class="gi-b">${locked?'<span class="gi-lock">🔒 Vinci prima le battaglie precedenti</span>':`<button class="btn gold" onclick="startBattle(${n})">⚔️ ${n<=S.cleared?'Rigioca':'Combatti'}</button>`}</div>`;
+}
+// elenco dei mondi (senza 3D: telefoni meno potenti)
+function worldsList(){
+  screen(`${hdr('I 9 mondi')}<div class="wrap wlist">${WORLDS.map((W,i)=>{ const open=worldOpen(i), d=worldDone(i);
+    return `<button class="wcard ${open?'':'locked'} ${i===curWorld()?'cur':''}" ${open?`onclick="worldScreen(${i})"`:'disabled'} style="background-image:url(assets/map/w${i+1}.webp)">
+      <span class="wc-n">${open?W.ic:'🔒'}</span><span class="wc-t"><small>Mondo ${i+1}</small><b>${W.name}</b><em>${CHAPTERS[i].split(' · ')[1]}</em></span><span class="wc-p">${d}/5</span></button>`; }).join('')}</div>`);
+}
 async function globeScreen(){
-  if(LITE()||!window.WebGLRenderingContext){ return mapScreen(); }
-  const sel0=Math.min(S.cleared+1,MAX_STAGE);
+  if(LITE()||!window.WebGLRenderingContext){ return worldsList(); }
+  const sel0=curWorld();
   screen(`${hdr('Mappa del mondo')}<div class="globe-wrap"><div id="globe"></div><div id="gnodes"></div>
     <div class="gzoom"><button onclick="globeZoom(-1)">＋</button><button onclick="globeZoom(1)">－</button></div>
-    <div class="ginfo" id="ginfo"></div><button class="gclassic" onclick="mapScreen()">Mappa classica</button></div>`);
-  let THREE; try{ THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }catch(e){ return mapScreen(); }
+    <div class="ginfo" id="ginfo"></div><button class="gclassic" onclick="worldsList()">Elenco dei mondi</button></div>`);
+  let THREE; try{ THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }catch(e){ return worldsList(); }
   const host=document.getElementById('globe'); if(!host)return;
   const W=host.clientWidth, H=host.clientHeight;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(W,H); host.appendChild(renderer.domElement);
@@ -4086,22 +4170,24 @@ async function globeScreen(){
   scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.08})));
   const ll=(lat,lon,r=1)=>{ const ph=(90-lat)*Math.PI/180, th=(lon+180)*Math.PI/180; return new THREE.Vector3(-r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)); };
   // archi tra le tappe
-  for(let n=1;n<MAX_STAGE;n++){ const a=ll(STAGE_GEO[n-1][0],STAGE_GEO[n-1][1]), b=ll(STAGE_GEO[n][0],STAGE_GEO[n][1]), pts=[];
+  for(let n=1;n<WORLDS.length;n++){ const a=ll(WORLDS[n-1].geo[0],WORLDS[n-1].geo[1]), b=ll(WORLDS[n].geo[0],WORLDS[n].geo[1]), pts=[];
     const ang=a.angleTo(b); for(let k=0;k<=32;k++){ const t=k/32; const v=a.clone().lerp(b,t).normalize().multiplyScalar(1.006+Math.sin(t*Math.PI)*Math.min(.25,ang*.35)); pts.push(v); }
-    const done=n<=S.cleared, geo=new THREE.BufferGeometry().setFromPoints(pts);
+    if(n>curWorld()+1)continue; // la strada si vede solo fino al prossimo mondo
+    const done=worldOpen(n), geo=new THREE.BufferGeometry().setFromPoints(pts);
     const line=done?new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffd75a})):new THREE.Line(geo,new THREE.LineDashedMaterial({color:0xffffff,dashSize:.02,gapSize:.018,transparent:true,opacity:.7}));
     if(!done)line.computeLineDistances(); world.add(line); }
   // nodi (sopra in HTML, così si toccano facilmente)
   const layer=document.getElementById('gnodes'); const nodes=[];
-  for(let n=1;n<=MAX_STAGE;n++){ const [la,lo,name]=STAGE_GEO[n-1], ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, locked=n>S.cleared+1, done=n<=S.cleared;
-    const el2=document.createElement('button'); el2.className=`gnode ${boss?'boss':''} ${locked?'locked':done?'done':''} ${n===S.cleared+1?'cur':''}`;
-    el2.innerHTML=locked?'🔒':ms?(ms.team?'👹':byId(ms.last).emo):boss?'👑':n; el2.onclick=()=>globeSelect(n,true); layer.appendChild(el2); nodes.push({n,el:el2,v:ll(la,lo,1.012)}); }
+  WORLDS.forEach((W,i)=>{ const open=worldOpen(i), done=worldDone(i)===5;
+    const far=!open&&i>curWorld()+1;
+    const el2=document.createElement('button'); el2.className=`gnode gworld ${open?(done?'done':''):'locked'} ${i===curWorld()?'cur':''} ${far?'far':''}`;
+    el2.innerHTML=far?'':`<span>${open?W.ic:'🔒'}</span><small>${i+1} · ${W.name}</small>`; el2.onclick=()=>globeSelect(i,true); layer.appendChild(el2); nodes.push({n:i,el:el2,v:ll(W.geo[0],W.geo[1],1.012)}); });
   LEGEND_ISLES.forEach(([la,lo,ic,name])=>{ const el2=document.createElement('div'); el2.className='gisle'; el2.innerHTML=`<span>${ic}</span><small>${name}</small>`; layer.appendChild(el2); nodes.push({isle:1,el:el2,v:ll(la,lo,1.28)}); });
   // viaggio dopo una vittoria
   const trav=document.createElement('div'); trav.className='gtravel'; layer.appendChild(trav);
-  const from=Math.max(1,Math.min(S.mapSeen||S.cleared,MAX_STAGE)), to=sel0; const travelling=(S.mapSeen||0)<S.cleared&&S.cleared>0;
-  GLOBE={THREE,renderer,scene,cam,world,clouds,nodes,ll,target:{x:0,y:0},dist:2.35,drag:null,sel:sel0,t0:performance.now(),trav,travel:travelling?{a:ll(STAGE_GEO[from-1][0],STAGE_GEO[from-1][1]),b:ll(STAGE_GEO[to-1][0],STAGE_GEO[to-1][1]),t0:performance.now()+700}:null};
-  S.mapSeen=S.cleared; save();
+  const from=Math.max(0,Math.min(S.mapSeenG??sel0,8)), to=sel0; const travelling=from<to;
+  GLOBE={THREE,renderer,scene,cam,world,clouds,nodes,ll,target:{x:0,y:0},dist:2.35,drag:null,sel:sel0,t0:performance.now(),trav,travel:travelling?{a:ll(WORLDS[from].geo[0],WORLDS[from].geo[1]),b:ll(WORLDS[to].geo[0],WORLDS[to].geo[1]),t0:performance.now()+700}:null};
+  S.mapSeenG=sel0; save();
   globeSelect(travelling?from:sel0,false); world.rotation.x=GLOBE.target.x; world.rotation.y=GLOBE.target.y; if(travelling)setTimeout(()=>globeSelect(to,false),900);
   // rotazione con il dito, zoom con la rotella
   const dom=renderer.domElement;
@@ -4120,17 +4206,16 @@ async function globeScreen(){
       trav.style.display=''; trav.textContent=k<1?'⛵':''; trav.style.left=((p.x+1)/2*rect.width)+'px'; trav.style.top=((1-p.y)/2*rect.height)+'px'; if(k>=1)G.travel=null; } else trav.style.display='none'; };
   loop();
 }
-function globeSelect(n,manual){
-  const G=GLOBE; if(!G)return; G.sel=n; const [la,lo,name]=STAGE_GEO[n-1];
+function globeSelect(w,manual){
+  const G=GLOBE; if(!G)return; G.sel=w; const [la,lo]=WORLDS[w].geo;
   G.target.y=-(lo+90)*Math.PI/180; G.target.x=Math.max(-1.2,Math.min(1.2,la*Math.PI/180)); if(manual)sfx('click');
-  const locked=n>S.cleared+1, ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, st=(S.stars&&S.stars[n])||0;
-  const who=ms?(ms.team?'gli Oni':byId(ms.last).name):BOSSES[n]?byId(BOSSES[n].id).name:'';
-  document.querySelectorAll('.gnode').forEach((b,i)=>b.classList.toggle('sel',i===n-1));
-  const info=document.getElementById('ginfo'); if(!info)return;
-  info.innerHTML=`<div class="gi-ch">${CHAPTERS[Math.floor((n-1)/5)]}</div><div class="gi-t">${boss?'👑 ':''}Battaglia ${n} · ${name}</div>
-    <div class="gi-s">${who?'Boss: <b>'+who+'</b> · ':''}Livello nemici ${enemyLevel(n)} ${n<=S.cleared?'· '+'★'.repeat(st)+'☆'.repeat(3-st):''}</div>
-    <div class="gi-b">${locked?'<span class="gi-lock">🔒 Vinci le battaglie precedenti</span>':`<button class="btn gold" onclick="startBattle(${n})">⚔️ ${n<=S.cleared?'Rigioca':'Combatti'}</button>`}
-    <button class="btn small ghost" onclick="globeSelect(Math.max(1,GLOBE.sel-1),true)">◀</button><button class="btn small ghost" onclick="globeSelect(Math.min(MAX_STAGE,GLOBE.sel+1),true)">▶</button></div>`;
+  document.querySelectorAll('.gworld').forEach((b,i)=>b.classList.toggle('sel',i===w));
+  const info=document.getElementById('ginfo'); if(!info)return; const open=worldOpen(w), d=worldDone(w);
+  const places=[1,2,3,4,5].map(k=>STAGE_GEO[w*5+k-1][2]).join(' · ');
+  info.innerHTML=`<div class="gi-ch">Mondo ${w+1} di 9 · ${d}/5 vinte</div><div class="gi-t">${WORLDS[w].ic} ${CHAPTERS[w].split(' · ')[1]}</div>
+    <div class="gi-s">${places}</div>
+    <div class="gi-b">${open?`<button class="btn gold" onclick="worldScreen(${w})">Entra nel mondo ▶</button>`:'<span class="gi-lock">🔒 Finisci il mondo precedente</span>'}
+    <button class="btn small ghost" onclick="globeSelect(Math.max(0,GLOBE.sel-1),true)">◀</button><button class="btn small ghost" onclick="globeSelect(Math.min(8,GLOBE.sel+1),true)">▶</button></div>`;
 }
 function globeZoom(d){ if(GLOBE)GLOBE.dist=Math.max(1.55,Math.min(3.4,GLOBE.dist+d*.3)); }
 
@@ -4190,7 +4275,7 @@ window.addEventListener('hashchange',()=>location.reload());
 (function(){const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
   if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='duesfida'){pvpSetup();return;}
-  if(h==='mappa')globeScreen(); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
+  if(h==='mappa')worldScreen(); else if(h==='mondi')globeScreen(); else if(h.startsWith('mondo-'))worldScreen(+h.split('-')[1]-1); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
   else if(h.startsWith('scheda')){home(); showBio(h.split('-')[1]||'leonida');}
   else if(h.startsWith('boss')){const n=+h.split('-')[1]||5; window.DEMO=true; startBattle(n); setTimeout(()=>{B.e=B.enemies.length-1;B.shownE=null;B.hudKey={};refresh();bossIntro(act('E'));},1200);}
