@@ -975,6 +975,43 @@ html{background:#0c0f2c}
   /* schede e finestre: più basse */
   .bioimg .wimg{height:min(240px,60vh)}
 }
+
+/* ================= PROVA: MOSSE DENTRO L'ARENA ================= */
+.newtag{font-style:normal;font-size:10px;background:#ff4a8a;color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;text-decoration:none;display:inline-block}
+.inmoves .screen:has(>.field2){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;position:relative}
+.inmoves .screen:has(>.field2)>.field2{flex:1;height:auto;min-height:0}
+.inmoves .screen:has(>.field2)>.panel{position:absolute;left:0;right:0;bottom:0;z-index:8;background:none;box-shadow:none;padding:0 10px 14px;min-height:0;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px}
+.inmoves .screen:has(>.field2) .msg{pointer-events:none;margin:0;font-size:15px;padding:4px 14px;border-radius:999px;background:#0b0e2cc8;min-height:0;max-width:94%}
+.inmoves .screen:has(>.field2) .msg:empty{display:none}
+.inmoves .screen:has(>.field2) .skills{pointer-events:auto;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding-bottom:16px}
+.inmoves .screen:has(>.field2) .skill{width:78px;height:78px;min-height:0;padding:0;border-radius:50%;justify-content:center;align-items:center;gap:0;overflow:visible;
+  box-shadow:inset 0 3px 0 #ffffff80,inset 0 -5px 0 #0003,0 5px 0 var(--e3),0 0 0 3px #ffffff90,0 10px 18px #0009}
+.inmoves .screen:has(>.field2) .skill.s0{width:92px;height:92px}
+.inmoves .screen:has(>.field2) .skill .kic{width:60px;height:60px;background:none;box-shadow:none}
+.inmoves .screen:has(>.field2) .skill.s0 .kic{width:70px;height:70px}
+.inmoves .screen:has(>.field2) .skill .kicon{font-size:32px}
+.inmoves .screen:has(>.field2) .skill .kd{display:none}
+.inmoves .screen:has(>.field2) .skill .kn{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;white-space:nowrap;font-size:12px;
+  padding:1px 8px;border-radius:999px;background:#0b0e2cd8;box-shadow:inset 0 0 0 1px #ffffff30}
+.inmoves .screen:has(>.field2) .skill .kpow{top:-6px;bottom:auto;right:-6px;font-size:10px;padding:1px 6px;background:#0b0e2c;box-shadow:0 0 0 2px #ffffff60}
+.inmoves .screen:has(>.field2) .skill:disabled{filter:grayscale(.6) brightness(.8)}
+.inmoves .screen:has(>.field2) .arena{bottom:178px}
+.inmoves .screen:has(>.field2) .fa{width:clamp(130px,36vw,240px)}
+.inmoves .screen:has(>.field2) .fa .wimg{height:clamp(130px,min(24vh,40vw),230px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(140px,min(26vh,43vw),245px)}
+.inmoves .screen:has(>.field2) .arena{gap:clamp(20px,8vw,200px)}
+@media (orientation:landscape) and (max-height:540px){
+  .inmoves .screen:has(>.field2){display:flex}
+  .inmoves .screen:has(>.field2)>.panel{padding-bottom:8px;gap:4px}
+  .inmoves .screen:has(>.field2) .skills{flex-direction:row;padding-bottom:14px;gap:12px}
+  .inmoves .screen:has(>.field2) .skill{width:62px;height:62px;flex-direction:column}.inmoves .screen:has(>.field2) .skill.s0{width:72px;height:72px}
+  .inmoves .screen:has(>.field2) .skill .kic{width:46px;height:46px}.inmoves .screen:has(>.field2) .skill.s0 .kic{width:54px;height:54px}
+  .inmoves .screen:has(>.field2) .skill .kicon{font-size:24px}
+  .inmoves .screen:has(>.field2) .skill .kn{font-size:10px;margin-top:3px}
+  .inmoves .screen:has(>.field2) .msg{font-size:12px;padding:2px 10px}
+  .inmoves .screen:has(>.field2) .arena{bottom:96px}
+  .inmoves .screen:has(>.field2) .fa .wimg{height:clamp(80px,28vh,130px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(88px,30vh,140px)}
+}
 </style>
 </head>
 <body>
@@ -1929,6 +1966,9 @@ function teaser(force=false,overOverlay=false){
   t.onclick=()=>{close(); if(!document.querySelector('.overlay'))showBio(d.id);};
   setTimeout(close,8000);
 }
+// prova: pulsanti delle mosse dentro l'arena invece che nel pannello sotto (si attiva dalla home o con ?mosse=campo)
+function applyMovesMode(){ if(typeof document==='undefined'||!document.body)return; document.body.classList.toggle('inmoves',!!S.inMoves||/mosse=campo/.test(location.search||'')); }
+function toggleMovesMode(){ S.inMoves=S.inMoves?0:1; save(); sfx('click'); applyMovesMode(); home(); }
 function toggleLite(){ S.lite=!S.lite; S.liteAuto=1; save(); sfx('click'); home(); }
 // se all'inizio della battaglia il gioco va a scatti, passa da solo agli effetti leggeri (una volta sola)
 function watchFps(){
@@ -1941,7 +1981,7 @@ function watchFps(){
 const KIND_ICON={dmg:'⚔️',all:'💥',heal:'💚',stun:'💫',drain:'🩸',combo:'⚡',burn:'🔥',shield:'🛡️',rage:'💢'};
 const CHAPTERS=['Capitolo I · Le Prime Sfide','Capitolo II · Imperi in Guerra','Capitolo III · La Vetta del Mondo','Capitolo IV · La Terra delle Nebbie','Capitolo V · Il Mare degli Dei','Capitolo VI · Il Palazzo tra le Nuvole','Capitolo VII · La Foresta e gli Orchi','Capitolo VIII · I Mari in Tempesta','Capitolo IX · Il Labirinto','Capitolo X · L\'Arena del Tempo'];
 const coinChip=()=>`<span class="chip"><span class="coin">●</span>${S.gold}</span>`;
-function screen(html){SPEED=1; app.innerHTML=`<div class="screen">${html}</div>`;}
+function screen(html){SPEED=1; app.innerHTML=`<div class="screen">${html}</div>`; applyMovesMode();}
 function hdr(title,back=true){
   return `<div class="hdr">${back?`<button class="btn small ghost" onclick="home()">◀ Indietro</button>`:'<span></span>'}
     ${title?`<span class="ttl">${title}</span>`:''}${coinChip()}</div>`;
@@ -2030,6 +2070,7 @@ function home(){
         ${hcard('c-guide','howTo()','assets/arenas/camelot.webp','📖','Guida','come si gioca','')}
       </div>
       ${S.pendingChal&&S.team.length?`<button class="chalwait" onclick="window.__chal=S.pendingChal;challengeScreen(S.pendingChal)">⚔️ ${S.pendingChal.n} ti ha sfidato! Accetta la sfida ▶</button>`:''}
+      <button class="provalink" onclick="toggleMovesMode()">🎮 Mosse in battaglia: <b>${S.inMoves?'dentro l\'arena':'pannello sotto'}</b> · tocca per cambiare <i class="newtag">PROVA</i></button>
       <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
