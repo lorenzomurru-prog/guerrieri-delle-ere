@@ -921,6 +921,9 @@ html{background:#0c0f2c}
 .beam{position:absolute;height:26px;margin-top:-13px;transform-origin:0 50%;z-index:13;pointer-events:none;border-radius:13px;
   background:linear-gradient(180deg,transparent,#ffe27a 25%,#fff 50%,#ffe27a 75%,transparent);box-shadow:0 0 30px #ffd23a,0 0 60px #ffb02a}
 
+/* home: l'arena si vede intera e ferma (niente zoom che la taglia), ombre più leggere */
+.hero-bg{inset:0;animation:none;background-position:center 70%}
+.hero-shade{background:linear-gradient(180deg,#1a1440b0 0%,#1a144022 26%,transparent 45%,transparent 86%,#141a46 100%)}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -949,6 +952,7 @@ html{background:#0c0f2c}
   /* home: eroi a sinistra, pulsanti a destra (scorrono) */
   .home{flex-direction:row;height:100vh;height:100dvh;min-height:0;overflow:hidden}
   .hero{width:48%;height:100%;flex:none}
+  .hero-bg{background-size:cover;background-position:center 75%}
   .hero-shade{background:linear-gradient(180deg,#1a1440cc 0%,#1a144033 30%,transparent 55%),linear-gradient(90deg,transparent 80%,#141a46 100%)}
   .hero-top{padding:8px 10px}
   .hero .logo{width:min(260px,62%);margin:-22px auto -12px}
