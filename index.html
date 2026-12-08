@@ -226,6 +226,14 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa .body{position:relative}
 .fa .body::before{content:"";position:absolute;left:10%;right:10%;bottom:-10px;height:30px;border-radius:50%;background:radial-gradient(ellipse,#000b 0%,#0000 70%)}
 .fa .flip{position:relative}
+.wstory{max-width:460px;margin:0 auto 8px;text-align:center;font-size:13px;line-height:1.35;color:#e9e3ff;font-weight:700;opacity:.92}
+.wprize{display:flex;gap:6px;margin:0 auto 10px;max-width:520px}
+.wpb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:14px;padding:6px 4px;background:#ffffff14;color:#fff;font:inherit;font-size:20px;line-height:1.1}
+.wpb b{font-size:11px}.wpb small{font-size:10px;opacity:.8;font-weight:700;text-align:center}
+.wpb.ready{background:linear-gradient(180deg,#ffd75a,#e8a020);color:#3a2300;animation:pulse 1.2s infinite;cursor:pointer}
+.wpb .wimg{height:30px!important;width:auto!important;max-width:44px;margin:0!important}.wpb{max-height:84px;align-self:flex-start}
+.wxbadge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:5;background:#0d1030aa;color:#fff;font-size:12px;padding:3px 10px;border-radius:12px;pointer-events:none}
+.finale p{max-width:420px;margin:8px auto;line-height:1.4;font-size:14px}.finale .fin-s{font-size:12px;opacity:.85}.fin-img{height:150px}
 .scrwrap{background:linear-gradient(180deg,#0c0f2c99,#0c0f2cdd),var(--bg) center/cover no-repeat;border-radius:20px;padding-top:14px;padding-bottom:18px;min-height:70vh}
 .wwrap{max-width:520px;margin:0 auto;padding:0 8px 16px}
 .wmap{position:relative;width:min(100%,calc(66vh*9/16));aspect-ratio:9/16;margin:0 auto;background-size:cover;background-position:center;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #0006}
@@ -1197,14 +1205,16 @@ const MONSTERS=[
    moves:[M('Zampata',1,'dmg'),U('Sabbia negli Occhi',1.1,'dmg',3,'sabbia'),U('Il Grande Enigma',1.4,'dmg',4,'enigma_s')]},
   {id:'minotauro',name:'Minotauro',emo:'🐂',title:'Il Signore del Labirinto',type:'BOLT',r:'ASS',s:[5,2,3,4,1],p:['Carica cieca','La sua carica va schivata: con una schivata perfetta sbatte contro il muro e resta stordito.'],
    moves:[M('Ascia Bipenne',1,'dmg'),M('Cornata',1.7,'dmg',3),U('Carica del Labirinto',1.8,'dmg',4,'carica_min')]},
+  {id:'crono',name:'Crono',emo:'⏳',title:'Il Titano del Tempo',type:'BOLT',r:'STR',s:[4,4,3,3,1],p:['Signore del Tempo','Ogni 5 turni in campo ferma il tempo: il nemico salta il turno.'],
+   moves:[M('Falce del Titano',1,'dmg'),M('Sabbia delle Ere',.85,'all',3),U('Riavvolgi il Tempo',1.1,'dmg',4,'clessidra')]},
 ];
 MONSTERS.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.rar='L'; d.monster=d.id.startsWith('oni')?'oni':d.id; d.bio=d.title; d.era='Mostro delle leggende';});
 // mostri che hanno già disegno e pose (assets/warriors e assets/pose): niente più emoji
-const MOSTRI_PRONTI=['babayaga','oni_rosso','oni_blu','oni_verde','kraken','medusa','idra','sfinge','minotauro'];
+const MOSTRI_PRONTI=['babayaga','oni_rosso','oni_blu','oni_verde','kraken','medusa','idra','sfinge','minotauro','crono'];
 MONSTERS.forEach(d=>{ if(MOSTRI_PRONTI.includes(d.id))delete d.emo; });
 // battaglie dell'Atto III con un mostro: last = l'ultimo nemico è il mostro; team = tutta la squadra nemica
-const MONSTER_STAGES={33:{last:'babayaga',hp:.8},35:{team:['oni_rosso','oni_blu','oni_verde'],lv:2},38:{last:'kraken',hp:.85},40:{last:'medusa'},43:{last:'idra',hp:.72},44:{last:'sfinge',quiz:true,hp:.85},45:{last:'minotauro',hp:1.3}};
+const MONSTER_STAGES={50:{last:'crono',hp:.92},33:{last:'babayaga',hp:.8},35:{team:['oni_rosso','oni_blu','oni_verde'],lv:2},38:{last:'kraken',hp:.85},40:{last:'medusa'},43:{last:'idra',hp:.72},44:{last:'sfinge',quiz:true,hp:.85},45:{last:'minotauro',hp:1.3}};
 // ===================== I 23 NUOVI EROI (nascosti finché non arrivano le immagini) =====================
 // Per farne comparire uno nel gioco: metti l'immagine in assets/warriors/<id>.webp e le pose in assets/pose/, poi aggiungi l'id a NUOVI_PRONTI.
 // Per provarli tutti subito con un segnaposto: apri il gioco con ?nuovi nell'indirizzo (es. index.html?nuovi#scheda-ragnar).
@@ -1323,7 +1333,10 @@ const CAPSULES=[
   {id:'oro',n:"Capsula d'Oro",cost:1000,w:{C:0,R:0,E:70,L:30},top:'#ffe27a',deep:'#b07a00',d:'Solo epici e leggendari!'}];
 function pickByRarity(w){ w=w||Object.fromEntries(Object.entries(RARITY).map(([k,r])=>[k,r.w]));
   const tot=Object.values(w).reduce((a,b)=>a+b,0); let x=Math.random()*tot, k='C';
-  for(const [kk,v] of Object.entries(w)){ if(v>0&&(x-=v)<0){k=kk;break;} } return pick(ROSTER.filter(d=>d.rar===k)); }
+  for(const [kk,v] of Object.entries(w)){ if(v>0&&(x-=v)<0){k=kk;break;} }
+  // eroe del mondo in cui stai giocando: un po' più facile da trovare
+  if(typeof S!=='undefined'&&S.cleared!=null&&typeof curWorld==='function'){ const h=byId(WORLD_HERO[curWorld()]); if(h&&h.rar===k&&ROSTER.includes(h)&&Math.random()<.3)return h; }
+  return pick(ROSTER.filter(d=>d.rar===k)); }
 function promote(id){ const o=S.owned[id]; if(!o||o.grade>=MAX_GRADE||o.shards<gradeCost(o.grade))return;
   o.shards-=gradeCost(o.grade); o.grade++; save(); sfx('pop'); banner2(`${byId(id).name}: grado ${o.grade}!`);
   document.querySelector('.overlay')?.remove(); showBio(id); }
@@ -1334,9 +1347,10 @@ const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}<
 // --- formule ---
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
 const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2};
-const dodgeChance=t=>(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
+const wxDodge=()=>{const W=weatherNow(); return W&&W.dodge||0;};
+const dodgeChance=t=>wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
-const critMult=f=>hasP(f,'wallace')?2:hasP(f,'guanyu')?1.875:1.5;
+const critMult=f=>(hasP(f,'wallace')?2:hasP(f,'guanyu')?1.875:1.5)+((weatherNow()||{}).crit?.25:0);
 function passiveOut(a,t,m,mi){
   const team=a.side==='A'?B.allies:B.enemies; let k=1;
   if(hasP(a,'harald')&&a.hp<a.maxHp*.5)k*=1.25;
@@ -1362,6 +1376,7 @@ function passiveOut(a,t,m,mi){
     if(a.pastoreBuff)k*=1.25; }
   const bf=B.buff&&B.buff[a.side]; if(bf&&bf.n>0)k*=bf.k;
   { const nem=NEMESI[t.d.monster]; if(nem&&nem.includes(a.id))k*=1.5; }
+  { const W=weatherNow(); if(W&&W.el&&W.el===a.d.type)k*=1.15; }
   if(hasP(a,'ulisse')&&t.cd&&t.cd.some((c,i)=>i>0&&c===0))k*=1.3;
   if(hasP(a,'nahual')&&(a.jaguar||a.hp<a.maxHp*.5))k*=1.25;
   if(hasP(a,'maui')&&B.n&&stageArena(B.n)==='fiume')k*=1.2;
@@ -1430,7 +1445,7 @@ function load(){
 }
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
 const xpNeed=l=>40+l*30;
-const MAX_STAGE=45; // Atto I: 1–15 · Atto II «Le Leggende»: 16–30 · Atto III «I Mostri»: 31–45
+const MAX_STAGE=50; // Atto I: 1–15 · Atto II «Le Leggende»: 16–30 · Atto III «I Mostri»: 31–45 · Finale «L'Arena del Tempo»: 46–50
 
 // ===================== UTIL =====================
 const app=document.getElementById('app');
@@ -1641,7 +1656,7 @@ function watchFps(){
 }
 // ===================== SCHERMATE =====================
 const KIND_ICON={dmg:'⚔️',all:'💥',heal:'💚',stun:'💫',drain:'🩸',combo:'⚡',burn:'🔥',shield:'🛡️',rage:'💢'};
-const CHAPTERS=['Capitolo I · Le Prime Sfide','Capitolo II · Imperi in Guerra','Capitolo III · La Vetta del Mondo','Capitolo IV · La Terra delle Nebbie','Capitolo V · Il Mare degli Dei','Capitolo VI · Il Palazzo tra le Nuvole','Capitolo VII · La Foresta e gli Orchi','Capitolo VIII · I Mari in Tempesta','Capitolo IX · Il Labirinto'];
+const CHAPTERS=['Capitolo I · Le Prime Sfide','Capitolo II · Imperi in Guerra','Capitolo III · La Vetta del Mondo','Capitolo IV · La Terra delle Nebbie','Capitolo V · Il Mare degli Dei','Capitolo VI · Il Palazzo tra le Nuvole','Capitolo VII · La Foresta e gli Orchi','Capitolo VIII · I Mari in Tempesta','Capitolo IX · Il Labirinto','Capitolo X · L\'Arena del Tempo'];
 const coinChip=()=>`<span class="chip"><span class="coin">●</span>${S.gold}</span>`;
 function screen(html){SPEED=1; app.innerHTML=`<div class="screen">${html}</div>`;}
 function hdr(title,back=true){
@@ -1655,7 +1670,8 @@ const STAGE_ARENA=['altopiano2','autunno','vichinghi','deserto','colosseo','alto
   'deserto','fiume','neve','altopiano','autunno','altopiano','fiume','vichinghi','autunno','camelot',
   'tempio','fiume','altopiano','isola','tempio','deserto','egitto','fiume','giappone','isola',
   'foresta','neve','foresta','giappone','isola_oni','neve','vichinghi','mare','mare','medusa',
-  'tempio','tempio','palude','egitto','labirinto'];
+  'tempio','tempio','palude','egitto','labirinto',
+  'tempo','tempo','tempo','tempo','tempo'];
 const GRASSY=['altopiano2','fiume','autunno','altopiano','foresta','palude','neve'];
 const stageArena=n=>STAGE_ARENA[n-1]||ARENAS[((n||1)-1)%ARENAS.length];
 
@@ -1704,7 +1720,7 @@ function home(){
       <button class="playbtn" onclick="startBattle(${n})"><span>⚔️ GIOCA</span></button>
       <div class="nextchip">${boss?'👑 Boss':'⚔️ Battaglia'} ${n} <b>·</b> ${CHAPTERS[Math.floor((n-1)/5)]}</div>
       <div class="tiles">
-        <button class="tile t-map" onclick="worldScreen()"><span class="tic">🗺️</span>Mappa<small>Mondo ${curWorld()+1} di 9</small></button>
+        <button class="tile t-map" onclick="worldScreen()"><span class="tic">🗺️</span>Mappa<small>Mondo ${curWorld()+1} di ${NW}</small></button>
         <button class="tile t-team" onclick="teamScreen()"><span class="tic">🛡️</span>Squadra<small>${Object.keys(S.owned).length}/${ROSTER.length} guerrieri</small></button>
         <button class="tile t-cap" onclick="tavern()"><span class="tic">🎁</span>Capsule${S.gold>=RECRUIT_COST?'<span class="dot">!</span>':''}<small>● ${RECRUIT_COST}</small></button>
         <button class="tile t-ach" onclick="achScreen()"><span class="tic">🏅</span>Obiettivi${achReady()?`<span class="dot">${achReady()}</span>`:''}<small>${Object.keys(S.ach).length}/${ACH.length} completati</small></button>
@@ -1905,6 +1921,7 @@ function startBattle(n){
     if(MS&&MS.quiz){ const sf=B.enemies.find(f=>f.id==='sfinge'); const ok=await quizPopup(pick(RIDDLES),"🦁 L'ENIGMA DELLA SFINGE");
       if(ok&&sf){sf.hp=Math.round(sf.maxHp*.7); banner('RISPOSTA GIUSTA! La Sfinge è ferita','#7fffb0'); refresh();} else banner('Risposta sbagliata…','#ff8a7a'); await sleep(900); }
     banner(B.boss?'👑 BOSS!':'COMBATTI!');
+    { const W=weatherNow(); if(W)setTimeout(()=>setMsg(`${W.ic} <b>${W.n}</b>: ${W.d}`),700); }
     setTimeout(()=>{ if(enemyFirst){banner(`💨 ${e0.d.name.split(' ')[0]} è più veloce!`,'#9fe6ff'); setTimeout(()=>enemyTurn(),1000);} else playerTurn(); },900); });
 }
 const act=side=>side==='A'?B.allies[B.a]:B.enemies[B.e];
@@ -1934,7 +1951,7 @@ function grassInit(arena){
 function renderBattle(){
   screen(`<div class="bbar"><button class="btn small ghost" onclick="if(confirm('Ritirarsi dalla battaglia?'))home()">🏳️ Fuga</button>
     <span class="disp" style="font-size:20px">${B.boss?'👑 BOSS ':'Battaglia '}${B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
-    <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>
+    <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().d}">${weatherNow().ic} ${weatherNow().n}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
       <div class="arena"><div class="fa" id="slotA"></div><div class="fa enemy" id="slotE"></div></div><canvas id="grass"></canvas><canvas id="fx"></canvas>
     </div>
@@ -1994,6 +2011,10 @@ const alive=a=>a.filter(f=>f.hp>0);
 async function tick(side){
   const team=side==='A'?B.allies:B.enemies; let any=false;
   statusTick(side).forEach(([f,h])=>floatTxt(f,'🚩 +'+h,'#3fd65a'));
+  { const W=weatherNow(), cur=act(side);
+    if(W&&W.storm&&cur&&cur.hp>1&&Math.random()<.18){ const dmg=Math.max(1,Math.round(cur.maxHp*.05)); cur.hp=Math.max(1,cur.hp-dmg);
+      floatTxt(cur,'⚡ -'+dmg,'#ffe65a','big'); shake(cur); sfx('crit'); const fl=fieldEl(); if(fl){fl.classList.remove('quake'); void fl.offsetWidth; fl.classList.add('quake');} }
+    if(W&&W.time&&Math.random()<.15&&team.some(f=>f.hp>0&&f.cd.some((c,i)=>i&&c>0))){ team.forEach(f=>{ if(f.hp>0)f.cd=f.cd.map((c,i)=>i?Math.max(0,c-1):c); }); if(cur)floatTxt(cur,'⏳ RICARICA!','#bfe0ff','big'); } }
   for(const f of team){ if(f.hp<=0)continue; if(f.rage>0)f.rage--;
     if(hasP(f,'bodhidharma'))f.burn=0;
     if(hasP(f,'ramses')&&f===act(side)&&f.hp<f.maxHp){const h=Math.round(f.maxHp*.02);f.hp=Math.min(f.maxHp,f.hp+h);floatTxt(f,'+'+h,'#3fd65a');}
@@ -2531,6 +2552,9 @@ async function performAction(actor,m,mult,block){
 // Ogni mossa è un generatore: esegue la logica e fa "yield" delle animazioni.
 // Nel gioco le animazioni vengono attese; nel simulatore (tools/sim.js) non fanno nulla, così le regole sono le stesse.
 const UNIQ={
+  clessidra:{s:'Si cura e rallenta le tue mosse',d:'Gira la grande clessidra: colpisce, recupera il 15% della vita e le mosse speciali dei nemici tornano indietro di 2 turni.',
+    *run(A){ yield A.v.cast(); A.v.banner('IL TEMPO TORNA INDIETRO!','#bfe0ff'); yield A.v.icon(A.actor,'⏳',1000); A.hit(A.t,1.1); A.heal(A.actor,A.actor.maxHp*.15);
+      A.alive(A.foes).forEach(f=>{ f.cd=f.cd.map((c,i)=>i?c+2:c); }); }},
   casa:{s:'La casa calpesta il campo',d:'La casa sulle zampe di gallina arriva di corsa e calpesta tutti i nemici.',
     *run(A){ yield A.v.cast(); yield A.v.run('🛖'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.3:.6); A.v.quake(); }},
   spaccascudi:{s:'Spezza gli scudi di tutti',d:'La mazza ferrata spezza gli scudi di tutta la squadra nemica e colpisce senza poter essere schivata.',
@@ -2858,6 +2882,7 @@ function statusTick(side){
     if(hasP(f,'ragnar')){f.burn=0;f.poison=0;} if(hasP(f,'fenrir')){f.stun=0;f.stone=0;f.chained=0;} if(f.frog>0)f.frog--; if(f.giant>0)f.giant--; });
   if(B.porta&&B.porta[side]>0)B.porta[side]--; { const rg=B.ring&&B.ring[side]; if(rg&&rg.n>0)rg.n--; }
   { const cur=act(side);
+    if(hasP(cur,'crono')&&cur.hp>0&&cur.onField>0&&cur.onField%5===0){ const foe=act(side==='A'?'E':'A'); if(foe&&foe.hp>0&&!hasP(foe,'fenrir')&&!hasP(foe,'bodhidharma')){foe.stun=1; foe.stone=0;} }
     if(hasP(cur,'uccello')&&cur.hp>0){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){const h=Math.round(w.maxHp*.02); w.hp=Math.min(w.maxHp,w.hp+h); out.push([w,h]);}}
     if(hasP(cur,'merlino')&&cur.hp>0&&cur.onField>0&&cur.onField%3===0){ const q=Math.floor(Math.random()*3);
       if(q===0){const h=Math.round(cur.maxHp*.1); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
@@ -4047,6 +4072,7 @@ const STAGE_GEO=[
   [55.7,37.6,'Foresta russa'],[56.0,92.0,'Siberia'],[62.0,120.0,'Taiga di Baba Yaga'],[37.5,127.0,'Corea'],[34.4,134.0,"Isola degli Oni"],
   [64.9,-18.0,'Islanda'],[61.5,5.0,'Fiordi'],[45.0,-30.0,'Abissi dell\'Atlantico'],[36.0,-5.5,'Gibilterra'],[33.5,17.0,'Isola di Medusa'],
   [35.0,33.0,'Cipro'],[36.2,28.0,'Rodi'],[37.6,22.7,'Palude di Lerna'],[29.98,31.13,'Giza'],[35.3,25.2,'Cnosso, il labirinto'],
+  [72,10,'La Porta del Tempo'],[72,14,'Il Ponte delle Ere'],[72,18,'Il Giardino delle Clessidre'],[72,22,'La Torre degli Ingranaggi'],[72,26,'Il Trono di Crono'],
 ];
 // continenti disegnati a mano (contorni semplificati, [lon,lat]) per la mappa provvisoria
 const LANDS=[
@@ -4097,15 +4123,17 @@ let GLOBE=null;
 const WORLDS=[
   {geo:[46,4],ic:'🏛️',name:'Europa'},{geo:[34,44],ic:'🏺',name:'Imperi d\'Oriente'},{geo:[36,76],ic:'🏔️',name:'Tetto del Mondo'},
   {geo:[56,-5],ic:'🏰',name:'Terre delle Nebbie'},{geo:[38,22],ic:'⛩️',name:'Mare degli Dei'},{geo:[29,106],ic:'☁️',name:'Palazzo tra le Nuvole'},
-  {geo:[56,92],ic:'🌲',name:'Foresta degli Orchi'},{geo:[54,-24],ic:'🌊',name:'Mari in Tempesta'},{geo:[33,30],ic:'🌀',name:'Il Labirinto'}];
+  {geo:[56,92],ic:'🌲',name:'Foresta degli Orchi'},{geo:[54,-24],ic:'🌊',name:'Mari in Tempesta'},{geo:[33,30],ic:'🌀',name:'Il Labirinto'},
+  {geo:[70,18],ic:'⏳',name:'Arena del Tempo'}];
+const NW=WORLDS.length, LASTW=NW-1;
 // posizione delle 5 tappe sulla mappa del mondo (in % di larghezza e altezza), dal basso verso l'alto
 const WPATH=[[30,86],[70,69],[30,52],[69,35],[50,16]];
 const worldOf=n=>Math.floor((n-1)/5);                  // 0..8
-const curWorld=()=>Math.min(8,worldOf(Math.min(S.cleared+1,MAX_STAGE)));
+const curWorld=()=>Math.min(LASTW,worldOf(Math.min(S.cleared+1,MAX_STAGE)));
 const worldDone=w=>Math.max(0,Math.min(5,S.cleared-w*5));
 const worldOpen=w=>S.cleared>=w*5;
 function worldScreen(w){
-  w=Math.max(0,Math.min(8,w??curWorld())); S.mapSeenW=Math.max(S.mapSeenW||0,w); save();
+  w=Math.max(0,Math.min(LASTW,w??curWorld())); S.mapSeenW=Math.max(S.mapSeenW||0,w); save();
   const first=w*5+1, pts=WPATH.map(([x,y])=>[x,y]);
   // sentiero morbido (curve) tra le tappe
   const path=pts.map((p,i)=>i?`S ${(p[0]+pts[i-1][0])/2} ${(p[1]+pts[i-1][1])/2+(i%2?6:-6)} ${p[0]} ${p[1]}`:`M ${p[0]} ${p[1]}`).join(' ');
@@ -4116,9 +4144,10 @@ function worldScreen(w){
     nodes+=`<div class="node wnode ${boss?'boss':''} ${locked?'locked':ok?'done':''} ${cur?'cur':''}" style="left:${x}%;top:${y}%" onclick="worldSel(${n})">
       ${face}${ok?`<div class="nstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div>`:''}
       <div class="lbl">${STAGE_GEO[n-1][2]}</div></div>`; }
-  const prev=w>0, next=w<8&&worldOpen(w+1);
+  const prev=w>0, next=w<LASTW&&worldOpen(w+1);
   screen(`${hdr(CHAPTERS[w].replace(/^Capitolo /,'').replace(' · ',' · '))}
-    <div class="wwrap"><div class="wtitle"><small>Mondo ${w+1} di 9</small><b>${WORLDS[w].ic} ${WORLDS[w].name}</b><span>${done}/5 battaglie vinte</span></div>
+    <div class="wwrap"><div class="wtitle"><small>Mondo ${w+1} di ${NW}</small><b>${WORLDS[w].ic} ${WORLDS[w].name}</b><span>${done}/5 battaglie vinte</span></div>
+    <div class="wstory">${STORIA[w]}</div>${worldPrizes(w)}
     <div class="wmap" style="background-image:url(assets/map/w${w+1}.webp)">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none">
         <path d="${path}" fill="none" stroke="#5a3a1a" stroke-opacity=".35" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -4133,6 +4162,49 @@ function worldScreen(w){
       <button class="btn small ghost" ${next?'':'disabled'} onclick="worldScreen(${w+1})">Mondo ${w+2} ▶</button></div></div>`);
   worldSel(Math.min(Math.max(first,S.cleared+1),first+4),true);
 }
+const STORIA=[
+  "Le crepe del tempo si sono aperte: i guerrieri di ogni epoca si sfidano nell'Arena. Comincia il tuo viaggio!",
+  "Gli imperi più potenti della storia si contendono le crepe. Chi le controlla, controlla il tempo.",
+  "Le crepe salgono fino al tetto del mondo, dove il vento porta voci di tutte le ere.",
+  "Dalle nebbie del nord arrivano gli eroi delle leggende: il tempo si sta mescolando con i miti.",
+  "Gli dei dell'Olimpo osservano preoccupati: qualcuno più antico di loro muove le crepe.",
+  "Nel palazzo tra le nuvole il Re Scimmia ha visto un'ombra gigantesca con una clessidra.",
+  "Dalle crepe escono ora i mostri delle fiabe: la foresta e l'isola degli orchi sono invase.",
+  "Il mare si ribella: tempeste, il Kraken e Medusa difendono la strada verso l'origine delle crepe.",
+  "Al centro del labirinto c'è la porta dell'Arena del Tempo. Il Minotauro ne è il guardiano.",
+  "Crono, il Titano del Tempo, ha spezzato le ere per dominarle tutte. Solo i guerrieri di ogni epoca, insieme, possono fermarlo!"];
+// l'eroe di ogni mondo: mentre giochi in quel mondo è più facile trovarlo nelle capsule
+const WORLD_HERO=['giovanna','saladino','lakshmi','cuchulainn','ulisse','sunwukong','momotaro','ragnar','teseo','merlino'];
+// clima di ogni mondo (solo nella campagna)
+const WEATHER=[null,
+  {ic:'☀️',n:'Sole del deserto',d:'I colpi di Fuoco fanno +15% danni',el:'FIRE'},
+  {ic:'🌨️',n:'Neve',d:'Tutti schivano un po\' meno',dodge:-.04},
+  {ic:'🌫️',n:'Nebbia',d:'Tutti schivano un po\' di più',dodge:.06},
+  {ic:'🌊',n:'Brezza del mare',d:'I colpi d\'Acqua fanno +15% danni',el:'WATER'},
+  {ic:'☁️',n:'Tra le nuvole',d:'I colpi d\'Aria fanno +15% danni',el:'AIR'},
+  {ic:'🌲',n:'Foresta oscura',d:'Nebbia fitta: tutti schivano di più',dodge:.06},
+  {ic:'⛈️',n:'Tempesta',d:'Ogni tanto cade un fulmine; i colpi di Fulmine fanno +15%',el:'BOLT',storm:1},
+  {ic:'🌀',n:'Il labirinto',d:'I colpi critici fanno più danni',crit:1},
+  {ic:'⏳',n:'Tempo instabile',d:'A volte le mosse speciali si ricaricano prima',time:1}];
+const weatherNow=()=>(typeof B==='undefined'||!B||B.mode||B.pvp||!B.n)?null:WEATHER[worldOf(B.n)]||null;
+function worldPrizes(w){
+  S.wchest=S.wchest||{}; S.wstar=S.wstar||{};
+  const done=worldDone(w)===5, stars=[1,2,3,4,5].reduce((a,k)=>a+((S.stars&&S.stars[w*5+k])||0),0), hero=byId(WORLD_HERO[w]);
+  const chest=done&&!S.wchest[w], star=stars>=15&&!S.wstar[w];
+  return `<div class="wprize">
+    <button class="wpb ${chest?'ready':''}" ${chest?`onclick="claimWorld(${w},'chest')"`:'disabled'}>🎁 <b>Forziere del mondo</b><small>${S.wchest[w]?'Preso!':done?'Aprilo!':'Vinci le 5 battaglie'}</small></button>
+    <button class="wpb ${star?'ready':''}" ${star?`onclick="claimWorld(${w},'star')"`:'disabled'}>⭐ <b>Premio stelle</b><small>${S.wstar[w]?'Preso!':stars+'/15 stelle'}</small></button>
+    <div class="wpb hero">${warriorImg(hero,'wph')}<b>Eroe del mondo</b><small>${hero.name}: più facile nelle capsule</small></div></div>`;
+}
+function claimWorld(w,kind){
+  S.wchest=S.wchest||{}; S.wstar=S.wstar||{}; if(kind==='chest'?S.wchest[w]:S.wstar[w])return;
+  const gold=kind==='chest'?300+150*w:500+200*w; const d=pickByRarity(CAPSULES[kind==='chest'?1:2].w); const isNew=grantWarrior(d.id);
+  if(kind==='chest')S.wchest[w]=1; else S.wstar[w]=1; S.gold+=gold; save(); sfx('victory'); setTimeout(()=>sfx('coin'),500);
+  resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">${kind==='chest'?'🎁 FORZIERE DEL MONDO':'⭐ PREMIO STELLE'}</div>
+    <div class="rewards"><div class="reward"><span class="coin" style="vertical-align:middle">●</span> +${gold}<small>monete</small></div></div>
+    ${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>
+    <div class="rbtns"><button class="btn gold" onclick="document.querySelector('.overlay').remove();worldScreen(${w})">Evviva!</button></div></div>`);
+}
 function worldSel(n,silent){
   const info=document.getElementById('winfo'); if(!info)return; if(!silent)sfx('click');
   document.querySelectorAll('.wnode').forEach((b,i)=>b.classList.toggle('sel',i===(n-1)%5));
@@ -4144,7 +4216,7 @@ function worldSel(n,silent){
 }
 // elenco dei mondi (senza 3D: telefoni meno potenti)
 function worldsList(){
-  screen(`${hdr('I 9 mondi')}<div class="wrap wlist">${WORLDS.map((W,i)=>{ const open=worldOpen(i), d=worldDone(i);
+  screen(`${hdr('I mondi')}<div class="wrap wlist">${WORLDS.map((W,i)=>{ const open=worldOpen(i), d=worldDone(i);
     return `<button class="wcard ${open?'':'locked'} ${i===curWorld()?'cur':''}" ${open?`onclick="worldScreen(${i})"`:'disabled'} style="background-image:url(assets/map/w${i+1}.webp)">
       <span class="wc-n">${open?W.ic:'🔒'}</span><span class="wc-t"><small>Mondo ${i+1}</small><b>${W.name}</b><em>${CHAPTERS[i].split(' · ')[1]}</em></span><span class="wc-p">${d}/5</span></button>`; }).join('')}</div>`);
 }
@@ -4188,7 +4260,7 @@ async function globeScreen(){
   LEGEND_ISLES.forEach(([la,lo,ic,name])=>{ const el2=document.createElement('div'); el2.className='gisle'; el2.innerHTML=`<span>${ic}</span><small>${name}</small>`; layer.appendChild(el2); nodes.push({isle:1,el:el2,v:ll(la,lo,1.28)}); });
   // viaggio dopo una vittoria
   const trav=document.createElement('div'); trav.className='gtravel'; layer.appendChild(trav);
-  const from=Math.max(0,Math.min(S.mapSeenG??sel0,8)), to=sel0; const travelling=from<to;
+  const from=Math.max(0,Math.min(S.mapSeenG??sel0,LASTW)), to=sel0; const travelling=from<to;
   GLOBE={THREE,renderer,scene,cam,world,clouds,nodes,ll,target:{x:0,y:0},dist:2.35,drag:null,sel:sel0,t0:performance.now(),trav,travel:travelling?{a:ll(WORLDS[from].geo[0],WORLDS[from].geo[1]),b:ll(WORLDS[to].geo[0],WORLDS[to].geo[1]),t0:performance.now()+700}:null};
   S.mapSeenG=sel0; save();
   globeSelect(travelling?from:sel0,false); world.rotation.x=GLOBE.target.x; world.rotation.y=GLOBE.target.y; if(travelling)setTimeout(()=>globeSelect(to,false),900);
@@ -4215,10 +4287,10 @@ function globeSelect(w,manual){
   document.querySelectorAll('.gworld').forEach((b,i)=>b.classList.toggle('sel',i===w));
   const info=document.getElementById('ginfo'); if(!info)return; const open=worldOpen(w), d=worldDone(w);
   const places=[1,2,3,4,5].map(k=>STAGE_GEO[w*5+k-1][2]).join(' · ');
-  info.innerHTML=`<div class="gi-ch">Mondo ${w+1} di 9 · ${d}/5 vinte</div><div class="gi-t">${WORLDS[w].ic} ${CHAPTERS[w].split(' · ')[1]}</div>
+  info.innerHTML=`<div class="gi-ch">Mondo ${w+1} di ${NW} · ${d}/5 vinte</div><div class="gi-t">${WORLDS[w].ic} ${CHAPTERS[w].split(' · ')[1]}</div>
     <div class="gi-s">${places}</div>
     <div class="gi-b">${open?`<button class="btn gold" onclick="worldScreen(${w})">Entra nel mondo ▶</button>`:'<span class="gi-lock">🔒 Finisci il mondo precedente</span>'}
-    <button class="btn small ghost" onclick="globeSelect(Math.max(0,GLOBE.sel-1),true)">◀</button><button class="btn small ghost" onclick="globeSelect(Math.min(8,GLOBE.sel+1),true)">▶</button></div>`;
+    <button class="btn small ghost" onclick="globeSelect(Math.max(0,GLOBE.sel-1),true)">◀</button><button class="btn small ghost" onclick="globeSelect(Math.min(LASTW,GLOBE.sel+1),true)">▶</button></div>`;
 }
 function globeZoom(d){ if(GLOBE)GLOBE.dist=Math.max(1.55,Math.min(3.4,GLOBE.dist+d*.3)); }
 
@@ -4249,13 +4321,23 @@ function victory(){
     const d=missing.length?pick(missing):pick(ROSTER); const isNew=grantWarrior(d.id);
     bonus=`${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`;
   }
-  save();
+  save(); if(first&&B.n===MAX_STAGE)setTimeout(finale,5200);
   setTimeout(()=>resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">VITTORIA!</div>
     <div class="stars">${[0,1,2].map(i=>`<span class="${i<stars?'':'off'}" style="animation-delay:${.25+i*.18}s">⭐</span>`).join('')}</div>
     <div class="rewards"><div class="reward"><span class="coin" style="vertical-align:middle">●</span> +${gold}<small>monete</small></div><div class="reward">✨ +${xp}<small>XP a ogni guerriero</small></div></div>
     ${ups.length?`<div class="subt" style="color:#d9c8ff;margin:6px 0">⬆️ Sale di livello: ${ups.join(', ')}</div>`:''}${bonus}
     <div class="rbtns"><button class="btn ghost" onclick="home()">Home</button>
     ${B.n<MAX_STAGE?`<button class="btn gold" onclick="startBattle(${B.n+1})">Prossima ▶</button>`:''}</div></div>`),1900);
+}
+function finale(){
+  document.querySelectorAll('.overlay').forEach(o=>o.remove()); sfx('victory'); S.ending=1; save();
+  resultOverlay(`<div class="rays-bg"></div><div class="rpanel finale"><div class="ribbon">⏳ IL TEMPO È SALVO!</div>
+    <img class="fin-img" src="assets/warriors/crono.webp" alt="">
+    <p>Crono è sconfitto e la grande clessidra si è fermata. Le crepe del tempo si richiudono una dopo l'altra:
+    ogni guerriero torna nella sua epoca… ma nessuno dimenticherà l'Arena, dove eroi di mille anni diversi hanno combattuto fianco a fianco.</p>
+    <p class="fin-s">Grazie per aver giocato a <b>Guerrieri delle Ere</b>! Puoi rigiocare ogni battaglia per prendere tutte le stelle,
+    sfidare il Torneo infinito e collezionare tutti i guerrieri.</p>
+    <div class="rbtns"><button class="btn gold" onclick="home()">Torna all'Arena</button></div></div>`);
 }
 function defeat(){
   celebrate('E'); if(B.mode){modeEnd(false);return;}

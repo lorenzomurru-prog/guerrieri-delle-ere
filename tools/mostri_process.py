@@ -9,9 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import pose_process as pp, idle_process as ip
 ROOT = pp.ROOT; O = os.path.join(ROOT, 'originali_mostri'); SRC = os.path.join(ROOT, 'originali_pose_all')
 os.makedirs(O, exist_ok=True); os.makedirs(SRC, exist_ok=True)
-NAMES = ['babayaga', 'oni_rosso', 'oni_blu', 'oni_verde', 'kraken', 'medusa', 'idra', 'sfinge', 'minotauro']
+NAMES = ['babayaga', 'oni_rosso', 'oni_blu', 'oni_verde', 'kraken', 'medusa', 'idra', 'sfinge', 'minotauro', 'crono']
 PJ = {1: 'attack', 2: 'jump', 3: 'hurt', 4: 'cast', 5: 'idle2', 6: 'idle3'}
-B = 'https://d8j0ntlcm91z4.cloudfront.net/user_3Fz5Jlhqeic2UyYsEKvMaeTB2YM/hf_20261207_'
+B = 'https://d8j0ntlcm91z4.cloudfront.net/user_3Fz5Jlhqeic2UyYsEKvMaeTB2YM/hf_20261208_'
 ONLY = set(sys.argv[2:])
 jobs = []
 for item in open(sys.argv[1]).read().replace('\n', ';').split(';'):
