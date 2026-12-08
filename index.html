@@ -968,6 +968,19 @@ html{background:#0c0f2c}
 .cutin.ult::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 40px,#ffffff18 40px 44px);animation:ultLines .5s linear infinite}
 @keyframes ultLines{to{background-position:200px 0}}
 @media(max-width:560px){.cutin.ult .ctxt{font-size:34px}.cutin.ult .band{height:130px}}
+
+/* ---------- missioni del giorno ---------- */
+.c-miss .hc-t{padding-bottom:18px}
+.ms-l{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:12px auto}
+.ms-r{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#0b0e2cd8;border:2px solid #ffffff22;text-align:left}
+.ms-r.done{border-color:#ffd75a}
+.ms-ic{font-size:30px;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:#ffffff18}
+.ms-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.ms-t b{font:400 16px 'Lilita One',sans-serif}
+.ms-bar{position:relative;height:16px;border-radius:8px;background:#0008;overflow:hidden}.ms-bar i{display:block;height:100%;background:linear-gradient(90deg,#7fffb0,#2fd46e)}
+.ms-bar em{position:absolute;inset:0;text-align:center;font:800 11px/16px Nunito,sans-serif;font-style:normal}
+.ms-rw{font:800 14px Nunito,sans-serif;color:#ffe58a}.ms-ok{font-size:24px}
+.ms-all{max-width:520px;margin:6px auto;padding:10px 14px;border-radius:16px;background:#0b0e2cd8;font:800 14px Nunito,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.ms-all.on{border:2px solid #ffd75a}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -1813,6 +1826,7 @@ function onEnter(f){
     setTimeout(()=>{floatTxt(f,'🪤 -'+tr.dmg,'#ffd84a','big'); shake(f); refresh();},350); }
 }
 function onAllyKO(dead){
+  if(dead.side==='E'&&typeof missionEv==='function')missionEv('ko');
   const team=dead.side==='A'?B.allies:B.enemies;
   team.forEach(f=>{ if(f.hp>0&&hasP(f,'boudicca')&&!f.vendetta){f.vendetta=true; passiveTell(f,'Vendetta!');} });
   team.forEach(f=>{ if(f.hp>0&&hasP(f,'brunilde')){f.valk=1; f.hp=Math.min(f.maxHp,f.hp+Math.round(f.maxHp*.2)); passiveTell(f,'La scelta delle valchirie');} });
@@ -2129,6 +2143,7 @@ function home(){
         ${hcard('c-cap','tavern()','assets/ui/scr_capsule.webp','🎁','Capsule',`● ${RECRUIT_COST} per aprirne una`,S.gold>=RECRUIT_COST?'!':'')}
       </div>
       <div class="hsec-t">🎁 Premi</div>
+      ${(()=>{const M=ensureMissions(), dn=M.ids.filter(missDone).length; return `<div class="hsec one" style="margin:0 0 12px">${hcard('c-miss wide','missScreen()','assets/arenas/giappone.webp','📋','Missioni del giorno',`${dn}/3 completate · ${M.ids.map(id=>missDef(id).ic).join(' ')}`,missReady()||'',`<span class="hc-bar"><i style="width:${dn/3*100}%"></i></span>`)}</div>`;})()}
       <div class="hsec two">
         ${hcard('c-chest wide','openChest()','assets/arenas/egitto.webp','🧰','Forziere',chestReady()?'pronto da aprire!':'si apre tra '+chestLeft(),chestReady()?'!':'')}
         ${hcard('c-ach wide','achScreen()','assets/arenas/tempio.webp','🏅','Obiettivi',`${Object.keys(S.ach).length}/${ACH.length} completati`,achReady()||'',`<span class="hc-bar"><i style="width:${Object.keys(S.ach).length/ACH.length*100}%"></i></span>`)}
@@ -2300,7 +2315,7 @@ function grantWarrior(id){
 }
 async function recruit(){
   const c=CAPSULES[S.capSel||0]; if(S.gold<c.cost)return;
-  S.gold-=c.cost;
+  S.gold-=c.cost; missionEv('cap');
   const d=pickByRarity(c.w), isNew=grantWarrior(d.id); save();
   const btn=document.getElementById('capBtn'); btn.disabled=true;
   const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); sfx('pop');
@@ -2514,7 +2529,7 @@ async function switchTo(i,side='A'){
 async function chooseMove(i,side='A'){
   if(B.busy||B.phase!==(side==='A'?'player':'p2')||!moveUnlocked(act(side),i)||act(side).cd[i])return;
   B.busy=true; B.phase='anim'; setMoves(''); refresh();
-  const actor=act(side), m=actor.d.moves[i], other=side==='A'?'E':'A';
+  const actor=act(side), m=actor.d.moves[i], other=side==='A'?'E':'A'; if(i===2&&side==='A')missionEv('ult');
   setMsg(`${actor.d.name} usa <b>${m.n}</b>!`);
   await tutorial('attack','<b>Ferma la spada!</b><br>Tocca (o premi SPAZIO) quando l\'indicatore è sul <b style="color:#2fd46e">verde</b> per un colpo critico. Sul giallo fai un colpo normale.');
   let res=PROVA?await runMini(actor,m):await runMeter('attack');
@@ -4491,6 +4506,52 @@ function atlasScreen(){
       ${done?(claimed?'<div class="atl-done">✅ Regione completata</div>':`<button class="btn gold small" onclick="claimRegion('${R.id}')">Ritira premio · ● ${R.r}</button>`):`<div class="atl-tip">Completa la regione per ricevere <b>${R.r}</b> monete</div>`}</div>`; }).join('');
   screen(`${hdr('Atlante dei guerrieri')}<div class="wrap"><div class="subt">Hai trovato <b>${tot}</b> guerrieri su <b>${ROSTER.length}</b>. Completa ogni regione del mondo per un premio!</div><div class="atl">${regs}</div></div>`);
 }
+// ===================== MISSIONI DEL GIORNO: 3 piccoli compiti al giorno, uguali per tutto il giorno =====================
+const ELN={FIRE:'🔥 Fuoco',WATER:'💧 Acqua',AIR:'🌪️ Aria',BOLT:'⚡ Fulmine'};
+const MISSIONI=[
+  {id:'win',ic:'⚔️',t:()=>'Vinci 2 battaglie',g:2,ev:'win',r:50},
+  {id:'winEl',ic:'🌈',t:m=>`Vinci con un guerriero ${ELN[m.el]} in squadra`,g:1,ev:'winEl',r:60},
+  {id:'crit',ic:'💥',t:()=>'Fai 4 colpi critici',g:4,st:'crits',r:60},
+  {id:'perfect',ic:'🛡️',t:()=>'Para alla perfezione 3 attacchi',g:3,st:'perfects',r:60},
+  {id:'ult',ic:'✨',t:()=>'Usa 2 mosse ★★',g:2,ev:'ult',r:60},
+  {id:'ko',ic:'💫',t:()=>'Manda KO 5 nemici',g:5,ev:'ko',r:50},
+  {id:'coll',ic:'📚',t:()=>'Vinci con un bonus di collezione attivo',g:1,ev:'coll',r:70},
+  {id:'quiz',ic:'❓',t:()=>'Rispondi giusto a 3 domande del quiz',g:3,ev:'quiz',r:50},
+  {id:'cap',ic:'🎁',t:()=>'Apri una capsula',g:1,ev:'cap',r:40},
+  {id:'boss',ic:'👑',t:()=>'Sconfiggi un boss',g:1,st:'bosses',r:80},
+  {id:'daily',ic:'📅',t:()=>'Vinci la sfida del giorno',g:1,ev:'daily',r:60},
+];
+const MISS_ALL=100; // premio extra se le completi tutte e 3
+function ensureMissions(){
+  const day=todayKey(); if(S.miss&&S.miss.day===day)return S.miss;
+  let seed=[...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0; const rnd1=()=>(seed=(seed*1103515245+12345)>>>0)/4294967296;
+  const pool=MISSIONI.map(m=>m.id); const ids=[]; while(ids.length<3){ const k=pool.splice(Math.floor(rnd1()*pool.length),1)[0]; ids.push(k); }
+  const el=['FIRE','WATER','AIR','BOLT'][Math.floor(rnd1()*4)];
+  S.miss={day,ids,el,base:{crits:S.stats.crits,perfects:S.stats.perfects,bosses:S.stats.bosses},ev:{},got:{},all:0}; save(); return S.miss;
+}
+const missDef=id=>MISSIONI.find(m=>m.id===id);
+function missProg(id){ const M=ensureMissions(), m=missDef(id); const v=m.st?(S.stats[m.st]||0)-(M.base[m.st]||0):(M.ev[m.ev]||0); return Math.min(m.g,Math.max(0,v)); }
+const missDone=id=>missProg(id)>=missDef(id).g;
+const missReady=()=>{ if(typeof S==='undefined'||!S.stats)return 0; const M=ensureMissions(); return M.ids.filter(id=>missDone(id)&&!M.got[id]).length+(M.ids.every(id=>M.got[id])&&!M.all?1:0); };
+function missionCheck(){ if(window.SIM_PROVA)return; const M=ensureMissions(); M.told=M.told||{};
+  M.ids.forEach(id=>{ if(missDone(id)&&!M.told[id]){ M.told[id]=1; setTimeout(()=>banner2('✅ Missione completata: '+missDef(id).t(M)),1200); } }); save(); }
+function missionEv(k,n=1){ if(window.SIM_PROVA||typeof S==='undefined'||!S.stats||(B&&B.pvp))return; const M=ensureMissions(); M.ev[k]=(M.ev[k]||0)+n; missionCheck(); }
+function missionWin(){ if(window.SIM_PROVA||!B||B.pvp)return; const M=ensureMissions();
+  missionEv('win'); if(B.allies.some(f=>f.d.type===M.el))missionEv('winEl'); if(synOf('A').list.length)missionEv('coll'); if(B.mode==='daily')missionEv('daily'); }
+function missScreen(){
+  const M=ensureMissions();
+  const rows=M.ids.map(id=>{ const m=missDef(id), v=missProg(id), done=v>=m.g, got=M.got[id];
+    return `<div class="ms-r ${done?'done':''}"><span class="ms-ic">${m.ic}</span><div class="ms-t"><b>${m.t(M)}</b><span class="ms-bar"><i style="width:${v/m.g*100}%"></i><em>${v}/${m.g}</em></span></div>
+      ${got?'<span class="ms-ok">✅</span>':done?`<button class="btn gold small" onclick="claimMiss('${id}')">● ${m.r}</button>`:`<span class="ms-rw">● ${m.r}</span>`}</div>`; }).join('');
+  const allGot=M.ids.every(id=>M.got[id]);
+  const now=new Date(), mid=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1)); const h=Math.floor((mid-now)/36e5), mn=Math.floor((mid-now)%36e5/6e4);
+  screen(`${hdr('Missioni del giorno')}<div class="wrap tower scrwrap" style="--bg:url(assets/arenas/giappone.webp)">
+    <div class="subt">Tre missioni nuove ogni giorno. Completale giocando e ritira le monete!<br><small>Nuove missioni tra ${h}h ${mn}m</small></div>
+    <div class="ms-l">${rows}</div>
+    <div class="ms-all ${allGot?'on':''}">🎁 Completa tutte e 3: <b>+${MISS_ALL} monete</b> ${M.all?'· ✅ preso':allGot?`<button class="btn gold small" onclick="claimMissAll()">Ritira</button>`:''}</div></div>`);
+}
+function claimMiss(id){ const M=ensureMissions(), m=missDef(id); if(!m||M.got[id]||!missDone(id))return; M.got[id]=1; S.gold+=m.r; save(); sfx('coin'); banner2(`+${m.r} monete!`); missScreen(); }
+function claimMissAll(){ const M=ensureMissions(); if(M.all||!M.ids.every(id=>M.got[id]))return; M.all=1; S.gold+=MISS_ALL; save(); sfx('coin'); banner2(`+${MISS_ALL} monete!`); missScreen(); }
 // ===================== LINEA DEL TEMPO: tutti i guerrieri in ordine, dal più antico al più recente =====================
 const ERE_TL=[[-99999,'🏺','Antichità','prima del 476 d.C.'],[476,'🏰','Medioevo','476 – 1492'],[1492,'⛵','Età moderna','1492 – 1789'],[1789,'🚂','Età contemporanea','dopo il 1789']];
 const yearTxt=y=>y<0?`${-y} a.C.`:y<1000?`${y} d.C.`:`${y}`;
@@ -4609,7 +4670,7 @@ function quizScreen(){
 async function quizNext(){
   if(!S.quiz||S.quiz.n>=5)return quizScreen(); S.quiz.used=S.quiz.used||[];
   const pool=QUIZ.map((x,i)=>i).filter(i=>!S.quiz.used.includes(i)); const k=pick(pool.length?pool:QUIZ.map((x,i)=>i)); S.quiz.used.push(k);
-  const ok=await quizPopup(QUIZ[k],`❓ DOMANDA ${S.quiz.n+1}/5`); S.quiz.n++; if(ok){S.quiz.ok++; S.quizTot=(S.quizTot||0)+1; S.gold+=20; sfx('coin');} save();
+  const ok=await quizPopup(QUIZ[k],`❓ DOMANDA ${S.quiz.n+1}/5`); S.quiz.n++; if(ok){S.quiz.ok++; S.quizTot=(S.quizTot||0)+1; S.gold+=20; sfx('coin'); missionEv('quiz');} save();
   if(S.quiz.n<5)quizNext(); else quizScreen();
 }
 
@@ -4863,7 +4924,7 @@ function resultOverlay(html){
   const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);
 }
 function victory(){
-  celebrate('A'); if(B.mode){modeEnd(true);return;}
+  missionWin(); celebrate('A'); if(B.mode){modeEnd(true);return;}
   if(B.hard)return hardVictory();
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('victory'); setTimeout(()=>sfx('coin'),900);
@@ -4936,7 +4997,7 @@ window.addEventListener('hashchange',()=>location.reload());
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
 (function(){const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
-  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='collezioni'){collScreen();return;} if(h==='duesfida'){pvpSetup();return;}
+  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='collezioni'){collScreen();return;} if(h==='missioni'){missScreen();return;} if(h==='duesfida'){pvpSetup();return;}
   if(h==='mappa')worldScreen(); else if(h==='mondi')globeScreen(); else if(h.startsWith('mondo-'))worldScreen(+h.split('-')[1]-1); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
   else if(h.startsWith('scheda')){home(); showBio(h.split('-')[1]||'leonida');}
