@@ -981,6 +981,53 @@ html{background:#0c0f2c}
 .ms-rw{font:800 14px Nunito,sans-serif;color:#ffe58a}.ms-ok{font-size:24px}
 .ms-all{max-width:520px;margin:6px auto;padding:10px 14px;border-radius:16px;background:#0b0e2cd8;font:800 14px Nunito,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .ms-all.on{border:2px solid #ffd75a}
+
+/* ---------- numeri del danno, segni a terra ---------- */
+.dmgnum{font-size:46px}.dmgnum.crit{font-size:66px}
+.dmgnum .dmg-el{font-style:normal;font-size:.55em;margin-right:4px;vertical-align:.25em;filter:drop-shadow(0 2px 0 #0008)}
+.dmgnum b{-webkit-text-stroke:2px #0008;paint-order:stroke fill}
+.gmark{position:absolute;width:150px;height:40px;margin-left:-75px;margin-top:-20px;z-index:1;pointer-events:none;border-radius:50%;transition:opacity 1s;animation:gmIn .25s ease-out}
+.gmark.big{width:220px;margin-left:-110px;height:54px;margin-top:-27px}.gmark.out{opacity:0}
+@keyframes gmIn{from{transform:scale(.3);opacity:0}}
+.gm-FIRE{background:radial-gradient(ellipse,#1a0a00e0 0 30%,#5a1a00b0 45%,#ff6a0080 58%,transparent 70%);animation:gmIn .25s ease-out,gmFlick .25s steps(2) infinite}
+@keyframes gmFlick{50%{filter:brightness(1.35)}}
+.gm-WATER{background:radial-gradient(ellipse,#bfe8ffcc 0 20%,#3fa0ffaa 40%,#1e7bff55 58%,transparent 70%);box-shadow:inset 0 0 0 2px #ffffff60}
+.gm-WATER::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #ffffffa0;animation:ripple 1.2s ease-out infinite}
+@keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+.gm-AIR{background:repeating-conic-gradient(from 0deg,#c8fff6aa 0 12deg,transparent 12deg 40deg);-webkit-mask:radial-gradient(ellipse,#000 30%,transparent 70%);mask:radial-gradient(ellipse,#000 30%,transparent 70%);animation:gmIn .25s ease-out,gmSpin 1.4s linear infinite}
+@keyframes gmSpin{to{rotate:360deg}}
+.gm-BOLT{background:radial-gradient(ellipse,#fff7a0 0 6%,transparent 12%),repeating-conic-gradient(from 7deg,#2a1a00dd 0 2.5deg,transparent 2.5deg 26deg);-webkit-mask:radial-gradient(ellipse,#000 35%,transparent 70%);mask:radial-gradient(ellipse,#000 35%,transparent 70%);
+  filter:drop-shadow(0 0 6px #ffe000)}
+/* ---------- arene vive ---------- */
+.amb-l{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}.amb-l.front{z-index:4;filter:blur(1.5px)}
+.amb{position:absolute;display:block;font-style:normal;pointer-events:none;animation-timing-function:linear;animation-iteration-count:infinite}
+.a-snow{width:calc(7px*var(--s));height:calc(7px*var(--s));border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation-name:aFall;opacity:.9}
+.a-leaf,.a-petal{font-size:calc(16px*var(--s));animation-name:aFallSpin}
+.a-sand{width:calc(4px*var(--s));height:calc(2px*var(--s));border-radius:2px;background:#ffe2a0;opacity:.75;animation-name:aDrift;box-shadow:calc(30px*var(--s)) 6px 0 #ffd88a,calc(-24px*var(--s)) -8px 0 #fff0c8}
+.a-firefly{width:calc(6px*var(--s));height:calc(6px*var(--s));border-radius:50%;background:#e8ff8a;box-shadow:0 0 10px 4px #c8ff5a99;animation-name:aFloat,aBlink;animation-duration:9s,2.2s}
+.a-mote,.a-pollen{width:calc(5px*var(--s));height:calc(5px*var(--s));border-radius:50%;background:#fff6c8;box-shadow:0 0 8px 2px #ffe58a88;opacity:.8;animation-name:aFloat}
+.a-pollen{background:#fffbe0;box-shadow:0 0 6px 1px #ffffff99}
+.a-spray{width:calc(6px*var(--s));height:calc(6px*var(--s));border-radius:50%;background:#e8f8ff;box-shadow:0 0 6px #bfe8ff;opacity:.8;animation-name:aDrift}
+.a-ember{width:calc(5px*var(--s));height:calc(5px*var(--s));border-radius:50%;background:#ffb04a;box-shadow:0 0 8px 3px #ff5a0099;animation-name:aRise}
+.a-spark{width:calc(4px*var(--s));height:calc(4px*var(--s));background:#d8c8ff;box-shadow:0 0 10px 3px #a06aff;transform:rotate(45deg);animation-name:aRise,aBlink;animation-duration:8s,1.6s}
+@keyframes aFall{from{transform:translate(0,-15vh)}to{transform:translate(var(--dx),110vh)}}
+@keyframes aFallSpin{from{transform:translate(0,-15vh) rotate(0)}50%{transform:translate(calc(var(--dx)*-1),45vh) rotate(200deg)}to{transform:translate(var(--dx),110vh) rotate(420deg)}}
+@keyframes aDrift{from{transform:translate(-30vw,0)}to{transform:translate(130vw,var(--dx))}}
+@keyframes aFloat{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--dx),-30px)}50%{transform:translate(calc(var(--dx)*.4),-60px)}75%{transform:translate(calc(var(--dx)*-.6),-25px)}}
+@keyframes aRise{from{transform:translate(0,30vh);opacity:0}20%{opacity:1}to{transform:translate(var(--dx),-60vh);opacity:0}}
+@keyframes aBlink{50%{opacity:.25}}
+.amb-light{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light}
+.al-sun{background:radial-gradient(ellipse at 78% -10%,#fff7c8 0,#ffe08a55 25%,transparent 60%),repeating-linear-gradient(115deg,transparent 0 60px,#fff6c822 60px 110px);mix-blend-mode:screen;opacity:.55;animation:raysMove 12s ease-in-out infinite alternate}
+@keyframes raysMove{to{background-position:0 0,80px 0;opacity:.75}}
+.al-warm{background:radial-gradient(ellipse at 50% 0,#ffc07a55,transparent 65%);mix-blend-mode:screen}
+.al-cold{background:linear-gradient(180deg,#cfe8ff55,transparent 60%);mix-blend-mode:screen}
+.al-sea{background:radial-gradient(ellipse at 30% 0,#bff0ff55,transparent 60%);mix-blend-mode:screen}
+.al-forest{background:radial-gradient(ellipse at 50% 40%,transparent 40%,#0a2a1a66 100%)}
+.al-dark{background:radial-gradient(ellipse at 50% 45%,transparent 35%,#0a0518aa 100%);mix-blend-mode:multiply}
+.al-magic{background:radial-gradient(ellipse at 50% 30%,#a06aff44,transparent 60%);mix-blend-mode:screen;animation:magicPulse 4s ease-in-out infinite}
+@keyframes magicPulse{50%{opacity:.5}}
+.al-fog{background:linear-gradient(0deg,#ffffff55,transparent 45%),repeating-linear-gradient(90deg,#ffffff18 0 200px,transparent 200px 400px);mix-blend-mode:screen;animation:fogMove 30s linear infinite}
+@keyframes fogMove{to{background-position:0 0,400px 0}}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -2416,7 +2463,7 @@ function renderBattle(){
     </div>
     <div class="panel"><div class="msg" id="msg"></div><div class="skills" id="moves"></div></div>`);
   B.hudKey={}; if(PROVA){SPEED=S.fast?2:1.3; B.intent=null;} setTimeout(watchFps,1500);
-  refresh(); fxInit(); grassInit(stageArena(B.n)); shadowsInit(); musicPlay('battle');
+  refresh(); fxInit(); grassInit(stageArena(B.n)); ambientInit(stageArena(B.n)); shadowsInit(); musicPlay('battle');
 }
 function el(f){
   if(f===act(f.side))return document.getElementById(f.side==='A'?'slotA':'slotE');
@@ -2949,7 +2996,7 @@ async function performAction(actor,m,mult,block){
     if(t.hp<=0&&t===act(t.side))setTimeout(()=>koFly(t),420);
     sfx(mm>=1.5?'crit':'hit'); if(t.hp<=0)setTimeout(()=>sfx('ko'),250);
     if(t.side==='A')buzz(mm>=1.3?[60,40,90]:50); else if(r.mult>=1.5)buzz(30);
-    hitFx(t,r.mult,r.eff); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
+    hitFx(t,r.mult,r.eff); if(t===act(t.side)&&(mi>0||mm>=1.5))groundMark(t,actor.d.type,mi===2||mm>=1.5); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
     if(t===act(t.side))dmgNum(t,r.dmg,actor.d.type,r.mult>=1.5,r.eff); else floatTxt(t,'-'+r.dmg,'#fff','');
     refresh();
     return r.dmg;
@@ -3896,6 +3943,9 @@ function defDodge(actor){
 // --- KO finale al rallentatore ---
 function finalBlow(t){
   const f=fieldEl(); if(!f)return; const keep=SPEED; SPEED=.32; f.classList.add('finale'); camera(t,1.3);
+  if(!LITE()){ const lb=document.createElement('div'); lb.className='letterbox'; f.appendChild(lb); setTimeout(()=>{lb.classList.add('out'); setTimeout(()=>lb.remove(),400);},1500);
+    const p=fxPoint(t,.5), sl=document.createElement('div'); sl.className='speedlines'; sl.style.setProperty('--x',p.x+'px'); sl.style.setProperty('--y',p.y+'px'); sl.style.setProperty('--c','#fff27a'); f.appendChild(sl);
+    setTimeout(()=>{sl.classList.add('out'); setTimeout(()=>sl.remove(),400);},900); flash('#fff',380); }
   setTimeout(()=>{ banner('K.O.!','#fff27a'); sfx('crit'); },250);
   setTimeout(()=>{ f.classList.remove('finale'); SPEED=keep; },1500);
 }
@@ -3980,6 +4030,26 @@ function impactFrame(E,big){ const host=fieldEl(); if(!host||LITE())return;
   setTimeout(()=>flash(TYPES[E].color,big?320:200),big?110:70);
   const w=document.createElement('div'); w.className='ringburst'; w.style.setProperty('--c',TYPES[E].color); host.appendChild(w); setTimeout(()=>w.remove(),600);
   if(big)shakeField(1.8); }
+
+// ===================== SEGNI A TERRA: restano qualche secondo dove arriva un colpo speciale =====================
+function groundMark(t,E,big){ const host=fieldEl(); if(!host||LITE())return; const p=fxPoint(t,.98); if(!p.h)return;
+  const d=document.createElement('div'); d.className='gmark gm-'+E+(big?' big':''); d.style.left=(p.x+rnd(-20,20))+'px'; d.style.top=(p.bottom-8)+'px'; host.appendChild(d);
+  setTimeout(()=>d.classList.add('out'),3600); setTimeout(()=>d.remove(),4600); }
+// ===================== ARENE VIVE: particelle d'ambiente davanti e dietro i guerrieri, luce dell'arena =====================
+const AMB={neve:['snow',34,'cold'],vichinghi:['snow',20,'cold'],autunno:['leaf',12,'warm'],foresta:['firefly',16,'forest'],deserto:['sand',26,'sun'],egitto:['sand',22,'sun'],
+  giappone:['petal',16,'warm'],tempio:['mote',16,'sun'],colosseo:['mote',14,'sun'],fiume:['pollen',16,'sun'],isola:['pollen',14,'sun'],mare:['spray',18,'sea'],
+  palude:['firefly',18,'forest'],labirinto:['firefly',14,'dark'],camelot:['pollen',16,'warm'],isola_oni:['ember',18,'dark'],medusa:['mote',14,'dark'],tempo:['spark',22,'magic'],
+  altopiano:['pollen',14,'sun'],altopiano2:['pollen',14,'sun']};
+const AMB_ICON={leaf:['🍂','🍁','🍂'],petal:['🌸','🌸','🏵️']};
+function ambientInit(ar){ const host=fieldEl(); if(!host||!document.createElement)return; host.querySelectorAll('.amb-l,.amb-light').forEach(x=>x.remove());
+  const cfg=AMB[ar]||['mote',12,'sun']; const [kind,n0,light]=cfg; const n=LITE()?Math.round(n0*.35):n0;
+  const lt=document.createElement('div'); lt.className='amb-light al-'+light; host.appendChild(lt);
+  const W=weatherNow(); if(W&&W.dodge>0){ const fog=document.createElement('div'); fog.className='amb-light al-fog'; host.appendChild(fog); }
+  for(const front of [false,true]){ const L=document.createElement('div'); L.className='amb-l'+(front?' front':''); host.appendChild(L);
+    const m=front?Math.round(n*.35):n;
+    for(let i=0;i<m;i++){ const e=document.createElement('i'); e.className='amb a-'+kind; if(AMB_ICON[kind])e.textContent=pick(AMB_ICON[kind]);
+      const sz=front?rnd(1.4,2.2):rnd(.6,1.2); e.style.cssText=`left:${rnd(-5,100)}%;top:${rnd(-10,95)}%;--s:${sz.toFixed(2)};animation-duration:${rnd(6,14).toFixed(1)}s;animation-delay:-${rnd(0,14).toFixed(1)}s;--dx:${rnd(-80,80)|0}px`;
+      L.appendChild(e); } } }
 function camFollow(actor){
   const ar=document.querySelector('.arena'), bg=document.querySelector('.bgl'); if(!ar||!bg)return;
   camReset(true); const dir=actor.side==='A'?-1:1;
@@ -4309,7 +4379,7 @@ function dmgNum(t,dmg,E,crit,eff){
   if(c&&now-c.ts<900&&c.el.isConnected){ c.n++; c.sum+=dmg; c.ts=now; c.el.querySelector('b').textContent='-'+c.sum; c.el.querySelector('small').textContent='x'+c.n+' ·';
     if(crit)c.el.classList.add('crit'); c.el.classList.remove('bump'); void c.el.offsetWidth; c.el.classList.add('bump'); clearTimeout(c.to); c.to=setTimeout(()=>c.el.remove(),1300); return; }
   const d=document.createElement('div'); d.className='dmgnum'+(crit?' crit':'')+(eff>1?' eff':'')+(eff<1?' low':''); d.style.setProperty('--c',TYPES[E].color); d.style.left=(50+rnd(-12,12))+'%';
-  d.innerHTML=`<small></small><b>-${dmg}</b>`; host.appendChild(d); t._cmb={n:1,sum:dmg,ts:now,el:d,to:setTimeout(()=>d.remove(),1300)};
+  d.innerHTML=`<small></small><i class="dmg-el">${TYPES[E].icon}</i><b>-${dmg}</b>`; host.appendChild(d); t._cmb={n:1,sum:dmg,ts:now,el:d,to:setTimeout(()=>d.remove(),1300)};
 }
 
 // --- schermata VS prima della battaglia ---
