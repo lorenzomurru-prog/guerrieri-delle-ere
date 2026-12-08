@@ -226,6 +226,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa .body{position:relative}
 .fa .body::before{content:"";position:absolute;left:10%;right:10%;bottom:-10px;height:30px;border-radius:50%;background:radial-gradient(ellipse,#000b 0%,#0000 70%)}
 .fa .flip{position:relative}
+.scrwrap{background:linear-gradient(180deg,#0c0f2c99,#0c0f2cdd),var(--bg) center/cover no-repeat;border-radius:20px;padding-top:14px;padding-bottom:18px;min-height:70vh}
 .wwrap{max-width:520px;margin:0 auto;padding:0 8px 16px}
 .wmap{position:relative;width:min(100%,calc(66vh*9/16));aspect-ratio:9/16;margin:0 auto;background-size:cover;background-position:center;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #0006}
 .wmap svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1832,7 +1833,7 @@ function tavern(sel){
   if(sel!==undefined)S.capSel=sel; const ci=S.capSel||0, c=CAPSULES[ci], can=S.gold>=c.cost;
   const tabs=CAPSULES.map((k,i)=>`<button class="captab ${i===ci?'on':''}" style="--top:${k.top};--deep:${k.deep}" onclick="tavern(${i})">
       <span class="minicap"></span><b>${k.n.replace('Capsula ','')}</b><small><span class="coin">●</span> ${k.cost}</small></button>`).join('');
-  screen(`${hdr('Capsule del Tempo')}<div class="wrap">
+  screen(`${hdr('Capsule del Tempo')}<div class="wrap scrwrap" style="--bg:url(assets/ui/scr_capsule.webp)">
     <div class="captabs">${tabs}</div>
     <div class="subt"><b>${c.n}</b> · ${c.d}<br><span class="rates">${Object.entries(c.w).filter(([k,v])=>v>0).map(([k,v])=>`<b style="color:${RARITY[k].col}">${RARITY[k].n} ${v}%</b>`).join(' · ')}</span><br><small>Se hai già il guerriero ricevi frammenti per farlo salire di grado.</small></div>
     <div class="machine" id="machine">
@@ -2871,14 +2872,16 @@ function statusTick(side){
 // ---------- animazioni delle mosse uniche ----------
 // creature dipinte al posto delle emoji (assets/vfx/fx_*.webp, rivolte a sinistra come le emoji)
 const EMO_IMG={'🐎':'horse','🐴':'woodhorse','🐘':'elephant','🐂':'bull','🦁':'lion','🦌':'deer','🦅':'eagle','🐻':'bear','🐅':'tiger','🐆':'leopard',
-  '🐕':'dog','🐒':'monkey','🐦':'pheasant','🐙':'octopus','🛖':'hut','⛵':'ship','🚢':'bigship','🏴‍☠️':'pirateship','🐋':'whale','🐉':'dragon','🐺':'wolf'};
+  '🐕':'dog','🐒':'monkey','🐦':'pheasant','🐙':'octopus','🛖':'hut','⛵':'ship','🚢':'bigship','🏴‍☠️':'pirateship','🐋':'whale','🐉':'dragon','🐺':'wolf',
+  '🛡️':'shield','🔥':'flame','✨':'sparkle','🌿':'herb','⚡':'bolt','💥':'boom','🪶':'feather','🍃':'leaf','🌸':'petal','💮':'petal','💧':'drop','☀️':'sun','🌙':'moon',
+  '🏮':'lantern','🚩':'banner','📯':'horn','🪞':'mirror','🌪️':'tornado','☁️':'cloud','🍑':'peach','🕸️':'web'};
 Object.values(EMO_IMG).forEach(n=>{const i=new Image(); i.src=`assets/vfx/fx_${n}.webp`;});
 const emoHtml=e=>EMO_IMG[e]?`<img class="emoimg" src="assets/vfx/fx_${EMO_IMG[e]}.webp" alt="" draggable="false">`:e;
 function bigIcon(f,emo,ms=1200){ const host=el(f); if(!host)return sleep(0); const d=document.createElement('div'); d.className='bigicon'; d.innerHTML=emoHtml(emo); host.appendChild(d); setTimeout(()=>d.remove(),ms); return sleep(Math.min(ms,700)); }
 function storm(kind,ms=1000){
   const host=fieldEl(); if(!host)return sleep(0); const d=document.createElement('div'); d.className='storm st-'+kind;
   const emo=kind==='petals'?['🌸','🌸','💮']:kind==='feathers'?['🪶','🍃','🪶']:null;
-  for(let i=0;i<(kind==='sand'?60:28)*(LITE()?.4:1);i++){ const p=document.createElement('i'); if(emo)p.textContent=pick(emo);
+  for(let i=0;i<(kind==='sand'?60:28)*(LITE()?.4:1);i++){ const p=document.createElement('i'); if(emo)p.innerHTML=emoHtml(pick(emo));
     p.style.top=rnd(0,95)+'%'; p.style.animationDelay=rnd(0,ms*.6)+'ms'; p.style.animationDuration=rnd(ms*.5,ms*.9)+'ms'; p.style.fontSize=rnd(16,30)+'px'; d.appendChild(p); }
   host.appendChild(d); setTimeout(()=>d.remove(),ms+400); return sleep(ms*.7);
 }
@@ -3414,7 +3417,7 @@ function shakeField(power=1){
 // parata visibile: lo scudo si alza davvero davanti al guerriero, chi attacca rimbalza indietro
 async function guardAnim(t,attacker,perfect){
   const host=el(t), b=bodyOf(t); if(!host||!b)return; const dir=t.side==='A'?-1:1;
-  const sh=document.createElement('div'); sh.className='pshield'+(perfect?' perf':''); sh.textContent='🛡️'; host.appendChild(sh); setTimeout(()=>sh.remove(),520);
+  const sh=document.createElement('div'); sh.className='pshield'+(perfect?' perf':''); sh.innerHTML=emoHtml('🛡️'); host.appendChild(sh); setTimeout(()=>sh.remove(),520);
   elemSparks(t,attacker.d.type); sfx(perfect?'perfect':'block'); shakeField(.4);
   if(perfect){ const keep=SPEED; SPEED=.4; banner('CLANG!','#e8f4ff'); setTimeout(()=>{SPEED=keep;},380); }
   const ab=bodyOf(attacker); if(ab&&attacker===act(attacker.side)){ const s=attacker.side==='A'?1:-1; ab.animate([{transform:'translateX(0)'},{transform:`translateX(${-s*(perfect?60:30)}px) rotate(${-s*6}deg)`,offset:.35},{transform:'translateX(0)'}],{duration:320,composite:'add',easing:'ease-out'}); }
@@ -3519,7 +3522,7 @@ function lanterns(actor){ const host=el(actor); if(!host)return; for(let i=0;i<9
   l.animate([{transform:'translateY(0) scale(.6)',opacity:0},{opacity:1,offset:.2},{transform:`translate(${rnd(-40,40)}px,-${rnd(200,320)}px) scale(1)`,opacity:0}],{duration:rnd(1400,2000),delay:i*90,easing:'ease-out'}); setTimeout(()=>l.remove(),2200); } }
 async function shieldWall(actor,icon){
   const host=el(actor); if(!host)return; sfx('block');
-  for(let i=0;i<3;i++){ const s=document.createElement('div'); s.className='wallsh'; s.textContent='🛡️'; s.style.left=(actor.side==='A'?62+i*14:10+i*14)+'%'; s.style.bottom=(8+i*6)+'%'; host.appendChild(s); setTimeout(()=>s.remove(),1500); await sleep(120); }
+  for(let i=0;i<3;i++){ const s=document.createElement('div'); s.className='wallsh'; s.innerHTML=emoHtml('🛡️'); s.style.left=(actor.side==='A'?62+i*14:10+i*14)+'%'; s.style.bottom=(8+i*6)+'%'; host.appendChild(s); setTimeout(()=>s.remove(),1500); await sleep(120); }
   if(icon)bigIcon(actor,icon,1300); await sleep(350);
 }
 function comboLabel(t,txt){ if(!txt)return; const host=el(t); if(!host)return; const d=document.createElement('div'); d.className='combolbl'; d.textContent=txt; host.appendChild(d); setTimeout(()=>d.remove(),700); }
@@ -3609,7 +3612,7 @@ function koFly(t){
   sfx('kofly'); comic(t,pick(['BYE BYE!','K.O.!','VOLA!']),'#fff27a');
   const an=s.animate([{transform:'none',opacity:1},{transform:`translate(${dir*160}px,-260px) rotate(${dir*400}deg) scale(.6)`,opacity:1,offset:.6},{transform:`translate(${dir*260}px,-460px) rotate(${dir*720}deg) scale(.15)`,opacity:0}],{duration:950,easing:'ease-out',fill:'forwards'});
   setTimeout(()=>{ const host=fieldEl(); if(!host)return; const r=host.getBoundingClientRect(), sr=s.getBoundingClientRect();
-    const st=document.createElement('div'); st.className='kostar'; st.textContent='✨'; st.style.left=Math.max(10,Math.min(r.width-50,sr.left-r.left+sr.width/2+dir*120))+'px'; st.style.top=Math.max(10,sr.top-r.top-240)+'px'; host.appendChild(st); sfx('pop'); setTimeout(()=>st.remove(),900); },820);
+    const st=document.createElement('div'); st.className='kostar'; st.innerHTML=emoHtml('✨'); st.style.left=Math.max(10,Math.min(r.width-50,sr.left-r.left+sr.width/2+dir*120))+'px'; st.style.top=Math.max(10,sr.top-r.top-240)+'px'; host.appendChild(st); sfx('pop'); setTimeout(()=>st.remove(),900); },820);
   t._flown=an;
 }
 // --- posa di vittoria ---
@@ -3732,7 +3735,7 @@ function arenaReact(E,t){
       l.animate([{transform:'translate(0,0) rotate(0)',opacity:0},{opacity:1,offset:.1},{transform:`translate(${host.clientWidth+60}px,${rnd(-60,40)}px) rotate(${rnd(300,700)}deg)`,opacity:0}],{duration:rnd(900,1400),delay:i*70,easing:'ease-in'}); setTimeout(()=>l.remove(),2000); } }
   else if(E==='WATER'){ const r=document.createElement('div'); r.className='ripple'; r.style.left=p.x+'px'; r.style.top=(p.bottom-6)+'px'; host.appendChild(r); setTimeout(()=>r.remove(),1000);
     for(let i=0;i<16;i++)P({x:p.x+rnd(-50,50),y:p.bottom-4,vx:rnd(-140,140),vy:-rnd(160,380),size:rnd(4,8),max:.8,color:pick(['#bfe8ff','#7fd0ff','#ffffff']),grav:900}); }
-  else if(E==='FIRE'){ for(let i=0;i<7;i++){ const f=document.createElement('div'); f.className='gflame'; f.textContent='🔥'; f.style.left=(p.x+rnd(-90,90))+'px'; f.style.top=(p.bottom-26)+'px'; f.style.animationDelay=(i*50)+'ms'; host.appendChild(f); setTimeout(()=>f.remove(),1400); } }
+  else if(E==='FIRE'){ for(let i=0;i<7;i++){ const f=document.createElement('div'); f.className='gflame'; f.innerHTML=emoHtml('🔥'); f.style.left=(p.x+rnd(-90,90))+'px'; f.style.top=(p.bottom-26)+'px'; f.style.animationDelay=(i*50)+'ms'; host.appendChild(f); setTimeout(()=>f.remove(),1400); } }
   else if(E==='BOLT'){ const fl=document.createElement('div'); fl.className='skyflash'; host.appendChild(fl); setTimeout(()=>fl.remove(),700); }
 }
 
@@ -3893,7 +3896,7 @@ function friendBattle(c){ if(!c||!S.team.length)return home(); S.pendingChal=nul
 // ---------- 6 · torneo infinito ----------
 function towerScreen(){
   S.tower=S.tower||{best:0}; const avg=S.team.length?Math.round(S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length):1;
-  screen(`${hdr('Torneo infinito')}<div class="wrap tower">
+  screen(`${hdr('Torneo infinito')}<div class="wrap tower scrwrap" style="--bg:url(assets/ui/scr_torre.webp)">
     <div class="tw-trophy">🏆</div><div class="tw-best">Record: <b>piano ${S.tower.best}</b></div>
     <div class="subt">Battaglie una dopo l'altra, sempre più difficili. Ogni 5 piani un <b>boss leggendario</b>. Se perdi il torneo ricomincia, ma le monete guadagnate restano!</div>
     <div class="tw-rules"><div>⚔️ Monete a ogni piano superato</div><div>👑 +120 monete sui piani dei boss</div><div>⭐ Esperienza per la tua squadra (livello medio ${avg})</div></div>
@@ -4020,7 +4023,7 @@ function quizPopup(item,title='❓ INDOVINA!'){
 function quizScreen(){
   const today=new Date().toISOString().slice(0,10); S.quiz=S.quiz&&S.quiz.day===today?S.quiz:{day:today,n:0,ok:0}; save();
   const left=5-S.quiz.n;
-  screen(`${hdr('Quiz della storia')}<div class="wrap tower"><div class="tw-trophy">❓</div>
+  screen(`${hdr('Quiz della storia')}<div class="wrap tower scrwrap" style="--bg:url(assets/ui/scr_quiz.webp)"><div class="tw-trophy">❓</div>
     <div class="tw-best">Domande di oggi: <b>${S.quiz.n}/5</b> · giuste <b>${S.quiz.ok}</b></div>
     <div class="subt">Domande su guerrieri, leggende e storia. Ogni risposta giusta vale <b>20 monete</b>. Domani arrivano 5 domande nuove!</div>
     <div class="rbtns"><button class="btn gold big" ${left>0?'':'disabled'} onclick="quizNext()">${left>0?'Rispondi':'Torna domani!'}</button></div></div>`);
