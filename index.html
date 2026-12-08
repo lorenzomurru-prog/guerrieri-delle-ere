@@ -1033,41 +1033,51 @@ html{background:#0c0f2c}
   .bioimg .wimg{height:min(240px,60vh)}
 }
 
-/* ================= PROVA: MOSSE DENTRO L'ARENA ================= */
-.newtag{font-style:normal;font-size:10px;background:#ff4a8a;color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;text-decoration:none;display:inline-block}
+/* ================= RUOTA D'AZIONE: le mosse si aprono a semicerchio intorno al guerriero ================= */
+.newtag{font-style:normal;font-size:10px;background:#ff4a8a;color:#fff;border-radius:6px;padding:1px 5px;margin-left:4px;display:inline-block}
 .inmoves .screen:has(>.field2){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;position:relative}
 .inmoves .screen:has(>.field2)>.field2{flex:1;height:auto;min-height:0}
-.inmoves .screen:has(>.field2)>.panel{position:absolute;left:0;right:0;bottom:0;z-index:8;background:none;box-shadow:none;padding:0 10px 14px;min-height:0;pointer-events:none;
-  display:flex;flex-direction:column;align-items:center;gap:6px}
-.inmoves .screen:has(>.field2) .msg{pointer-events:none;margin:0;font-size:15px;padding:4px 14px;border-radius:999px;background:#0b0e2cc8;min-height:0;max-width:94%}
+.inmoves .screen:has(>.field2)>.panel{position:absolute;inset:0;z-index:8;background:none;box-shadow:none;padding:0;min-height:0;pointer-events:none}
+.inmoves .screen:has(>.field2) .msg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;font-size:15px;padding:5px 16px;border-radius:999px;background:#0b0e2cd8;min-height:0;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inmoves .screen:has(>.field2) .msg:empty{display:none}
-.inmoves .screen:has(>.field2) .skills{pointer-events:auto;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding-bottom:16px}
-.inmoves .screen:has(>.field2) .skill{width:78px;height:78px;min-height:0;padding:0;border-radius:50%;justify-content:center;align-items:center;gap:0;overflow:visible;
-  box-shadow:inset 0 3px 0 #ffffff80,inset 0 -5px 0 #0003,0 5px 0 var(--e3),0 0 0 3px #ffffff90,0 10px 18px #0009}
-.inmoves .screen:has(>.field2) .skill.s0{width:92px;height:92px}
-.inmoves .screen:has(>.field2) .skill .kic{width:60px;height:60px;background:none;box-shadow:none}
-.inmoves .screen:has(>.field2) .skill.s0 .kic{width:70px;height:70px}
-.inmoves .screen:has(>.field2) .skill .kicon{font-size:32px}
+.inmoves .screen:has(>.field2) .skills{position:absolute;left:var(--wx,30%);top:var(--wy,60%);width:0;height:0;display:block;pointer-events:none}
+.inmoves .screen:has(>.field2) .skills::before{content:'';position:absolute;left:-130px;top:-130px;width:260px;height:260px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,transparent 52px,#ffffff10 54px,#ffffff10 58px,transparent 60px),conic-gradient(from -100deg,transparent 0,color-mix(in srgb,var(--wc,#fff) 30%,transparent) 0 120deg,transparent 120deg);
+  -webkit-mask:radial-gradient(circle,transparent 70px,#000 72px,#000 128px,transparent 130px);mask:radial-gradient(circle,transparent 70px,#000 72px,#000 128px,transparent 130px);animation:wheelIn .35s ease-out both}
+.inmoves .screen:has(>.field2) .skills:empty::before{display:none}
+@keyframes wheelIn{from{transform:scale(.3) rotate(-60deg);opacity:0}}
+.inmoves .screen:has(>.field2) .skill{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;min-height:0;padding:0;border-radius:50%;justify-content:center;align-items:center;gap:0;overflow:visible;pointer-events:auto;
+  transform:translate(var(--dx),var(--dy));animation:wheelBtn .4s cubic-bezier(.3,1.6,.5,1) both;
+  box-shadow:inset 0 3px 0 #ffffff80,inset 0 -5px 0 #0003,0 4px 0 var(--e3),0 0 0 3px #ffffffb0,0 8px 16px #000a}
+.inmoves .screen:has(>.field2) .skill.s0{--dx:-44px;--dy:-122px;animation-delay:0s}
+.inmoves .screen:has(>.field2) .skill.s1{--dx:75px;--dy:-106px;animation-delay:.06s}
+.inmoves .screen:has(>.field2) .skill.s2{--dx:130px;--dy:0px;animation-delay:.12s;width:86px;height:86px;margin:-43px 0 0 -43px}
+@keyframes wheelBtn{from{transform:translate(0,0) scale(.2);opacity:0}}
+.inmoves .screen:has(>.field2) .skill:hover:not(:disabled){transform:translate(var(--dx),var(--dy)) scale(1.1)}
+.inmoves .screen:has(>.field2) .skill .kic{width:58px;height:58px;background:none;box-shadow:none}
+.inmoves .screen:has(>.field2) .skill .kicon{font-size:30px}
 .inmoves .screen:has(>.field2) .skill .kd{display:none}
-.inmoves .screen:has(>.field2) .skill .kn{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;white-space:nowrap;font-size:12px;
-  padding:1px 8px;border-radius:999px;background:#0b0e2cd8;box-shadow:inset 0 0 0 1px #ffffff30}
-.inmoves .screen:has(>.field2) .skill .kpow{top:-6px;bottom:auto;right:-6px;font-size:10px;padding:1px 6px;background:#0b0e2c;box-shadow:0 0 0 2px #ffffff60}
-.inmoves .screen:has(>.field2) .skill:disabled{filter:grayscale(.6) brightness(.8)}
-.inmoves .screen:has(>.field2) .arena{bottom:178px}
-.inmoves .screen:has(>.field2) .fa{width:clamp(130px,36vw,240px)}
-.inmoves .screen:has(>.field2) .fa .wimg{height:clamp(130px,min(24vh,40vw),230px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(140px,min(26vh,43vw),245px)}
-.inmoves .screen:has(>.field2) .arena{gap:clamp(20px,8vw,200px)}
+.inmoves .screen:has(>.field2) .skill .kn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:6px;white-space:nowrap;font-size:13px;text-align:left;
+  padding:2px 9px;border-radius:999px;background:#0b0e2ce0;box-shadow:inset 0 0 0 1px #ffffff40}
+.inmoves .screen:has(>.field2) .skill.s0 .kn{left:auto;right:100%;margin:0 6px 0 0}
+.inmoves .screen:has(>.field2) .skill .kpow{top:-4px;bottom:auto;right:-4px;font-size:10px;padding:1px 6px;background:#0b0e2c;box-shadow:0 0 0 2px #ffffff60}
+.inmoves .screen:has(>.field2) .skill:disabled{filter:grayscale(.6) brightness(.75)}
+.inmoves .screen:has(>.field2) #slotA.wheelon .flip{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 3px var(--wc,#fff))}
+.inmoves .screen:has(>.field2) .fa .wimg{height:clamp(120px,min(22vh,34vw),220px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(130px,min(24vh,37vw),235px)}
+.inmoves .screen:has(>.field2) .arena{bottom:clamp(60px,12%,110px)}
+@media(max-width:560px){.inmoves .screen:has(>.field2) .skill{width:64px;height:64px;margin:-32px 0 0 -32px}.inmoves .screen:has(>.field2) .skill.s2{width:72px;height:72px;margin:-36px 0 0 -36px}
+  .inmoves .screen:has(>.field2) .skill .kic{width:48px;height:48px}.inmoves .screen:has(>.field2) .skill .kicon{font-size:24px}
+  .inmoves .screen:has(>.field2) .skill.s0{--dx:-39px;--dy:-108px}.inmoves .screen:has(>.field2) .skill.s1{--dx:66px;--dy:-94px}.inmoves .screen:has(>.field2) .skill.s2{--dx:112px;--dy:0px}
+  .inmoves .screen:has(>.field2) .skill .kn{font-size:11px;top:auto;bottom:-20px;left:50%;right:auto;transform:translateX(-50%);margin:0}
+  .inmoves .screen:has(>.field2) .skill.s0 .kn{left:50%;right:auto;margin:0}}
 @media (orientation:landscape) and (max-height:540px){
   .inmoves .screen:has(>.field2){display:flex}
-  .inmoves .screen:has(>.field2)>.panel{padding-bottom:8px;gap:4px}
-  .inmoves .screen:has(>.field2) .skills{flex-direction:row;padding-bottom:14px;gap:12px}
-  .inmoves .screen:has(>.field2) .skill{width:62px;height:62px;flex-direction:column}.inmoves .screen:has(>.field2) .skill.s0{width:72px;height:72px}
-  .inmoves .screen:has(>.field2) .skill .kic{width:46px;height:46px}.inmoves .screen:has(>.field2) .skill.s0 .kic{width:54px;height:54px}
-  .inmoves .screen:has(>.field2) .skill .kicon{font-size:24px}
-  .inmoves .screen:has(>.field2) .skill .kn{font-size:10px;margin-top:3px}
-  .inmoves .screen:has(>.field2) .msg{font-size:12px;padding:2px 10px}
-  .inmoves .screen:has(>.field2) .arena{bottom:96px}
-  .inmoves .screen:has(>.field2) .fa .wimg{height:clamp(80px,28vh,130px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(88px,30vh,140px)}
+  .inmoves .screen:has(>.field2) .skill{width:58px;height:58px;margin:-29px 0 0 -29px}.inmoves .screen:has(>.field2) .skill.s2{width:66px;height:66px;margin:-33px 0 0 -33px}
+  .inmoves .screen:has(>.field2) .skill .kic{width:44px;height:44px}.inmoves .screen:has(>.field2) .skill .kicon{font-size:22px}
+  .inmoves .screen:has(>.field2) .skill.s0{--dx:-32px;--dy:-89px}.inmoves .screen:has(>.field2) .skill.s1{--dx:54px;--dy:-78px}.inmoves .screen:has(>.field2) .skill.s2{--dx:95px;--dy:0px}
+  .inmoves .screen:has(>.field2) .msg{font-size:12px;bottom:6px}
+  .inmoves .screen:has(>.field2) .fa .wimg{height:clamp(80px,27vh,130px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(88px,29vh,140px)}
+  .inmoves .screen:has(>.field2) .arena{bottom:12%}
 }
 </style>
 </head>
@@ -2165,7 +2175,7 @@ function home(){
         ${hcard('c-guide','howTo()','assets/arenas/camelot.webp','📖','Guida','come si gioca','')}
       </div>
       ${S.pendingChal&&S.team.length?`<button class="chalwait" onclick="window.__chal=S.pendingChal;challengeScreen(S.pendingChal)">⚔️ ${S.pendingChal.n} ti ha sfidato! Accetta la sfida ▶</button>`:''}
-      <button class="provalink" onclick="toggleMovesMode()">🎮 Mosse in battaglia: <b>${S.inMoves?'dentro l\'arena':'pannello sotto'}</b> · tocca per cambiare <i class="newtag">PROVA</i></button>
+      <button class="provalink" onclick="toggleMovesMode()">🎮 Mosse in battaglia: <b>${S.inMoves?'ruota d\'azione':'pannello sotto'}</b> · tocca per cambiare <i class="newtag">PROVA</i></button>
       <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
@@ -2454,7 +2464,14 @@ function refresh(){
   if(PROVA)showIntent();
 }
 const setMsg=t=>{const m=document.getElementById('msg');if(m)m.innerHTML=t;};
-const setMoves=h=>{const m=document.getElementById('moves');if(m)m.innerHTML=h; ultAura();};
+const setMoves=h=>{const m=document.getElementById('moves');if(m)m.innerHTML=h; ultAura(); wheelPos(); if(h)setTimeout(wheelPos,420);};
+// ruota d'azione: centra il semicerchio delle mosse sul guerriero in campo
+function wheelPos(){ const m=document.getElementById('moves'), sc=m&&m.closest('.screen'), sl=document.getElementById('slotA'); if(!m||!sc||!sl)return;
+  const on=document.body.classList.contains('inmoves')&&m.innerHTML.trim()!==''; sl.classList.toggle('wheelon',on); if(!on)return;
+  const r=(sl.querySelector('.flip .wimg')||sl).getBoundingClientRect(), b=sc.getBoundingClientRect(), f=act('A');
+  m.style.setProperty('--wx',(r.left+r.width*.5-b.left)+'px'); m.style.setProperty('--wy',(r.top+r.height*.5-b.top)+'px');
+  if(f){ m.style.setProperty('--wc',TYPES[f.d.type].color); sl.style.setProperty('--wc',TYPES[f.d.type].color); } }
+window.addEventListener('resize',()=>{ if(typeof wheelPos==='function')wheelPos(); });
 // aura intorno al guerriero quando la sua mossa ★★ è pronta (solo nel turno del giocatore)
 function ultAura(){ const sl=document.getElementById('slotA'); if(!sl||!B)return; const f=act('A');
   const on=B.phase==='player'&&f&&f.hp>0&&moveUnlocked(f,2)&&!f.cd[2]; sl.classList.toggle('ultready',!!on); if(on)sl.style.setProperty('--uc',TYPES[f.d.type].color); }
