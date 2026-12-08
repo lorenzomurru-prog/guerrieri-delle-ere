@@ -924,6 +924,21 @@ html{background:#0c0f2c}
 /* home: l'arena si vede intera e ferma (niente zoom che la taglia), ombre più leggere */
 .hero-bg{inset:0;animation:none;background-position:center 70%}
 .hero-shade{background:linear-gradient(180deg,#1a1440b0 0%,#1a144022 26%,transparent 45%,transparent 86%,#141a46 100%)}
+
+/* ---------- collezioni ---------- */
+.hsec.one{grid-template-columns:1fr;margin-top:12px}.c-coll .hc-t{padding-bottom:18px}
+.synrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 4px}
+.syn{font:800 12px Nunito,sans-serif;padding:5px 10px;border-radius:999px;background:#ffffff14;color:#d8d2ff;border:0}
+.syn.on{background:linear-gradient(90deg,#ffd75a,#ffb03a);color:#3a2400}.syn.link{background:#3a2f8a;color:#fff;cursor:pointer}
+.col-l{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.col-c{border-radius:18px;padding:12px;background:linear-gradient(180deg,#2a2466,#141238);border:2px solid #ffffff22}
+.col-c.done{border-color:#ffd75a90}
+.col-h{display:flex;align-items:center;gap:8px;font:400 19px 'Lilita One',sans-serif}.col-ic{font-size:26px}.col-n{margin-left:auto;font:800 14px Nunito,sans-serif;color:#ffe58a}
+.col-b{font:700 12px Nunito,sans-serif;color:#cfd6ff;margin:4px 0 8px}.col-b em{font-style:normal;color:#7fffb0;font-weight:900}
+.col-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin-bottom:8px}
+.col-p{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:12px;border:0;background:#ffffff14;color:#fff;cursor:pointer;font:800 10px Nunito,sans-serif}
+.col-p .wimg{height:52px;width:auto}.col-p.miss .wimg{filter:brightness(0) opacity(.45)}.col-p.miss span{color:#ffffff70}.col-p.tm{box-shadow:inset 0 0 0 2px #ffd75a}
+.biocol{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 10px;font:800 12px Nunito,sans-serif}.biocol span{background:#0004;border-radius:999px;padding:2px 9px}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -1631,6 +1646,38 @@ ussaro:[1683,0,"Gli ussari alati erano la cavalleria pesante del regno di Poloni
 // applica descrizioni, anni ed epoche a tutti i personaggi
 function applyBio(list){ list.forEach(d=>{ const b=BIO[d.id]; if(!b)return; d.year=b[0]; d.myth=!!b[1]; d.bio=b[2]; if(b[3])d.era=b[3]; }); }
 applyBio([...ROSTER,...MONSTERS,...NUOVI,...TIPI]);
+// ===================== COLLEZIONI: gruppi a tema. In squadra insieme danno un bonus; completarle dà un premio =====================
+// k = tipo di bonus: atk (+danni), def (−danni subiti), dodge (+schivata), regen (cura a ogni turno). Con 2 del gruppo bonus piccolo, con 3 pieno.
+const COLLEZIONI=[
+  {id:'roma',ic:'🏛️',n:'Roma e i suoi rivali',k:'atk',ids:['cesare','legionario','spartaco','arminio','boudicca','annibale','viriato']},
+  {id:'troia',ic:'🐴',n:'La guerra di Troia',k:'atk',ids:['achille','ettore','ulisse']},
+  {id:'grecia',ic:'🛡️',n:'Grecia antica',k:'def',ids:['leonida','alessandro','artemisia','oplita']},
+  {id:'olimpo',ic:'⚡',n:'Eroi del mito greco',k:'atk',ids:['ercole','perseo','teseo','ippolita','chirone','edipo','bellerofonte']},
+  {id:'giappone',ic:'⛩️',n:'Samurai e ninja',k:'dodge',ids:['musashi','hanzo','tomoe','takeko','benkei','samurai']},
+  {id:'fiabejp',ic:'🍑',n:'Fiabe del Giappone',k:'regen',ids:['momotaro','kintaro','issunboshi','tengu']},
+  {id:'nord',ic:'🪓',n:'Popoli del Nord',k:'atk',ids:['harald','freydis','ragnar','vichingo','alboino']},
+  {id:'saghe',ic:'❄️',n:'Saghe del Nord e d\'Irlanda',k:'def',ids:['fenrir','brunilde','sigfrido','beowulf','cuchulainn']},
+  {id:'cavalieri',ic:'🏰',n:'Cavalieri e paladini',k:'def',ids:['artu','merlino','orlando','bradamante','riccardo','cavaliere','elcid','wallace','ilya','ussaro']},
+  {id:'pirati',ic:'🏴‍☠️',n:'Pirati e fuorilegge',k:'dodge',ids:['robinhood','tell','barbanera','sandokan','corsaronero','sindbad','dartagnan']},
+  {id:'steppe',ic:'🐎',n:'Signori delle steppe',k:'atk',ids:['gengis','attila','khutulun','mongolo']},
+  {id:'nilo',ic:'🏺',n:'Egitto e Mesopotamia',k:'def',ids:['ramses','hatshepsut','gilgamesh','enkidu','lamassu']},
+  {id:'africa',ic:'🦁',n:"Regni d'Africa",k:'regen',ids:['shaka','zulu','sundiata','amina','idia','mwindo','amanirenas']},
+  {id:'americhe',ic:'🦅',n:'Popoli delle Americhe',k:'atk',ids:['kabel','pachacutec','cuauhtemoc','aquila','quetzal','nahual','cavallopazzo','geronimo']},
+  {id:'cina',ic:'🐉',n:'Cina leggendaria',k:'regen',ids:['guanyu','mulan','sunwukong','shaolin','bodhidharma']},
+  {id:'oriente',ic:'🕌',n:"Grandi d'Oriente",k:'dodge',ids:['saladino','zenobia','rostam','lakshmi','gajahmada','batrieu']},
+  {id:'fiabe',ic:'📖',n:'Fiabe e leggende del mondo',k:'regen',ids:['vasilisa','uccello','maui','anansi','giovanna']},
+  {id:'regine',ic:'👑',n:'Regine guerriere',k:'atk',ids:['giovanna','boudicca','zenobia','hatshepsut','lakshmi','tomoe','amina','khutulun','artemisia','amanirenas']},
+];
+const SYN_TXT={atk:['+8% danni','+15% danni'],def:['−8% danni subiti','−15% danni subiti'],dodge:['+6% schivata','+12% schivata'],regen:['cura 2% a turno','cura 4% a turno']};
+const SYN_VAL={atk:[.08,.15],def:[.08,.15],dodge:[.06,.12],regen:[.02,.04]};
+const COLL_PRIZE=c=>c.ids.length*40;
+// collezioni attive in una squadra (lista di id): [{c, n, lv}] con lv 0 = 2 del gruppo, 1 = 3 del gruppo
+const teamSyn=ids=>COLLEZIONI.map(c=>{const n=ids.filter(id=>c.ids.includes(id)).length; return n>=2?{c,n,lv:n>=3?1:0}:null;}).filter(Boolean);
+// bonus totali di un lato in battaglia (calcolati una volta)
+function synOf(side){ if(!B)return {atk:0,def:0,dodge:0,regen:0}; const key='syn'+side; if(B[key])return B[key];
+  const team=side==='A'?B.allies:B.enemies, o={atk:0,def:0,dodge:0,regen:0,list:[]};
+  teamSyn(team.map(f=>f.id)).forEach(x=>{o[x.c.k]+=SYN_VAL[x.c.k][x.lv]; o.list.push(x);}); return B[key]=o; }
+const collsOf=id=>COLLEZIONI.filter(c=>c.ids.includes(id));
 // nemici storici dei mostri: +50% danni
 const NEMESI={oni:['momotaro','issunboshi'],idra:['ercole'],medusa:['perseo'],minotauro:['teseo'],sfinge:['edipo'],babayaga:['vasilisa'],kraken:['ragnar','sindbad']};
 function makeMonster(id,lvl,hpK=1){ const f=makeFighter(id,lvl,'E',true); const d=byId(id); f.title=d.title; if(hpK!==1)f.maxHp=f.hp=Math.round(f.maxHp*hpK);
@@ -1661,7 +1708,7 @@ const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}<
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
 const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
 const wxDodge=()=>{const W=weatherNow(); return W&&W.dodge||0;};
-const dodgeChance=t=>wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
+const dodgeChance=t=>synOf(t.side).dodge+wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
 const critMult=f=>(hasP(f,'wallace')?2:hasP(f,'guanyu')?1.875:1.5)+((weatherNow()||{}).crit?.25:0);
 function passiveOut(a,t,m,mi){
@@ -1699,6 +1746,7 @@ function passiveOut(a,t,m,mi){
   if(hasP(a,'aquila')&&t.d.st.spd>a.d.st.spd)k*=1.2;
   if(a.valk)k*=1.2; if(a.giant>0)k*=1.35; if(a.maestro)k*=1.2;
   if(a.heads)k*=1+.12*(a.heads-3);
+  k*=1+synOf(a.side).atk;
   return k;
 }
 function passiveIn(t,mi){
@@ -1716,6 +1764,7 @@ function passiveIn(t,mi){
   if(hasP(t,'legionario'))k*=.9;
   if(hasP(t,'oplita')&&team.some(f=>f!==t&&f.hp>0))k*=.8;
   if(hasP(t,'cavaliere')&&mi===0)k*=.85;
+  k*=1-synOf(t.side).def;
   return k;
 }
 function passiveTell(f,txt){ setTimeout(()=>floatTxt(f,'✦ '+txt,'#ffe58a','big'),200); }
@@ -2055,6 +2104,8 @@ function home(){
         ${hcard('c-chest wide','openChest()','assets/arenas/egitto.webp','🧰','Forziere',chestReady()?'pronto da aprire!':'si apre tra '+chestLeft(),chestReady()?'!':'')}
         ${hcard('c-ach wide','achScreen()','assets/arenas/tempio.webp','🏅','Obiettivi',`${Object.keys(S.ach).length}/${ACH.length} completati`,achReady()||'',`<span class="hc-bar"><i style="width:${Object.keys(S.ach).length/ACH.length*100}%"></i></span>`)}
       </div>
+      ${(()=>{const dn=COLLEZIONI.filter(c=>c.ids.every(id=>S.owned[id])).length, rd=COLLEZIONI.filter(c=>c.ids.every(id=>S.owned[id])&&!(S.coll||{})[c.id]).length;
+        return `<div class="hsec one">${hcard('c-coll wide','collScreen()','assets/arenas/camelot.webp','📚','Collezioni',`${dn}/${COLLEZIONI.length} completate · bonus di squadra`,rd||'',`<span class="hc-bar"><i style="width:${dn/COLLEZIONI.length*100}%"></i></span>`)}</div>`;})()}
       <div class="hsec-t">⚔️ Sfide</div>
       <div class="hsec four">
         ${hcard('c-daily','dailyScreen()','assets/arenas/giappone.webp','📅','Sfida del giorno',S.daily&&S.daily.day===todayKey()&&S.daily.won?'vinta ✅':'premio!',S.daily&&S.daily.day===todayKey()&&S.daily.won?'':'!')}
@@ -2152,10 +2203,27 @@ function teamScreen(){
   const locked=ROSTER.filter(d=>!S.owned[d.id]).map(d=>`<div class="card locked"><div class="tic">❔</div>${warriorImg(d)}<div class="nm">???</div><div class="sub">${d.era}</div></div>`).join('');
   screen(`${hdr('Squadra')}<div class="wrap">
     <div class="teamslots">${slots}</div>
+    ${synHtml(S.team)}
     <div class="subt">Tocca una carta per metterla in squadra o toglierla · 📜 per leggere la sua storia</div>
     <div class="sect">La tua collezione · ${ids.length}/${ROSTER.length}</div><div class="cards">${cards}</div>
     ${locked?`<div class="sect">🔒 Ancora da scoprire</div><div class="cards">${locked}</div>`:''}</div>`);
 }
+function synHtml(ids){ const sy=teamSyn(ids);
+  return `<div class="synrow">${sy.length?sy.map(x=>`<span class="syn on">${x.c.ic} <b>${x.c.n}</b> ${x.n}/3 · ${SYN_TXT[x.c.k][x.lv]}</span>`).join(''):'<span class="syn">✦ Metti in squadra 2 o 3 guerrieri della stessa collezione per avere un bonus</span>'}
+    <button class="syn link" onclick="collScreen()">📚 Collezioni</button></div>`; }
+function collScreen(){
+  S.coll=S.coll||{}; const own=id=>!!S.owned[id];
+  const html=COLLEZIONI.map(c=>{ const have=c.ids.filter(own).length, done=have===c.ids.length, got=S.coll[c.id], inTeam=S.team.filter(id=>c.ids.includes(id)).length;
+    return `<div class="col-c ${done?'done':''}"><div class="col-h"><span class="col-ic">${c.ic}</span><b>${c.n}</b><span class="col-n">${have}/${c.ids.length}</span></div>
+      <div class="col-b">✦ In squadra insieme: 2 → <b>${SYN_TXT[c.k][0]}</b> · 3 → <b>${SYN_TXT[c.k][1]}</b>${inTeam>=2?' <em>attivo!</em>':''}</div>
+      <div class="col-g">${c.ids.map(id=>{const d=byId(id); return d?`<button class="col-p ${own(id)?'':'miss'} ${S.team.includes(id)?'tm':''}" onclick="showBio('${id}')">${warriorImg(d)}<span>${own(id)?d.name.split(' ')[0]:'?'}</span></button>`:'';}).join('')}</div>
+      ${done?(got?'<div class="atl-done">✅ Collezione completata</div>':`<button class="btn gold small" onclick="claimColl('${c.id}')">Ritira premio · ● ${COLL_PRIZE(c)}</button>`):`<div class="atl-tip">Completa la collezione per <b>${COLL_PRIZE(c)}</b> monete</div>`}</div>`; }).join('');
+  const done=COLLEZIONI.filter(c=>c.ids.every(own)).length;
+  screen(`${hdr('Collezioni')}<div class="wrap"><div class="subt">Guerrieri dello stesso gruppo combattono meglio insieme: mettine <b>2 o 3 in squadra</b> per un bonus. Completa una collezione per un premio in monete.<br>Collezioni completate: <b>${done}/${COLLEZIONI.length}</b></div>
+    <div class="col-l">${html}</div></div>`);
+}
+function claimColl(id){ const c=COLLEZIONI.find(x=>x.id===id); S.coll=S.coll||{}; if(!c||S.coll[id]||!c.ids.every(x=>S.owned[x]))return;
+  S.coll[id]=1; S.gold+=COLL_PRIZE(c); save(); sfx('coin'); banner(`+${COLL_PRIZE(c)} monete!`,'#ffd84a'); collScreen(); }
 function toggleTeam(id){
   const i=S.team.indexOf(id);
   if(i>=0){if(S.team.length>1)S.team.splice(i,1);}
@@ -2173,6 +2241,7 @@ function showBio(id){
         ${o.grade<MAX_GRADE?`<span class="shbar"><i style="width:${Math.min(100,o.shards/gradeCost(o.grade)*100)}%"></i><em>🧩 ${o.shards}/${gradeCost(o.grade)}</em></span>
         <button class="btn small ${o.shards>=gradeCost(o.grade)?'gold':'ghost'}" ${o.shards>=gradeCost(o.grade)?'':'disabled'} onclick="promote('${id}')">Promuovi</button>`:'<span class="gmax">Grado massimo!</span>'}</div>`:''}
       <p class="biop">${d.bio}</p>
+      ${collsOf(id).length?`<div class="biocol">📚 ${collsOf(id).map(c=>`<span>${c.ic} ${c.n}</span>`).join('')}</div>`:''}
       <div class="biogrid">${statsHtml(d)}<div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div></div>
       ${d.moves.map((m,i)=>{const lock=i===2&&(!o||o.lvl<3);
         return `<div class="biomove ${lock?'lock':''}"><span class="ki">${KIND_ICON[m.k]}</span><div><b>${m.n}</b>${m.u?' <span class="uniq">✨ unica</span>':''} · ${m.u?UNIQ[m.u].d:KIND_TXT[m.k]}${lock?' · 🔒 livello 3':''}</div></div>`;}).join('')}
@@ -2365,6 +2434,7 @@ async function playerTurn(skip){
     B.phase='tick'; B.busy=true; if(await tick('A'))return;
   }
   B.inTick=false; B.phase='player'; B.busy=false;
+  if(!B.synShown){ B.synShown=1; const sy=synOf('A').list; if(sy.length)setTimeout(()=>banner2('✦ Bonus squadra: '+sy.map(x=>x.c.ic+' '+SYN_TXT[x.c.k][x.lv]).join(' · ')),600); }
   if(B.mode==='daily'&&B.daily.maxT){ B.turns=(B.turns||0)+1; if(B.turns>B.daily.maxT){ banner('⏱️ TEMPO SCADUTO!','#ff8a7a'); B.busy=true; setTimeout(defeat,900); return; } setMsg(`⏱️ Turno ${B.turns} di ${B.daily.maxT}`); }
   if(PROVA&&!B.pvp)planEnemy();
   const f=act('A');
@@ -3243,6 +3313,7 @@ function statusTick(side){
   if(B.porta&&B.porta[side]>0)B.porta[side]--; { const rg=B.ring&&B.ring[side]; if(rg&&rg.n>0)rg.n--; }
   { const cur=act(side);
     if(hasP(cur,'crono')&&cur.hp>0&&cur.onField>0&&cur.onField%5===0){ const foe=act(side==='A'?'E':'A'); if(foe&&foe.hp>0&&!hasP(foe,'fenrir')&&!hasP(foe,'bodhidharma')){foe.stun=1; foe.stone=0;} }
+    { const rg=synOf(side).regen; if(rg&&cur&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.max(1,Math.round(cur.maxHp*rg)); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);} }
     if(hasP(cur,'shaolin')&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.round(cur.maxHp*.02); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
     if(hasP(cur,'uccello')&&cur.hp>0){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){const h=Math.round(w.maxHp*.02); w.hp=Math.min(w.maxHp,w.hp+h); out.push([w,h]);}}
     if(hasP(cur,'merlino')&&cur.hp>0&&cur.onField>0&&cur.onField%3===0){ const q=Math.floor(Math.random()*3);
@@ -4806,7 +4877,7 @@ window.addEventListener('hashchange',()=>location.reload());
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
 (function(){const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
-  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='duesfida'){pvpSetup();return;}
+  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='collezioni'){collScreen();return;} if(h==='duesfida'){pvpSetup();return;}
   if(h==='mappa')worldScreen(); else if(h==='mondi')globeScreen(); else if(h.startsWith('mondo-'))worldScreen(+h.split('-')[1]-1); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
   else if(h.startsWith('scheda')){home(); showBio(h.split('-')[1]||'leonida');}
