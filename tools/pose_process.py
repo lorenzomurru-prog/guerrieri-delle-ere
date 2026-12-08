@@ -25,7 +25,7 @@ def squash(im,f,split=.55):
 # proporzioni: Alessandro e Cesare sono il riferimento (testa ~60%); gli altri vengono accorciati per avvicinarsi
 SQUASH_FORTE={'spartaco','arminio','ramses','shaka','giovanna','riccardo','artemisia','freydis','takeko'}
 # eroi delle leggende: generati già con la testa grande, non vanno accorciati
-EROI={'artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore',
+EROI={'legionario','oplita','vichingo','mongolo','zulu','samurai','cavaliere','aquila','shaolin','ussaro','artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore',
       'sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero',
       'amina','alboino','khutulun','batrieu','benkei','viriato','elcid','zenobia','gajahmada','pachacutec','cuauhtemoc','geronimo','amanirenas','idia',
       'ragnar','perseo','ulisse','ippolita','chirone','anansi','nahual','lamassu','maui','merlino','quetzal','fenrir',

@@ -145,6 +145,30 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .biomove.lock{opacity:.6}
 .xclose{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:none;background:#0006;color:#fff;font-size:20px;cursor:pointer}
 @media(max-width:640px){.biobox{flex-direction:column;text-align:center}.bioimg .wimg{height:220px}}
+/* ---------- linea del tempo ---------- */
+.m-time{background:linear-gradient(180deg,#b8863a,#6a4416)}
+.tl-fs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 14px}
+.tl-f{border:2px solid #ffffff3a;background:#0004;color:#fff;border-radius:99px;padding:6px 12px;font:400 14px 'Lilita One',sans-serif;cursor:pointer}
+.tl-f.on{background:#ffd75a;color:#3a2400;border-color:#fff}
+.tl{position:relative;max-width:640px;margin:0 auto;padding-bottom:30px}
+.tl:before{content:'';position:absolute;left:88px;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(#ffd75a,#c9b8ff,#7ab8ff)}
+.tl-era{position:relative;display:flex;align-items:baseline;gap:8px;margin:18px 0 8px 64px;padding:8px 14px;border-radius:14px;background:#000a;border:2px solid #ffd75a80;font-family:'Lilita One',sans-serif}
+.tl-era span{font-size:22px}.tl-era b{font-size:20px;color:#ffd75a}.tl-era small{opacity:.75;font-size:13px}
+.tl-it{position:relative;display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;color:#fff;text-align:left;padding:4px 0;cursor:pointer}
+.tl-y{width:74px;flex:none;text-align:right;font:400 14px/1.05 'Lilita One',sans-serif;color:#ffe9a8}
+.tl-dot{width:14px;height:14px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #0008;margin:0 4px;position:relative;z-index:1}
+.tl-it.t-FIRE .tl-dot{background:#ff8a5a}.tl-it.t-WATER .tl-dot{background:#6aa8ff}.tl-it.t-AIR .tl-dot{background:#5ad8c4}.tl-it.t-BOLT .tl-dot{background:#ffd040}
+.tl-img{width:60px;height:66px;flex:none;display:flex;align-items:flex-end;justify-content:center;border-radius:14px;background:#ffffff14;overflow:hidden}
+.tl-img .wimg{height:64px;max-width:58px;object-fit:contain}.tl-img .wimg.emo{font-size:38px}
+.tl-t{display:flex;flex-direction:column;flex:1;min-width:0;background:#0006;border-radius:12px;padding:6px 10px}
+.tl-t b{font:400 17px 'Lilita One',sans-serif}.tl-t small{font-size:12px;opacity:.85}
+.tl-tag{font-style:normal;font-size:11px;margin-top:2px;opacity:.9}.tl-tag.myth{color:#e0c8ff}.tl-tag.tipo{color:#bfe0ff}.tl-tag.lock{color:#ffcf8a}
+.tl-it.miss .tl-img .wimg{filter:grayscale(1) brightness(.55)}.tl-it.miss .tl-t{opacity:.75}
+.tl-it:hover .tl-t{background:#0009}
+@media(max-width:560px){.tl:before{left:62px}.tl-y{width:50px;font-size:12px}.tl-era{margin-left:40px}.tl-img{width:50px;height:56px}.tl-img .wimg{height:54px}}
+.biobox{max-height:92vh;overflow:auto}
+.tipob{display:inline-block;font-size:12px;background:#0005;border-radius:99px;padding:2px 8px;margin-left:4px}
+
 
 /* ---------- capsula ---------- */
 .machine{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:10px}
@@ -1322,6 +1346,166 @@ NUOVI.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.r
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.nuovo=1;});
 { const tutti=!!window.SIM_NUOVI||/nuovi/.test((typeof location!=='undefined'&&location.search)||'');
   NUOVI.forEach(d=>{ const pronto=NUOVI_PRONTI.includes(d.id); if(pronto)delete d.emo; if(pronto||tutti)ROSTER.push(d); }); }
+// ===================== I 10 GUERRIERI-TIPO: non una persona, ma un tipo di guerriero della storia =====================
+const TIPI=[
+  {id:'legionario',name:'Legionario Romano',emo:'🛡️',type:'BOLT',r:'COR',s:[3,2,5,4,1],rar:'C',w:'sword',
+   p:['Disciplina','Allenato ogni giorno: subisce il 10% di danni in meno.'],quote:"Per Roma, in formazione!",fx:{t:'multishot',n:1,single:1},
+   moves:[M('Gladio',1,'dmg'),M('Lancio del Pilum',1.6,'dmg',3),U('La Testuggine',0,'shield',4,'testuggine')]},
+  {id:'oplita',name:'Oplita Greco',emo:'🏺',type:'WATER',r:'COR',s:[3,2,4,4,2],rar:'C',w:'spear',
+   p:['Spalla a spalla','Finché ha compagni ancora in piedi subisce il 20% di danni in meno.'],quote:"Il mio scudo protegge te!",fx:{t:'shieldwall'},
+   moves:[M('Colpo di Lancia',1,'dmg'),M('Muro di Scudi',0,'shield',3),U('La Falange',1.3,'dmg',4,'falange')]},
+  {id:'vichingo',name:'Berserker Vichingo',emo:'🪓',type:'FIRE',r:'ASS',s:[5,1,2,4,3],rar:'C',w:'heavy',
+   p:["Camicia d'orso",'Sotto metà vita fa il 30% di danni in più.'],quote:"Il dolore? Non lo sento!",fx:{t:'combo3',labels:['🪓','🪓','BERSERK!']},
+   moves:[M('Ascia da Battaglia',1,'dmg'),M('Ascia Rotante',.55,'combo',3),U('La Furia del Berserker',1.3,'dmg',4,'berserk')]},
+  {id:'mongolo',name:'Arciere Mongolo',emo:'🏹',type:'AIR',r:'RAP',s:[3,3,2,2,5],rar:'C',w:'bow',
+   p:['Nato a cavallo','+12% di schivata.'],quote:"Il vento della steppa guida le mie frecce!",fx:{t:'rain',p:'arrow',n:30},
+   moves:[M('Freccia della Steppa',1,'dmg'),M('Pioggia di Frecce',.8,'all',3),U('Il Tiro all\'Indietro',.7,'dmg',4,'parto')]},
+  {id:'zulu',name:'Guerriero Zulu',emo:'🛡️',type:'BOLT',r:'RAP',s:[4,2,2,3,4],rar:'C',w:'spear',
+   p:['Corsa scalza','Allenato a correre per chilometri: +10% di schivata.'],quote:"Le corna del bufalo ti circondano!",fx:{t:'charge'},
+   moves:[M('Scudo e Lancia',1,'dmg'),M('Iklwa',1.7,'dmg',3),U('Le Corna del Bufalo',1.1,'all',4,'corna')]},
+  {id:'samurai',name:'Samurai',emo:'⚔️',type:'AIR',r:'ASS',s:[4,3,2,3,3],rar:'R',w:'quick',
+   p:['Bushidō','Il primo colpo dopo essere entrato in campo fa il 30% di danni in più.'],quote:"L'onore prima di tutto.",fx:{t:'phantom'},
+   moves:[M('Katana',1,'dmg'),M('Iaijutsu',1.8,'dmg',3),U('Iai: il Lampo',1.5,'dmg',4,'iai')]},
+  {id:'cavaliere',name:'Cavaliere Medievale',emo:'🐴',type:'BOLT',r:'COR',s:[4,2,4,4,1],rar:'R',w:'sword',
+   p:['Armatura a piastre','I colpi base nemici gli fanno il 15% di danni in meno.'],quote:"Per l'onore e per i più deboli!",fx:{t:'stampede',e:'🐎',n:1,ride:true},
+   moves:[M('Spada Lunga',1,'dmg'),M('Carica a Cavallo',1.7,'dmg',3),U('Il Giuramento',0,'shield',4,'giuramento')]},
+  {id:'aquila',name:'Guerriero Aquila',emo:'🦅',type:'FIRE',r:'ASS',s:[4,3,2,3,3],rar:'R',w:'heavy',
+   p:["Occhio d'aquila",'+20% di danni contro i nemici più veloci di lui.'],quote:"Volo alto, colpisco forte!",fx:{t:'leap',fly:'🦅'},
+   moves:[M('Colpo di Mazza',1,'dmg'),M("Picchiata dell'Aquila",1.8,'dmg',3),U('Il Macuahuitl',1.5,'dmg',4,'macuahuitl')]},
+  {id:'shaolin',name:'Monaco Shaolin',emo:'🥋',type:'WATER',r:'SOS',s:[3,3,3,3,2],rar:'R',w:'palm',
+   p:['Il respiro del Qi','In campo recupera il 2% di vita a ogni suo turno.'],quote:"Calma come l'acqua, forte come il drago.",fx:{t:'combo3',labels:['🐯','🐍','DRAGO!']},
+   moves:[M('Colpo di Bastone',1,'dmg'),M('Pugno del Drago',1.2,'stun',3),U('Le Cinque Bestie',.28,'dmg',4,'cinque')]},
+  {id:'ussaro',name:'Ussaro Alato',emo:'🪽',type:'WATER',r:'ASS',s:[4,3,2,3,3],rar:'E',w:'spear',
+   p:['Il rombo delle ali','Quando entra in campo il nemico si spaventa: per 2 turni fa il 25% di danni in meno.'],quote:"Sentite il rombo delle ali!",fx:{t:'stampede',e:'🐎',n:4,ride:true},
+   moves:[M('Sciabola',1,'dmg'),M('Carica degli Ussari',1,'all',3),U('La Kopia',1.9,'dmg',4,'kopia')]},
+];
+// guerrieri-tipo che hanno già disegno e pose
+const TIPI_PRONTI=['legionario','oplita','vichingo','mongolo','zulu','samurai','cavaliere','aquila','shaolin','ussaro'];
+TIPI.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
+  d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.tipo=1; d.bio=''; d.era='';
+  if(TIPI_PRONTI.includes(d.id))delete d.emo; ROSTER.push(d); });
+// ===================== DESCRIZIONI DETTAGLIATE, ANNI ED EPOCHE (per le schede e la linea del tempo) =====================
+// descrizioni dettagliate e anni per la linea del tempo: id:[anno (negativo = a.C.), leggenda? 1:0, testo]
+const BIO={
+harald:[1066,0,"Harald Hardrada, «il Severo», fu l'ultimo grande re vichingo di Norvegia. Da giovane servì come guardia dell'imperatore a Costantinopoli, nella famosa Guardia Variaga, e combatté dalla Sicilia fino alla Terra Santa. Tornato in patria divenne re e cercò di conquistare anche l'Inghilterra. Morì nel 1066 nella battaglia di Stamford Bridge: per molti storici con lui finisce l'età dei vichinghi."],
+spartaco:[-73,0,"Spartaco era un guerriero della Tracia, una regione dei Balcani, catturato dai Romani e costretto a combattere come gladiatore. Nel 73 a.C. fuggì da una scuola di gladiatori di Capua insieme a circa settanta compagni. In poco tempo radunò un esercito di decine di migliaia di schiavi e sconfisse più volte le legioni romane. Ancora oggi il suo nome è il simbolo di chi lotta per la libertà."],
+giovanna:[1429,0,"Giovanna d'Arco era una ragazza di campagna francese che, a soli 17 anni, convinse il re di Francia ad affidarle un esercito durante la Guerra dei Cent'anni contro gli Inglesi. Con lo stendardo in mano guidò i soldati a liberare la città di Orléans nel 1429. Fu catturata e condannata ingiustamente, ma molti anni dopo venne riconosciuta innocente. Oggi è una delle eroine più amate di Francia."],
+arminio:[9,0,"Arminio era un principe della tribù germanica dei Cherusci, cresciuto a Roma e addestrato come ufficiale dell'esercito romano. Conosceva quindi benissimo il modo di combattere dei Romani. Nell'anno 9 d.C. attirò tre legioni nella fitta foresta di Teutoburgo e le sconfisse con un'imboscata. Dopo quella battaglia Roma rinunciò a conquistare le terre a est del fiume Reno."],
+ramses:[-1274,0,"Ramses II fu uno dei faraoni più potenti dell'antico Egitto e regnò per ben 66 anni. Combatté contro gli Ittiti nella grande battaglia di Qadesh, guidando i suoi carri da guerra. Dopo anni di guerra firmò con loro uno dei primi trattati di pace della storia. Fece costruire templi enormi, come quello di Abu Simbel, con quattro statue giganti che lo raffigurano."],
+shaka:[1818,0,"Shaka fu il re che trasformò gli Zulu, un piccolo popolo dell'Africa australe, in una grande potenza. Cambiò il modo di combattere dei suoi guerrieri: diede loro una lancia corta, l'iklwa, adatta al corpo a corpo, e grandi scudi di pelle. Inventò la tattica delle «corna di bufalo», con cui l'esercito circondava i nemici da tre lati. Si dice che allenasse i suoi soldati a correre scalzi per essere più veloci."],
+leonida:[-480,0,"Leonida era il re di Sparta, la città greca famosa per i suoi guerrieri. Nel 480 a.C. un enorme esercito persiano invase la Grecia, e Leonida lo fermò al passo delle Termopili con trecento spartani e alcune migliaia di alleati. Resistettero per tre giorni, dando tempo alle altre città greche di organizzarsi. Il loro coraggio è rimasto leggendario per più di duemila anni."],
+riccardo:[1191,0,"Riccardo I d'Inghilterra fu chiamato «Cuor di Leone» per il suo coraggio in battaglia. Passò gran parte del suo regno lontano da casa, combattendo nella Terza Crociata in Terra Santa. Lì affrontò il sultano Saladino, che lo rispettava così tanto da mandargli frutta e ghiaccio quando era malato. Al ritorno fu fatto prigioniero e il suo popolo pagò un enorme riscatto per liberarlo."],
+wallace:[1297,0,"William Wallace fu un cavaliere scozzese che guidò la ribellione della Scozia contro il re d'Inghilterra. Nel 1297, al ponte di Stirling, il suo esercito, più piccolo, sconfisse gli Inglesi aspettando che attraversassero lo stretto ponte un po' alla volta. Fu nominato Guardiano della Scozia. Ancora oggi è considerato un eroe nazionale e un simbolo della libertà del suo paese."],
+boudicca:[60,0,"Boudicca era la regina degli Iceni, un popolo celtico della Britannia, l'attuale Inghilterra. Quando i Romani si presero il suo regno e trattarono male la sua famiglia, nel 60 d.C. guidò una grande ribellione. Il suo esercito conquistò e incendiò diverse città, tra cui Londinium, l'antica Londra. I Romani descrivevano Boudicca come una donna altissima, con lunghi capelli rossi e una voce potente."],
+takeko:[1868,0,"Nakano Takeko era una giovane donna samurai giapponese, esperta nell'uso della naginata, una lunga lancia con la lama curva. Nel 1868, durante la guerra Boshin, guidò un gruppo di donne guerriere in difesa del castello di Aizu. È ricordata come una delle ultime grandi guerriere dell'epoca dei samurai. Ogni anno, in suo onore, alcune ragazze sfilano a Aizu durante una festa."],
+hanzo:[1580,0,"Hattori Hanzō era un samurai e il capo dei ninja della provincia di Iga, al servizio del grande signore Tokugawa Ieyasu. Una volta lo salvò guidandolo in una fuga pericolosa tra le montagne, piene di nemici. I ninja erano esperti di travestimenti, spionaggio e armi segrete come gli shuriken, le stelle da lancio. A Tokyo c'è ancora una porta del palazzo imperiale chiamata Hanzōmon, in suo onore."],
+cavallopazzo:[1876,0,"Cavallo Pazzo, in lingua lakota Tȟašúŋke Witkó, era un capo guerriero del popolo Lakota delle Grandi Pianure nordamericane. Difese le terre e il modo di vivere del suo popolo contro l'esercito degli Stati Uniti. Nel 1876 fu tra i protagonisti della battaglia del Little Bighorn. Era famoso per il coraggio e la modestia: non volle mai farsi fotografare."],
+barbanera:[1717,0,"Edward Teach, detto Barbanera, fu uno dei pirati più famosi dei Caraibi. Prima della battaglia infilava micce accese nella lunga barba nera, così che il fumo lo facesse sembrare un demone e i nemici si arrendessero senza combattere. La sua nave si chiamava Queen Anne's Revenge. Nel 2018 sono stati ritrovati i resti della nave sul fondo del mare, al largo della Carolina del Nord."],
+tomoe:[1184,0,"Tomoe Gozen fu una leggendaria guerriera samurai del Giappone del XII secolo. Combatté nella guerra Genpei al fianco del generale Minamoto no Yoshinaka. Le cronache la descrivono come un'arciera abilissima, capace di domare cavalli selvaggi e di affrontare da sola interi gruppi di guerrieri. Ancora oggi compare in tanti racconti, teatri e feste del Giappone."],
+lakshmi:[1857,0,"Rani Lakshmibai era la regina di Jhansi, un regno dell'India. Fin da bambina imparò a cavalcare, tirare con l'arco e combattere con la spada, cosa rara per una ragazza della sua epoca. Nel 1857, durante la grande rivolta indiana contro il dominio britannico, difese la sua città e combatté in prima linea. È ricordata come una delle più grandi eroine dell'India."],
+dartagnan:[1660,0,"Charles de Batz-Castelmore, detto D'Artagnan, fu un vero moschettiere al servizio del re di Francia Luigi XIV. Era un abile spadaccino e un uomo di fiducia del re, che gli affidava missioni delicate. Divenne famosissimo grazie al romanzo «I tre moschettieri» di Alexandre Dumas, dove fa amicizia con Athos, Porthos e Aramis. Il loro motto è «Tutti per uno, uno per tutti!»."],
+gengis:[1206,0,"Gengis Khan, il cui vero nome era Temüjin, unì le tribù nomadi della Mongolia e fondò l'impero mongolo. I suoi guerrieri erano abilissimi arcieri a cavallo, capaci di tirare frecce anche mentre galoppavano. Dopo la sua morte, l'impero divenne il più grande impero di terre unite della storia, dalla Cina all'Europa. Creò anche un sistema di postini a cavallo che attraversava l'Asia."],
+musashi:[1612,0,"Miyamoto Musashi fu il più famoso spadaccino del Giappone. Dicono che vinse più di sessanta duelli senza mai essere sconfitto, anche usando una spada di legno. Inventò lo stile Niten Ichi-ryū, che si combatte con due spade insieme, una lunga e una corta. Da vecchio scrisse il «Libro dei cinque anelli», che ancora oggi viene letto in tutto il mondo."],
+attila:[450,0,"Attila fu il re degli Unni, un popolo di cavalieri nomadi arrivato dalle steppe dell'Asia. Il suo regno andava dal Mar Nero alla Germania e fece tremare sia l'Impero romano d'Oriente sia quello d'Occidente. I Romani lo chiamavano «il flagello di Dio». Nel 452 arrivò in Italia, ma decise di ritirarsi dopo un incontro con papa Leone I."],
+alessandro:[-333,0,"Alessandro Magno era il re della Macedonia, nel nord della Grecia, e da bambino ebbe come maestro il grande filosofo Aristotele. A vent'anni diventò re e in pochi anni conquistò un impero immenso, dalla Grecia all'Egitto fino all'India, senza mai perdere una battaglia. Fondò più di venti città con il suo nome, tra cui Alessandria d'Egitto. Il suo cavallo preferito si chiamava Bucefalo."],
+annibale:[-218,0,"Annibale Barca era un generale di Cartagine, la grande città rivale di Roma in Nord Africa. Nel 218 a.C. sorprese i Romani attraversando le Alpi innevate con un esercito e decine di elefanti da guerra. Nella battaglia di Canne circondò un esercito romano molto più grande del suo: è una delle vittorie più studiate di sempre. Si racconta che da bambino giurò al padre di essere per sempre nemico di Roma."],
+cesare:[-49,0,"Gaio Giulio Cesare fu un generale e politico romano tra i più famosi di tutti i tempi. Conquistò la Gallia, l'attuale Francia, e raccontò le sue campagne in un libro che si studia ancora oggi. Nel 49 a.C. attraversò il fiume Rubicone con il suo esercito pronunciando la frase «Il dado è tratto». Dopo una vittoria lampo scrisse al senato solo tre parole: «Veni, vidi, vici», cioè «venni, vidi, vinsi»."],
+saladino:[1187,0,"Salah ad-Din, detto il Saladino, fu il sultano d'Egitto e di Siria. Nel 1187 riconquistò Gerusalemme durante le Crociate, ma trattò con rispetto gli abitanti della città. Era famoso in tutto il mondo per la sua generosità e la sua lealtà, persino tra i suoi nemici. Quando il re Riccardo Cuor di Leone si ammalò, il Saladino gli mandò il suo medico e della frutta fresca."],
+hatshepsut:[-1470,0,"Hatshepsut fu una delle pochissime donne a diventare faraone dell'antico Egitto, e regnò per circa vent'anni. Nelle statue si faceva ritrarre con la barba finta dei faraoni, simbolo del loro potere. Invece di fare guerre, mandò grandi spedizioni commerciali nella misteriosa terra di Punt, da cui arrivavano oro, incenso e animali esotici. Il suo tempio a Deir el-Bahari è uno dei più belli d'Egitto."],
+bodhidharma:[520,0,"Bodhidharma era un monaco buddista partito dall'India per portare i suoi insegnamenti in Cina. Secondo la tradizione si fermò al tempio di Shaolin, dove meditò per nove anni davanti a una parete. Si racconta che insegnò ai monaci degli esercizi per rinforzare il corpo, da cui sarebbero nate le arti marziali del kung fu. In Giappone è chiamato Daruma, e le sue bamboline rosse portano fortuna."],
+artemisia:[-480,0,"Artemisia era la regina di Alicarnasso, una città della Caria, nell'attuale Turchia. Alleata del re persiano Serse, guidò personalmente cinque navi da guerra nella battaglia navale di Salamina, nel 480 a.C. Fu l'unica comandante a sconsigliare a Serse quella battaglia, e aveva ragione. Lo storico greco Erodoto, che veniva dalla sua stessa città, la descrisse come coraggiosa e astuta."],
+freydis:[1005,0,"Freydís Eiríksdóttir era la figlia di Erik il Rosso, il vichingo che scoprì la Groenlandia, e sorella di Leif Erikson. Partecipò ai viaggi verso Vinland, in America del Nord, circa cinquecento anni prima di Cristoforo Colombo. Le saghe islandesi raccontano che, durante un attacco, prese una spada e mise in fuga i nemici da sola. I resti di un villaggio vichingo sono stati trovati davvero a Terranova, in Canada."],
+kabel:[690,0,"Lady K'abel fu una regina-guerriera della civiltà maya, nel regno di Waka', nell'attuale Guatemala. Il suo titolo era «Kaloomte'», che significa guerriero supremo, ed era più importante perfino di quello di suo marito, il re. Nel 2004 gli archeologi hanno scoperto la sua tomba sotto una piramide, con un piccolo vaso di alabastro a forma di conchiglia. I Maya avevano un calendario e una scrittura molto avanzati."],
+};
+
+Object.assign(BIO,{
+artu:[500,1,"Re Artù è il leggendario re di Britannia che, secondo i racconti medievali, guidò i Britanni contro gli invasori. Diventò re estraendo una spada dalla roccia, cosa che nessun altro era riuscito a fare, e ricevette poi la magica Excalibur dalla Dama del Lago. Nel suo castello di Camelot riunì i Cavalieri della Tavola Rotonda, dove nessuno sedeva a capotavola perché tutti erano uguali. Non sappiamo se sia esistito davvero."],
+orlando:[778,1,"Orlando è il paladino più famoso dell'imperatore Carlo Magno. La «Chanson de Roland», un poema francese del Medioevo, racconta che morì difendendo la retroguardia dell'esercito a Roncisvalle, sui Pirenei, nel 778. Prima di cadere suonò il suo corno, l'Olifante, così forte da farsi sentire a chilometri di distanza. Era armato con la spada Durlindana, che si diceva impossibile da spezzare."],
+bradamante:[800,1,"Bradamante è una guerriera cristiana protagonista dei poemi cavallereschi italiani, come l'«Orlando Furioso» di Ludovico Ariosto. Indossa un'armatura bianca e combatte con una lancia d'oro magica che disarciona chiunque la tocchi. Nelle sue avventure affronta maghi, mostri e cavalieri. È innamorata del guerriero Ruggiero, che riesce a liberare da un castello incantato."],
+robinhood:[1190,1,"Robin Hood è il leggendario fuorilegge inglese che viveva nella foresta di Sherwood con la sua banda di «allegri compagni», tra cui Little John e Fra' Tuck. Secondo le storie rubava ai ricchi per dare ai poveri e sfidava lo sceriffo di Nottingham. Era il miglior arciere d'Inghilterra: in una gara, si racconta, spaccò in due la freccia di un rivale già piantata al centro del bersaglio."],
+tell:[1307,1,"Guglielmo Tell è l'eroe leggendario della Svizzera. Secondo la storia, il crudele governatore Gessler lo costrinse a colpire con la balestra una mela posata sulla testa di suo figlio. Tell centrò la mela al primo colpo! Più tardi guidò la ribellione dei cantoni svizzeri contro chi li opprimeva. Una statua di Tell e di suo figlio si trova ancora oggi nella piazza di Altdorf."],
+sigfrido:[450,1,"Sigfrido è l'eroe del «Canto dei Nibelunghi», un grande poema medievale tedesco. Sconfisse un terribile drago e fece il bagno nel suo sangue, che rese la sua pelle dura come la corazza. Solo un punto della schiena, dove era caduta una foglia di tiglio, rimase vulnerabile. Possedeva anche il tesoro dei Nibelunghi e un mantello che lo rendeva invisibile."],
+beowulf:[520,1,"Beowulf è l'eroe del più antico poema in lingua inglese, scritto più di mille anni fa. Era un guerriero dei Geati, un popolo della Svezia, che attraversò il mare per aiutare il re danese Hrothgar. Sconfisse a mani nude il mostro Grendel, poi la madre di Grendel in una grotta sottomarina. Da vecchio, ormai re, affrontò un ultimo nemico: un drago sputafuoco."],
+cuchulainn:[100,1,"Cú Chulainn è il più grande eroe delle leggende irlandesi. Da bambino si chiamava Sétanta, ma prese il nome di «cane di Culann» dopo aver ucciso per difesa il cane da guardia di un fabbro e essersi offerto di sostituirlo. Combatteva con la Gáe Bulg, una lancia terribile, e in battaglia era preso da una furia che lo trasformava. Da solo difese l'Ulster da un intero esercito."],
+ilya:[1000,1,"Ilya Muromets è il più famoso bogatyr, cioè cavaliere eroico, delle byline, i canti popolari russi. La leggenda dice che rimase paralizzato fino a trentatré anni, poi dei pellegrini lo guarirono e gli donarono una forza straordinaria. Difese la città di Kiev da briganti e mostri, come il terribile Usignolo Brigante che uccideva con il suo fischio. È considerato il protettore della Russia."],
+achille:[-1200,1,"Achille è il più forte guerriero greco della guerra di Troia, raccontata nell'«Iliade» di Omero. Sua madre, la ninfa Teti, lo immerse da neonato nelle acque del fiume Stige per renderlo invulnerabile, tenendolo però per il tallone. Quel punto restò il suo unico punto debole, e ancora oggi diciamo «tallone d'Achille» per indicare il punto debole di qualcuno. Combatteva con una lancia e uno scudo forgiato dal dio Efesto."],
+ercole:[-1250,1,"Ercole, chiamato Eracle dai Greci, era figlio del dio Zeus ed è l'eroe più forte della mitologia. Per farsi perdonare dovette compiere dodici fatiche impossibili, come sconfiggere il leone di Nemea, la cui pelle diventò il suo mantello, e catturare il cane a tre teste Cerbero. Si dice che separò le montagne tra Europa e Africa: lo stretto di Gibilterra era chiamato «Colonne d'Ercole»."],
+ettore:[-1200,1,"Ettore era il principe di Troia e il più valoroso dei suoi difensori, nella guerra raccontata dall'«Iliade». Per dieci anni guidò i Troiani contro l'esercito greco che assediava la città. A differenza di molti eroi, combatteva soprattutto per proteggere la sua famiglia e il suo popolo. Il suo saluto alla moglie Andromaca e al figlioletto prima della battaglia è una delle scene più famose della letteratura."],
+sunwukong:[630,1,"Sun Wukong è il Re Scimmia, protagonista del grande romanzo cinese «Viaggio in Occidente». Nato da una pietra magica, imparò settantadue trasformazioni e a volare su una nuvola. Il suo bastone magico, il Ruyi Jingu Bang, può diventare grande come una montagna o piccolo come un ago da tenere nell'orecchio. Accompagnò il monaco Xuanzang in un lungo viaggio verso l'India per recuperare i testi sacri."],
+mulan:[400,1,"Hua Mulan è l'eroina di un'antica ballata cinese. Quando l'imperatore chiamò alle armi un uomo per ogni famiglia, Mulan prese il posto del padre anziano e malato, travestendosi da soldato. Combatté per dodici anni e diventò generale, senza che i compagni scoprissero mai chi fosse. Rifiutò ogni ricompensa e chiese solo di tornare a casa dalla sua famiglia."],
+momotaro:[1700,1,"Momotarō, «il ragazzo della pesca», è uno dei personaggi più amati delle fiabe giapponesi. Due anziani lo trovarono dentro una pesca gigante che galleggiava sul fiume. Da grande partì per sconfiggere gli oni, gli orchi che terrorizzavano i villaggi, portando con sé dei dolcetti di miglio. Con quei dolcetti si fece amici un cane, una scimmia e un fagiano, che lo aiutarono a vincere."],
+kintaro:[970,1,"Kintarō, «il ragazzo d'oro», è un eroe delle fiabe giapponesi cresciuto sul monte Ashigara. Aveva una forza incredibile fin da piccolo: lottava con gli orsi, sradicava alberi e cavalcava un orso come fosse un cavallo. Portava sempre una grande ascia e un grembiulino rosso. Si dice che da grande sia diventato Sakata no Kintoki, un famoso guerriero al servizio del samurai Minamoto no Raikō."],
+gilgamesh:[-2700,1,"Gilgamesh era un re della città di Uruk, in Mesopotamia, e forse esistito davvero. È il protagonista dell'«Epopea di Gilgamesh», il poema più antico del mondo, scritto su tavolette d'argilla più di quattromila anni fa. Con il suo amico Enkidu sconfisse il gigante Humbaba e il Toro Celeste. Dopo la morte dell'amico partì alla ricerca della pianta dell'immortalità."],
+rostam:[-500,1,"Rostam è il più grande eroe dello «Shahnameh», il Libro dei Re scritto dal poeta persiano Ferdowsi circa mille anni fa. Era fortissimo e indossava una pelle di leopardo come armatura. Il suo fedele cavallo Rakhsh combatteva al suo fianco: una volta lo salvò da un leone mentre lui dormiva. Rostam superò sette prove leggendarie, sconfiggendo draghi, demoni e streghe."],
+mwindo:[1500,1,"Mwindo è l'eroe dell'Epopea di Mwindo, un racconto tramandato a voce dal popolo Nyanga del Congo, in Africa centrale. Nacque già capace di parlare e di camminare, con in mano uno scettro magico fatto con una coda di animale. Con lo scettro poteva riportare in vita i morti e vincere qualsiasi nemico. Le sue avventure lo portarono perfino nel mondo sotterraneo e nel cielo."],
+sindbad:[800,1,"Sindbad il Marinaio è un mercante di Baghdad protagonista di alcune storie delle «Mille e una notte». Racconta di sette viaggi straordinari, nei quali fece naufragio più volte. Approdò su un'isola che in realtà era il dorso di una balena gigante e si fece trasportare in volo dal Roc, un uccello enorme. A ogni viaggio tornava a casa più ricco e giurava di non ripartire, ma poi ripartiva sempre."],
+sandokan:[1849,1,"Sandokan, la «Tigre della Malesia», è l'eroe dei romanzi d'avventura dello scrittore italiano Emilio Salgari, pubblicati alla fine dell'Ottocento. È un principe del Borneo a cui gli inglesi hanno tolto il trono, diventato pirata per vendetta. Guida i suoi «tigrotti» dall'isola di Mompracem insieme al fedele amico portoghese Yanez. Curiosità: Salgari non viaggiò mai in Malesia, studiava tutto sui libri!"],
+corsaronero:[1680,1,"Il Corsaro Nero è Emilio di Roccabruna, signore di Ventimiglia, protagonista di un romanzo di Emilio Salgari del 1898. Vestito sempre di nero, comanda la nave «Folgore» nel mar dei Caraibi durante l'epoca dei pirati. È un abilissimo spadaccino e combatte per vendicare i suoi fratelli, il Corsaro Rosso e il Corsaro Verde. Nonostante il suo aspetto cupo, è generoso e leale."],
+amina:[1576,0,"Amina fu una regina guerriera di Zazzau, una città-stato degli Hausa, nell'attuale Nigeria. Guidò il suo esercito di cavalieri in molte campagne e allargò il regno fino alle grandi vie commerciali del deserto. Fece costruire mura di terra attorno alle città conquistate, che ancora oggi in Nigeria sono chiamate «ganuwar Amina», le mura di Amina. È uno dei simboli delle donne forti dell'Africa."],
+alboino:[568,0,"Alboino fu il re dei Longobardi, un popolo germanico. Nel 568 guidò il suo popolo, con donne, bambini e carri, dalla Pannonia, l'attuale Ungheria, fino in Italia. Conquistò gran parte del nord e fece di Pavia la sua capitale. Da lui prende il nome la Lombardia, la «terra dei Longobardi». Si dice che portasse una corona di ferro."],
+khutulun:[1280,0,"Khutulun era una principessa mongola, pronipote di Gengis Khan, famosa come guerriera e lottatrice. Disse che avrebbe sposato solo un uomo capace di batterla nella lotta, chiedendo a chi perdeva di darle in premio dei cavalli. Si racconta che vinse così più di diecimila cavalli! Il viaggiatore veneziano Marco Polo scrisse di lei nel suo libro «Il Milione»."],
+batrieu:[248,0,"Bà Triệu era una giovane guerriera vietnamita del III secolo. A diciannove anni guidò una ribellione contro i dominatori cinesi, dicendo di voler «cavalcare la tempesta e calpestare le onde». Secondo la leggenda andava in battaglia in sella a un elefante, con un'armatura dorata. Ancora oggi in Vietnam ci sono strade e templi dedicati a lei."],
+benkei:[1185,0,"Musashibō Benkei era un monaco guerriero giapponese, gigantesco e fortissimo, che combatteva con la naginata. Si racconta che, sul ponte Gojō di Kyoto, sconfiggesse ogni samurai per prendergli la spada, finché non perse contro il giovane Minamoto no Yoshitsune. Da allora divenne il suo amico più fedele. Nella sua ultima battaglia, dicono, morì restando in piedi per proteggere il suo signore."],
+viriato:[-147,0,"Viriato era un pastore della Lusitania, l'attuale Portogallo, diventato capo della resistenza contro Roma. Conosceva benissimo le montagne della sua terra e usava la guerriglia: attacchi a sorpresa e fughe rapide. Per otto anni sconfisse più volte gli eserciti romani, molto più numerosi. I Romani riuscirono a fermarlo solo con il tradimento. In Portogallo è un eroe nazionale."],
+elcid:[1094,0,"Rodrigo Díaz de Vivar, detto El Cid, fu un cavaliere castigliano dell'XI secolo. Il nome «Cid» viene dall'arabo «sayyid», che vuol dire «signore», e «Campeador» significa «il campione». Combatté al servizio di re cristiani e musulmani, e nel 1094 conquistò la città di Valencia. Le sue spade si chiamavano Tizona e Colada. Le sue imprese sono raccontate nel «Cantar de mio Cid», un poema spagnolo."],
+zenobia:[270,0,"Zenobia fu la regina di Palmira, una ricca città carovaniera nel deserto della Siria. Era colta, parlava diverse lingue e cavalcava insieme ai suoi soldati. Approfittando della crisi dell'Impero romano, conquistò l'Egitto e gran parte del Medio Oriente, sfidando apertamente Roma. Alla fine fu sconfitta dall'imperatore Aureliano, ma il suo nome restò sinonimo di coraggio e intelligenza."],
+gajahmada:[1336,0,"Gajah Mada fu il primo ministro e capo militare del regno di Majapahit, sull'isola di Giava, in Indonesia. Pronunciò il famoso «giuramento Palapa»: promise di non gustare cibi speziati finché non avesse unito tutte le isole dell'arcipelago. Sotto la sua guida Majapahit diventò il regno più potente del Sud-est asiatico. Il suo nome significa «elefante» e oggi è un eroe nazionale indonesiano."],
+pachacutec:[1438,0,"Pachacútec fu il sovrano che trasformò il regno degli Inca nel grande impero del Tahuantinsuyu, sulle Ande. Il suo nome significa «colui che cambia il mondo». Secondo la leggenda, quando difese la capitale Cusco, le pietre del campo si trasformarono in guerrieri per aiutarlo. Si pensa che abbia fatto costruire la città di Machu Picchu, tra le montagne del Perù."],
+cuauhtemoc:[1521,0,"Cuauhtémoc fu l'ultimo imperatore degli Aztechi. Il suo nome significa «aquila che scende». Nel 1521 guidò la difesa della capitale Tenochtitlan, una città costruita su un lago, contro i conquistadores spagnoli di Hernán Cortés. Resistette per settimane, anche quando la città era assediata e senza cibo. In Messico è uno degli eroi più amati e ha monumenti in molte città."],
+geronimo:[1880,0,"Geronimo, in lingua apache Goyaałé, era un capo guerriero del popolo Apache, nel sud-ovest degli Stati Uniti e nel nord del Messico. Per anni difese il suo popolo e sfuggì a migliaia di soldati, conoscendo ogni sentiero delle montagne del deserto. Era considerato anche un uomo di medicina, con poteri spirituali. Ancora oggi i paracadutisti gridano «Geronimo!» quando si lanciano."],
+amanirenas:[-25,0,"Amanirenas fu una kandake, cioè una regina, del regno di Kush, in Nubia, nell'attuale Sudan. Intorno al 25 a.C. guidò il suo esercito contro i Romani, che avevano conquistato il vicino Egitto, e perse un occhio in battaglia. I suoi soldati portarono via la testa di bronzo di una statua dell'imperatore Augusto e la seppellirono sotto un tempio. Dopo anni di guerra ottenne una pace vantaggiosa da Roma."],
+idia:[1515,0,"Idia fu la prima regina madre del regno del Benin, nell'attuale Nigeria. Era una consigliera saggia e una stratega militare: aiutò il figlio, l'oba Esigie, a vincere guerre decisive. Si dice che usasse anche medicine e conoscenze segrete per proteggere l'esercito. Le maschere d'avorio con il suo volto, scolpite dagli artisti del Benin, sono tra le opere d'arte africane più famose del mondo."],
+ragnar:[845,1,"Ragnar Lodbrok è un leggendario re vichingo, a metà tra storia e leggenda. Le saghe raccontano che guidò incursioni in Inghilterra e in Francia, risalendo con le navi il fiume Senna fino a Parigi nell'845. Il soprannome Lodbrok significa «calzoni pelosi»: secondo la storia li indossava per proteggersi dai serpenti di un drago. Molti re di Scandinavia dicevano di discendere da lui e dai suoi figli."],
+perseo:[-1300,1,"Perseo è un eroe della mitologia greca, figlio del dio Zeus. Il re Polidette lo mandò a uccidere Medusa, la gorgone il cui sguardo trasformava in pietra. Gli dei lo aiutarono: Atena gli diede uno scudo lucido come uno specchio, Ermes dei sandali alati. Guardando Medusa solo nel riflesso dello scudo, Perseo riuscì a sconfiggerla. Al ritorno salvò anche la principessa Andromeda da un mostro marino."],
+ulisse:[-1180,1,"Ulisse, chiamato Odisseo dai Greci, era il re dell'isola di Itaca e il più astuto degli eroi. Fu lui a inventare il cavallo di legno con cui i Greci entrarono a Troia. Il viaggio di ritorno a casa durò dieci anni ed è raccontato nell'«Odissea» di Omero: affrontò il ciclope Polifemo, la maga Circe e le sirene. A casa lo aspettavano la moglie Penelope e il figlio Telemaco."],
+ippolita:[-1250,1,"Ippolita era la regina delle Amazzoni, il leggendario popolo di donne guerriere della mitologia greca. Le Amazzoni vivevano vicino al Mar Nero, erano bravissime a cavallo e con l'arco. Ippolita possedeva una cintura magica, dono del dio della guerra Ares. Una delle dodici fatiche di Ercole fu proprio quella di farsi consegnare questa cintura. Gli archeologi hanno trovato davvero tombe di donne guerriere nelle steppe."],
+chirone:[-1300,1,"Chirone era il più saggio dei centauri, creature metà uomo e metà cavallo. A differenza degli altri centauri, selvaggi e violenti, era gentile e sapiente. Conosceva la medicina, la musica, la caccia e il tiro con l'arco, e fu il maestro di grandi eroi come Achille, Ercole e Giasone. Secondo il mito, Zeus lo trasformò in una costellazione: il Sagittario."],
+anansi:[1600,1,"Anansi è il protagonista di tantissime fiabe del popolo Akan del Ghana, in Africa occidentale. A volte è un ragno, a volte un uomo, e vince sempre con l'ingegno invece che con la forza. In una storia famosa comprò dal dio del cielo Nyame tutte le storie del mondo, superando prove impossibili con l'astuzia. Le sue fiabe viaggiarono fino ai Caraibi e in America, dove sono raccontate ancora oggi."],
+nahual:[1400,1,"Nelle credenze dei popoli antichi del Messico, il nahual è uno stregone capace di trasformarsi nel suo animale guida. Spesso questo animale era il giaguaro, il più forte predatore della foresta. Gli Aztechi e i Maya credevano che ogni persona avesse uno spirito animale legato a lei fin dalla nascita. Ancora oggi in Messico si raccontano storie di nahuales che si aggirano di notte."],
+lamassu:[-860,1,"Il lamassu era una creatura protettrice degli antichi Assiri, in Mesopotamia, con corpo di toro, ali d'aquila e testa umana con la barba riccia. Enormi statue di lamassu, alte più di quattro metri, stavano ai lati delle porte dei palazzi reali per proteggerli dagli spiriti cattivi. Spesso avevano cinque zampe: così, guardandoli di fronte o di lato, sembravano sempre in piedi o in cammino."],
+maui:[1000,1,"Māui è un semidio burlone delle leggende dei popoli della Polinesia, come i Māori della Nuova Zelanda e gli Hawaiani. Con il suo amo magico, ricavato dalla mascella di un'antenata, pescò dal fondo dell'oceano intere isole. Un giorno catturò il sole con delle corde per farlo andare più piano, così da avere giornate più lunghe. Rubò anche il fuoco per donarlo agli uomini."],
+merlino:[500,1,"Merlino è il grande mago delle leggende di Re Artù. Era il consigliere del re e aveva il dono di vedere il futuro. Secondo alcune storie fu lui a mettere la spada nella roccia e a organizzare la Tavola Rotonda. Sapeva trasformarsi in animali e cambiare l'aspetto delle persone. La sua storia nacque circa novecento anni fa, nei libri dello scrittore gallese Goffredo di Monmouth."],
+quetzal:[1200,1,"Quetzalcóatl, il «serpente piumato», era una delle divinità più importanti dei popoli antichi del Messico, come Aztechi e Toltechi. Era il dio del vento, della conoscenza e della stella del mattino, cioè il pianeta Venere. Si diceva che avesse donato agli uomini il mais e il calendario. Il suo nome unisce due parole: «quetzal», un uccello dalle piume verdi splendenti, e «cóatl», serpente."],
+fenrir:[800,1,"Fenrir è un lupo gigantesco della mitologia norrena, figlio del dio Loki. Cresceva così in fretta e diventava così forte che gli dei ebbero paura. Lo legarono con catene sempre più robuste, ma lui le spezzava tutte. Alla fine i nani costruirono Gleipnir, un nastro magico sottile come la seta, fatto con cose impossibili come il rumore dei passi di un gatto. Solo quello riuscì a tenerlo."],
+teseo:[-1250,1,"Teseo era il principe di Atene, eroe della mitologia greca. Ogni anno Atene doveva mandare dei giovani a Creta, dove venivano chiusi nel labirinto del Minotauro. Teseo si offrì volontario, e la principessa Arianna gli diede un gomitolo di filo rosso. Teseo sconfisse il Minotauro e, seguendo il filo, ritrovò l'uscita del labirinto. Da allora diciamo «il filo di Arianna» per una cosa che ci guida fuori dai problemi."],
+edipo:[-1250,1,"Edipo è un eroe della mitologia greca legato alla città di Tebe. La città era tormentata dalla Sfinge, un mostro che poneva un indovinello e divorava chi non sapeva rispondere. L'enigma era: «Chi cammina con quattro zampe al mattino, due a mezzogiorno e tre la sera?». Edipo rispose giusto: «L'uomo», che da piccolo gattona, da grande cammina e da vecchio usa il bastone. Così liberò Tebe."],
+vasilisa:[1200,1,"Vasilisa la Saggia è una ragazza coraggiosa delle fiabe russe. La matrigna la mandò nella foresta dalla terribile strega Baba Yaga a chiedere il fuoco, sperando che non tornasse più. Vasilisa aveva in tasca una bambolina magica, ultimo dono della mamma, che le dava consigli. Grazie alla bambola e alla sua gentilezza superò tutte le prove della strega e tornò a casa con una lanterna fatta con un teschio luminoso."],
+bellerofonte:[-1300,1,"Bellerofonte era un eroe greco della città di Corinto. Con l'aiuto della dea Atena, che gli donò delle briglie d'oro, riuscì a domare Pegaso, il cavallo alato nato dal sangue di Medusa. In sella a Pegaso sconfisse la Chimera, un mostro con la testa di leone, il corpo di capra e la coda di serpente, che sputava fuoco. Volando sopra di lei la colpì dall'alto con la sua lancia."],
+brunilde:[450,1,"Brunilde è la più forte delle valchirie, le guerriere della mitologia nordica che sceglievano gli eroi caduti in battaglia e li portavano nel Valhalla, la sala del dio Odino. Per aver disobbedito a Odino fu addormentata dentro un cerchio di fuoco su una montagna. Solo un eroe senza paura poteva attraversare le fiamme e svegliarla: fu Sigfrido. La sua storia ispirò la grande opera musicale di Richard Wagner."],
+sundiata:[1235,0,"Sundiata Keita fu il fondatore dell'impero del Mali, in Africa occidentale. Da bambino non riusciva a camminare e tutti lo prendevano in giro, ma un giorno si alzò appoggiandosi a una sbarra di ferro e diventò fortissimo. Nel 1235 vinse la battaglia di Kirina contro il re stregone Sumanguru. La sua storia, l'Epopea di Sundiata, è cantata ancora oggi dai griot, i cantastorie del Mali."],
+guanyu:[200,0,"Guan Yu fu un generale cinese vissuto durante il periodo dei Tre Regni. Era famoso per la sua lunghissima barba, la sua lealtà e il suo coraggio. Combatteva con una lama a mezzaluna chiamata «Drago Verde» e cavalcava Lepre Rossa, un cavallo velocissimo. Dopo la sua morte diventò così ammirato che in Cina fu venerato come una divinità della lealtà e della guerra, e ha templi ancora oggi."],
+tengu:[1170,1,"I tengu sono creature delle leggende giapponesi che vivono sulle montagne: hanno ali e becco da corvo, oppure un lungo naso rosso. Sono maestri delle arti marziali e della spada, e a volte fanno scherzi a chi è troppo superbo. La leggenda dice che il re dei tengu, Sōjōbō, insegnò a combattere al giovane Minamoto no Yoshitsune sul monte Kurama. Spesso portano un ventaglio di piume capace di sollevare il vento."],
+enkidu:[-2700,1,"Enkidu è il migliore amico del re Gilgamesh nell'Epopea di Gilgamesh, il poema più antico del mondo. Gli dei lo crearono dall'argilla, e all'inizio viveva nella steppa insieme agli animali, correndo con le gazzelle. Arrivato in città, lottò contro Gilgamesh, ma nessuno dei due riuscì a vincere e da quel giorno diventarono inseparabili. Insieme sconfissero il gigante Humbaba e il Toro Celeste."],
+issunboshi:[1600,1,"Issun-bōshi è il protagonista di una fiaba giapponese: un ragazzino alto un solo pollice, cioè circa tre centimetri. Partì per la capitale navigando sul fiume in una ciotola di riso, usando una bacchetta come remo e un ago da cucito come spada. Quando un oni cercò di rapire una principessa, Issun-bōshi lo punse da dentro la bocca finché l'orco fuggì. Con il martello magico dell'oni diventò alto come un uomo."],
+uccello:[1300,1,"L'Uccello di Fuoco è una creatura magica delle fiabe russe, con le piume che brillano come fiamme: anche una sola piuma illumina un'intera stanza. Mangiava le mele d'oro del giardino dello zar, e il principe Ivan partì per catturarlo, aiutato da un lupo grigio parlante. Trovarlo è sempre l'inizio di un'avventura difficile ma meravigliosa. Il compositore Igor Stravinsky gli dedicò un famosissimo balletto."],
+});
+
+Object.assign(BIO,{
+babayaga:[1100,1,"Baba Yaga è la strega più famosa delle fiabe russe e slave. Vive in una capanna nel bosco che sta in piedi su due zampe di gallina e può girarsi e camminare. Invece di una scopa vola dentro un grande mortaio di legno, usando il pestello come remo e la scopa per cancellare le tracce. A volte è cattiva, ma a volte aiuta i ragazzi coraggiosi e gentili che superano le sue prove.",'Fiabe russe e slave'],
+oni_rosso:[1000,1,"Gli oni sono gli orchi delle leggende giapponesi: grandi, forti, con piccole corna sulla testa e una mazza di ferro chiodata, il kanabō. Indossano pelli di tigre e vivono su isole lontane o in montagna. L'oni rosso è il più impetuoso e combattivo. Ancora oggi in Giappone, durante la festa del Setsubun, si lanciano fagioli gridando «Oni wa soto!», cioè «fuori gli orchi!».",'Leggende giapponesi'],
+oni_blu:[1000,1,"Gli oni sono gli orchi delle leggende giapponesi, con corna, zanne e una pesante mazza chiodata chiamata kanabō. Nelle storie di Momotarō vivono sull'isola di Onigashima, da cui partono per razziare i villaggi. L'oni blu è il più freddo e resistente dei tre. In Giappone c'è un detto: «dare il kanabō a un oni», che vuol dire rendere ancora più forte chi è già fortissimo.",'Leggende giapponesi'],
+oni_verde:[1000,1,"L'oni verde è il re degli orchi dell'isola di Onigashima, nelle fiabe giapponesi. Porta una piccola corona e comanda tutti gli altri oni. Nella fiaba di Momotarō, alla fine, viene sconfitto e promette di non fare più del male a nessuno, restituendo tutti i tesori rubati. In molte feste giapponesi si usano maschere di oni dai colori vivaci: rossi, blu, verdi e gialli.",'Leggende giapponesi'],
+kraken:[1700,1,"Il Kraken è un mostro marino gigantesco delle leggende dei marinai del nord, tra Norvegia e Groenlandia. Si diceva che fosse così grande da essere scambiato per un'isola, e che con i suoi tentacoli potesse trascinare sul fondo intere navi. Probabilmente la leggenda nacque dagli avvistamenti del calamaro gigante, che esiste davvero e può superare i dieci metri di lunghezza!",'Leggende dei marinai del Nord'],
+medusa:[-1300,1,"Medusa era una delle tre Gorgoni della mitologia greca, l'unica che non era immortale. Al posto dei capelli aveva serpenti vivi e il suo sguardo trasformava in pietra chiunque la guardasse negli occhi. Viveva su un'isola piena di statue di guerrieri pietrificati. Fu sconfitta da Perseo, che la guardò solo attraverso il riflesso del suo scudo. Dal suo sangue nacque Pegaso, il cavallo alato.",'Mito greco'],
+idra:[-1250,1,"L'Idra di Lerna era un serpente d'acqua con molte teste, che viveva in una palude vicino ad Argo, in Grecia. Ogni volta che le si tagliava una testa, al suo posto ne ricrescevano due! Fu la seconda fatica di Ercole: l'eroe riuscì a vincerla grazie al nipote Iolao, che bruciava con una torcia i colli tagliati, così le teste non potevano ricrescere.",'Mito greco'],
+sfinge:[-1250,1,"La Sfinge è una creatura con il corpo di leone e la testa umana. Gli Egizi costruirono la Grande Sfinge di Giza, una statua gigantesca come guardiana delle piramidi. Nei miti greci invece la Sfinge aveva anche le ali e sorvegliava la strada per la città di Tebe, ponendo a tutti un indovinello: chi non sapeva rispondere veniva divorato. Fu sconfitta dall'astuzia di Edipo.",'Egitto e mito greco'],
+minotauro:[-1250,1,"Il Minotauro era un mostro con la testa di toro e il corpo di uomo, della mitologia greca. Il re Minosse di Creta lo fece rinchiudere nel Labirinto, un palazzo così intricato che nessuno riusciva a uscirne, costruito dall'inventore Dedalo. Ogni anno Atene doveva mandargli dei giovani, finché l'eroe Teseo lo sconfisse. A Cnosso, a Creta, si possono visitare le rovine di un enorme palazzo antico.",'Mito greco'],
+crono:[-2000,1,"Crono era il re dei Titani, i giganti che governavano il mondo prima degli dei dell'Olimpo, nella mitologia greca. Era il padre di Zeus, che alla fine lo sconfisse e prese il suo posto. Nel tempo, Crono è stato confuso con Chronos, il tempo, e così viene spesso disegnato come un vecchio con la falce e la clessidra. Nel nostro gioco è lui ad aver spezzato le ere, aprendo le crepe del tempo.",'Mito greco · il Titano del Tempo'],
+// i guerrieri-tipo
+legionario:[50,0,"Il legionario era il soldato dell'esercito di Roma antica, l'esercito più organizzato del mondo antico. Si arruolava per 25 anni e si allenava ogni giorno: marce di 30 chilometri con 30 chili sulle spalle, scherma con spade di legno più pesanti di quelle vere, costruzione di accampamenti. Combatteva con il gladio, una spada corta, e il pilum, un giavellotto che si piegava dopo aver colpito lo scudo nemico. Con i grandi scudi rettangolari i legionari formavano la «testuggine», un guscio quasi impenetrabile.",'Roma antica · I secolo a.C. – III secolo d.C.'],
+oplita:[-480,0,"L'oplita era il soldato delle città greche antiche, come Atene e Sparta. Prendeva il nome dal suo scudo rotondo di bronzo e legno, l'hoplon, così pesante che si reggeva con tutto l'avambraccio. Gli opliti combattevano nella falange: file strette di guerrieri, ognuno protetto dallo scudo del compagno accanto, con le lunghe lance puntate in avanti. Non erano soldati di mestiere, ma cittadini che si pagavano da soli l'armatura e difendevano la propria città.",'Grecia classica · VII–IV secolo a.C.'],
+vichingo:[900,0,"I berserker erano i guerrieri più temuti tra i vichinghi della Scandinavia. Il loro nome significa probabilmente «camicia d'orso», perché in battaglia indossavano pelli di orso o di lupo. Le saghe raccontano che combattevano in preda a una furia così grande da non sentire né freddo né dolore, e che mordevano il bordo dello scudo prima dell'attacco. I vichinghi viaggiavano su navi lunghe e veloci, i drakkar, con cui raggiunsero l'Inghilterra, la Russia e persino l'America.",'Scandinavia · VIII–XI secolo'],
+mongolo:[1220,0,"L'arciere mongolo era il guerriero delle steppe dell'Asia centrale. I bambini mongoli imparavano a cavalcare a tre anni, e da grandi i guerrieri vivevano praticamente a cavallo, portando con sé più cavalli per cambiarli quando erano stanchi. Usavano un arco composito, fatto di legno, corno e tendini, piccolo ma potentissimo, capace di colpire a più di 300 metri. Sapevano tirare anche voltandosi all'indietro mentre galoppavano: così fingevano di fuggire e poi attaccavano.",'Impero mongolo · XIII secolo'],
+zulu:[1820,0,"I guerrieri zulu combattevano negli impi, i reggimenti del regno Zulu, nell'Africa australe. Ogni reggimento aveva scudi di pelle di bue di un colore diverso, così da riconoscersi in battaglia. Il re Shaka diede loro l'iklwa, una lancia corta per il combattimento ravvicinato, il cui nome imita il suono che faceva quando veniva estratta. I guerrieri si allenavano a correre scalzi per decine di chilometri e attaccavano con la tattica delle «corna di bufalo», circondando il nemico.",'Regno Zulu · XIX secolo'],
+samurai:[1600,0,"I samurai erano la classe dei guerrieri del Giappone feudale, al servizio dei signori chiamati daimyō. Seguivano un codice d'onore, il bushidō, che chiedeva coraggio, lealtà e rispetto. Il simbolo dei samurai era la katana, una spada curva forgiata con tecniche segretissime, che portavano insieme a una spada più corta. Oltre a combattere, molti samurai studiavano poesia, calligrafia e la cerimonia del tè. Le loro armature erano fatte di piastrine laccate legate con cordoncini colorati.",'Giappone · XII–XIX secolo'],
+cavaliere:[1250,0,"Il cavaliere era il guerriero a cavallo dell'Europa medievale. Da bambino diventava paggio presso un signore, poi scudiero, e solo verso i vent'anni veniva nominato cavaliere con una cerimonia chiamata investitura. Doveva seguire le regole della cavalleria: proteggere i deboli, essere leale e coraggioso. La sua armatura a piastre poteva pesare più di 20 chili, ma era costruita così bene che con essa si poteva correre e perfino salire a cavallo da soli. Nei tornei i cavalieri si sfidavano con la lancia.",'Europa medievale · XI–XV secolo'],
+aquila:[1500,0,"I guerrieri aquila, chiamati «cuāuhtli», erano un ordine di guerrieri d'élite dell'impero azteco, insieme ai guerrieri giaguaro. Per entrare nell'ordine bisognava catturare dei nemici in battaglia: gli Aztechi preferivano prendere prigionieri piuttosto che uccidere. Indossavano un costume di piume con un elmo a forma di testa d'aquila, con il volto che spuntava dal becco aperto. La loro arma era il macuahuitl, un bastone di legno con lame di ossidiana, una pietra vulcanica affilatissima.",'Impero azteco · XV–XVI secolo'],
+shaolin:[1500,0,"I monaci Shaolin vivono nell'omonimo tempio buddista, sul monte Song, in Cina, fondato circa 1500 anni fa. Sono famosi in tutto il mondo per il kung fu, un'arte marziale che unisce combattimento, meditazione ed esercizi di respirazione. Secondo la tradizione molte loro tecniche imitano gli animali: la tigre, la gru, il serpente, il leopardo e il drago. Si allenano per anni ogni giorno, spesso con un semplice bastone di legno, e usano le arti marziali soprattutto per difendersi.",'Cina · dal V secolo a oggi'],
+ussaro:[1683,0,"Gli ussari alati erano la cavalleria pesante del regno di Polonia e Lituania, tra il Cinquecento e il Settecento. Erano famosi per le grandi «ali» di legno e piume d'aquila fissate sulla schiena, che facevano un rumore impressionante durante la carica. Combattevano con una lancia lunghissima, fino a cinque metri, e una sciabola. Nel 1683, a Vienna, la loro carica guidata dal re Giovanni III Sobieski è considerata una delle più grandi cariche di cavalleria della storia.",'Polonia e Lituania · XVI–XVIII secolo'],
+});
+// applica descrizioni, anni ed epoche a tutti i personaggi
+function applyBio(list){ list.forEach(d=>{ const b=BIO[d.id]; if(!b)return; d.year=b[0]; d.myth=!!b[1]; d.bio=b[2]; if(b[3])d.era=b[3]; }); }
+applyBio([...ROSTER,...MONSTERS,...NUOVI,...TIPI]);
 // nemici storici dei mostri: +50% danni
 const NEMESI={oni:['momotaro','issunboshi'],idra:['ercole'],medusa:['perseo'],minotauro:['teseo'],sfinge:['edipo'],babayaga:['vasilisa'],kraken:['ragnar','sindbad']};
 function makeMonster(id,lvl,hpK=1){ const f=makeFighter(id,lvl,'E',true); const d=byId(id); f.title=d.title; if(hpK!==1)f.maxHp=f.hp=Math.round(f.maxHp*hpK);
@@ -1350,7 +1534,7 @@ const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class=
 const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}</span>`;
 // --- formule ---
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
-const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2};
+const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
 const wxDodge=()=>{const W=weatherNow(); return W&&W.dodge||0;};
 const dodgeChance=t=>wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
@@ -1385,11 +1569,14 @@ function passiveOut(a,t,m,mi){
   if(hasP(a,'nahual')&&(a.jaguar||a.hp<a.maxHp*.5))k*=1.25;
   if(hasP(a,'maui')&&B.n&&stageArena(B.n)==='fiume')k*=1.2;
   if(hasP(a,'enkidu')&&team.some(f=>f.id==='gilgamesh'))k*=1.25;
+  if(hasP(a,'vichingo')&&a.hp<a.maxHp*.5)k*=1.3;
+  if(hasP(a,'samurai')&&a.fresh)k*=1.3;
+  if(hasP(a,'aquila')&&t.d.st.spd>a.d.st.spd)k*=1.2;
   if(a.valk)k*=1.2; if(a.giant>0)k*=1.35; if(a.maestro)k*=1.2;
   if(a.heads)k*=1+.12*(a.heads-3);
   return k;
 }
-function passiveIn(t){
+function passiveIn(t,mi){
   const team=t.side==='A'?B.allies:B.enemies;
   let k=hasP(t,'leonida')&&team.filter(f=>f.hp>0).length===1?.7:1;
   if(team.some(f=>f.id==='artu'&&f.hp>0))k*=.9;
@@ -1401,15 +1588,19 @@ function passiveIn(t){
   { const rg=B.ring&&B.ring[t.side]; if(rg&&rg.n>0)k*=.85; }
   if(t.frog>0)k*=1.3; if(t.giant>0)k*=.7;
   if(hasP(t,'enkidu')&&team.some(f=>f.id==='gilgamesh'))k*=.8;
+  if(hasP(t,'legionario'))k*=.9;
+  if(hasP(t,'oplita')&&team.some(f=>f!==t&&f.hp>0))k*=.8;
+  if(hasP(t,'cavaliere')&&mi===0)k*=.85;
   return k;
 }
 function passiveTell(f,txt){ setTimeout(()=>floatTxt(f,'✦ '+txt,'#ffe58a','big'),200); }
 function onEnter(f){
-  if(!B||f.hp<=0)return; f.justEntered=true; f.onField=0; if(hasP(f,'mulan'))f.fresh=1;
+  if(!B||f.hp<=0)return; f.justEntered=true; f.onField=0; if(hasP(f,'mulan')||hasP(f,'samurai'))f.fresh=1;
   { const team=f.side==='A'?B.allies:B.enemies;
     if(hasP(f,'amina')&&!f.walled){f.walled=1; f.shield=f.shield?Math.min(f.shield,.6):.6; passiveTell(f,'Mura di Zaria');}
     if(hasP(f,'zenobia')){team.forEach(x=>{if(x.hp>0)x.cd=x.cd.map((c,i)=>i?Math.max(0,c-1):c);}); passiveTell(f,"Regina d'Oriente");}
     if(f.id!=='chirone'&&team.some(x=>x.id==='chirone'&&x.hp>0))f.maestro=1;
+    if(hasP(f,'ussaro')){const foe=act(f.side==='A'?'E':'A'); if(foe&&foe.hp>0){foe.weak=Math.max(foe.weak||0,3); passiveTell(f,'Il rombo delle ali');}}
     if(hasP(f,'idia')){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){w.hp=Math.min(w.maxHp,w.hp+Math.round(w.maxHp*.15)); passiveTell(f,'Madre del re');}} }
   if(hasP(f,'giovanna')){const team=f.side==='A'?B.allies:B.enemies; let any=false;
     team.forEach(x=>{if(x.hp>0&&x.hp<x.maxHp){x.hp=Math.min(x.maxHp,x.hp+Math.round(x.maxHp*.12));any=true;}});
@@ -1640,7 +1831,7 @@ function teaser(force=false,overOverlay=false){
   if(document.querySelector('.teaser,.tut')||(!overOverlay&&document.querySelector('.overlay')))return;
   lastTeaser=now;
   const missing=ROSTER.filter(d=>!S.owned[d.id]), d=pick(missing.length?missing:ROSTER), own=!!S.owned[d.id];
-  let line=d.bio.split(/(?<=[.!?])\s/)[0]; if(line.length>130)line=line.slice(0,127).replace(/\s\S*$/,'')+'…';
+  const frasi=d.bio.split(/(?<=[.!?»])\s/).filter(x=>x.length>25); let line=pick(frasi.length?frasi:[d.bio]); if(line.length>130)line=line.slice(0,127).replace(/\s\S*$/,'')+'…';
   const t=document.createElement('div'); t.className='teaser';
   t.innerHTML=`<div class="tz-img">${warriorImg(d)}</div><div class="tz-txt"><small>💡 Lo sapevi? ${rarBadge(d)}</small><b>${d.name}</b><span class="tz-era">${d.era}</span><p>${line}</p>
     <em>${own?'Ce l\'hai già: portalo in battaglia!':d.rar==='L'||d.rar==='E'?'🎁 Raro! Cercalo nelle capsule o sconfiggi i boss.':'🎁 Puoi trovarlo nelle capsule!'}</em></div><button class="tz-x" aria-label="Chiudi">✕</button>`;
@@ -1738,6 +1929,7 @@ function home(){
         <button class="mode m-link" onclick="shareChallenge()"><span>🔗</span>Sfida amico<small>manda un link</small></button>
         <button class="mode m-quiz" onclick="quizScreen()"><span>❓</span>Quiz<small>monete</small></button>
         <button class="mode m-atlas" onclick="atlasScreen()"><span>🌍</span>Atlante<small>${ROSTER.filter(d=>S.owned[d.id]).length}/${ROSTER.length}</small></button>
+        <button class="mode m-time" onclick="timelineScreen()"><span>📜</span>Linea del tempo<small>dal più antico</small></button>
       </div>
       ${S.pendingChal&&S.team.length?`<button class="chalwait" onclick="window.__chal=S.pendingChal;challengeScreen(S.pendingChal)">⚔️ ${S.pendingChal.n} ti ha sfidato! Accetta la sfida ▶</button>`:''}
       <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
@@ -1837,7 +2029,7 @@ function showBio(id){
   ov.innerHTML=`<div class="biobox t-${d.type}" onclick="event.stopPropagation()">
     <button class="xclose" onclick="this.closest('.overlay').remove()">✕</button>
     <div class="bioimg">${warriorImg(d)}</div>
-    <div class="biotxt"><h2>${d.name}</h2><div class="era">${d.era}</div>${typeBadge(d.type)} ${roleBadge(d)} ${rarBadge(d)}
+    <div class="biotxt"><h2>${d.name}</h2><div class="era">${d.era}${d.year!=null?` · ${d.myth?'circa ':''}${yearTxt(d.year)}`:''}${d.tipo?'<span class="tipob">🛡️ guerriero-tipo</span>':''}${d.myth?'<span class="tipob">📖 leggenda</span>':''}</div>${typeBadge(d.type)} ${roleBadge(d)} ${rarBadge(d)}
       ${o?`<div class="growth"><span class="gr">Grado ${gradeRow(o.grade)}</span>
         ${o.grade<MAX_GRADE?`<span class="shbar"><i style="width:${Math.min(100,o.shards/gradeCost(o.grade)*100)}%"></i><em>🧩 ${o.shards}/${gradeCost(o.grade)}</em></span>
         <button class="btn small ${o.shards>=gradeCost(o.grade)?'gold':'ghost'}" ${o.shards>=gradeCost(o.grade)?'':'disabled'} onclick="promote('${id}')">Promuovi</button>`:'<span class="gmax">Grado massimo!</span>'}</div>`:''}
@@ -2157,7 +2349,7 @@ async function enemyTurn(skip){
 function calcDmg(actor,target,m,mult,block,pierce){
   let t=1; if(BEATS[actor.d.type]===target.d.type)t=1.5; else if(BEATS[target.d.type]===actor.d.type)t=.75;
   const mi=actor.d.moves.indexOf(m), base=mi>0?effSpc(actor):effAtk(actor);
-  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*(hasP(target,'bellerofonte')&&m.k==='all'?.5:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target)*rnd(.9,1.1);
+  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*(hasP(target,'bellerofonte')&&m.k==='all'?.5:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target,mi)*rnd(.9,1.1);
   return {dmg:Math.max(1,Math.round(k)),eff:t};
 }
 function floatTxt(f,txt,color,size=''){
@@ -2818,6 +3010,29 @@ Object.assign(UNIQ,{
     *run(A){ yield A.v.icon(A.actor,'🔨',900); A.actor.giant=3; A.v.float(A.actor,'⬆️ GIGANTE!','#ffd84a'); }},
   alba:{s:'Cura tutti e incendia i nemici',d:"Il canto dell'alba: cura tutta la squadra del 12% e incendia tutti i nemici.",
     *run(A){ yield A.v.cast(); yield A.v.icon(A.actor,'🌅',1000); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.12)); A.alive(A.foes).forEach(f=>A.burn(f,.15)); }},
+  // ---- guerrieri-tipo ----
+  testuggine:{s:'Squadra −40% danni per 2 turni',d:"La testuggine: i legionari si chiudono sotto i grandi scudi; per 2 turni tutta la squadra subisce il 40% di danni in meno.",
+    *run(A){ yield A.v.aura('#e0b04a'); yield A.v.icon(A.actor,'🛡️',900); B.porta=B.porta||{}; B.porta[A.actor.side]=Math.max(B.porta[A.actor.side]||0,3); A.v.float(A.actor,'🛡️ TESTUGGINE!','#ffe0a0'); }},
+  falange:{s:'Colpo di lancia e scudo a tutti',d:"La falange: un colpo di lancia, poi tutta la squadra alza lo scudo per il prossimo colpo.",
+    *run(A){ const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.3); yield A.v.home(dx);
+      A.alive(A.friends).forEach(f=>{f.shield=f.shield?Math.min(f.shield,.6):.6;}); A.v.float(A.actor,'🛡️ FALANGE!','#7fd8ff'); }},
+  berserk:{s:'Furia e colpo potente',d:"La furia del berserker: entra in furia per 3 turni (+40% attacco) e colpisce subito fortissimo.",
+    *run(A){ yield A.v.aura('#ff4a2a'); A.actor.rage=4; A.v.float(A.actor,'💢 BERSERK!','#ff7a5a'); const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.3); yield A.v.home(dx); }},
+  parto:{s:'2 frecce, poi il nemico va a vuoto',d:"Il tiro all'indietro: finge di fuggire, tira due frecce voltandosi al galoppo e il prossimo colpo nemico va a vuoto.",
+    *run(A){ for(let i=0;i<2&&A.t.hp>0;i++){ yield A.v.shoot('arrow',{dur:260}); A.hit(A.t,.7); } A.actor.veil=1; A.v.float(A.actor,'🐎 SPARITO!','#bff0ff'); }},
+  corna:{s:'Colpisce tutti i nemici',d:"Le corna del bufalo: gli impi circondano il nemico da due lati e colpiscono tutta la squadra avversaria.",
+    *run(A){ yield A.v.run('🛡️'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.1:.65); A.v.quake(); }},
+  iai:{s:'Colpo sicuro, critico se il nemico è più in forze',d:"Iai: la katana esce dal fodero in un lampo. Il colpo non si può schivare ed è critico se il nemico ha più vita (in percentuale) del samurai.",
+    *run(A){ const cr=A.t.hp/A.t.maxHp>A.actor.hp/A.actor.maxHp; const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.5,{sure:1,crit:cr?1:0}); yield A.v.home(dx); }},
+  giuramento:{s:'Scudi alla squadra e +20% danni',d:"Il giuramento del cavaliere: tutta la squadra alza lo scudo e per 3 turni fa il 20% di danni in più.",
+    *run(A){ yield A.v.aura('#ffe58a'); A.alive(A.friends).forEach(f=>{f.shield=f.shield?Math.min(f.shield,.6):.6;}); B.buff=B.buff||{}; B.buff[A.actor.side]={n:3,k:1.2};
+      A.v.banner('IL GIURAMENTO!','#ffe58a'); A.alive(A.friends).forEach(f=>A.v.float(f,'🛡️ +20%','#ffe58a')); }},
+  macuahuitl:{s:'Colpo che spezza la difesa',d:"Il macuahuitl: un colpo con le lame di ossidiana che spezza la difesa del nemico: per 3 turni subisce il 35% di danni in più.",
+    *run(A){ const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.5); if(A.t.hp>0){A.t.broken=3; A.v.float(A.t,'DIFESA SPEZZATA','#ffb03a');} yield A.v.home(dx); }},
+  cinque:{s:'5 colpi e cura la squadra',d:"Le cinque bestie: tigre, gru, serpente, leopardo e drago colpiscono uno dopo l'altro; poi la squadra recupera l'8% di vita.",
+    *run(A){ for(const e of ['🐯','🕊️','🐍','🐆','🐉']){ if(A.t.hp<=0)break; yield A.v.icon(A.t,e,300); A.hit(A.t,.28); } A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.08)); }},
+  kopia:{s:'Colpo sicuro fortissimo',d:"La kopia: la lancia lunga cinque metri degli ussari colpisce prima che il nemico possa schivare.",
+    *run(A){ yield A.v.run('🐎'); A.hit(A.t,1.9,{sure:1}); }},
 });
 const moveTxt=m=>m.u&&UNIQ[m.u]?UNIQ[m.u].s:KIND_TXT[m.k];
 function uniqueApi(actor,target,m,mult,block,hit,v){
@@ -2889,6 +3104,7 @@ function statusTick(side){
   if(B.porta&&B.porta[side]>0)B.porta[side]--; { const rg=B.ring&&B.ring[side]; if(rg&&rg.n>0)rg.n--; }
   { const cur=act(side);
     if(hasP(cur,'crono')&&cur.hp>0&&cur.onField>0&&cur.onField%5===0){ const foe=act(side==='A'?'E':'A'); if(foe&&foe.hp>0&&!hasP(foe,'fenrir')&&!hasP(foe,'bodhidharma')){foe.stun=1; foe.stone=0;} }
+    if(hasP(cur,'shaolin')&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.round(cur.maxHp*.02); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
     if(hasP(cur,'uccello')&&cur.hp>0){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){const h=Math.round(w.maxHp*.02); w.hp=Math.min(w.maxHp,w.hp+h); out.push([w,h]);}}
     if(hasP(cur,'merlino')&&cur.hp>0&&cur.onField>0&&cur.onField%3===0){ const q=Math.floor(Math.random()*3);
       if(q===0){const h=Math.round(cur.maxHp*.1); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
@@ -3501,7 +3717,7 @@ const STARFX={
   elcid:{t:'charge',aura:'#ff5a2a'}, zenobia:{t:'stampede',e:'🐎',n:3}, gajahmada:{t:'ships',e:['⛵','⛵']}, pachacutec:{t:'beam',icon:'☀️'},
   cuauhtemoc:{t:'leap',fly:'🦅'}, geronimo:{t:'rain',p:'arrow',n:20}, amanirenas:{t:'rain',p:'arrow',n:30}, idia:{t:'heal',icon:'🌿'},
 };
-NUOVI.forEach(d=>{ QUOTES[d.id]=d.quote; if(d.w)WEAPON[d.id]=d.w; if(d.fx)STARFX[d.id]=d.fx; if(d.ss)SPECIAL_STYLE[d.id]=d.ss; });
+[...NUOVI,...TIPI].forEach(d=>{ QUOTES[d.id]=d.quote; if(d.w)WEAPON[d.id]=d.w; if(d.fx)STARFX[d.id]=d.fx; if(d.ss)SPECIAL_STYLE[d.id]=d.ss; });
 // --- effetti grafici ---
 function svgArrow(fire){ return `<svg viewBox="0 0 70 12" width="92" height="16"><line x1="6" y1="6" x2="58" y2="6" stroke="${fire?'#5a2a10':'#8a5a2a'}" stroke-width="3.2" stroke-linecap="round"/><polygon points="55,0.5 70,6 55,11.5" fill="${fire?'#ffb03a':'#eef0f6'}" stroke="#3c4252" stroke-width="1"/><polygon points="0,0.5 12,6 0,11.5 5,6" fill="${fire?'#ff5a2a':'#c03a3a'}"/></svg>`; }
 function rainOn(actor,kind,n){
@@ -4006,6 +4222,23 @@ function atlasScreen(){
       ${done?(claimed?'<div class="atl-done">✅ Regione completata</div>':`<button class="btn gold small" onclick="claimRegion('${R.id}')">Ritira premio · ● ${R.r}</button>`):`<div class="atl-tip">Completa la regione per ricevere <b>${R.r}</b> monete</div>`}</div>`; }).join('');
   screen(`${hdr('Atlante dei guerrieri')}<div class="wrap"><div class="subt">Hai trovato <b>${tot}</b> guerrieri su <b>${ROSTER.length}</b>. Completa ogni regione del mondo per un premio!</div><div class="atl">${regs}</div></div>`);
 }
+// ===================== LINEA DEL TEMPO: tutti i guerrieri in ordine, dal più antico al più recente =====================
+const ERE_TL=[[-99999,'🏺','Antichità','prima del 476 d.C.'],[476,'🏰','Medioevo','476 – 1492'],[1492,'⛵','Età moderna','1492 – 1789'],[1789,'🚂','Età contemporanea','dopo il 1789']];
+const yearTxt=y=>y<0?`${-y} a.C.`:y<1000?`${y} d.C.`:`${y}`;
+function timelineScreen(f){
+  f=f||window.__tlf||'tutti'; window.__tlf=f;
+  const list=ROSTER.filter(d=>d.year!=null&&(f==='tutti'||(f==='leggende'?d.myth:f==='tipi'?d.tipo:!d.myth&&!d.tipo))).sort((a,b)=>a.year-b.year||a.name.localeCompare(b.name));
+  let html='', era=-1;
+  list.forEach(d=>{ const e=ERE_TL.reduce((k,E,i)=>d.year>=E[0]?i:k,0);
+    if(e!==era){ era=e; const E=ERE_TL[e]; html+=`<div class="tl-era"><span>${E[1]}</span><b>${E[2]}</b><small>${E[3]}</small></div>`; }
+    const own=!!S.owned[d.id];
+    html+=`<button class="tl-it ${own?'':'miss'} t-${d.type}" onclick="showBio('${d.id}')"><span class="tl-y">${d.myth?'circa<br>':''}${yearTxt(d.year)}</span><span class="tl-dot"></span>
+      <span class="tl-img">${warriorImg(d)}</span><span class="tl-t"><b>${d.name}</b><small>${d.era}</small>${d.myth?'<em class="tl-tag myth">📖 leggenda</em>':''}${d.tipo?'<em class="tl-tag tipo">🛡️ guerriero-tipo</em>':''}${own?'':'<em class="tl-tag lock">🔒 da trovare</em>'}</span></button>`; });
+  const tab=(k,t)=>`<button class="tl-f ${f===k?'on':''}" onclick="timelineScreen('${k}')">${t}</button>`;
+  screen(`${hdr('Linea del tempo')}<div class="wrap"><div class="subt">Tutti i guerrieri del gioco, dal più antico al più recente. Tocca un guerriero per leggere la sua storia.<br><small>Per i personaggi delle leggende l'anno è solo indicativo: è l'epoca in cui si raccontano le loro storie.</small></div>
+    <div class="tl-fs">${tab('tutti','Tutti')}${tab('storia','🏛️ Storia')}${tab('leggende','📖 Leggende')}${tab('tipi','🛡️ Guerrieri-tipo')}</div>
+    <div class="tl">${html}</div></div>`);
+}
 function claimRegion(id){ const R=REGIONS.find(r=>r.id===id); S.atlas=S.atlas||{}; if(!R||S.atlas[id]||!R.ids.every(x=>S.owned[x]))return; S.atlas[id]=1; S.gold+=R.r; save(); sfx('coin'); banner(`+${R.r} monete!`,'#ffd84a'); atlasScreen(); }
 
 // ===================== QUIZ E INDOVINELLI =====================
@@ -4434,7 +4667,7 @@ window.addEventListener('hashchange',()=>location.reload());
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
 (function(){const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
-  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='duesfida'){pvpSetup();return;}
+  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='duesfida'){pvpSetup();return;}
   if(h==='mappa')worldScreen(); else if(h==='mondi')globeScreen(); else if(h.startsWith('mondo-'))worldScreen(+h.split('-')[1]-1); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
   else if(h.startsWith('scheda')){home(); showBio(h.split('-')[1]||'leonida');}
