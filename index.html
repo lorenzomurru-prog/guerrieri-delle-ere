@@ -226,6 +226,10 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa .body{position:relative}
 .fa .body::before{content:"";position:absolute;left:10%;right:10%;bottom:-10px;height:30px;border-radius:50%;background:radial-gradient(ellipse,#000b 0%,#0000 70%)}
 .fa .flip{position:relative}
+.wmode{display:flex;gap:6px;justify-content:center;margin:0 auto 8px}.wmode button{border:0;border-radius:12px;padding:6px 14px;font:inherit;font-size:13px;background:#ffffff1a;color:#fff;cursor:pointer}
+.wmode button.on{background:#ffd75a;color:#3a2300}.wmode button.on.hard{background:linear-gradient(180deg,#ff7a3a,#d8361a);color:#fff}
+.hardmap{filter:saturate(1.15) hue-rotate(-12deg) brightness(.92);box-shadow:0 0 0 3px #ff6a3a,0 8px 24px #0006}
+.dteam{display:flex;gap:10px;justify-content:center;margin:10px 0}.dfoe{display:flex;flex-direction:column;align-items:center;width:96px}.dfoe .wimg{height:96px;width:auto}.dfoe small{font-size:11px;text-align:center}
 .wstory{max-width:460px;margin:0 auto 8px;text-align:center;font-size:13px;line-height:1.35;color:#e9e3ff;font-weight:700;opacity:.92}
 .wprize{display:flex;gap:6px;margin:0 auto 10px;max-width:520px}
 .wpb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:14px;padding:6px 4px;background:#ffffff14;color:#fff;font:inherit;font-size:20px;line-height:1.1}
@@ -1376,7 +1380,7 @@ function passiveOut(a,t,m,mi){
     if(a.pastoreBuff)k*=1.25; }
   const bf=B.buff&&B.buff[a.side]; if(bf&&bf.n>0)k*=bf.k;
   { const nem=NEMESI[t.d.monster]; if(nem&&nem.includes(a.id))k*=1.5; }
-  { const W=weatherNow(); if(W&&W.el&&W.el===a.d.type)k*=1.15; }
+  { const W=weatherNow(); if(W&&W.el&&W.el===a.d.type)k*=1.15; if(W&&W.myEl&&a.side==='A'&&W.myEl===a.d.type)k*=1.35; if(W&&W.giant&&a.side==='A')k*=1.15; }
   if(hasP(a,'ulisse')&&t.cd&&t.cd.some((c,i)=>i>0&&c===0))k*=1.3;
   if(hasP(a,'nahual')&&(a.jaguar||a.hp<a.maxHp*.5))k*=1.25;
   if(hasP(a,'maui')&&B.n&&stageArena(B.n)==='fiume')k*=1.2;
@@ -1728,6 +1732,7 @@ function home(){
         <button class="tile t-guide" onclick="howTo()"><span class="tic">📖</span>Guida<small>come si gioca</small></button>
       </div>
       <div class="modes">
+        <button class="mode m-daily" onclick="dailyScreen()"><span>📅</span>Sfida del giorno<small>${S.daily&&S.daily.day===todayKey()&&S.daily.won?'vinta ✅':'premio!'}</small></button>
         <button class="mode m-tower" onclick="towerScreen()"><span>🏆</span>Torneo<small>${S.tower&&S.tower.best?'record '+S.tower.best:'infinito'}</small></button>
         <button class="mode m-pvp" onclick="pvpSetup()"><span>👥</span>Sfida a 2<small>stesso telefono</small></button>
         <button class="mode m-link" onclick="shareChallenge()"><span>🔗</span>Sfida amico<small>manda un link</small></button>
@@ -1902,25 +1907,25 @@ function startDuel(a,b){ // duello di prova: a (tua squadra) contro b
   B.enemies=[b,pick(pool).id,pick(pool).id].map(id=>makeFighter(id,4,'E'));
   B.shownA=B.shownE=null; renderBattle();
 }
-function startBattle(n){
-  const r=seeded(n*7+3), lvl=enemyLevel(n), boss=n%5===0;
+function startBattle(n,hard){
+  const r=seeded(n*7+3), lvl=hard?hardLevel(n):enemyLevel(n), boss=n%5===0;
   const pool=ROSTER.filter(d=>!(boss&&BOSSES[n]&&d.id===BOSSES[n].id)), enemies=[];
   const nE=Math.max(1,Math.min(3,S.team.length+(n>=5?1:0)));
   for(let i=0;i<nE;i++){
     if(boss&&i===nE-1&&BOSSES[n]){enemies.push(makeBoss(n,lvl));continue;} // il boss entra per ultimo
     const d=pool.splice(Math.floor(r()*pool.length),1)[0]; enemies.push(makeFighter(d.id,boss?Math.max(1,lvl-1):lvl,'E',boss&&i===nE-1));} // nelle battaglie col boss la scorta è di un livello più bassa
   B={n,boss,allies:S.team.map(id=>{const f=makeFighter(id,S.owned[id].lvl,'A'),g=gradeMult(S.owned[id].grade); f.maxHp=f.hp=Math.round(f.maxHp*g); f.atk*=g; f.spc*=g; f.grade=S.owned[id].grade||1; return f;}),enemies,
-     a:0,e:0,shownA:null,shownE:null,phase:'player',busy:false};
+     a:0,e:0,shownA:null,shownE:null,phase:'player',busy:false,hard:!!hard};
   const MS=MONSTER_STAGES[n]; // Atto III: i mostri
   if(MS){ if(MS.team)B.enemies=MS.team.map((id,i)=>{const f=makeFighter(id,lvl+(MS.lv||0),'E',i===MS.team.length-1); f.title=byId(id).title; return f;});
-    else B.enemies[B.enemies.length-1]=makeMonster(MS.last,n,MS.hp||1); B.boss=true; }
+    else B.enemies[B.enemies.length-1]=makeMonster(MS.last,hard?lvl:n,(MS.hp||1)*(hard?1.15:1)); B.boss=true; }
   renderBattle(); B.phase='intro'; B.busy=true;
   const a0=B.allies[0], e0=B.enemies[0];
   const enemyFirst=S.cleared>0&&!hasP(a0,'gengis')&&(hasP(e0,'gengis')||e0.d.st.spd>a0.d.st.spd);
   vsIntro().then(async()=>{
     if(MS&&MS.quiz){ const sf=B.enemies.find(f=>f.id==='sfinge'); const ok=await quizPopup(pick(RIDDLES),"🦁 L'ENIGMA DELLA SFINGE");
       if(ok&&sf){sf.hp=Math.round(sf.maxHp*.7); banner('RISPOSTA GIUSTA! La Sfinge è ferita','#7fffb0'); refresh();} else banner('Risposta sbagliata…','#ff8a7a'); await sleep(900); }
-    banner(B.boss?'👑 BOSS!':'COMBATTI!');
+    banner(B.hard?'🔥 DIFFICILE!':B.boss?'👑 BOSS!':'COMBATTI!');
     { const W=weatherNow(); if(W)setTimeout(()=>setMsg(`${W.ic} <b>${W.n}</b>: ${W.d}`),700); }
     setTimeout(()=>{ if(enemyFirst){banner(`💨 ${e0.d.name.split(' ')[0]} è più veloce!`,'#9fe6ff'); setTimeout(()=>enemyTurn(),1000);} else playerTurn(); },900); });
 }
@@ -2029,6 +2034,7 @@ async function playerTurn(skip){
     B.phase='tick'; B.busy=true; if(await tick('A'))return;
   }
   B.inTick=false; B.phase='player'; B.busy=false;
+  if(B.mode==='daily'&&B.daily.maxT){ B.turns=(B.turns||0)+1; if(B.turns>B.daily.maxT){ banner('⏱️ TEMPO SCADUTO!','#ff8a7a'); B.busy=true; setTimeout(defeat,900); return; } setMsg(`⏱️ Turno ${B.turns} di ${B.daily.maxT}`); }
   if(PROVA&&!B.pvp)planEnemy();
   const f=act('A');
   if(f.stun>0){
@@ -3851,6 +3857,13 @@ function modeEnd(win){
     html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA VINTA!':'SFIDA PERSA'}</div>
       <div class="subt">${win?`Hai battuto la squadra di <b>${c.n}</b>!`:`La squadra di <b>${c.n}</b> ha vinto questa volta.`}</div><div class="rewards">${bonus}</div>
       <div class="rbtns"><button class="btn gold" onclick="shareChallenge()">🔗 ${win?'Rispondi con la tua sfida':'Sfidalo tu'}</button><button class="btn" onclick="friendBattle(B.chal)">Riprova</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
+  else if(m==='daily'){ let bonus='';
+    if(win&&!S.daily.won){ S.daily.won=1; S.gold+=200; const d=pickByRarity(CAPSULES[1].w); const isNew=grantWarrior(d.id);
+      bonus=`<div class="rewards"><div class="reward"><span class="coin">●</span> +200<small>monete</small></div></div>${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`; }
+    save(); sfx(win?'victory':'defeat');
+    html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA DEL GIORNO VINTA!':'SFIDA PERSA'}</div>
+      <div class="subt">${win?'Torna domani per una nuova sfida!':'Puoi riprovare quante volte vuoi.'}</div>${bonus}
+      <div class="rbtns">${win?'':'<button class="btn gold" onclick="startDaily()">Riprova</button>'}<button class="btn ghost" onclick="home()">Home</button></div></div>`; }
   else if(m==='tower'){ const f=B.floor; S.tower=S.tower||{best:0};
     if(win){ const gold=25+f*6+(f%5===0?120:0); S.gold+=gold; S.tower.best=Math.max(S.tower.best,f); S.team.forEach(id=>S.owned[id]&&addXp(id,10+f*3)); save();
       html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">PIANO ${f} SUPERATO!</div>
@@ -3861,6 +3874,44 @@ function modeEnd(win){
   setTimeout(()=>resultOverlay(html),win||m==='pvp'?1900:1700);
 }
 
+// ---------- sfida del giorno: una regola speciale che cambia ogni giorno, premio una volta al giorno ----------
+const DAILY_RULES=[
+  {id:'giganti',ic:'🏔️',n:'Nemici giganti',d:'I nemici hanno il 60% di vita in più, ma i tuoi colpi fanno +15% danni.',giant:1},
+  {id:'tempesta',ic:'⛈️',n:'Tempesta',d:'Cadono fulmini a caso e i colpi di Fulmine fanno +15% danni.',storm:1,el:'BOLT'},
+  {id:'elemento',ic:'✨',n:'Giorno dell\'elemento',d:'',myEl:1},
+  {id:'corsa',ic:'⏱️',n:'Corsa contro il tempo',d:'Devi vincere entro 8 dei tuoi turni!',maxT:8},
+  {id:'leggende',ic:'👑',n:'Squadra di leggende',d:'Ti sfidano tre guerrieri leggendari.',legend:1},
+  {id:'critici',ic:'💥',n:'Colpi critici',d:'I colpi critici fanno molti più danni, per tutti.',crit:1},
+  {id:'nebbia',ic:'🌫️',n:'Nebbia fitta',d:'Tutti schivano molto di più.',dodge:.12},
+  {id:'tempo',ic:'⏳',n:'Tempo instabile',d:'A volte le mosse speciali si ricaricano prima.',time:1}];
+const todayKey=()=>new Date().toISOString().slice(0,10);
+function dailyToday(){
+  const day=todayKey(), seed=[...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0, r=seeded(seed);
+  const rule=Object.assign({},DAILY_RULES[Math.floor(r()*DAILY_RULES.length)]);
+  if(rule.myEl){ const els=['FIRE','WATER','AIR','BOLT'], e=els[Math.floor(r()*4)]; rule.myEl=e; rule.n='Giorno '+({FIRE:'del Fuoco',WATER:"dell'Acqua",AIR:"dell'Aria",BOLT:'del Fulmine'})[e];
+    rule.d=`I tuoi guerrieri ${TYPES[e].icon} ${TYPES[e].name} fanno +35% danni: portali in squadra!`; }
+  const pool=(rule.legend?ROSTER.filter(d=>d.rar==='L'):ROSTER).map(d=>d.id); const ids=[];
+  while(ids.length<3&&pool.length)ids.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
+  return {day,rule,ids};
+}
+function dailyScreen(){
+  if(!S.team.length)return home(); const D=dailyToday(); S.daily=S.daily&&S.daily.day===D.day?S.daily:{day:D.day,won:0,tries:0}; save();
+  const avg=Math.round(S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length);
+  screen(`${hdr('Sfida del giorno')}<div class="wrap tower scrwrap" style="--bg:url(assets/arenas/${pick(['colosseo','tempio','giappone','vichinghi','egitto','isola'])}.webp)">
+    <div class="tw-trophy">${D.rule.ic}</div><div class="tw-best"><b>${D.rule.n}</b></div>
+    <div class="subt">${D.rule.d}</div>
+    <div class="dteam">${D.ids.map(id=>`<div class="dfoe">${warriorImg(byId(id))}<small>${byId(id).name}</small></div>`).join('')}</div>
+    <div class="subt">Livello nemici circa <b>${avg+1}</b> · Premio: <b>200 monete</b> e un guerriero da capsula d'argento</div>
+    <div class="rbtns"><button class="btn gold big" ${S.daily.won?'disabled':''} onclick="startDaily()">${S.daily.won?'✅ Vinta! Torna domani':'⚔️ Combatti'}</button></div></div>`);
+}
+function startDaily(){
+  const D=dailyToday(); const avg=S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length, lvl=Math.max(1,Math.round(avg+1));
+  const enemies=teamFighters(D.ids.map(id=>[id,lvl,1+Math.min(3,Math.floor(avg/12))]),'E');
+  if(D.rule.giant)enemies.forEach(f=>{f.maxHp=f.hp=Math.round(f.maxHp*1.6);});
+  S.daily.tries=(S.daily.tries||0)+1; save();
+  launchMode('daily',teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A'),enemies,0,{daily:D.rule,turns:0});
+  setTimeout(()=>setMsg(`${D.rule.ic} <b>${D.rule.n}</b>: ${D.rule.d}`),1600);
+}
 // ---------- 1 · sfida a due sullo stesso telefono ----------
 let PVP=null;
 function pvpSetup(){
@@ -4132,14 +4183,17 @@ const worldOf=n=>Math.floor((n-1)/5);                  // 0..8
 const curWorld=()=>Math.min(LASTW,worldOf(Math.min(S.cleared+1,MAX_STAGE)));
 const worldDone=w=>Math.max(0,Math.min(5,S.cleared-w*5));
 const worldOpen=w=>S.cleared>=w*5;
-function worldScreen(w){
+let HARDV=false;
+function worldScreen(w,hard){
   w=Math.max(0,Math.min(LASTW,w??curWorld())); S.mapSeenW=Math.max(S.mapSeenW||0,w); save();
+  HARDV=!!hard&&worldDone(w)===5; S.hstars=S.hstars||{};
   const first=w*5+1, pts=WPATH.map(([x,y])=>[x,y]);
   // sentiero morbido (curve) tra le tappe
   const path=pts.map((p,i)=>i?`S ${(p[0]+pts[i-1][0])/2} ${(p[1]+pts[i-1][1])/2+(i%2?6:-6)} ${p[0]} ${p[1]}`:`M ${p[0]} ${p[1]}`).join(' ');
-  const done=worldDone(w);
+  const done=HARDV?[1,2,3,4,5].filter(k=>S.hstars[w*5+k]).length:worldDone(w);
   let nodes='';
-  for(let k=0;k<5;k++){ const n=first+k, [x,y]=WPATH[k], ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, locked=n>S.cleared+1, ok=n<=S.cleared, cur=n===S.cleared+1, st=(S.stars&&S.stars[n])||0;
+  for(let k=0;k<5;k++){ const n=first+k, [x,y]=WPATH[k], ms=MONSTER_STAGES[n], boss=n%5===0||!!ms;
+    const locked=HARDV?(k>0&&!S.hstars[n-1]):n>S.cleared+1, ok=HARDV?!!S.hstars[n]:n<=S.cleared, cur=HARDV?(!ok&&!locked):n===S.cleared+1, st=HARDV?(S.hstars[n]||0):((S.stars&&S.stars[n])||0);
     const face=locked?'🔒':ms?`<img class="wnface" src="assets/warriors/${ms.team?'oni_verde':ms.last}.webp" alt="">`:BOSSES[n]?`<img class="wnface" src="assets/warriors/${BOSSES[n].id}.webp" alt="">`:n;
     nodes+=`<div class="node wnode ${boss?'boss':''} ${locked?'locked':ok?'done':''} ${cur?'cur':''}" style="left:${x}%;top:${y}%" onclick="worldSel(${n})">
       ${face}${ok?`<div class="nstars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}">★</span>`).join('')}</div>`:''}
@@ -4148,7 +4202,8 @@ function worldScreen(w){
   screen(`${hdr(CHAPTERS[w].replace(/^Capitolo /,'').replace(' · ',' · '))}
     <div class="wwrap"><div class="wtitle"><small>Mondo ${w+1} di ${NW}</small><b>${WORLDS[w].ic} ${WORLDS[w].name}</b><span>${done}/5 battaglie vinte</span></div>
     <div class="wstory">${STORIA[w]}</div>${worldPrizes(w)}
-    <div class="wmap" style="background-image:url(assets/map/w${w+1}.webp)">
+    ${worldDone(w)===5?`<div class="wmode"><button class="${HARDV?'':'on'}" onclick="worldScreen(${w},false)">Normale</button><button class="${HARDV?'on hard':''}" onclick="worldScreen(${w},true)">🔥 Difficile</button></div>`:''}
+    <div class="wmap ${HARDV?'hardmap':''}" style="background-image:url(assets/map/w${w+1}.webp)">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none">
         <path d="${path}" fill="none" stroke="#5a3a1a" stroke-opacity=".35" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
         <path d="${path}" fill="none" stroke="#fff6dc" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -4160,7 +4215,8 @@ function worldScreen(w){
     <div class="wnav"><button class="btn small ghost" ${prev?'':'disabled'} onclick="worldScreen(${w-1})">◀ Mondo ${w}</button>
       <button class="btn small" onclick="globeScreen()">🌍 Tutti i mondi</button>
       <button class="btn small ghost" ${next?'':'disabled'} onclick="worldScreen(${w+1})">Mondo ${w+2} ▶</button></div></div>`);
-  worldSel(Math.min(Math.max(first,S.cleared+1),first+4),true);
+  const startN=HARDV?(first+[0,1,2,3,4].find(k=>!S.hstars[first+k]) ?? first):Math.min(Math.max(first,S.cleared+1),first+4);
+  worldSel(isNaN(startN)?first:startN,true);
 }
 const STORIA=[
   "Le crepe del tempo si sono aperte: i guerrieri di ogni epoca si sfidano nell'Arena. Comincia il tuo viaggio!",
@@ -4186,21 +4242,23 @@ const WEATHER=[null,
   {ic:'⛈️',n:'Tempesta',d:'Ogni tanto cade un fulmine; i colpi di Fulmine fanno +15%',el:'BOLT',storm:1},
   {ic:'🌀',n:'Il labirinto',d:'I colpi critici fanno più danni',crit:1},
   {ic:'⏳',n:'Tempo instabile',d:'A volte le mosse speciali si ricaricano prima',time:1}];
-const weatherNow=()=>(typeof B==='undefined'||!B||B.mode||B.pvp||!B.n)?null:WEATHER[worldOf(B.n)]||null;
+const weatherNow=()=>(typeof B==='undefined'||!B)?null:B.mode==='daily'?B.daily:(B.mode||B.pvp||!B.n)?null:WEATHER[worldOf(B.n)]||null;
 function worldPrizes(w){
   S.wchest=S.wchest||{}; S.wstar=S.wstar||{};
   const done=worldDone(w)===5, stars=[1,2,3,4,5].reduce((a,k)=>a+((S.stars&&S.stars[w*5+k])||0),0), hero=byId(WORLD_HERO[w]);
-  const chest=done&&!S.wchest[w], star=stars>=15&&!S.wstar[w];
+  const chest=done&&!S.wchest[w], star=stars>=15&&!S.wstar[w]; S.whard=S.whard||{}; S.hstars=S.hstars||{};
+  const hwon=[1,2,3,4,5].filter(k=>S.hstars[w*5+k]).length, hdone=hwon===5;
   return `<div class="wprize">
     <button class="wpb ${chest?'ready':''}" ${chest?`onclick="claimWorld(${w},'chest')"`:'disabled'}>🎁 <b>Forziere del mondo</b><small>${S.wchest[w]?'Preso!':done?'Aprilo!':'Vinci le 5 battaglie'}</small></button>
     <button class="wpb ${star?'ready':''}" ${star?`onclick="claimWorld(${w},'star')"`:'disabled'}>⭐ <b>Premio stelle</b><small>${S.wstar[w]?'Preso!':stars+'/15 stelle'}</small></button>
-    <div class="wpb hero">${warriorImg(hero,'wph')}<b>Eroe del mondo</b><small>${hero.name}: più facile nelle capsule</small></div></div>`;
+    <div class="wpb hero">${warriorImg(hero,'wph')}<b>Eroe del mondo</b><small>${hero.name}: più facile nelle capsule</small></div></div>
+    ${done?`<div class="wprize"><button class="wpb ${hdone&&!S.whard[w]?'ready':''}" ${hdone&&!S.whard[w]?`onclick="claimWorld(${w},'hard')"`:'disabled'}>🔥 <b>Forziere difficile</b><small>${S.whard[w]?'Preso!':hwon+'/5 vinte in difficile'}</small></button></div>`:''}`;
 }
 function claimWorld(w,kind){
-  S.wchest=S.wchest||{}; S.wstar=S.wstar||{}; if(kind==='chest'?S.wchest[w]:S.wstar[w])return;
-  const gold=kind==='chest'?300+150*w:500+200*w; const d=pickByRarity(CAPSULES[kind==='chest'?1:2].w); const isNew=grantWarrior(d.id);
-  if(kind==='chest')S.wchest[w]=1; else S.wstar[w]=1; S.gold+=gold; save(); sfx('victory'); setTimeout(()=>sfx('coin'),500);
-  resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">${kind==='chest'?'🎁 FORZIERE DEL MONDO':'⭐ PREMIO STELLE'}</div>
+  S.wchest=S.wchest||{}; S.wstar=S.wstar||{}; S.whard=S.whard||{}; const store={chest:S.wchest,star:S.wstar,hard:S.whard}[kind]; if(store[w])return;
+  const gold={chest:300+150*w,star:500+200*w,hard:700+250*w}[kind]; const d=pickByRarity(CAPSULES[kind==='chest'?1:2].w); const isNew=grantWarrior(d.id);
+  store[w]=1; S.gold+=gold; save(); sfx('victory'); setTimeout(()=>sfx('coin'),500);
+  resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">${{chest:'🎁 FORZIERE DEL MONDO',star:'⭐ PREMIO STELLE',hard:'🔥 FORZIERE DIFFICILE'}[kind]}</div>
     <div class="rewards"><div class="reward"><span class="coin" style="vertical-align:middle">●</span> +${gold}<small>monete</small></div></div>
     ${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>
     <div class="rbtns"><button class="btn gold" onclick="document.querySelector('.overlay').remove();worldScreen(${w})">Evviva!</button></div></div>`);
@@ -4208,11 +4266,11 @@ function claimWorld(w,kind){
 function worldSel(n,silent){
   const info=document.getElementById('winfo'); if(!info)return; if(!silent)sfx('click');
   document.querySelectorAll('.wnode').forEach((b,i)=>b.classList.toggle('sel',i===(n-1)%5));
-  const locked=n>S.cleared+1, ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, st=(S.stars&&S.stars[n])||0;
+  const h=HARDV, k=(n-1)%5, locked=h?(k>0&&!S.hstars[n-1]):n>S.cleared+1, ms=MONSTER_STAGES[n], boss=n%5===0||!!ms, st=h?(S.hstars[n]||0):((S.stars&&S.stars[n])||0), won=h?!!S.hstars[n]:n<=S.cleared;
   const who=ms?(ms.team?'gli Oni':byId(ms.last).name):BOSSES[n]?byId(BOSSES[n].id).name:'';
-  info.innerHTML=`<div class="gi-t">${boss?'👑 ':''}Battaglia ${n} · ${STAGE_GEO[n-1][2]}</div>
-    <div class="gi-s">${who?'Boss: <b>'+who+'</b> · ':''}Livello nemici ${enemyLevel(n)} ${n<=S.cleared?'· '+'★'.repeat(st)+'☆'.repeat(3-st):''}</div>
-    <div class="gi-b">${locked?'<span class="gi-lock">🔒 Vinci prima le battaglie precedenti</span>':`<button class="btn gold" onclick="startBattle(${n})">⚔️ ${n<=S.cleared?'Rigioca':'Combatti'}</button>`}</div>`;
+  info.innerHTML=`<div class="gi-t">${h?'🔥 ':''}${boss?'👑 ':''}Battaglia ${n} · ${STAGE_GEO[n-1][2]}</div>
+    <div class="gi-s">${who?'Boss: <b>'+who+'</b> · ':''}Livello nemici ${h?hardLevel(n):enemyLevel(n)} ${h?'· monete doppie ':''}${won?'· '+'★'.repeat(st)+'☆'.repeat(3-st):''}</div>
+    <div class="gi-b">${locked?'<span class="gi-lock">🔒 Vinci prima le battaglie precedenti</span>':`<button class="btn gold" onclick="startBattle(${n}${h?',true':''})">${h?'🔥':'⚔️'} ${won?'Rigioca':'Combatti'}</button>`}</div>`;
 }
 // elenco dei mondi (senza 3D: telefoni meno potenti)
 function worldsList(){
@@ -4304,6 +4362,7 @@ function resultOverlay(html){
 }
 function victory(){
   celebrate('A'); if(B.mode){modeEnd(true);return;}
+  if(B.hard)return hardVictory();
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('victory'); setTimeout(()=>sfx('coin'),900);
   const first=B.n>S.cleared;
@@ -4339,6 +4398,22 @@ function finale(){
     sfidare il Torneo infinito e collezionare tutti i guerrieri.</p>
     <div class="rbtns"><button class="btn gold" onclick="home()">Torna all'Arena</button></div></div>`);
 }
+const hardLevel=n=>Math.round(enemyLevel(n)*1.06+4);
+function hardVictory(){
+  window.__afterBattle=true; sfx('victory'); setTimeout(()=>sfx('coin'),900);
+  const n=B.n, w=worldOf(n), gold=Math.round((40+n*15+(B.boss?100:0))*2), xp=25+n*14;
+  const hpPct=B.allies.reduce((a,f)=>a+f.hp,0)/B.allies.reduce((a,f)=>a+f.maxHp,0);
+  const stars=1+(alive(B.allies).length===B.allies.length?1:0)+(hpPct>=.5?1:0);
+  S.hstars=S.hstars||{}; S.hstars[n]=Math.max(S.hstars[n]||0,stars); S.gold+=gold; S.stats.wins++;
+  const ups=S.team.filter(id=>addXp(id,xp)).map(id=>byId(id).name); save();
+  const next=n%5!==0;
+  setTimeout(()=>resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">🔥 VITTORIA DIFFICILE!</div>
+    <div class="stars">${[0,1,2].map(i=>`<span class="${i<stars?'':'off'}" style="animation-delay:${.25+i*.18}s">⭐</span>`).join('')}</div>
+    <div class="rewards"><div class="reward"><span class="coin" style="vertical-align:middle">●</span> +${gold}<small>monete (doppie!)</small></div><div class="reward">✨ +${xp}<small>XP a ogni guerriero</small></div></div>
+    ${ups.length?`<div class="subt" style="color:#d9c8ff;margin:6px 0">⬆️ Sale di livello: ${ups.join(', ')}</div>`:''}
+    <div class="rbtns"><button class="btn ghost" onclick="worldScreen(${w},true)">Mappa</button>
+    ${next?`<button class="btn gold" onclick="startBattle(${n+1},true)">Prossima 🔥</button>`:''}</div></div>`),1900);
+}
 function defeat(){
   celebrate('E'); if(B.mode){modeEnd(false);return;}
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
@@ -4347,7 +4422,7 @@ function defeat(){
   setTimeout(()=>resultOverlay(`<div class="rpanel"><div class="ribbon lose">SCONFITTA</div>
     <div class="rewards"><div class="reward">✨ +${xp}<small>XP a ogni guerriero</small></div></div>
     <div class="subt" style="margin:10px 0 0">Prova a sfruttare i vantaggi di tipo, oppure apri qualche capsula per rinforzare la squadra.</div>
-    <div class="rbtns"><button class="btn ghost" onclick="home()">Home</button><button class="btn gold" onclick="startBattle(${B.n})">Riprova</button></div></div>`),1700);
+    <div class="rbtns"><button class="btn ghost" onclick="home()">Home</button><button class="btn gold" onclick="startBattle(${B.n}${B.hard?',true':''})">Riprova</button></div></div>`),1700);
 }
 
 // app installabile: service worker (solo quando il gioco è servito da un indirizzo web)
