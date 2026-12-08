@@ -1904,7 +1904,7 @@ function home(){
   const motes=Array.from({length:18},()=>`<i style="left:${rnd(2,98)}%;top:${rnd(20,90)}%;animation-delay:${rnd(0,6).toFixed(1)}s;animation-duration:${rnd(5,9).toFixed(1)}s"></i>`).join('');
   screen(`<div class="home">
     <div class="hero">
-      <div class="hero-bg" style="background-image:url(assets/arenas/${stageArena(n)}.webp)"></div><div class="hero-shade"></div>
+      <div class="hero-bg" style="background-image:url(assets/arenas/altopiano.webp)"></div><div class="hero-shade"></div>
       <div class="motes">${motes}</div>
       <div class="hero-top"><span class="hl">${sndBtn()}<span class="chip"><span class="star">★</span>${totalStars()}/${MAX_STAGE*3}<span class="sep"></span>🛡️ Lv ${avg}</span></span>${coinChip()}</div>
       ${logoHtml()}
