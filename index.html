@@ -1083,6 +1083,17 @@ html{background:#0c0f2c}
 .inmoves .screen:has(>.field2) .arena{justify-content:space-between;gap:0;padding:0 10vw 0 15vw}
 .inmoves .screen:has(>.field2) .fa{width:clamp(90px,25vw,190px)}
 @media (orientation:landscape) and (max-height:540px){.screen:has(>.field2) .arena{justify-content:center;gap:clamp(120px,28vw,300px);padding:0}.inmoves .screen:has(>.field2) .arena{justify-content:center;gap:clamp(140px,32vw,340px);padding:0}}
+
+/* ---------- effetti dipinti ---------- */
+.wf-slash.img{border:0;box-shadow:none;border-radius:0;background:center/contain no-repeat;filter:drop-shadow(0 0 10px var(--c));width:130px;height:180px}
+.wf-slash.img.big{width:240px;height:330px}
+.wf-beam.img{background:url(assets/vfx/fx2_spear_flash.webp) right center/auto 100% no-repeat;height:44px;box-shadow:none;border-radius:0}
+.wf-beam.img.big{height:70px}
+.wf-ground.img{background:url(assets/vfx/fx2_ground_wave.webp) center/contain no-repeat;border-radius:0;width:200px;height:110px;filter:none}
+.wf-ground.img.big{width:320px;height:170px}
+.wf-shock.img{border:0;box-shadow:none;background:url(assets/vfx/fx2_shock_ring.webp) center/contain no-repeat;width:160px;height:50px;margin:-25px 0 0 -80px;animation:wfShockImg .6s ease-out forwards}
+@keyframes wfShockImg{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+.wf-pop{position:absolute;background:center/contain no-repeat;z-index:12;pointer-events:none}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -2998,7 +3009,7 @@ const VFX={FIRE:{ball:'fire_ball',burst:'fire_burst',slash:'fire_slash',big:'fir
   AIR:{ball:'wind_blade',burst:'air_burst',slash:'air_slash',big:'tornado'},
   BOLT:{ball:'bolt_orb',burst:'bolt_burst',slash:'bolt_slash',big:'bolt_strike'}};
 const VFX_MS=840; let vfxN=0;
-whenIdle(()=>Object.values(VFX).forEach(o=>Object.values(o).forEach(n=>preImg(`assets/vfx/${n}.webp`))),3000);
+whenIdle(()=>{ Object.values(VFX).forEach(o=>Object.values(o).forEach(n=>preImg(`assets/vfx/${n}.webp`))); ['slash_FIRE','slash_WATER','slash_AIR','slash_BOLT','ground_wave','hit_star','crit_burst','spear_flash','shock_ring','heal_burst','shield_flash','ko_burst'].forEach(n=>preImg(`assets/vfx/fx2_${n}.webp`)); },3000);
 function vfx(name,cx,cy,size,{flip=false,anchor='center',ms=VFX_MS}={}){
   const host=fieldEl(); if(!host)return null;
   const im=document.createElement('img'); im.className='vfx'; im.alt=''; im.src=`assets/vfx/${name}.webp?v=${++vfxN}`; // ?v= fa ripartire l'animazione da capo
@@ -3235,7 +3246,7 @@ async function performAction(actor,m,mult,block){
     if(t===act(t.side)){ if(block<1&&B.defKind==='dodge')dodgeAnim(t,B.defDir==='up'); else if(block<1)guardAnim(t,actor,block<=.25); else impact(t,mm,{throw:mm>=1.5&&!juggle&&t.hp>0,weak:mm<=.5,react:t.hp>0?reactKind(actor,m,mi):null}); } else shake(t);
     portraitFx(t,'ouch'); if(mm>=1.5){ (actor.side==='A'?B.allies:B.enemies).forEach(f=>{ if(f.hp>0)portraitFx(f,f===actor?'happy':'cheer'); }); }
     if(t===act(t.side)&&!juggle&&mm<1.5){ if(m.k==='all')comic(t,'KABOOM!','#ff9a3c'); else if(Math.random()<.35)comic(t,pick(['PAF!','TUD!','BAM!','POW!']),'#fff'); }
-    if(t.hp<=0&&t===act(t.side)){ setTimeout(()=>koFly(t),420); setTimeout(()=>vox(t,'ko'),120); }
+    if(t.hp<=0&&t===act(t.side)){ setTimeout(()=>koFly(t),420); setTimeout(()=>vox(t,'ko'),120); vfxPop('ko_burst',t,220,700); }
     sfxHit(actor,mm>=1.5); if(t.hp<=0)setTimeout(()=>sfx('ko'),250);
     if(t.side==='A')buzz(mm>=1.3?[60,40,90]:50); else if(r.mult>=1.5)buzz(30);
     hitFx(t,r.mult,r.eff); if(t===act(t.side)){ weaponFx(actor,t,mm,mi); if(t.hp>0&&Math.random()<.75)setTimeout(()=>vox(t,'hurt'),60); } if(t===act(t.side)&&(mi>0||mm>=1.5))groundMark(t,actor.d.type,mi===2||mm>=1.5); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
@@ -3256,8 +3267,8 @@ async function performAction(actor,m,mult,block){
   const fx={ // effetto della mossa secondo il suo tipo (le regole non cambiano, cambia solo la scena)
     apply:()=>{
       if(m.k==='all'){hitOne(target,1.5); alive(foes).filter(f=>f!==target).forEach(f=>hitOne(f,.5));}
-      else if(m.k==='heal'){sfx('heal');const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
-      else if(m.k==='shield'){actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; floatTxt(actor,'🛡️ SCUDO','#7fd8ff','big');}
+      else if(m.k==='heal'){sfx('heal'); alive(friends).forEach(f=>{ if(f===act(f.side))vfxPop('heal_burst',f,170,800); });const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
+      else if(m.k==='shield'){actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; floatTxt(actor,'🛡️ SCUDO','#7fd8ff','big'); vfxPop('shield_flash',actor,190,800);}
       else if(m.k==='rage'){actor.rage=mult>=1.5?5:4; floatTxt(actor,'💢 FURIA!','#ff4a4a','big');}
       else if(m.k==='combo'){for(let i=0;i<3&&target.hp>0;i++)hitOne(target,B.comboHits?B.comboHits[i]:1);}
       else {const d=hitOne(target); extras(d);}
@@ -4296,9 +4307,9 @@ function ambientInit(ar){ const host=fieldEl(); if(!host||!document.createElemen
 // ===================== EFFETTI DELLE ARMI: onde che attraversano il campo =====================
 // spada = mezzaluna di luce che vola; lancia = raggio che trapassa; ascia/mazza = onda lungo il terreno; arco/pugni = anelli d'aria
 function wfxEl(cls,col,x,y){ const host=fieldEl(); if(!host)return null; const d=document.createElement('div'); d.className='wfx '+cls; d.style.setProperty('--c',col); d.style.left=x+'px'; d.style.top=y+'px'; host.appendChild(d); return d; }
-function slashWave(p0,p1,col,big){
+function slashWave(p0,p1,col,big,E){
   const dx=p1.x-p0.x, dy=p1.y-p0.y, ang=Math.atan2(dy,dx)*180/Math.PI, dist=Math.hypot(dx,dy), over=big?320:140;
-  const d=wfxEl('wf-slash'+(big?' big':''),col,p0.x,p0.y); if(!d)return; const ux=dx/dist, uy=dy/dist;
+  const d=wfxEl('wf-slash'+(big?' big':'')+(E?' img':''),col,p0.x,p0.y); if(!d)return; if(E)d.style.backgroundImage=`url(assets/vfx/fx2_slash_${E}.webp)`; const ux=dx/dist, uy=dy/dist;
   d.animate([{transform:`translate(-50%,-50%) rotate(${ang}deg) scale(.4)`,opacity:0},{transform:`translate(calc(-50% + ${dx*.15}px),calc(-50% + ${dy*.15}px)) rotate(${ang}deg) scale(1)`,opacity:1,offset:.15},
     {transform:`translate(calc(-50% + ${dx+ux*over}px),calc(-50% + ${dy+uy*over}px)) rotate(${ang}deg) scale(${big?1.6:1.1})`,opacity:0}],{duration:big?520:360,easing:'cubic-bezier(.2,.7,.4,1)'});
   setTimeout(()=>d.remove(),big?540:380);
@@ -4306,27 +4317,32 @@ function slashWave(p0,p1,col,big){
 }
 function thrustBeam(p0,p1,col,big){
   const dx=p1.x-p0.x, dy=p1.y-p0.y, ang=Math.atan2(dy,dx)*180/Math.PI, len=Math.hypot(dx,dy)+(big?260:90);
-  const d=wfxEl('wf-beam'+(big?' big':''),col,p0.x,p0.y); if(!d)return; d.style.width=len+'px'; d.style.transform=`translateY(-50%) rotate(${ang}deg)`;
+  const d=wfxEl('wf-beam img'+(big?' big':''),col,p0.x,p0.y); if(!d)return; d.style.width=len+'px'; d.style.transform=`translateY(-50%) rotate(${ang}deg)`;
   d.animate([{clipPath:'inset(0 100% 0 0)',opacity:1},{clipPath:'inset(0 0 0 0)',opacity:1,offset:.35},{clipPath:'inset(0 0 0 85%)',opacity:0}],{duration:big?420:300,easing:'ease-out'}); setTimeout(()=>d.remove(),440);
   const x=wfxEl('wf-cross',col,p1.x,p1.y); if(x)setTimeout(()=>x.remove(),420);
 }
 function groundWave(p0,p1,col,big){
   const host=fieldEl(); if(!host)return; const y=p1.bottom-6, dir=p1.x>p0.x?1:-1, x0=p0.x+dir*30;
-  const d=wfxEl('wf-ground'+(big?' big':''),col,x0,y); if(!d)return; const dist=(p1.x-x0)+dir*(big?220:60);
+  const d=wfxEl('wf-ground img'+(big?' big':''),col,x0,y); if(!d)return; if(dir<0)d.style.scale='-1 1'; const dist=(p1.x-x0)+dir*(big?220:60);
   d.animate([{transform:'translate(-50%,-100%) scale(.5,.3)',opacity:.2},{transform:`translate(calc(-50% + ${dist*.8}px),-100%) scale(1,1)`,opacity:1,offset:.7},{transform:`translate(calc(-50% + ${dist}px),-100%) scale(1.3,.6)`,opacity:0}],{duration:big?560:420,easing:'ease-in'});
   setTimeout(()=>d.remove(),580);
   const n=big?16:8; for(let i=0;i<n;i++)setTimeout(()=>{ const x=x0+(dist*.8)*i/n; P({x,y:y-4,vx:rnd(-50,50),vy:-rnd(120,260),grav:900,size:rnd(4,8),max:.6,color:pick(['#8a6a4a','#b08a5a','#d8c8a0',col]),core:'#fff'}); },i*24);
 }
+// effetto dipinto che compare e svanisce su un guerriero (colpo, critico, cura, scudo, KO)
+function vfxPop(name,f,size=150,dur=520){ if(LITE()||!f)return; const p=fxPoint(f,.5); if(!p.h)return; const host=fieldEl(); if(!host)return;
+  const d=document.createElement('div'); d.className='wfx wf-pop'; d.style.cssText=`left:${p.x}px;top:${p.y}px;width:${size}px;height:${size}px;background-image:url(assets/vfx/fx2_${name}.webp)`; host.appendChild(d);
+  d.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(-10deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.05) rotate(0)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(1.25)',opacity:0}],{duration:dur,easing:'ease-out'}); setTimeout(()=>d.remove(),dur+20); }
 function airRings(p1,col,big){ for(let i=0;i<(big?4:3);i++)setTimeout(()=>{ const d=wfxEl('wf-ring',col,p1.x,p1.y); if(d)setTimeout(()=>d.remove(),520); },i*70); }
 function weaponFx(actor,t,mm,mi){
   if(LITE()||!B)return; const now=performance.now(); if(now-(t._wfx||0)<140)return; t._wfx=now;
   const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword', col=TYPES[actor.d.type].color, big=mi===2||mm>=1.5;
   const p0=fxPoint(actor,.45), p1=fxPoint(t,.45); if(!p0.h||!p1.h)return;
-  if(w==='sword'||w==='quick'){ if(mi>0||mm>=1.5)slashWave(p0,p1,col,big); else { const d=wfxEl('wf-arc',col,p1.x,p1.y); if(d)setTimeout(()=>d.remove(),320); } }
+  if(w==='sword'||w==='quick'){ if(mi>0||mm>=1.5)slashWave(p0,p1,col,big,actor.d.type); else { const d=wfxEl('wf-arc',col,p1.x,p1.y); if(d)setTimeout(()=>d.remove(),320); } }
   else if(w==='spear')thrustBeam(p0,p1,col,big||mi>0);
   else if(w==='heavy'){ if(mi>0||mm>=1.5)groundWave(p0,p1,col,big); else airRings(p1,col,false); }
   else airRings(p1,col,big);
-  if(big){ const r=wfxEl('wf-shock',col,p1.x,p1.bottom-10); if(r)setTimeout(()=>r.remove(),620); }
+  if(big){ const r=wfxEl('wf-shock img',col,p1.x,p1.bottom-10); if(r)setTimeout(()=>r.remove(),620); }
+  vfxPop(mm>=1.5?'crit_burst':'hit_star',t,mm>=1.5?190:110);
 }
 // ===================== VERSI DEI GUERRIERI (fatti dal gioco: grido, sforzo, colpito, KO) =====================
 const VOX_F=['giovanna','boudicca','takeko','tomoe','lakshmi','hatshepsut','artemisia','freydis','kabel','bradamante','mulan','amina','khutulun','batrieu','zenobia','amanirenas','idia','ippolita','vasilisa','brunilde','babayaga','medusa','sfinge'];
