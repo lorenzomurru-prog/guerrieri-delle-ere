@@ -1048,6 +1048,8 @@ html{background:#0c0f2c}
 .langmenu button{border:0;border-radius:10px;padding:8px 14px;background:#ffffff12;color:#fff;font:400 16px 'Lilita One',sans-serif;text-align:left;cursor:pointer}
 .langmenu button.on{background:#ffd75a;color:#3a2400}
 
+.hero .logo-img{width:min(340px,66%);margin:-16px auto -10px}
+.starterwrap .logo-img{display:block;width:min(420px,86%);margin:8px auto 0;filter:drop-shadow(0 10px 16px #000b)}
 .logo-css{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto!important;width:auto!important;padding-top:clamp(70px,16vw,118px)}
 .logo-css .lg-emb{position:absolute;top:0;left:50%;width:clamp(150px,34vw,250px);transform:translateX(-50%);filter:drop-shadow(0 6px 0 #0d1640) drop-shadow(0 12px 18px #000a);z-index:-1}
 .logo-css b{position:relative;font:400 clamp(46px,11.5vw,88px)/.92 'Lilita One',sans-serif;letter-spacing:1px;background:linear-gradient(180deg,#fff8c4 0%,#ffd23a 48%,#f08a0c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
@@ -2355,7 +2357,7 @@ function hdr(title,back=true){
     ${title?`<span class="ttl">${title}</span>`:''}${coinChip()}</div>`;
 }
 // logo del gioco (uguale in tutte le lingue): stemma con scudo, clessidra, spada e lancia + scritta
-const logoHtml=()=>`<div class="logo logo-css"><svg class="lg-emb" viewBox="0 0 240 190" aria-hidden="true">
+const logoCss=()=>`<div class="logo logo-css"><svg class="lg-emb" viewBox="0 0 240 190" aria-hidden="true">
   <defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc23a"/><stop offset="1" stop-color="#d9800f"/></linearGradient>
   <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63d8"/><stop offset="1" stop-color="#16246a"/></linearGradient>
   <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef4ff"/><stop offset=".5" stop-color="#b9c6dc"/><stop offset="1" stop-color="#7c8aa6"/></linearGradient></defs>
@@ -2368,6 +2370,7 @@ const logoHtml=()=>`<div class="logo logo-css"><svg class="lg-emb" viewBox="0 0 
     <path d="M-18 -38 H18 C18 -14 4 -6 4 0 C4 6 18 14 18 38 H-18 C-18 14 -4 6 -4 0 C-4 -6 -18 -14 -18 -38Z" fill="#cfe8ff88" stroke="#fff" stroke-width="2.5"/>
     <path d="M-12 -26 H12 C10 -14 2 -8 0 -3 C-2 -8 -10 -14 -12 -26Z" fill="#ffd75a"/><path d="M0 2 L0 22" stroke="#ffd75a" stroke-width="2.5"/><path d="M-14 36 C-8 24 8 24 14 36Z" fill="#ffd75a"/></g>
   <circle cx="120" cy="8" r="5" fill="#fff6c0" opacity=".9"/></svg><b>WARRIORS</b><span>OF THE AGES</span></div>`;
+const logoHtml=()=>`<img class="logo logo-img" src="assets/ui/logo.webp" alt="Warriors of the Ages" draggable="false" onerror="this.outerHTML=logoCss()">`;
 const nextStage=()=>Math.min(S.cleared+1,MAX_STAGE);
 // arena di ogni battaglia, scelta in base al luogo della tappa (le altre modalità ruotano le arene nella natura)
 const STAGE_ARENA=['altopiano2','autunno','vichinghi','deserto','colosseo','altopiano','tempio','deserto','egitto','altopiano2',
