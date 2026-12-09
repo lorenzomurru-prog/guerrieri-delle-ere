@@ -1074,6 +1074,13 @@ html{background:#0c0f2c}
 @keyframes wfArc{from{transform:rotate(-80deg) scale(.6);opacity:1}to{transform:rotate(60deg) scale(1.1);opacity:0}}
 .wf-shock{width:60px;height:22px;margin:-11px 0 0 -30px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 16px var(--c);animation:wfShock .6s ease-out forwards}
 @keyframes wfShock{from{transform:scale(.4);opacity:1}to{transform:scale(7,4);opacity:0;border-width:1px}}
+
+/* ---------- guerrieri più distanti in battaglia (si vedono meglio gli attacchi) ---------- */
+.arena{gap:clamp(110px,32vw,380px)}
+@media(max-width:560px){.arena{justify-content:space-between;gap:0;padding:0 11vw}.fa{width:clamp(90px,26vw,140px)}}
+.inmoves .screen:has(>.field2) .arena{justify-content:space-between;gap:0;padding:0 10vw 0 15vw}
+.inmoves .screen:has(>.field2) .fa{width:clamp(90px,25vw,190px)}
+@media (orientation:landscape) and (max-height:540px){.screen:has(>.field2) .arena{justify-content:center;gap:clamp(120px,28vw,300px);padding:0}.inmoves .screen:has(>.field2) .arena{justify-content:center;gap:clamp(140px,32vw,340px);padding:0}}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
