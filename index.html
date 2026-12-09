@@ -706,9 +706,9 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .hstage{position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center;align-items:flex-end;z-index:2}
 .hped{position:relative;width:min(220px,30vw);display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .hped::before{content:"";position:absolute;bottom:34px;left:14%;right:14%;height:26px;border-radius:50%;background:radial-gradient(ellipse,#000a,transparent 70%)}
-.hped .wimg{position:relative;height:clamp(150px,22vw,215px);max-width:100%;object-fit:contain;transform-origin:50% 100%;
+.hped .wimg{position:relative;height:clamp(112px,16vw,165px);max-width:100%;object-fit:contain;transform-origin:50% 100%;
   animation:idle 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 4px #0007);transition:transform .2s}
-.hped.mid .wimg{height:clamp(170px,25vw,245px);animation-delay:-.8s}
+.hped.mid .wimg{height:clamp(128px,19vw,188px);animation-delay:-.8s}
 .hped:nth-child(3) .wimg{animation-delay:-1.6s}
 .hped:hover .wimg{transform:translateY(-10px) scale(1.05)}
 .hped .hname{display:flex;align-items:center;gap:6px;margin-top:4px;padding:4px 12px 4px 4px;border-radius:999px;background:#0b0e2ce0;
@@ -1040,6 +1040,19 @@ html{background:#0c0f2c}
   .bbar .btn.small{padding:5px 9px;font-size:12px}.bbar .chip{padding:4px 8px}
   .teamslots{flex-wrap:nowrap;gap:2px}.teamslots .ped{width:33%;max-width:130px}.teamslots .ped .wimg{height:min(120px,30vw);max-width:100%}.teamslots .disk{width:80%;height:26px}.teamslots .ped .pname{font-size:13px}
 }
+
+/* ---------- lingue ---------- */
+.langbtn{width:38px;height:38px;border-radius:50%;border:2px solid #ffffff40;background:#0b0e2cc8;font-size:20px;cursor:pointer;margin-right:6px;padding:0;line-height:34px}
+.st-lang{position:absolute;top:12px;left:12px;z-index:5}.starterwrap{position:relative}
+.langmenu{position:fixed;top:56px;left:56px;z-index:90;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:16px;background:#141a46f2;box-shadow:0 10px 30px #000a,inset 0 0 0 2px #ffffff30}
+.langmenu button{border:0;border-radius:10px;padding:8px 14px;background:#ffffff12;color:#fff;font:400 16px 'Lilita One',sans-serif;text-align:left;cursor:pointer}
+.langmenu button.on{background:#ffd75a;color:#3a2400}
+
+.logo-css{display:flex;flex-direction:column;align-items:center;text-align:center;margin:6px auto 0!important;width:auto!important}
+.logo-css b{font:400 clamp(44px,11vw,84px)/.95 'Lilita One',sans-serif;letter-spacing:1px;color:#ffd75a;background:linear-gradient(180deg,#fff6b0 0%,#ffd23a 45%,#f39a12 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:3px #1c2a6a;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #0d1640) drop-shadow(0 10px 14px #000a)}
+.logo-css span{margin-top:-4px;padding:4px 22px;border-radius:10px;background:linear-gradient(180deg,#e2483d,#a81f2a);box-shadow:inset 0 2px 0 #ff9a8a,0 4px 0 #6a0f18,0 8px 14px #0008;
+  font:400 clamp(18px,4.4vw,30px) 'Lilita One',sans-serif;color:#fff3dc;letter-spacing:2px;text-shadow:0 2px 0 #6a0f18}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -1074,7 +1087,7 @@ html{background:#0c0f2c}
   .hero .logo{width:min(260px,62%);margin:-22px auto -12px}
   .hero .tagline{font-size:11px;margin-top:4px}
   .hstage{bottom:3%}.hped{width:min(160px,15vw)}
-  .hped .wimg{height:clamp(80px,27vh,130px)}.hped.mid .wimg{height:clamp(90px,31vh,150px)}
+  .hped .wimg{height:clamp(66px,22vh,108px)}.hped.mid .wimg{height:clamp(76px,25vh,124px)}
   .hped .hname{font-size:11px;padding:2px 8px 2px 2px}.hped .hname small{display:none}
   .home-panel{height:100%;overflow-y:auto;padding:14px 14px 20px}.home-panel>*{flex-shrink:0}
   .playbtn{margin-top:0;font-size:26px;padding:12px 44px}
@@ -1933,6 +1946,67 @@ const MAX_STAGE=50; // Atto I: 1–15 · Atto II «Le Leggende»: 16–30 · Att
 
 // ===================== UTIL =====================
 const app=document.getElementById('app');
+// ===================== LINGUE: italiano (originale), inglese, spagnolo =====================
+// I testi dei dati (nomi, mosse, passive, storie…) vengono sostituiti al caricamento; quelli dell'interfaccia
+// vengono tradotti al volo appena compaiono sullo schermo (dizionario + regole per le frasi con numeri e nomi).
+const LANGS={it:['🇮🇹','Italiano'],en:['🇬🇧','English'],es:['🇪🇸','Español']};
+let LANG=S.lang||(()=>{const l=((typeof navigator!=='undefined'&&navigator.language)||'it').slice(0,2); return S.team&&S.team.length?'it':(LANGS[l]?l:'en');})();
+{ const q=((typeof location!=='undefined'&&location.search)||'').match(/[?&]lang=(it|en|es)/); if(q)LANG=q[1]; }
+if(!LANGS[LANG])LANG='it';
+const L10N={ui:{},rules:[],data:null}; const L10N_MISS=new Set(); const trDone=new WeakSet();
+function trText(txt){
+  if(LANG==='it'||!txt)return txt; const t=txt.trim(); if(!t||!/\p{L}/u.test(t))return txt;
+  const D=L10N.ui; let r=D[t];
+  if(r==null){ const k=t.replace(/\d+/g,'#'); if(k!==t&&D[k]!=null){ const nums=t.match(/\d+/g); let i=0; r=D[k].replace(/#/g,()=>nums[i++]); } }
+  if(r==null){ const m=t.match(/^([^\p{L}\d]+)(.*)$/u); if(m){ const u=m[2]; if(D[u]!=null)r=m[1]+D[u]; else { const k=u.replace(/\d+/g,'#'); if(D[k]!=null){ const nums=u.match(/\d+/g)||[]; let i=0; r=m[1]+D[k].replace(/#/g,()=>nums[i++]); } } } }
+  if(r==null){ for(const [re,rp] of L10N.rules){ if(re.test(t)){ r=t.replace(re,rp); break; } } }
+  if(r==null){ if(window.L10N_COLLECT)L10N_MISS.add(t); return txt; }
+  return txt.replace(t,r);
+}
+function trNode(root){
+  if(LANG==='it'||!root)return;
+  if(root.nodeType===3){ if(!trDone.has(root)){ const v=trText(root.nodeValue); if(v!==root.nodeValue)root.nodeValue=v; trDone.add(root); } return; }
+  if(root.nodeType!==1||root.tagName==='SCRIPT'||root.tagName==='STYLE')return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; const list=[]; while(n=w.nextNode())list.push(n); list.forEach(trNode);
+  root.querySelectorAll&&root.querySelectorAll('[title]').forEach(e=>{ const v=trText(e.title); if(v!==e.title)e.title=v; });
+}
+function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined')return; trNode(document.body);
+  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData'){ trDone.delete(m.target); trNode(m.target); } else m.addedNodes.forEach(trNode); } })
+    .observe(document.body,{childList:true,subtree:true,characterData:true}); }
+// carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
+function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=1`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+function applyLang(P){
+  Object.assign(L10N.ui,P.ui||{}); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
+  const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
+    if(h.name)d.name=h.name; if(h.era)d.era=h.era; if(h.title)d.title=h.title; if(h.bio)d.bio=h.bio; if(h.p)d.passive={n:h.p[0],d:h.p[1]};
+    if(h.moves)d.moves.forEach((m,i)=>{ if(h.moves[i])m.n=h.moves[i]; }); if(h.quote&&typeof QUOTES!=='undefined')QUOTES[d.id]=h.quote; });
+  if(D.uniq)Object.entries(D.uniq).forEach(([k,v])=>{ if(UNIQ[k]){UNIQ[k].s=v[0]; UNIQ[k].d=v[1];} });
+  if(D.kind)Object.assign(KIND_TXT,D.kind);
+  if(D.roles)Object.entries(D.roles).forEach(([k,v])=>{ if(ROLES[k])ROLES[k].n=v; });
+  if(D.types)Object.entries(D.types).forEach(([k,v])=>{ if(TYPES[k])TYPES[k].name=v; });
+  if(D.rarity)Object.entries(D.rarity).forEach(([k,v])=>{ if(RARITY[k])RARITY[k].n=v; });
+  if(D.chapters)D.chapters.forEach((v,i)=>CHAPTERS[i]=v);
+  if(D.worlds)D.worlds.forEach((v,i)=>{ if(WORLDS[i])WORLDS[i].name=v; });
+  if(D.places)D.places.forEach((v,i)=>{ if(STAGE_GEO[i])STAGE_GEO[i][2]=v; });
+  if(D.weather)D.weather.forEach((v,i)=>{ if(v&&WEATHER[i]){WEATHER[i].n=v[0]; WEATHER[i].d=v[1];} });
+  if(D.daily)D.daily.forEach((v,i)=>{ if(DAILY_RULES[i]){DAILY_RULES[i].n=v[0]; if(v[1])DAILY_RULES[i].d=v[1];} });
+  if(D.ach)D.ach.forEach((v,i)=>{ if(ACH[i])ACH[i].t=v; });
+  if(D.coll)D.coll.forEach((v,i)=>{ if(COLLEZIONI[i])COLLEZIONI[i].n=v; });
+  if(D.capsules)D.capsules.forEach((v,i)=>{ if(CAPSULES[i]){CAPSULES[i].n=v[0]; CAPSULES[i].d=v[1];} });
+  if(D.regions)D.regions.forEach((v,i)=>{ if(REGIONS[i])REGIONS[i].n=v; });
+  if(D.storia)D.storia.forEach((v,i)=>STORIA[i]=v);
+  if(D.ere)D.ere.forEach((v,i)=>{ if(ERE_TL[i]){ERE_TL[i][2]=v[0]; ERE_TL[i][3]=v[1];} });
+  if(D.quiz)QUIZ.splice(0,QUIZ.length,...D.quiz);
+  if(D.elname)Object.assign(ELN,D.elname);
+  if(D.syn)Object.entries(D.syn).forEach(([k,v])=>SYN_TXT[k]=v);
+  document.documentElement.lang=LANG; if(D.title)document.title=D.title;
+}
+function setLang(l){ if(!LANGS[l])return; S.lang=l; save(); location.reload(); }
+function langMenu(ev){ ev&&ev.stopPropagation(); document.querySelector('.langmenu')?.remove();
+  const m=document.createElement('div'); m.className='langmenu'; m.innerHTML=Object.entries(LANGS).map(([k,[f,n]])=>`<button class="${k===LANG?'on':''}" onclick="setLang('${k}')">${f} ${n}</button>`).join('');
+  document.body.appendChild(m); setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),10); }
+const langBtn=()=>`<button class="langbtn" onclick="langMenu(event)" title="Lingua">${LANGS[LANG][0]}</button>`;
 // versione di prova della battaglia (intenzioni, contrattacco, minigiochi, ritmo): prova.html o ?prova
 const PROVA=true; // battaglia nuova (intenzioni, contrattacco, minigiochi, ritmo): ora è quella ufficiale
 let SPEED=1; // velocità delle battaglie (solo nella versione di prova)
@@ -2249,7 +2323,8 @@ function hdr(title,back=true){
   return `<div class="hdr">${back?`<button class="btn small ghost" onclick="home()">◀ Indietro</button>`:'<span></span>'}
     ${title?`<span class="ttl">${title}</span>`:''}${coinChip()}</div>`;
 }
-const logoHtml=()=>`<img class="logo" src="assets/ui/logo.webp" alt="Guerrieri delle Ere" onerror="this.outerHTML='<div class=&quot;logo-txt&quot;>GUERRIERI<br>DELLE ERE</div>'">`;
+const LOGO_TXT={en:['WARRIORS','OF THE AGES'],es:['GUERREROS','DE LAS ERAS']};
+const logoHtml=()=>LOGO_TXT[LANG]?`<div class="logo logo-css"><b>${LOGO_TXT[LANG][0]}</b><span>${LOGO_TXT[LANG][1]}</span></div>`:`<img class="logo" src="assets/ui/logo.webp" alt="Guerrieri delle Ere" onerror="this.outerHTML='<div class=&quot;logo-txt&quot;>GUERRIERI<br>DELLE ERE</div>'">`;
 const nextStage=()=>Math.min(S.cleared+1,MAX_STAGE);
 // arena di ogni battaglia, scelta in base al luogo della tappa (le altre modalità ruotano le arene nella natura)
 const STAGE_ARENA=['altopiano2','autunno','vichinghi','deserto','colosseo','altopiano','tempio','deserto','egitto','altopiano2',
@@ -2273,7 +2348,7 @@ function starterScreen(){
         ${statsHtml(d)}
         <div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div>
         <button class="btn gold">Scegli ${d.name.split(' ')[0]}</button></div></div>`;}).join('');
-  screen(`<div class="starterwrap">${logoHtml()}
+  screen(`<div class="starterwrap"><div class="st-lang">${langBtn()}</div>${logoHtml()}
     <div class="title">Scegli il tuo primo guerriero</div>
     <div class="subt">Inizierai con lui. Gli altri li sbloccherai con le capsule e sconfiggendo i boss, fino ad avere una squadra di 3 titolari.</div>
     <div class="starters">${cards}</div></div>`);
@@ -2300,7 +2375,7 @@ function home(){
     <div class="hero">
       <div class="hero-bg" style="background-image:url(assets/arenas/altopiano.webp)"></div><div class="hero-shade"></div>
       <div class="motes">${motes}</div>
-      <div class="hero-top"><span class="hl">${sndBtn()}<span class="chip"><span class="star">★</span>${totalStars()}/${MAX_STAGE*3}<span class="sep"></span>🛡️ Lv ${avg}</span></span>${coinChip()}</div>
+      <div class="hero-top"><span class="hl">${sndBtn()}${langBtn()}<span class="chip"><span class="star">★</span>${totalStars()}/${MAX_STAGE*3}<span class="sep"></span>🛡️ Lv ${avg}</span></span>${coinChip()}</div>
       ${logoHtml()}
       <div class="tagline">Le più grandi leggende della storia si sfidano nell'Arena del Tempo</div>
       <div class="hstage">${peds}</div>
@@ -2396,7 +2471,7 @@ function howTo(){
     ${gi('⭐','La mossa ★ ha una ricarica; la mossa ★★ è <b>unica</b> per ogni guerriero e si sblocca al livello 3.')}
     ${gi('📊','5 caratteristiche: ⚔️ Attacco, ✨ Speciale (mosse ★ e cure), 🛡️ Difesa, ❤️ Vita e 💨 Velocità (chi attacca per primo e schivate). Ognuno ha un ruolo e un\'<b>abilità passiva</b> ispirata alla sua storia (la trovi nella scheda 📜).')}
     ${h('🗺️ Il viaggio')}
-    ${gi('👑','30 battaglie in due atti. Ogni 5 battaglie c\'è un <b>boss</b>: a metà vita entra nella <b>seconda fase</b> e diventa più forte. I boss regalano un guerriero!')}
+    ${gi('👑','50 battaglie in 10 mondi, fino a Crono, il Titano del Tempo. Ogni 5 battaglie c\'è un <b>boss</b>: a metà vita entra nella <b>seconda fase</b> e diventa più forte. I boss regalano un guerriero!')}
     ${gi('🎁','Con le monete apri le <b>capsule</b>: 🥉 Bronzo (100) per comuni e rari, 🥈 Argento (350) per rari, epici e qualche leggendario, 🥇 Oro (1000) solo epici e leggendari.')}
     ${gi('◆','Se trovi un guerriero che hai già ricevi frammenti per farlo salire di <b>grado</b> e renderlo più forte.')}
     ${gi('📱','Se sul telefono va a scatti, nella schermata iniziale puoi scegliere <b>Effetti: leggeri</b>.')}</div>`);
@@ -4756,7 +4831,8 @@ function claimMiss(id){ const M=ensureMissions(), m=missDef(id); if(!m||M.got[id
 function claimMissAll(){ const M=ensureMissions(); if(M.all||!M.ids.every(id=>M.got[id]))return; M.all=1; S.gold+=MISS_ALL; save(); sfx('coin'); banner2(`+${MISS_ALL} monete!`); missScreen(); }
 // ===================== LINEA DEL TEMPO: tutti i guerrieri in ordine, dal più antico al più recente =====================
 const ERE_TL=[[-99999,'🏺','Antichità','prima del 476 d.C.'],[476,'🏰','Medioevo','476 – 1492'],[1492,'⛵','Età moderna','1492 – 1789'],[1789,'🚂','Età contemporanea','dopo il 1789']];
-const yearTxt=y=>y<0?`${-y} a.C.`:y<1000?`${y} d.C.`:`${y}`;
+const BCAD={it:['a.C.','d.C.'],en:['BC','AD'],es:['a. C.','d. C.']};
+const yearTxt=y=>{const [bc,ad]=BCAD[LANG]||BCAD.it; return y<0?`${-y} ${bc}`:y<1000?`${y} ${ad}`:`${y}`;};
 function timelineScreen(f){
   f=f||window.__tlf||'tutti'; window.__tlf=f;
   const list=ROSTER.filter(d=>d.year!=null&&(f==='tutti'||(f==='leggende'?d.myth:f==='tipi'?d.tipo:!d.myth&&!d.tipo))).sort((a,b)=>a.year-b.year||a.name.localeCompare(b.name));
@@ -4869,16 +4945,16 @@ function quizFromBio(){
   const k=Math.floor(Math.random()*4);
   if(k===0){ // di chi parla questa frase?
     const fr=d.bio.split(/(?<=[.!?»])\s/).filter(x=>x.length>40&&x.length<220).map(hide).filter(x=>!/^___/.test(x)||x.length>60);
-    if(fr.length){ const o=others(2); return [`Di chi si parla?<br><i>«${pick(fr)}»</i>`,[d.name,...o.map(x=>x.name)],d.id]; } }
-  if(k===1){ const o=pool.filter(x=>x.era!==d.era&&x.id!==d.id).sort(()=>Math.random()-.5).slice(0,2); return [`Da dove viene <b>${d.name}</b>?`,[d.era,...o.map(x=>x.era)],d.id]; }
+    if(fr.length&&(LANG==='it'||(L10N.data&&L10N.data.bios))){ const o=others(2); return [`Di chi si parla?<br><i>«${pick(fr)}»</i>`,[d.name,...o.map(x=>x.name)],d.id]; } }
+  if(k===1){ const o=pool.filter(x=>x.era!==d.era&&x.id!==d.id).sort(()=>Math.random()-.5).slice(0,2); return [`Da dove viene ${d.name}?`,[d.era,...o.map(x=>x.era)],d.id]; }
   if(k===2){ // chi è vissuto prima?
     const o=pool.filter(x=>!x.myth&&Math.abs(x.year-d.year)>150&&x!==d).sort(()=>Math.random()-.5).slice(0,2); if(!d.myth&&o.length===2){ const all=[d,...o].sort((a,b)=>a.year-b.year);
-      return ['Chi di questi tre è vissuto <b>prima</b>?',all.map(x=>x.name),all[0].id]; } }
+      return ['Chi di questi tre è vissuto prima?',all.map(x=>x.name),all[0].id]; } }
   // leggenda o storia?
   const DUBBI=['gilgamesh','artu','robinhood','tell','mulan','ragnar','kintaro','sigfrido','beowulf']; // forse esistiti: meglio non chiedere
   const real=pool.filter(x=>!x.myth&&!x.tipo), myth=pool.filter(x=>x.myth&&!DUBBI.includes(x.id));
-  if(Math.random()<.5){ const m=pick(myth), r=real.sort(()=>Math.random()-.5).slice(0,2); return ['Chi di questi è un personaggio delle <b>leggende</b> (non è esistito davvero)?',[m.name,...r.map(x=>x.name)],m.id]; }
-  const r=pick(real), m=myth.sort(()=>Math.random()-.5).slice(0,2); return ['Chi di questi è <b>esistito davvero</b>?',[r.name,...m.map(x=>x.name)],r.id];
+  if(Math.random()<.5){ const m=pick(myth), r=real.sort(()=>Math.random()-.5).slice(0,2); return ['Chi di questi è un personaggio delle leggende (non è esistito davvero)?',[m.name,...r.map(x=>x.name)],m.id]; }
+  const r=pick(real), m=myth.sort(()=>Math.random()-.5).slice(0,2); return ['Chi di questi è esistito davvero?',[r.name,...m.map(x=>x.name)],r.id];
 }
 // quiz tra una battaglia e l'altra: 5 domande al giorno, 20 monete per ogni risposta giusta
 function quizScreen(){
@@ -4891,7 +4967,7 @@ function quizScreen(){
 }
 async function quizNext(){
   if(!S.quiz||S.quiz.n>=5)return quizScreen(); S.quiz.used=S.quiz.used||[];
-  let item; if(Math.random()<.6){ item=quizFromBio(); } else { const pool=QUIZ.map((x,i)=>i).filter(i=>!S.quiz.used.includes(i)); const k=pick(pool.length?pool:QUIZ.map((x,i)=>i)); S.quiz.used.push(k); item=QUIZ[k]; }
+  let item; if(LANG!=='it'||Math.random()<.6){ item=quizFromBio(); } else { const pool=QUIZ.map((x,i)=>i).filter(i=>!S.quiz.used.includes(i)); const k=pick(pool.length?pool:QUIZ.map((x,i)=>i)); S.quiz.used.push(k); item=QUIZ[k]; }
   const ok=await quizPopup(item,`❓ DOMANDA ${S.quiz.n+1}/5`); S.quiz.n++;
   if(ok){S.quiz.ok++; S.quizTot=(S.quizTot||0)+1; S.gold+=20; sfx('coin'); missionEv('quiz');
     const w=item[2]&&S.owned[item[2]]; if(w){ w.shards=(w.shards||0)+3; banner2(`+20 monete · 🧩 +3 frammenti di ${byId(item[2]).name}`); } else banner2('+20 monete'); }
@@ -5221,7 +5297,7 @@ const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}c
 // se cambia solo la parte dopo # nell'indirizzo, ricarica per aprire la schermata richiesta
 window.addEventListener('hashchange',()=>location.reload());
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
-(function(){const h=location.hash.slice(1);
+function boot(){ startTranslator(); const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
   if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='collezioni'){collScreen();return;} if(h==='missioni'){missScreen();return;} if(h==='duesfida'){pvpSetup();return;}
   if(h==='mappa')worldScreen(); else if(h==='mondi')globeScreen(); else if(h.startsWith('mondo-'))worldScreen(+h.split('-')[1]-1); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
@@ -5230,7 +5306,8 @@ window.addEventListener('hashchange',()=>location.reload());
   else if(h.startsWith('boss')){const n=+h.split('-')[1]||5; window.DEMO=true; startBattle(n); setTimeout(()=>{B.e=B.enemies.length-1;B.shownE=null;B.hudKey={};refresh();bossIntro(act('E'));},1200);}
   else if(h.startsWith('mini')){const k=h.split('-')[1]||'all'; S.tut=Object.assign(S.tut||{},{moves:1,switch:1,element:1,attack:1,shield:1,intent:1}); startDuel('hatshepsut','kabel'); setTimeout(()=>{S.tut=S.tut||{}; ['m_'+k].forEach(x=>S.tut[x]=1); B.phase='anim'; setMoves(''); runMini(act('A'),{k});},1400);} // prova dei minigiochi
   else if(h.startsWith('duello')||h.startsWith('demo')){const [,a,b]=h.split('-'); window.DEMO=h.startsWith('demo'); startDuel(byId(a)?a:'alessandro',byId(b)?b:'cesare');}
-  else home();})();
+  else home();}
+loadLang().then(boot);
 </script>
 </body>
 </html>

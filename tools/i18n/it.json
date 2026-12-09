@@ -1,0 +1,2226 @@
+{
+ "heroes": {
+  "harald": {
+   "name": "Harald Hardrada",
+   "era": "Norvegia · 1015–1066",
+   "p": [
+    "Furia Berserker",
+    "Sotto metà vita fa +25% danni."
+   ],
+   "moves": [
+    "Ascia Variaga",
+    "Furia del Nord",
+    "Ascia Volante"
+   ],
+   "quote": "Per la Norvegia!"
+  },
+  "spartaco": {
+   "name": "Spartaco",
+   "era": "Tracia e Roma · ~111–71 a.C.",
+   "p": [
+    "Rivolta",
+    "+20% danni per ogni alleato messo KO."
+   ],
+   "moves": [
+    "Colpo di Gladio",
+    "Rivolta degli Schiavi",
+    "Catene Spezzate"
+   ],
+   "quote": "Meglio liberi che in catene!"
+  },
+  "giovanna": {
+   "name": "Giovanna d'Arco",
+   "era": "Francia · 1412–1431",
+   "p": [
+    "Ispirazione",
+    "Quando entra in campo cura tutta la squadra del 12%."
+   ],
+   "moves": [
+    "Martello Sacro",
+    "Stendardo d'Orléans",
+    "Bandiera della Pulzella"
+   ],
+   "quote": "Non ho paura: sono nata per questo!"
+  },
+  "arminio": {
+   "name": "Arminio",
+   "era": "Germania · ~18 a.C.–21 d.C.",
+   "p": [
+    "Teutoburgo",
+    "+30% danni contro un nemico appena entrato in campo."
+   ],
+   "moves": [
+    "Colpo di Mazza",
+    "Imboscata di Teutoburgo",
+    "Agguato nella Foresta"
+   ],
+   "quote": "Per la libertà della foresta!"
+  },
+  "ramses": {
+   "name": "Ramses II",
+   "era": "Antico Egitto · ~1303–1213 a.C.",
+   "p": [
+    "Faraone eterno",
+    "All'inizio di ogni suo turno recupera il 2% della vita."
+   ],
+   "moves": [
+    "Khopesh",
+    "Carica dei Carri",
+    "Sabbie di Qadesh"
+   ],
+   "quote": "Io sono il sole d'Egitto!"
+  },
+  "shaka": {
+   "name": "Shaka Zulu",
+   "era": "Africa australe · ~1787–1828",
+   "p": [
+    "Corna di bufalo",
+    "+25% danni se ha più vita (in %) del nemico."
+   ],
+   "moves": [
+    "Iklwa",
+    "Corna di Bufalo",
+    "Assegai Trafiggente"
+   ],
+   "quote": "Avanti, corna del bufalo!"
+  },
+  "leonida": {
+   "name": "Leonida",
+   "era": "Sparta · ~540–480 a.C.",
+   "p": [
+    "Le Termopili",
+    "Se è l'ultimo guerriero rimasto subisce il 30% di danni in meno."
+   ],
+   "moves": [
+    "Colpo di Lancia",
+    "Falange",
+    "Questo è Sparta!"
+   ],
+   "quote": "Venite a prenderle!"
+  },
+  "riccardo": {
+   "name": "Riccardo Cuor di Leone",
+   "era": "Inghilterra · 1157–1199",
+   "p": [
+    "Cuor di Leone",
+    "Una volta per battaglia sopravvive a un colpo mortale con 1 punto vita."
+   ],
+   "moves": [
+    "Spada Crociata",
+    "Cuor di Leone",
+    "Ruggito del Re"
+   ],
+   "quote": "Cuor di Leone non si arrende!"
+  },
+  "wallace": {
+   "name": "William Wallace",
+   "era": "Scozia · ~1270–1305",
+   "p": [
+    "Braveheart",
+    "I suoi colpi critici fanno danno doppio invece di +50%."
+   ],
+   "moves": [
+    "Claymore",
+    "Ponte di Stirling",
+    "Libertà!"
+   ],
+   "quote": "Libertà!"
+  },
+  "boudicca": {
+   "name": "Boudicca",
+   "era": "Britannia · morta ~61 d.C.",
+   "p": [
+    "Vendetta degli Iceni",
+    "Quando un alleato va KO, fa +30% danni per il resto della battaglia."
+   ],
+   "moves": [
+    "Lancia degli Iceni",
+    "Carro da Guerra",
+    "Londinium in Fiamme"
+   ],
+   "quote": "Combatto per la mia gente!"
+  },
+  "takeko": {
+   "name": "Nakano Takeko",
+   "era": "Giappone · 1847–1868",
+   "p": [
+    "Disciplina",
+    "Le sue mosse speciali si ricaricano un turno prima."
+   ],
+   "moves": [
+    "Taglio Rapido",
+    "Danza dei Petali",
+    "Tempesta di Petali"
+   ],
+   "quote": "Per l'onore di Aizu!"
+  },
+  "hanzo": {
+   "name": "Hattori Hanzō",
+   "era": "Giappone · 1542–1596",
+   "p": [
+    "Ombra",
+    "+15% di probabilità di schivare."
+   ],
+   "moves": [
+    "Shuriken",
+    "Colpo Fantasma",
+    "Bomba Fumogena"
+   ],
+   "quote": "Un'ombra non si cattura!"
+  },
+  "cavallopazzo": {
+   "name": "Cavallo Pazzo",
+   "era": "Grandi Pianure · ~1840–1877",
+   "p": [
+    "Coraggio",
+    "+30% danni contro nemici più in salute di lui o di livello più alto."
+   ],
+   "moves": [
+    "Freccia Precisa",
+    "Carica di Little Bighorn",
+    "Spirito del Cavallo"
+   ],
+   "quote": "Hoka hey! Avanti!"
+  },
+  "barbanera": {
+   "name": "Barbanera",
+   "era": "Caraibi · ~1680–1718",
+   "p": [
+    "Bottino",
+    "Se è in squadra, +25% monete a fine battaglia."
+   ],
+   "moves": [
+    "Sciabolata",
+    "Arrembaggio",
+    "Cannonata"
+   ],
+   "quote": "All'arrembaggio!"
+  },
+  "tomoe": {
+   "name": "Tomoe Gozen",
+   "era": "Giappone · XII secolo",
+   "p": [
+    "Occhio di falco",
+    "+15% di probabilità di colpo fortunato (critico)."
+   ],
+   "moves": [
+    "Fendente di Naginata",
+    "Turbine",
+    "Freccia della Genpei"
+   ],
+   "quote": "Una freccia, un bersaglio!"
+  },
+  "lakshmi": {
+   "name": "Rani Lakshmibai",
+   "era": "India · 1828–1858",
+   "p": [
+    "Regina di Jhansi",
+    "Le sue mosse speciali fanno +25% danni."
+   ],
+   "moves": [
+    "Danza della Spada",
+    "Carica di Jhansi",
+    "Galoppo di Jhansi"
+   ],
+   "quote": "La mia Jhansi non la cedo!"
+  },
+  "dartagnan": {
+   "name": "D'Artagnan",
+   "era": "Francia · ~1611–1673",
+   "p": [
+    "Spadaccino",
+    "+10% di schivata e +10% di colpo fortunato."
+   ],
+   "moves": [
+    "Stoccata",
+    "Tutti per Uno",
+    "Tutti per Uno!"
+   ],
+   "quote": "Tutti per uno, uno per tutti!"
+  },
+  "gengis": {
+   "name": "Gengis Khan",
+   "era": "Mongolia · ~1162–1227",
+   "p": [
+    "Arcieri a cavallo",
+    "Quando inizia la battaglia attacca sempre per primo."
+   ],
+   "moves": [
+    "Tiro a Cavallo",
+    "Pioggia di Frecce",
+    "Finta Ritirata"
+   ],
+   "quote": "Il cielo eterno è con me!"
+  },
+  "musashi": {
+   "name": "Miyamoto Musashi",
+   "era": "Giappone · ~1584–1645",
+   "p": [
+    "Due spade",
+    "Il colpo base ha il 20% di probabilità di colpire due volte."
+   ],
+   "moves": [
+    "Fendente Diretto",
+    "Stile a Due Spade",
+    "Il Vuoto"
+   ],
+   "quote": "Vinci prima nella mente!"
+  },
+  "attila": {
+   "name": "Attila",
+   "era": "Impero unno · morto 453",
+   "p": [
+    "Flagello di Dio",
+    "I colpi base hanno il 25% di probabilità di bruciare il nemico."
+   ],
+   "moves": [
+    "Arco Unno",
+    "Flagello di Dio",
+    "Saccheggio"
+   ],
+   "quote": "Dove passo io, l'erba non cresce!"
+  },
+  "alessandro": {
+   "name": "Alessandro Magno",
+   "era": "Macedonia · 356–323 a.C.",
+   "p": [
+    "Mai sconfitto",
+    "Finché è vivo, tutta la squadra fa +10% danni."
+   ],
+   "moves": [
+    "Xiphos",
+    "Carica di Gaugamela",
+    "Nodo Gordiano"
+   ],
+   "quote": "Nulla è impossibile per chi osa!"
+  },
+  "annibale": {
+   "name": "Annibale",
+   "era": "Cartagine · 247–183 a.C.",
+   "p": [
+    "Canne",
+    "Il suo primo attacco della battaglia fa +50% danni."
+   ],
+   "moves": [
+    "Falcata",
+    "Elefanti sulle Alpi",
+    "Trappola di Canne"
+   ],
+   "quote": "Troverò una strada, o ne aprirò una!"
+  },
+  "cesare": {
+   "name": "Giulio Cesare",
+   "era": "Roma · 100–44 a.C.",
+   "p": [
+    "Veni, vidi, vici",
+    "Dopo aver messo KO un nemico, il colpo successivo è sempre critico."
+   ],
+   "moves": [
+    "Gladio",
+    "Veni, Vidi, Vici",
+    "Il Dado è Tratto"
+   ],
+   "quote": "Veni, vidi, vici!"
+  },
+  "saladino": {
+   "name": "Saladino",
+   "era": "Egitto e Siria · ~1137–1193",
+   "p": [
+    "Generosità",
+    "Recupera il 10% dei danni che infligge."
+   ],
+   "moves": [
+    "Scimitarra",
+    "Cavalleria del Sultano",
+    "Pace di Gerusalemme"
+   ],
+   "quote": "La generosità è la mia spada!"
+  },
+  "hatshepsut": {
+   "name": "Hatshepsut",
+   "era": "Antico Egitto · ~1507–1458 a.C.",
+   "p": [
+    "Benedizione del Nilo",
+    "Le sue cure sono più forti del 20% e spengono le fiamme della squadra."
+   ],
+   "moves": [
+    "Raggio del Sole",
+    "Benedizione del Nilo",
+    "Obelisco di Karnak"
+   ],
+   "quote": "Il Nilo mi benedice!"
+  },
+  "bodhidharma": {
+   "name": "Bodhidharma",
+   "era": "India e Cina · V–VI secolo",
+   "p": [
+    "Mente Zen",
+    "Non può essere stordito né bruciato."
+   ],
+   "moves": [
+    "Palmo del Drago",
+    "Colpo al Punto Vitale",
+    "Mente Vuota"
+   ],
+   "quote": "Mente vuota, colpo pieno."
+  },
+  "artemisia": {
+   "name": "Artemisia I",
+   "era": "Caria · V secolo a.C.",
+   "p": [
+    "Ritirata astuta",
+    "Quando esce dal campo recupera il 30% della vita."
+   ],
+   "moves": [
+    "Lancia di Bronzo",
+    "Flotta di Salamina",
+    "Ritirata Astuta"
+   ],
+   "quote": "Anche ritirarsi è un'arte!"
+  },
+  "freydis": {
+   "name": "Freydís Eiríksdóttir",
+   "era": "Groenlandia · X–XI secolo",
+   "p": [
+    "Gelo di Vinland",
+    "Le sue mosse speciali hanno il 25% di probabilità di stordire."
+   ],
+   "moves": [
+    "Scheggia di Ghiaccio",
+    "Bufera del Nord",
+    "Grido di Vinland"
+   ],
+   "quote": "Il Nord non si arrende!"
+  },
+  "kabel": {
+   "name": "Lady K'abel",
+   "era": "Regno maya di Waka' · VII secolo",
+   "p": [
+    "Kaloomte'",
+    "La sua mossa ★★ fa +30% danni."
+   ],
+   "moves": [
+    "Lancia di Ossidiana",
+    "Agguato del Giaguaro",
+    "Veleno della Rana"
+   ],
+   "quote": "Il giaguaro colpisce nell'ombra!"
+  },
+  "artu": {
+   "name": "Re Artù",
+   "era": "Leggenda di Britannia · V–VI secolo",
+   "p": [
+    "Re della Tavola Rotonda",
+    "Finché è vivo, tutta la squadra subisce il 10% di danni in meno."
+   ],
+   "moves": [
+    "Colpo di Excalibur",
+    "Lama del Lago",
+    "Excalibur!"
+   ],
+   "quote": "Per Camelot!"
+  },
+  "orlando": {
+   "name": "Orlando il Paladino",
+   "era": "Chanson de Roland · VIII secolo",
+   "p": [
+    "Durlindana",
+    "Più è ferito, più colpisce forte (fino a +50%)."
+   ],
+   "moves": [
+    "Durlindana",
+    "Furia di Roncisvalle",
+    "Olifante"
+   ],
+   "quote": "Durlindana, non tradirmi!"
+  },
+  "bradamante": {
+   "name": "Bradamante",
+   "era": "Orlando Furioso · poema del 1516",
+   "p": [
+    "Armatura Bianca",
+    "Il primo colpo che riceve in battaglia gli fa metà danni."
+   ],
+   "moves": [
+    "Colpo di Lancia",
+    "Volo dell'Ippogrifo",
+    "Lancia d'Oro"
+   ],
+   "quote": "Nessuno mi disarciona!"
+  },
+  "robinhood": {
+   "name": "Robin Hood",
+   "era": "Leggenda inglese · XIII secolo",
+   "p": [
+    "Ruba ai ricchi",
+    "Il 20% dei danni che infligge cura il compagno più ferito."
+   ],
+   "moves": [
+    "Freccia di Sherwood",
+    "Freccia Spaccata",
+    "Pioggia della Foresta"
+   ],
+   "quote": "Rubo ai ricchi per dare ai poveri!"
+  },
+  "tell": {
+   "name": "Guglielmo Tell",
+   "era": "Leggenda svizzera · XIV secolo",
+   "p": [
+    "Mira infallibile",
+    "I suoi colpi base non si possono schivare."
+   ],
+   "moves": [
+    "Dardo di Balestra",
+    "Dardo Doppio",
+    "Il Tiro della Mela"
+   ],
+   "quote": "Una freccia sola basta!"
+  },
+  "sigfrido": {
+   "name": "Sigfrido",
+   "era": "Canto dei Nibelunghi · XIII secolo",
+   "p": [
+    "Pelle di drago",
+    "Un colpo su cinque gli fa solo metà danni."
+   ],
+   "moves": [
+    "Balmung",
+    "Fiato del Drago",
+    "Elmo dell'Invisibilità"
+   ],
+   "quote": "Ho sconfitto il drago, tocca a te!"
+  },
+  "beowulf": {
+   "name": "Beowulf",
+   "era": "Poema anglosassone · VI secolo",
+   "p": [
+    "Ultimo respiro",
+    "Sotto il 25% di vita fa +40% danni."
+   ],
+   "moves": [
+    "Hrunting",
+    "Lotta nella Palude",
+    "La Presa di Grendel"
+   ],
+   "quote": "A mani nude, se serve!"
+  },
+  "cuchulainn": {
+   "name": "Cú Chulainn",
+   "era": "Ciclo dell'Ulster · Irlanda",
+   "p": [
+    "Furia di battaglia",
+    "La prima volta che scende sotto metà vita entra in furia."
+   ],
+   "moves": [
+    "Gáe Bulg",
+    "Salto del Salmone",
+    "Ríastrad"
+   ],
+   "quote": "Il Mastino dell'Ulster è qui!"
+  },
+  "ilya": {
+   "name": "Ilya Muromets",
+   "era": "Byline russe · X–XII secolo",
+   "p": [
+    "Mazza di quaranta libbre",
+    "I suoi colpi base hanno il 20% di probabilità di stordire."
+   ],
+   "moves": [
+    "Mazzata",
+    "Spallata del Gigante",
+    "Terremoto della Steppa"
+   ],
+   "quote": "Per la terra di Russia!"
+  },
+  "achille": {
+   "name": "Achille",
+   "era": "Iliade · Grecia antica",
+   "p": [
+    "Quasi invulnerabile",
+    "+20% di schivata, ma i colpi critici contro di lui fanno il 25% in più: il tallone!"
+   ],
+   "moves": [
+    "Lancia di Peleo",
+    "Ira di Achille",
+    "Furia del Pelide"
+   ],
+   "quote": "Gloria eterna!"
+  },
+  "ercole": {
+   "name": "Ercole",
+   "era": "Mito greco",
+   "p": [
+    "Le dodici fatiche",
+    "+5% danni per ogni turno che resta in campo (fino a +40%)."
+   ],
+   "moves": [
+    "Clava",
+    "Pelle del Leone",
+    "Colonne d'Ercole"
+   ],
+   "quote": "Nessuna fatica è troppo grande!"
+  },
+  "ettore": {
+   "name": "Ettore",
+   "era": "Iliade · difensore di Troia",
+   "p": [
+    "Difensore di Troia",
+    "Finché è in campo, i compagni in panchina non subiscono danni."
+   ],
+   "moves": [
+    "Lancia di Troia",
+    "Duello sotto le Mura",
+    "Ultimo Baluardo"
+   ],
+   "quote": "Per Troia e per la mia famiglia!"
+  },
+  "sunwukong": {
+   "name": "Sun Wukong",
+   "era": "Viaggio in Occidente · Cina",
+   "p": [
+    "Settantadue trasformazioni",
+    "+12% di schivata."
+   ],
+   "moves": [
+    "Bastone Ruyi",
+    "Nuvola Volante",
+    "Cento Cloni"
+   ],
+   "quote": "Io sono il Grande Saggio pari al Cielo!"
+  },
+  "mulan": {
+   "name": "Hua Mulan",
+   "era": "Ballata di Mulan · Cina",
+   "p": [
+    "Doppio volto",
+    "Il suo primo colpo dopo essere entrata in campo fa +50% danni."
+   ],
+   "moves": [
+    "Spada di Famiglia",
+    "Lanterne nella Notte",
+    "Mille Miglia"
+   ],
+   "quote": "Combatto al posto di mio padre!"
+  },
+  "momotaro": {
+   "name": "Momotarō",
+   "era": "Fiaba giapponese",
+   "p": [
+    "Amici fedeli",
+    "+10% danni per ogni compagno ancora in piedi."
+   ],
+   "moves": [
+    "Katana del Pesco",
+    "Spada di Pesca",
+    "Cane, Scimmia e Fagiano"
+   ],
+   "quote": "Amici, all'attacco!"
+  },
+  "kintaro": {
+   "name": "Kintarō",
+   "era": "Fiaba giapponese",
+   "p": [
+    "Forza dell'orso",
+    "Finché ha più di metà vita subisce il 15% di danni in meno."
+   ],
+   "moves": [
+    "Ascia d'Oro",
+    "Lotta con l'Orso",
+    "Cavalca l'Orso"
+   ],
+   "quote": "Più forte di un orso!"
+  },
+  "gilgamesh": {
+   "name": "Gilgamesh",
+   "era": "Epopea di Gilgamesh · Mesopotamia",
+   "p": [
+    "Cerca l'immortalità",
+    "La prima volta che scende sotto il 30% di vita si cura del 20%."
+   ],
+   "moves": [
+    "Ascia di Uruk",
+    "Toro Celeste",
+    "Pianta dell'Eternità"
+   ],
+   "quote": "Troverò l'immortalità!"
+  },
+  "rostam": {
+   "name": "Rostam",
+   "era": "Shahnameh · Persia",
+   "p": [
+    "Rakhsh",
+    "Il suo fedele cavallo gli dà +15% di schivata."
+   ],
+   "moves": [
+    "Mazza a Testa di Bue",
+    "Le Sette Prove",
+    "Carica di Rakhsh"
+   ],
+   "quote": "Rakhsh, al galoppo!"
+  },
+  "mwindo": {
+   "name": "Mwindo",
+   "era": "Epopea di Mwindo · Congo",
+   "p": [
+    "Scettro magico",
+    "La prima volta che va KO si rialza con il 15% della vita."
+   ],
+   "moves": [
+    "Scettro Conga",
+    "Canto del Fulmine",
+    "Lo Scettro che Rianima"
+   ],
+   "quote": "Il mio scettro mi protegge!"
+  },
+  "sindbad": {
+   "name": "Sindbad il Marinaio",
+   "era": "Le Mille e una Notte",
+   "p": [
+    "Sette viaggi",
+    "Dopo ogni suo attacco ha il 50% di probabilità di accorciare di un turno le ricariche."
+   ],
+   "moves": [
+    "Scimitarra",
+    "L'Isola Balena",
+    "L'Uccello Roc"
+   ],
+   "quote": "Un altro viaggio, un'altra avventura!"
+  },
+  "sandokan": {
+   "name": "Sandokan",
+   "era": "Romanzi di Emilio Salgari · 1883",
+   "p": [
+    "Tigre della Malesia",
+    "+25% danni contro nemici sotto metà vita."
+   ],
+   "moves": [
+    "Kriss",
+    "Assalto dei Tigrotti",
+    "Balzo della Tigre"
+   ],
+   "quote": "Tigrotti, all'assalto!"
+  },
+  "corsaronero": {
+   "name": "Il Corsaro Nero",
+   "era": "Romanzi di Emilio Salgari · 1898",
+   "p": [
+    "Spadaccino della notte",
+    "+15% di schivata."
+   ],
+   "moves": [
+    "Sciabola",
+    "Abbordaggio",
+    "Tempesta sul Mare"
+   ],
+   "quote": "Nera come la notte è la mia lama!"
+  },
+  "amina": {
+   "name": "Amina di Zazzau",
+   "era": "Zazzau (Nigeria) · XVI secolo",
+   "p": [
+    "Mura di Zaria",
+    "Inizia ogni battaglia con uno scudo."
+   ],
+   "moves": [
+    "Lancia di Zazzau",
+    "Carica dei Cavalieri",
+    "Le Mura di Zaria"
+   ],
+   "quote": "Le mura proteggono, la lancia vince!"
+  },
+  "alboino": {
+   "name": "Alboino",
+   "era": "Longobardi · VI secolo",
+   "p": [
+    "Re conquistatore",
+    "Ogni nemico che mette KO gli restituisce il 25% della vita."
+   ],
+   "moves": [
+    "Spada Longobarda",
+    "Discesa delle Alpi",
+    "Corona Ferrea"
+   ],
+   "quote": "L'Italia è nostra!"
+  },
+  "khutulun": {
+   "name": "Khutulun",
+   "era": "Impero mongolo · XIII secolo",
+   "p": [
+    "Mai sconfitta",
+    "I suoi colpi base spezzano scudo e furia del nemico."
+   ],
+   "moves": [
+    "Presa della Steppa",
+    "Frecce a Cavallo",
+    "Lotta Mongola"
+   ],
+   "quote": "Nessuno mi ha mai battuta!"
+  },
+  "batrieu": {
+   "name": "Bà Triệu",
+   "era": "Vietnam · III secolo",
+   "p": [
+    "Coraggio di Triệu",
+    "+25% danni quando la sua squadra ha meno guerrieri in piedi."
+   ],
+   "moves": [
+    "Spade Gemelle",
+    "Danza delle Due Lame",
+    "Carica dell'Elefante"
+   ],
+   "quote": "Cavalco la tempesta!"
+  },
+  "benkei": {
+   "name": "Benkei",
+   "era": "Giappone · XII secolo",
+   "p": [
+    "Il monaco del ponte",
+    "10% di probabilità di parare del tutto un colpo."
+   ],
+   "moves": [
+    "Naginata del Monaco",
+    "Mille Spade",
+    "Il Ponte di Gojo"
+   ],
+   "quote": "Questo ponte non lo passi!"
+  },
+  "viriato": {
+   "name": "Viriato",
+   "era": "Lusitania (Portogallo) · II secolo a.C.",
+   "p": [
+    "Guerriglia",
+    "Dopo ogni suo attacco ha +20% di schivata fino al turno dopo."
+   ],
+   "moves": [
+    "Falcata",
+    "Imboscata sui Monti",
+    "Il Pastore Guerriero"
+   ],
+   "quote": "I monti sono miei alleati!"
+  },
+  "elcid": {
+   "name": "El Cid",
+   "era": "Castiglia (Spagna) · XI secolo",
+   "p": [
+    "Campeador",
+    "+12% danni per ogni nemico già sconfitto."
+   ],
+   "moves": [
+    "Tizona",
+    "Carica del Campeador",
+    "Colada"
+   ],
+   "quote": "Per Castiglia, Tizona!"
+  },
+  "zenobia": {
+   "name": "Zenobia",
+   "era": "Palmira (Siria) · III secolo",
+   "p": [
+    "Regina d'Oriente",
+    "Quando entra in campo, le mosse speciali della squadra si ricaricano di un turno."
+   ],
+   "moves": [
+    "Lancia di Palmira",
+    "Catafratti di Palmira",
+    "Sfida a Roma"
+   ],
+   "quote": "Una regina non si inchina!"
+  },
+  "gajahmada": {
+   "name": "Gajah Mada",
+   "era": "Majapahit (Giava) · XIV secolo",
+   "p": [
+    "Giuramento Palapa",
+    "+25% danni finché tutta la sua squadra è in piedi."
+   ],
+   "moves": [
+    "Kris",
+    "Flotta di Majapahit",
+    "Giuramento Palapa"
+   ],
+   "quote": "Unirò tutte le isole!"
+  },
+  "pachacutec": {
+   "name": "Pachacútec",
+   "era": "Impero inca · XV secolo",
+   "p": [
+    "Le pietre guerriere",
+    "Quando un alleato va KO, riceve uno scudo."
+   ],
+   "moves": [
+    "Mazza Stellata",
+    "Raggio di Inti",
+    "Pururauca"
+   ],
+   "quote": "Anche le pietre combattono con me!"
+  },
+  "cuauhtemoc": {
+   "name": "Cuauhtémoc",
+   "era": "Impero azteco · 1497–1525",
+   "p": [
+    "Aquila che scende",
+    "I suoi colpi critici gli curano il 6% della vita."
+   ],
+   "moves": [
+    "Macuahuitl",
+    "Picchiata dell'Aquila",
+    "L'Ultimo Difensore"
+   ],
+   "quote": "L'aquila scende!"
+  },
+  "geronimo": {
+   "name": "Geronimo",
+   "era": "Apache · 1829–1909",
+   "p": [
+    "Imprendibile",
+    "+15% di schivata."
+   ],
+   "moves": [
+    "Freccia Apache",
+    "Mille Sentieri",
+    "Sparisce tra le Rocce"
+   ],
+   "quote": "Le montagne mi nascondono!"
+  },
+  "amanirenas": {
+   "name": "Amanirenas",
+   "era": "Regno di Kush (Nubia) · I secolo a.C.",
+   "p": [
+    "Regina di Kush",
+    "I suoi colpi base hanno il 25% di probabilità di accecare."
+   ],
+   "moves": [
+    "Lancia di Meroe",
+    "Arcieri di Ta-Seti",
+    "La Terra dell'Arco"
+   ],
+   "quote": "Kush non si arrende!"
+  },
+  "idia": {
+   "name": "Idia",
+   "era": "Regno del Benin · XVI secolo",
+   "p": [
+    "Madre del re",
+    "Quando entra in campo cura del 15% il compagno più ferito."
+   ],
+   "moves": [
+    "Spada Eben",
+    "Medicina del Benin",
+    "Corona di Corallo"
+   ],
+   "quote": "Per mio figlio e per il Benin!"
+  },
+  "ragnar": {
+   "name": "Ragnar Lodbrok",
+   "era": "Scandinavia · IX secolo",
+   "p": [
+    "Calzoni pelosi",
+    "Non può essere avvelenato né bruciato. +50% danni contro il Kraken."
+   ],
+   "moves": [
+    "Ascia del Nord",
+    "Incursione dal Mare",
+    "Il Corvo di Odino"
+   ],
+   "quote": "Il mare è la nostra strada!"
+  },
+  "perseo": {
+   "name": "Perseo",
+   "era": "Mito greco",
+   "p": [
+    "Scudo di Atena",
+    "Il primo colpo speciale che riceve gli fa metà danni e l'altra metà torna al nemico. Non può essere pietrificato; +50% contro Medusa."
+   ],
+   "moves": [
+    "Harpe",
+    "Calzari Alati",
+    "Lo Sguardo di Pietra"
+   ],
+   "quote": "Non guardare… lo scudo!"
+  },
+  "ulisse": {
+   "name": "Ulisse",
+   "era": "Odissea · Grecia",
+   "p": [
+    "Il più astuto",
+    "+30% danni quando il nemico ha una mossa speciale pronta. La sua ★ non si può schivare."
+   ],
+   "moves": [
+    "Spada di Itaca",
+    "L'Arco di Ulisse",
+    "Il Cavallo di Troia"
+   ],
+   "quote": "Nessuno è più furbo di me!"
+  },
+  "ippolita": {
+   "name": "Ippolita",
+   "era": "Regina delle Amazzoni · mito greco",
+   "p": [
+    "La Cintura della Regina",
+    "Il primo colpo critico che riceve le fa metà danni."
+   ],
+   "moves": [
+    "Ascia Bipenne",
+    "Carica delle Amazzoni",
+    "Grido di Temiscira"
+   ],
+   "quote": "Le Amazzoni non si arrendono!"
+  },
+  "chirone": {
+   "name": "Chirone",
+   "era": "Il centauro · mito greco",
+   "p": [
+    "Maestro degli eroi",
+    "I compagni che entrano in campo fanno +20% danni al loro primo colpo."
+   ],
+   "moves": [
+    "Zoccolata",
+    "Frecce del Sagittario",
+    "Le Erbe del Centauro"
+   ],
+   "quote": "Un vero eroe impara sempre."
+  },
+  "anansi": {
+   "name": "Anansi",
+   "era": "Fiabe del popolo akan · Ghana",
+   "p": [
+    "Ragnatela",
+    "Chi lo colpisce con un colpo base ha il 25% di probabilità di restare impigliato e non poter cambiare guerriero."
+   ],
+   "moves": [
+    "Zampata Veloce",
+    "Filo di Seta",
+    "Tutte le Storie del Mondo"
+   ],
+   "quote": "Una storia vale più di mille spade!"
+  },
+  "nahual": {
+   "name": "Nahual",
+   "era": "Leggende del Messico antico",
+   "p": [
+    "Trasformazione",
+    "Sotto metà vita diventa giaguaro: +25% danni e +15% di schivata."
+   ],
+   "moves": [
+    "Artigli di Ossidiana",
+    "Artigli della Notte",
+    "Lo Spirito Giaguaro"
+   ],
+   "quote": "Il giaguaro caccia nell'ombra!"
+  },
+  "lamassu": {
+   "name": "Lamassu",
+   "era": "Assiria · guardiano dei palazzi",
+   "p": [
+    "Guardiano della porta",
+    "Finché è vivo, i compagni in panchina subiscono metà danni."
+   ],
+   "moves": [
+    "Carica del Toro",
+    "Ali di Pietra",
+    "La Porta di Nimrud"
+   ],
+   "quote": "Nessuno passa questa porta!"
+  },
+  "maui": {
+   "name": "Māui",
+   "era": "Leggende della Polinesia",
+   "p": [
+    "Pescatore di isole",
+    "Nell'arena del fiume fa +20% danni."
+   ],
+   "moves": [
+    "Mazza di Legno",
+    "L'Amo Magico",
+    "Lacciare il Sole"
+   ],
+   "quote": "Ho pescato le isole, posso pescare anche te!"
+  },
+  "merlino": {
+   "name": "Merlino",
+   "era": "Leggende di Re Artù",
+   "p": [
+    "Profezia",
+    "Ogni 3 turni in campo lancia gratis un incantesimo a caso: piccola cura, scudo o scintilla."
+   ],
+   "moves": [
+    "Bastone del Druido",
+    "Fulmine del Druido",
+    "Trasformazione"
+   ],
+   "quote": "Il futuro? L'ho già visto."
+  },
+  "quetzal": {
+   "name": "Quetzalcóatl",
+   "era": "Miti della Mesoamerica",
+   "p": [
+    "Piume del vento",
+    "+10% di schivata."
+   ],
+   "moves": [
+    "Coda Piumata",
+    "Vento Piumato",
+    "La Stella del Mattino"
+   ],
+   "quote": "Il vento porta il mattino!"
+  },
+  "fenrir": {
+   "name": "Fenrir",
+   "era": "Leggende norrene",
+   "p": [
+    "La catena spezzata",
+    "Non può essere incatenato né stordito. La sua ★ indebolisce i nemici."
+   ],
+   "moves": [
+    "Morso",
+    "Ululato",
+    "Le Fauci del Ragnarök"
+   ],
+   "quote": "Nessuna catena mi tiene!"
+  },
+  "teseo": {
+   "name": "Teseo",
+   "era": "Atene · mito greco",
+   "p": [
+    "Il filo di Arianna",
+    "Non può essere accecato. +50% danni contro il Minotauro."
+   ],
+   "moves": [
+    "Spada di Atene",
+    "La Clava di Perifete",
+    "Il Labirinto"
+   ],
+   "quote": "Seguirò il filo fino alla fine!"
+  },
+  "edipo": {
+   "name": "Edipo",
+   "era": "Tebe · mito greco",
+   "p": [
+    "Il risolutore di enigmi",
+    "Non può essere accecato. +50% danni contro la Sfinge."
+   ],
+   "moves": [
+    "Bastone del Viandante",
+    "Pensiero Lampo",
+    "L'Enigma"
+   ],
+   "quote": "Ogni enigma ha una risposta!"
+  },
+  "vasilisa": {
+   "name": "Vasilisa la Saggia",
+   "era": "Fiaba russa",
+   "p": [
+    "La bambolina magica",
+    "La prima volta che un colpo la manderebbe KO, resta in piedi. +50% contro Baba Yaga."
+   ],
+   "moves": [
+    "Fuso d'Argento",
+    "La Lanterna Incantata",
+    "I Tre Cavalieri"
+   ],
+   "quote": "Chi è gentile non è mai solo!"
+  },
+  "bellerofonte": {
+   "name": "Bellerofonte e Pegaso",
+   "era": "Corinto · mito greco",
+   "p": [
+    "In sella a Pegaso",
+    "Vola: i colpi ad area gli fanno metà danni."
+   ],
+   "moves": [
+    "Lancia Piumata",
+    "La Picchiata Alata",
+    "Contro la Chimera"
+   ],
+   "quote": "Vola, Pegaso!"
+  },
+  "brunilde": {
+   "name": "Brunilde",
+   "era": "Leggende nordiche · la valchiria",
+   "p": [
+    "La scelta delle valchirie",
+    "Quando un compagno va KO recupera il 20% della vita e fa +20% danni."
+   ],
+   "moves": [
+    "Lancia di Odino",
+    "Picchiata della Valchiria",
+    "Il Cerchio di Fuoco"
+   ],
+   "quote": "Le valchirie vegliano su di voi!"
+  },
+  "sundiata": {
+   "name": "Sundiata Keita",
+   "era": "Impero del Mali · XIII secolo",
+   "p": [
+    "Il bambino che si alzò",
+    "La prima volta che scende sotto il 25% di vita recupera il 20%. La sua ★ indebolisce i nemici."
+   ],
+   "moves": [
+    "Bastone di Ferro",
+    "Il Ruggito del Mali",
+    "La Battaglia di Kirina"
+   ],
+   "quote": "Anche un leone comincia da cucciolo!"
+  },
+  "guanyu": {
+   "name": "Guan Yu",
+   "era": "Cina · III secolo",
+   "p": [
+    "Barba magnifica",
+    "I suoi colpi critici fanno +25% danni."
+   ],
+   "moves": [
+    "Lama del Drago Verde",
+    "Mezzaluna",
+    "Lepre Rossa"
+   ],
+   "quote": "La lealtà è la lama più affilata!"
+  },
+  "tengu": {
+   "name": "Tengu",
+   "era": "Leggende dei monti del Giappone",
+   "p": [
+    "Maestro di spada",
+    "Ogni colpo base critico ricarica di un turno la sua mossa ★."
+   ],
+   "moves": [
+    "Spada del Monte",
+    "Il Ventaglio del Vento",
+    "La Lezione"
+   ],
+   "quote": "Prima impara a volare, poi a combattere!"
+  },
+  "enkidu": {
+   "name": "Enkidu",
+   "era": "Epopea di Gilgamesh · Mesopotamia",
+   "p": [
+    "Amico di Gilgamesh",
+    "+25% danni e −20% danni subiti se Gilgamesh è nella sua squadra."
+   ],
+   "moves": [
+    "Pugno di Pietra",
+    "La Lotta col Toro",
+    "Il Cuore Selvaggio"
+   ],
+   "quote": "La steppa combatte con me!"
+  },
+  "issunboshi": {
+   "name": "Issun-bōshi",
+   "era": "Fiaba giapponese",
+   "p": [
+    "Alto un pollice",
+    "+20% di schivata. +50% danni contro gli Oni."
+   ],
+   "moves": [
+    "Ago-Spada",
+    "Mille Punture",
+    "Il Martello Magico"
+   ],
+   "quote": "Piccolo sì, debole mai!"
+  },
+  "uccello": {
+   "name": "L'Uccello di Fuoco",
+   "era": "Fiaba russa",
+   "p": [
+    "La piuma luminosa",
+    "All'inizio di ogni suo turno in campo cura del 2% il compagno più ferito."
+   ],
+   "moves": [
+    "Becco Ardente",
+    "Pioggia di Piume",
+    "Il Canto dell'Alba"
+   ],
+   "quote": "La mia luce non si spegne!"
+  },
+  "legionario": {
+   "name": "Legionario Romano",
+   "era": "Roma antica · I secolo a.C. – III secolo d.C.",
+   "p": [
+    "Disciplina",
+    "Allenato ogni giorno: subisce il 10% di danni in meno."
+   ],
+   "moves": [
+    "Gladio",
+    "Lancio del Pilum",
+    "La Testuggine"
+   ],
+   "quote": "Per Roma, in formazione!"
+  },
+  "oplita": {
+   "name": "Oplita Greco",
+   "era": "Grecia classica · VII–IV secolo a.C.",
+   "p": [
+    "Spalla a spalla",
+    "Finché ha compagni ancora in piedi subisce il 20% di danni in meno."
+   ],
+   "moves": [
+    "Colpo di Lancia",
+    "Muro di Scudi",
+    "La Falange"
+   ],
+   "quote": "Il mio scudo protegge te!"
+  },
+  "vichingo": {
+   "name": "Berserker Vichingo",
+   "era": "Scandinavia · VIII–XI secolo",
+   "p": [
+    "Camicia d'orso",
+    "Sotto metà vita fa il 30% di danni in più."
+   ],
+   "moves": [
+    "Ascia da Battaglia",
+    "Ascia Rotante",
+    "La Furia del Berserker"
+   ],
+   "quote": "Il dolore? Non lo sento!"
+  },
+  "mongolo": {
+   "name": "Arciere Mongolo",
+   "era": "Impero mongolo · XIII secolo",
+   "p": [
+    "Nato a cavallo",
+    "+12% di schivata."
+   ],
+   "moves": [
+    "Freccia della Steppa",
+    "Pioggia di Frecce",
+    "Il Tiro all'Indietro"
+   ],
+   "quote": "Il vento della steppa guida le mie frecce!"
+  },
+  "zulu": {
+   "name": "Guerriero Zulu",
+   "era": "Regno Zulu · XIX secolo",
+   "p": [
+    "Corsa scalza",
+    "Allenato a correre per chilometri: +10% di schivata."
+   ],
+   "moves": [
+    "Scudo e Lancia",
+    "Iklwa",
+    "Le Corna del Bufalo"
+   ],
+   "quote": "Le corna del bufalo ti circondano!"
+  },
+  "samurai": {
+   "name": "Samurai",
+   "era": "Giappone · XII–XIX secolo",
+   "p": [
+    "Bushidō",
+    "Il primo colpo dopo essere entrato in campo fa il 30% di danni in più."
+   ],
+   "moves": [
+    "Katana",
+    "Iaijutsu",
+    "Iai: il Lampo"
+   ],
+   "quote": "L'onore prima di tutto."
+  },
+  "cavaliere": {
+   "name": "Cavaliere Medievale",
+   "era": "Europa medievale · XI–XV secolo",
+   "p": [
+    "Armatura a piastre",
+    "I colpi base nemici gli fanno il 15% di danni in meno."
+   ],
+   "moves": [
+    "Spada Lunga",
+    "Carica a Cavallo",
+    "Il Giuramento"
+   ],
+   "quote": "Per l'onore e per i più deboli!"
+  },
+  "aquila": {
+   "name": "Guerriero Aquila",
+   "era": "Impero azteco · XV–XVI secolo",
+   "p": [
+    "Occhio d'aquila",
+    "+20% di danni contro i nemici più veloci di lui."
+   ],
+   "moves": [
+    "Colpo di Mazza",
+    "Picchiata dell'Aquila",
+    "Il Macuahuitl"
+   ],
+   "quote": "Volo alto, colpisco forte!"
+  },
+  "shaolin": {
+   "name": "Monaco Shaolin",
+   "era": "Cina · dal V secolo a oggi",
+   "p": [
+    "Il respiro del Qi",
+    "In campo recupera il 2% di vita a ogni suo turno."
+   ],
+   "moves": [
+    "Colpo di Bastone",
+    "Pugno del Drago",
+    "Le Cinque Bestie"
+   ],
+   "quote": "Calma come l'acqua, forte come il drago."
+  },
+  "ussaro": {
+   "name": "Ussaro Alato",
+   "era": "Polonia e Lituania · XVI–XVIII secolo",
+   "p": [
+    "Il rombo delle ali",
+    "Quando entra in campo il nemico si spaventa: per 2 turni fa il 25% di danni in meno."
+   ],
+   "moves": [
+    "Sciabola",
+    "Carica degli Ussari",
+    "La Kopia"
+   ],
+   "quote": "Sentite il rombo delle ali!"
+  },
+  "babayaga": {
+   "name": "Baba Yaga",
+   "era": "Fiabe russe e slave",
+   "title": "La Strega della Foresta",
+   "p": [
+    "Strega volante",
+    "Nella seconda fase diventa invisibile per un colpo."
+   ],
+   "moves": [
+    "Colpo di Scopa",
+    "Mortaio Volante",
+    "La Casa sulle Zampe"
+   ]
+  },
+  "oni_rosso": {
+   "name": "Oni Rosso",
+   "era": "Leggende giapponesi",
+   "title": "Il Primo Orco",
+   "p": [
+    "Orco",
+    "Momotarō gli fa +50% danni."
+   ],
+   "moves": [
+    "Mazza Ferrata",
+    "Terremoto Orco",
+    "Spacca Scudi"
+   ]
+  },
+  "oni_blu": {
+   "name": "Oni Blu",
+   "era": "Leggende giapponesi",
+   "title": "Il Secondo Orco",
+   "p": [
+    "Orco",
+    "Momotarō gli fa +50% danni."
+   ],
+   "moves": [
+    "Mazza Ferrata",
+    "Terremoto Orco",
+    "Spacca Scudi"
+   ]
+  },
+  "oni_verde": {
+   "name": "Oni Verde",
+   "era": "Leggende giapponesi",
+   "title": "Il Re degli Orchi",
+   "p": [
+    "Orco",
+    "Momotarō gli fa +50% danni."
+   ],
+   "moves": [
+    "Mazza Ferrata",
+    "Terremoto Orco",
+    "Spacca Scudi"
+   ]
+  },
+  "kraken": {
+   "name": "Kraken",
+   "era": "Leggende dei marinai del Nord",
+   "title": "Il Mostro degli Abissi",
+   "p": [
+    "Tentacoli",
+    "Attacca con tutti i tentacoli: più lo ferisci, meno tentacoli gli restano."
+   ],
+   "moves": [
+    "Tentacoli",
+    "Gorgo",
+    "Abbraccio degli Abissi"
+   ]
+  },
+  "medusa": {
+   "name": "Medusa",
+   "era": "Mito greco",
+   "title": "La Gorgone",
+   "p": [
+    "Capelli di serpenti",
+    "I suoi colpi base possono avvelenare. Il suo sguardo pietrifica chi non para alla perfezione."
+   ],
+   "moves": [
+    "Morso dei Serpenti",
+    "Arco della Gorgone",
+    "Sguardo di Pietra"
+   ]
+  },
+  "idra": {
+   "name": "Idra di Lerna",
+   "era": "Mito greco",
+   "title": "Il Serpente dalle Molte Teste",
+   "p": [
+    "Teste che ricrescono",
+    "Ogni testa la rende più forte: se le tagli con il Fuoco non ricrescono, altrimenti ne ricresce una in più."
+   ],
+   "moves": [
+    "Morso",
+    "Veleno di Lerna",
+    "Tutte le Teste"
+   ]
+  },
+  "sfinge": {
+   "name": "Sfinge",
+   "era": "Egitto e mito greco",
+   "title": "La Guardiana dell'Enigma",
+   "p": [
+    "Custode dell'enigma",
+    "Prima della battaglia pone un indovinello: rispondi giusto e parte già ferita."
+   ],
+   "moves": [
+    "Zampata",
+    "Sabbia negli Occhi",
+    "Il Grande Enigma"
+   ]
+  },
+  "minotauro": {
+   "name": "Minotauro",
+   "era": "Mito greco",
+   "title": "Il Signore del Labirinto",
+   "p": [
+    "Carica cieca",
+    "La sua carica va schivata: con una schivata perfetta sbatte contro il muro e resta stordito."
+   ],
+   "moves": [
+    "Ascia Bipenne",
+    "Cornata",
+    "Carica del Labirinto"
+   ]
+  },
+  "crono": {
+   "name": "Crono",
+   "era": "Mito greco · il Titano del Tempo",
+   "title": "Il Titano del Tempo",
+   "p": [
+    "Signore del Tempo",
+    "Ogni 5 turni in campo ferma il tempo: il nemico salta il turno."
+   ],
+   "moves": [
+    "Falce del Titano",
+    "Sabbia delle Ere",
+    "Riavvolgi il Tempo"
+   ]
+  }
+ },
+ "uniq": {
+  "clessidra": [
+   "Si cura e rallenta le tue mosse",
+   "Gira la grande clessidra: colpisce, recupera il 15% della vita e le mosse speciali dei nemici tornano indietro di 2 turni."
+  ],
+  "casa": [
+   "La casa calpesta il campo",
+   "La casa sulle zampe di gallina arriva di corsa e calpesta tutti i nemici."
+  ],
+  "spaccascudi": [
+   "Spezza gli scudi di tutti",
+   "La mazza ferrata spezza gli scudi di tutta la squadra nemica e colpisce senza poter essere schivata."
+  ],
+  "abissi": [
+   "Afferra il nemico",
+   "Un tentacolo afferra il nemico, che per 2 turni non può cambiare guerriero."
+  ],
+  "tentacoli": [
+   "Un colpo per tentacolo",
+   "Colpisce una volta per ogni tentacolo che gli resta."
+  ],
+  "serpenti": [
+   "Può avvelenare",
+   "I serpenti tra i capelli mordono e possono avvelenare."
+  ],
+  "pietra": [
+   "Pietrifica chi non para bene",
+   "Lo sguardo di pietra: chi non para alla perfezione resta pietrificato e salta il turno."
+  ],
+  "teste": [
+   "Un morso per testa",
+   "Tutte le teste mordono, una dopo l'altra."
+  ],
+  "sabbia": [
+   "Acceca il nemico",
+   "Solleva la sabbia del deserto: il nemico resta accecato."
+  ],
+  "enigma_s": [
+   "Un enigma: se sbagli, colpisce",
+   "Pone un indovinello: se rispondi giusto il colpo va a vuoto, se sbagli colpisce forte e acceca."
+  ],
+  "carica_min": [
+   "Carica da schivare",
+   "Carica a testa bassa attraverso il campo: va schivata. Con una schivata perfetta sbatte contro il muro e resta stordito."
+  ],
+  "mura": [
+   "Scudo a tutta la squadra",
+   "Le mura di Zaria: tutta la squadra riceve uno scudo e recupera un po' di vita."
+  ],
+  "corona": [
+   "Se mette KO si incorona",
+   "Corona Ferrea: se mette KO il nemico si incorona e per il resto della battaglia fa il 20% di danni in più."
+  ],
+  "lotta": [
+   "Lo atterra: stordito e indebolito",
+   "Lotta mongola: afferra il nemico e lo atterra; resta stordito e per 2 turni fa meno danni."
+  ],
+  "elefante": [
+   "Carica sull'elefante",
+   "In sella al suo elefante travolge il nemico e la panchina; il nemico in campo resta stordito."
+  ],
+  "ponte": [
+   "Dimezza e respinge 2 colpi",
+   "Il ponte di Gojo: i prossimi 2 colpi gli fanno metà danni e chi lo colpisce viene respinto."
+  ],
+  "pastore": [
+   "Colpisce e lascia il posto",
+   "Colpisce e sparisce tra i monti: al suo posto entra il compagno più in forma, con +25% danni."
+  ],
+  "campeador": [
+   "Doppio contro i feriti",
+   "Colada: contro un nemico già sotto metà vita il colpo fa il doppio dei danni."
+  ],
+  "sfida": [
+   "Ricarica le mosse della squadra",
+   "Sfida a Roma: colpisce e tutte le mosse speciali della squadra sono subito pronte."
+  ],
+  "palapa": [
+   "Furia a tutta la squadra",
+   "Il giuramento Palapa: tutta la squadra entra in furia (+40% attacco)."
+  ],
+  "pururauca": [
+   "Le pietre diventano guerrieri",
+   "Pururauca: le pietre si trasformano in guerrieri e travolgono il nemico e la sua panchina."
+  ],
+  "difensore": [
+   "Fortissimo se è l'ultimo",
+   "L'ultimo difensore: se è l'ultimo della squadra rimasto in piedi colpisce fortissimo e si cura."
+  ],
+  "rocce": [
+   "3 frecce, poi sparisce",
+   "Tre frecce da tre direzioni che non si possono schivare, poi sparisce tra le rocce: il prossimo colpo nemico va a vuoto."
+  ],
+  "taseti": [
+   "Pioggia di frecce che acceca",
+   "La terra dell'arco: una pioggia di frecce colpisce i nemici e può accecarli."
+  ],
+  "corallo": [
+   "Indebolisce e acceca",
+   "La corona di corallo: il nemico colpito resta accecato e per 2 turni fa meno danni."
+  ],
+  "boomerang": [
+   "Colpisce andata e ritorno",
+   "Lancia l'ascia: colpisce all'andata e di nuovo al ritorno."
+  ],
+  "catene": [
+   "Il nemico non può cambiare",
+   "Incatena il nemico: per 2 turni non può uscire dal campo."
+  ],
+  "bandiera": [
+   "Cura la squadra per 3 turni",
+   "Pianta lo stendardo: cura subito la squadra e poi ancora per 3 turni."
+  ],
+  "agguato": [
+   "Critico assicurato",
+   "Sparisce tra gli alberi e sbuca alle spalle del nemico: il colpo è sempre critico."
+  ],
+  "acceca": [
+   "Acceca il nemico",
+   "Tempesta di sabbia: il prossimo attacco del nemico ha il 50% di probabilità di mancare."
+  ],
+  "trafigge": [
+   "Trapassa anche chi è dietro",
+   "Lancia l'assegai: trapassa il nemico e colpisce anche un guerriero in panchina."
+  ],
+  "spinta": [
+   "Scaraventa il nemico in panchina",
+   "Un calcio leggendario: scaraventa il nemico in panchina e costringe a entrare il suo guerriero più ferito, stordito."
+  ],
+  "ruggito": [
+   "Nemici −25% danni",
+   "Il ruggito del re: colpisce tutti i nemici, che per 2 turni fanno il 25% di danni in meno."
+  ],
+  "turbine": [
+   "3 colpi + la panchina",
+   "Turbine di claymore: 3 colpi al nemico e un fendente a tutta la sua panchina."
+  ],
+  "incendio": [
+   "Incendia tutti i nemici",
+   "Londinium brucia: il fuoco si propaga a tutta la squadra nemica."
+  ],
+  "petali": [
+   "5 colpi tra i petali",
+   "Una tempesta di petali: 5 colpi rapidissimi."
+  ],
+  "fumo": [
+   "Il prossimo colpo nemico va a vuoto",
+   "Bomba fumogena: il prossimo colpo nemico va a vuoto e il suo attacco successivo non si può schivare."
+  ],
+  "cavallo": [
+   "Carica + furia",
+   "Lo spirito del cavallo carica il nemico e Cavallo Pazzo entra in furia."
+  ],
+  "cannone": [
+   "Palla di cannone in fiamme",
+   "Cannonata: una palla di cannone a parabola che lascia il nemico in fiamme."
+  ],
+  "freccia": [
+   "Sempre critica, stordisce",
+   "Una freccia infallibile: sempre critica, e se va a segno stordisce."
+  ],
+  "galoppo": [
+   "Travolge tutti i nemici",
+   "Al galoppo attraverso il campo: travolge il nemico e anche la sua panchina."
+  ],
+  "moschettieri": [
+   "Arrivano i moschettieri: 4 colpi",
+   "Tutti per uno! Arrivano i tre moschettieri: 4 colpi di fila."
+  ],
+  "extraturno": [
+   "Gioca subito un altro turno",
+   "La finta ritirata dei mongoli: colpisce e gioca subito un altro turno."
+  ],
+  "vuoto": [
+   "Non si schiva né si para",
+   "Il Vuoto: una lama d'energia che non si può schivare e attraversa gli scudi."
+  ],
+  "saccheggio": [
+   "Ruba vita, scudo e furia",
+   "Saccheggio: ruba vita, e prende per sé lo scudo e la furia del nemico."
+  ],
+  "nodo": [
+   "Taglia scudi e furia",
+   "Taglia il nodo: elimina scudo e furia del nemico, e se ce n'erano fa il 50% di danni in più."
+  ],
+  "trappola": [
+   "Trappola per chi entra",
+   "Colpisce e piazza una trappola: chi entra in campo dopo subisce danni e resta stordito."
+  ],
+  "dado": [
+   "Tira un dado: 6 = critico",
+   "Il dado è tratto: più alto il numero, più forte il colpo. Con il 6 è un critico!"
+  ],
+  "pace": [
+   "Cura, purifica e protegge",
+   "Cura la squadra, toglie fiamme e malus e dà a tutti un piccolo scudo."
+  ],
+  "obelisco": [
+   "Un obelisco dal cielo",
+   "Un obelisco cade dal cielo sul nemico."
+  ],
+  "riflesso": [
+   "Respinge il prossimo colpo",
+   "Mente vuota: il prossimo colpo che riceve torna indietro contro chi l'ha sferrato."
+  ],
+  "ritirata": [
+   "Esce curandosi e lascia uno scudo",
+   "Ritirata astuta: esce dal campo curandosi e chi entra al suo posto riceve uno scudo."
+  ],
+  "gelo": [
+   "Congela e rallenta le ricariche",
+   "Grido di Vinland: congela il nemico, che resta stordito e aspetta un turno in più per le sue mosse speciali."
+  ],
+  "veleno": [
+   "Veleno sempre più forte",
+   "Il veleno della rana: brucia per 3 turni e diventa più forte ogni turno."
+  ],
+  "excalibur": [
+   "Squadra +25% danni per 2 turni",
+   "Solleva Excalibur: colpisce e per 2 turni tutta la squadra fa il 25% di danni in più."
+  ],
+  "olifante": [
+   "Furia a tutta la squadra",
+   "Suona l'Olifante: colpisce tutti i nemici e manda in furia tutta la squadra."
+  ],
+  "lanciaoro": [
+   "Disarciona: stordisce sempre",
+   "La lancia d'oro incantata: toglie lo scudo e, se va a segno, stordisce anche se il nemico para."
+  ],
+  "sherwood": [
+   "Pioggia di 5 frecce",
+   "Una pioggia di frecce dal cielo: 5 frecce cadono sui nemici, anche su quelli in panchina."
+  ],
+  "mela": [
+   "Mai schivabile, col perfetto fa centro",
+   "Mira alla mela: il dardo non si schiva e attraversa gli scudi; con un colpo perfetto fa molti più danni."
+  ],
+  "tarnhelm": [
+   "Invisibile per un colpo",
+   "L'elmo magico lo rende invisibile: il prossimo colpo nemico va a vuoto e il suo colpo successivo è critico."
+  ],
+  "presa": [
+   "3 strette, il nemico non può uscire",
+   "La presa che fermò Grendel: 3 strette, e il nemico resta bloccato in campo per 2 turni."
+  ],
+  "riastrad": [
+   "Si trasforma: furia, cura e scudo",
+   "Il ríastrad lo trasforma: entra in furia, recupera il 10% della vita e riceve uno scudo."
+  ],
+  "terremoto": [
+   "Fa tremare tutti, stordisce",
+   "Una mazzata che fa tremare la terra: colpisce tutti i nemici e stordisce quello in campo."
+  ],
+  "pelide": [
+   "Se mette KO, colpisce ancora",
+   "La furia del Pelide: se mette KO il nemico, colpisce subito anche il più ferito in panchina."
+  ],
+  "colonne": [
+   "Un masso dal cielo, stordisce",
+   "Solleva una montagna e la scaglia: un masso enorme cade sul nemico e lo stordisce."
+  ],
+  "baluardo": [
+   "Scudo e cura a tutta la squadra",
+   "Ultimo baluardo di Troia: tutta la squadra riceve uno scudo e recupera il 10% della vita."
+  ],
+  "cloni": [
+   "6 colpi dei cloni",
+   "Strappa un ciuffo di peli e lo soffia: i suoi cloni colpiscono 6 volte."
+  ],
+  "millemiglia": [
+   "Travolge tutti e ricarica gli alleati",
+   "Una cavalcata di mille miglia: travolge tutti i nemici e accorcia di un turno le ricariche dei compagni."
+  ],
+  "amici": [
+   "Cane, scimmia e fagiano attaccano",
+   "Arrivano gli amici: il cane morde, la scimmia ruba lo scudo e il fagiano acceca il nemico."
+  ],
+  "orso": [
+   "Carica dell'orso + scudo",
+   "Kintarō arriva in groppa all'orso: una carica fortissima e uno scudo per lui."
+  ],
+  "eternita": [
+   "Si cura del 35% e purifica",
+   "La pianta dell'eternità: recupera il 25% della vita, toglie fiamme e malus e cura un po' i compagni."
+  ],
+  "rakhsh": [
+   "Carica a cavallo su tutti",
+   "Rostam carica in sella a Rakhsh: travolge il nemico e colpisce anche la panchina."
+  ],
+  "rianima": [
+   "Riporta in vita un compagno",
+   "Lo scettro magico riporta in battaglia un compagno KO con il 20% della vita. Se nessuno è KO, cura tutta la squadra."
+  ],
+  "roc": [
+   "Il Roc lancia un masso",
+   "L'uccello gigante Roc lascia cadere un masso sul nemico, che può restare stordito."
+  ],
+  "tigre": [
+   "Critico sui nemici feriti",
+   "Il balzo della tigre: se il nemico ha meno di metà vita, il colpo è sempre critico."
+  ],
+  "tempesta": [
+   "Tempesta su tutti, può stordire",
+   "Una tempesta sul mare: colpisce tutti i nemici e può stordire quello in campo."
+  ],
+  "corvo": [
+   "Squadra +20% danni e colpo critico",
+   "Issa lo stendardo del corvo: per 3 turni tutta la squadra fa +20% danni, poi colpisce con un colpo critico."
+  ],
+  "specchio": [
+   "Pietrifica: salta il turno, +35% danni",
+   "Mostra lo scudo a specchio: il nemico resta pietrificato, salta il turno e per 2 turni subisce il 35% di danni in più."
+  ],
+  "troia": [
+   "Colpisce tutti, attraversa gli scudi",
+   "Un grande cavallo di legno entra in campo: ne escono i guerrieri e colpiscono tutti i nemici attraversando gli scudi."
+  ],
+  "temiscira": [
+   "Furia a tutta la squadra e scudo",
+   "Il grido di Temiscira: tutta la squadra entra in furia per 3 turni e Ippolita riceve uno scudo."
+  ],
+  "erbe": [
+   "Cura tutti del 18% e purifica",
+   "Le erbe del centauro: cura tutta la squadra del 18% e toglie fiamme, veleno e stordimento."
+  ],
+  "storie": [
+   "Ruba la ★ del nemico e la usa",
+   "Tutte le storie del mondo: «ruba» la mossa ★ del nemico, la usa subito contro di lui e gliela lascia scarica."
+  ],
+  "giaguaro": [
+   "Diventa giaguaro: furia e colpo sicuro",
+   "Lo spirito giaguaro: si trasforma subito, entra in furia per 3 turni e il suo prossimo colpo non si può schivare."
+  ],
+  "porta": [
+   "Squadra −40% danni per 3 turni",
+   "La porta di Nimrud: per 3 turni tutta la squadra subisce il 40% di danni in meno e recupera un po' di vita."
+  ],
+  "sole": [
+   "Salta il turno, ricariche più lente",
+   "Lacciare il sole: il nemico rallenta, salta un turno e le sue mosse speciali si ricaricano 2 turni dopo."
+  ],
+  "rana": [
+   "Ranocchio: salta il turno, +30% danni",
+   "Trasformazione: il nemico diventa un ranocchio per un turno: lo salta e subisce il 30% di danni in più."
+  ],
+  "stella": [
+   "Raggio sicuro e cura la squadra",
+   "La stella del mattino: un raggio di luce che non si può schivare, poi cura la squadra dell'8%."
+  ],
+  "fauci": [
+   "Sotto il 30% di vita: KO",
+   "Le fauci del Ragnarök: un morso fortissimo; se il nemico resta sotto il 30% di vita va subito KO (non sui boss)."
+  ],
+  "labirinto": [
+   "Incatenato e accecato",
+   "Il labirinto: chiude il nemico nel labirinto, che resta incatenato per 2 turni e accecato."
+  ],
+  "enigma_e": [
+   "Rispondi giusto: colpo fortissimo",
+   "L'enigma: compare un indovinello o una domanda di storia; se rispondi giusto il colpo è fortissimo, se sbagli è debole."
+  ],
+  "cavalieri": [
+   "3 cavalieri: stordisce, brucia, acceca",
+   "I tre cavalieri: il bianco, il rosso e il nero colpiscono uno dopo l'altro; possono stordire, bruciare e accecare."
+  ],
+  "chimera": [
+   "3 picchiate e fiamme",
+   "Contro la Chimera: tre passaggi in volo, tre colpi dall'alto che lasciano il nemico in fiamme."
+  ],
+  "cerchio": [
+   "Squadra protetta, chi colpisce brucia",
+   "Il cerchio di fuoco protegge la squadra per 3 turni: subisce meno danni e chi la colpisce con un colpo base prende fuoco."
+  ],
+  "kirina": [
+   "Squadra +30% danni, scudi spezzati",
+   "La battaglia di Kirina: per 3 turni la squadra fa +30% danni e i nemici perdono lo scudo."
+  ],
+  "lepre": [
+   "Carica su tutti, poi critico",
+   "Lepre Rossa: una carica a cavallo che travolge tutti i nemici; il suo colpo successivo è critico."
+  ],
+  "lezione": [
+   "Colpo sicuro, il compagno impara",
+   "La lezione: un colpo che non si può schivare; un compagno in panchina impara e fa +20% al suo prossimo colpo."
+  ],
+  "cuore": [
+   "Gli animali travolgono tutti",
+   "Il cuore selvaggio: leoni e gazzelle della steppa travolgono tutti i nemici."
+  ],
+  "martello": [
+   "Gigante: +35% danni, −30% subiti",
+   "Il martello magico: diventa gigante per 2 turni, con +35% di danni e il 30% di danni subiti in meno."
+  ],
+  "alba": [
+   "Cura tutti e incendia i nemici",
+   "Il canto dell'alba: cura tutta la squadra del 12% e incendia tutti i nemici."
+  ],
+  "testuggine": [
+   "Squadra −40% danni per 2 turni",
+   "La testuggine: i legionari si chiudono sotto i grandi scudi; per 2 turni tutta la squadra subisce il 40% di danni in meno."
+  ],
+  "falange": [
+   "Colpo di lancia e scudo a tutti",
+   "La falange: un colpo di lancia, poi tutta la squadra alza lo scudo per il prossimo colpo."
+  ],
+  "berserk": [
+   "Furia e colpo potente",
+   "La furia del berserker: entra in furia per 3 turni (+40% attacco) e colpisce subito fortissimo."
+  ],
+  "parto": [
+   "2 frecce, poi il nemico va a vuoto",
+   "Il tiro all'indietro: finge di fuggire, tira due frecce voltandosi al galoppo e il prossimo colpo nemico va a vuoto."
+  ],
+  "corna": [
+   "Colpisce tutti i nemici",
+   "Le corna del bufalo: gli impi circondano il nemico da due lati e colpiscono tutta la squadra avversaria."
+  ],
+  "iai": [
+   "Colpo sicuro, critico se il nemico è più in forze",
+   "Iai: la katana esce dal fodero in un lampo. Il colpo non si può schivare ed è critico se il nemico ha più vita (in percentuale) del samurai."
+  ],
+  "giuramento": [
+   "Scudi alla squadra e +20% danni",
+   "Il giuramento del cavaliere: tutta la squadra alza lo scudo e per 3 turni fa il 20% di danni in più."
+  ],
+  "macuahuitl": [
+   "Colpo che spezza la difesa",
+   "Il macuahuitl: un colpo con le lame di ossidiana che spezza la difesa del nemico: per 3 turni subisce il 35% di danni in più."
+  ],
+  "cinque": [
+   "5 colpi e cura la squadra",
+   "Le cinque bestie: tigre, gru, serpente, leopardo e drago colpiscono uno dopo l'altro; poi la squadra recupera l'8% di vita."
+  ],
+  "kopia": [
+   "Colpo sicuro fortissimo",
+   "La kopia: la lancia lunga cinque metri degli ussari colpisce prima che il nemico possa schivare."
+  ]
+ },
+ "kind": {
+  "dmg": "Colpo",
+  "all": "Colpisce anche la panchina",
+  "heal": "Cura la squadra",
+  "stun": "Stordisce",
+  "drain": "Ruba vita",
+  "combo": "3 colpi rapidi",
+  "burn": "Brucia per 3 turni",
+  "shield": "Scudo sul prossimo colpo",
+  "rage": "Furia: +40% attacco"
+ },
+ "roles": {
+  "ASS": "Assaltatore",
+  "COR": "Corazzato",
+  "STR": "Stratega",
+  "RAP": "Rapido",
+  "SOS": "Sostegno"
+ },
+ "types": {
+  "FIRE": "Fuoco",
+  "WATER": "Acqua",
+  "AIR": "Aria",
+  "BOLT": "Fulmine"
+ },
+ "rarity": {
+  "C": "Comune",
+  "R": "Raro",
+  "E": "Epico",
+  "L": "Leggendario"
+ },
+ "chapters": [
+  "Capitolo I · Le Prime Sfide",
+  "Capitolo II · Imperi in Guerra",
+  "Capitolo III · La Vetta del Mondo",
+  "Capitolo IV · La Terra delle Nebbie",
+  "Capitolo V · Il Mare degli Dei",
+  "Capitolo VI · Il Palazzo tra le Nuvole",
+  "Capitolo VII · La Foresta e gli Orchi",
+  "Capitolo VIII · I Mari in Tempesta",
+  "Capitolo IX · Il Labirinto",
+  "Capitolo X · L'Arena del Tempo"
+ ],
+ "worlds": [
+  "Europa",
+  "Imperi d'Oriente",
+  "Tetto del Mondo",
+  "Terre delle Nebbie",
+  "Mare degli Dei",
+  "Palazzo tra le Nuvole",
+  "Foresta degli Orchi",
+  "Mari in Tempesta",
+  "Il Labirinto",
+  "Arena del Tempo"
+ ],
+ "places": [
+  "Lisbona",
+  "Parigi",
+  "Foreste del Nord",
+  "Cartagine",
+  "Roma",
+  "Termopili",
+  "Costantinopoli",
+  "Gerusalemme",
+  "Persepoli",
+  "Karakorum",
+  "Samarcanda",
+  "Jhansi",
+  "Himalaya",
+  "Caucaso",
+  "Pannonia",
+  "Highlands",
+  "Irlanda",
+  "Norvegia",
+  "Brocéliande",
+  "Camelot",
+  "Troia",
+  "Itaca",
+  "Etna",
+  "Olimpo",
+  "Sparta",
+  "Persia",
+  "Baghdad",
+  "India",
+  "Monti del Sichuan",
+  "Monte dei Fiori e dei Frutti",
+  "Foresta russa",
+  "Siberia",
+  "Taiga di Baba Yaga",
+  "Corea",
+  "Isola degli Oni",
+  "Islanda",
+  "Fiordi",
+  "Abissi dell'Atlantico",
+  "Gibilterra",
+  "Isola di Medusa",
+  "Cipro",
+  "Rodi",
+  "Palude di Lerna",
+  "Giza",
+  "Cnosso, il labirinto",
+  "La Porta del Tempo",
+  "Il Ponte delle Ere",
+  "Il Giardino delle Clessidre",
+  "La Torre degli Ingranaggi",
+  "Il Trono di Crono"
+ ],
+ "weather": [
+  null,
+  [
+   "Sole del deserto",
+   "I colpi di Fuoco fanno +15% danni"
+  ],
+  [
+   "Neve",
+   "Tutti schivano un po' meno"
+  ],
+  [
+   "Nebbia",
+   "Tutti schivano un po' di più"
+  ],
+  [
+   "Brezza del mare",
+   "I colpi d'Acqua fanno +15% danni"
+  ],
+  [
+   "Tra le nuvole",
+   "I colpi d'Aria fanno +15% danni"
+  ],
+  [
+   "Foresta oscura",
+   "Nebbia fitta: tutti schivano di più"
+  ],
+  [
+   "Tempesta",
+   "Ogni tanto cade un fulmine; i colpi di Fulmine fanno +15%"
+  ],
+  [
+   "Il labirinto",
+   "I colpi critici fanno più danni"
+  ],
+  [
+   "Tempo instabile",
+   "A volte le mosse speciali si ricaricano prima"
+  ]
+ ],
+ "daily": [
+  [
+   "Nemici giganti",
+   "I nemici hanno il 60% di vita in più, ma i tuoi colpi fanno +15% danni."
+  ],
+  [
+   "Tempesta",
+   "Cadono fulmini a caso e i colpi di Fulmine fanno +15% danni."
+  ],
+  [
+   "Giorno dell'elemento",
+   ""
+  ],
+  [
+   "Corsa contro il tempo",
+   "Devi vincere entro 8 dei tuoi turni!"
+  ],
+  [
+   "Squadra di leggende",
+   "Ti sfidano tre guerrieri leggendari."
+  ],
+  [
+   "Colpi critici",
+   "I colpi critici fanno molti più danni, per tutti."
+  ],
+  [
+   "Nebbia fitta",
+   "Tutti schivano molto di più."
+  ],
+  [
+   "Tempo instabile",
+   "A volte le mosse speciali si ricaricano prima."
+  ]
+ ],
+ "ach": [
+  "Vinci 3 battaglie",
+  "Sconfiggi un boss",
+  "Fai 5 parate perfette",
+  "Metti a segno 10 colpi critici",
+  "Colleziona 10 guerrieri",
+  "Porta un guerriero al livello 5",
+  "Vinci con 3 guerrieri dello stesso elemento",
+  "Ottieni 15 stelle",
+  "Vinci 10 battaglie",
+  "Ottieni 3 stelle in 5 battaglie",
+  "Conquista la Vetta del Mondo e apri l'Atto II",
+  "Colleziona 30 guerrieri",
+  "Sconfiggi Re Artù a Camelot",
+  "Sconfiggi il Re Scimmia nel Palazzo tra le Nuvole",
+  "Sconfiggi Medusa",
+  "Esci dal labirinto: sconfiggi il Minotauro",
+  "Rispondi giusto a 10 domande del quiz"
+ ],
+ "coll": [
+  "Roma e i suoi rivali",
+  "La guerra di Troia",
+  "Grecia antica",
+  "Eroi del mito greco",
+  "Samurai e ninja",
+  "Fiabe del Giappone",
+  "Popoli del Nord",
+  "Saghe del Nord e d'Irlanda",
+  "Cavalieri e paladini",
+  "Pirati e fuorilegge",
+  "Signori delle steppe",
+  "Egitto e Mesopotamia",
+  "Regni d'Africa",
+  "Popoli delle Americhe",
+  "Cina leggendaria",
+  "Grandi d'Oriente",
+  "Fiabe e leggende del mondo",
+  "Regine guerriere"
+ ],
+ "capsules": [
+  [
+   "Capsula di Bronzo",
+   "Guerrieri comuni e rari"
+  ],
+  [
+   "Capsula d'Argento",
+   "Niente comuni: rari, epici e a volte leggendari"
+  ],
+  [
+   "Capsula d'Oro",
+   "Solo epici e leggendari!"
+  ]
+ ],
+ "regions": [
+  "Europa",
+  "Mediterraneo e Medio Oriente",
+  "Africa",
+  "Asia",
+  "Giappone",
+  "Americhe e Caraibi",
+  "Leggende e racconti"
+ ],
+ "storia": [
+  "Le crepe del tempo si sono aperte: i guerrieri di ogni epoca si sfidano nell'Arena. Comincia il tuo viaggio!",
+  "Gli imperi più potenti della storia si contendono le crepe. Chi le controlla, controlla il tempo.",
+  "Le crepe salgono fino al tetto del mondo, dove il vento porta voci di tutte le ere.",
+  "Dalle nebbie del nord arrivano gli eroi delle leggende: il tempo si sta mescolando con i miti.",
+  "Gli dei dell'Olimpo osservano preoccupati: qualcuno più antico di loro muove le crepe.",
+  "Nel palazzo tra le nuvole il Re Scimmia ha visto un'ombra gigantesca con una clessidra.",
+  "Dalle crepe escono ora i mostri delle fiabe: la foresta e l'isola degli orchi sono invase.",
+  "Il mare si ribella: tempeste, il Kraken e Medusa difendono la strada verso l'origine delle crepe.",
+  "Al centro del labirinto c'è la porta dell'Arena del Tempo. Il Minotauro ne è il guardiano.",
+  "Crono, il Titano del Tempo, ha spezzato le ere per dominarle tutte. Solo i guerrieri di ogni epoca, insieme, possono fermarlo!"
+ ],
+ "ere": [
+  [
+   "Antichità",
+   "prima del 476 d.C."
+  ],
+  [
+   "Medioevo",
+   "476 – 1492"
+  ],
+  [
+   "Età moderna",
+   "1492 – 1789"
+  ],
+  [
+   "Età contemporanea",
+   "dopo il 1789"
+  ]
+ ],
+ "quizN": 60
+}

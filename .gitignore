@@ -23,3 +23,5 @@
 /assets/vfx/src/
 !/assets/warriors/
 .DS_Store
+
+!/assets/lang/

@@ -1,0 +1,106 @@
+[
+[
+"^Mondo (\\d+) di (\\d+) · (.+)$",
+"World $1 of $2 · $3"
+],
+[
+"^(\\W*)(.+) usa$",
+"$1$2 uses"
+],
+[
+"^(\\W*)(.+) prepara$",
+"$1$2 prepares"
+],
+[
+"^(\\W*)(.+) scende in campo!$",
+"$1$2 enters the field!"
+],
+[
+"^(\\W*)(.+) entra in campo!$",
+"$1$2 enters the field!"
+],
+[
+"^(\\W*)(.+) è stordito e perde il turno! Mossa interrotta!$",
+"$1$2 is stunned and loses the turn! Move interrupted!"
+],
+[
+"^(\\W*)(.+) è stordito e perde il turno!$",
+"$1$2 is stunned and loses the turn!"
+],
+[
+"^(\\W*)(.+) è più veloce!$",
+"$1$2 is faster!"
+],
+[
+"^(\\W*)Il nemico richiama (.+) e manda in campo (.+)!$",
+"$1The enemy calls back $2 and sends in $3!"
+],
+[
+"^(.+) si unisce a te!$",
+"$1 joins you!"
+],
+[
+"^(.+): grado (\\d+)!$",
+"$1: grade $2!"
+],
+[
+"^(.+): più facile nelle capsule$",
+"$1: easier to find in capsules"
+],
+[
+"^Battaglia (\\d+) · (.+)$",
+"Battle $1 · $2"
+],
+[
+"^\\+(\\d+) monete · 🧩 \\+(\\d+) frammenti di (.+)$",
+"+$1 coins · 🧩 +$2 fragments of $3"
+],
+[
+"^(\\W*)Leggi la storia di (.+) nella sua scheda!$",
+"$1Read the story of $2 in their card!"
+],
+[
+"^Vinci con un guerriero (.+) in squadra$",
+"Win with a $1 warrior in your team"
+],
+[
+"^Da dove viene (.+)\\?$",
+"Where does $1 come from?"
+],
+[
+"^Scegli (.+)$",
+"Choose $1"
+],
+[
+"^(.+) · (\\d+) a\\.C\\.$",
+"$1 · $2 BC"
+],
+[
+"^(.+) ha vinto questa volta\\.$",
+"$1 won this time."
+],
+[
+"^(\\d+) d\\.C\\.$",
+"$1 AD"
+],
+[
+"^(\\d+) a\\.C\\.$",
+"$1 BC"
+],
+[
+"^Boss: (.+)$",
+"Boss: $1"
+],
+[
+"^(\\W*)(.+) ti ha sfidato! Accetta la sfida ▶$",
+"$1$2 challenged you! Accept the challenge ▶"
+],
+[
+"^(\\d+)/(\\d+) completate · (.*)$",
+"$1/$2 completed · $3"
+],
+[
+"^(.*) · 🔒 livello (\\d+)$",
+"$1 · 🔒 level $2"
+]
+]
