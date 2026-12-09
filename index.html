@@ -1056,6 +1056,24 @@ html{background:#0c0f2c}
   background:linear-gradient(180deg,#ef5a4a,#a81f2a);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);box-shadow:inset 0 2px 0 #ff9a8a;filter:drop-shadow(0 4px 0 #6a0f18) drop-shadow(0 8px 10px #0008)}
   font:400 clamp(18px,4.4vw,30px) 'Lilita One',sans-serif;color:#fff3dc;letter-spacing:2px;text-shadow:0 2px 0 #6a0f18}
 .captier{margin-top:6px;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg,#ffd75a,#ff9a1a);color:#3a2400;font:400 15px 'Lilita One',sans-serif;display:flex;gap:8px;align-items:center}.captier span{font:800 12px Nunito,sans-serif}
+
+/* ---------- effetti delle armi ---------- */
+.wfx{position:absolute;pointer-events:none;z-index:11}
+.wf-slash{width:110px;height:180px;margin:0;border-radius:50%;border-right:22px solid #fff;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 28px var(--c));
+  box-shadow:inset -16px 0 18px -6px var(--c),12px 0 22px -6px var(--c);opacity:0}
+.wf-slash.big{width:190px;height:330px;border-right-width:36px}
+.wf-beam{height:10px;transform-origin:0 50%;border-radius:6px;background:linear-gradient(90deg,transparent,#fff 20%,#fff 80%,transparent);box-shadow:0 0 12px 4px var(--c),0 0 28px 8px var(--c)}
+.wf-beam.big{height:18px}
+.wf-cross{width:120px;height:120px;margin:-60px 0 0 -60px;background:linear-gradient(0deg,transparent 46%,#fff 50%,transparent 54%),linear-gradient(90deg,transparent 46%,#fff 50%,transparent 54%);filter:drop-shadow(0 0 10px var(--c));animation:wfCross .4s ease-out forwards}
+@keyframes wfCross{from{transform:scale(.2) rotate(0);opacity:1}to{transform:scale(1.4) rotate(45deg);opacity:0}}
+.wf-ground{width:120px;height:70px;border-radius:50% 50% 8px 8px;background:radial-gradient(ellipse at 50% 100%,#fff 0,var(--c) 30%,transparent 70%);filter:drop-shadow(0 0 10px var(--c));opacity:0}
+.wf-ground.big{width:200px;height:120px}
+.wf-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 14px var(--c),inset 0 0 10px var(--c);animation:wfRing .5s ease-out forwards}
+@keyframes wfRing{from{transform:scale(.3);opacity:1}to{transform:scale(4);opacity:0;border-width:1px}}
+.wf-arc{width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border-top:10px solid #fff;filter:drop-shadow(0 0 8px var(--c));animation:wfArc .3s ease-out forwards}
+@keyframes wfArc{from{transform:rotate(-80deg) scale(.6);opacity:1}to{transform:rotate(60deg) scale(1.1);opacity:0}}
+.wf-shock{width:60px;height:22px;margin:-11px 0 0 -30px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 16px var(--c);animation:wfShock .6s ease-out forwards}
+@keyframes wfShock{from{transform:scale(.4);opacity:1}to{transform:scale(7,4);opacity:0;border-width:1px}}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -3186,7 +3204,7 @@ async function cutIn(actor,m){
 async function performAction(actor,m,mult,block){
   const mi=actor.d.moves.indexOf(m), E=actor.d.type; let ret={}; actStart(actor);
   await settleSlots();
-  if(mi===2&&!LITE())await ultIntro(actor);
+  if(mi===2){ vox(actor,'ult'); if(!LITE())await ultIntro(actor); } else if(mi===1||Math.random()<.4)vox(actor,'atk');
   if(mi>0){ spotOn(actor); await cutIn(actor,m); if(!LITE())elemTrail(actor,E,mi===2?1800:1200); }
   B.ultHit=mi===2;
   camFollow(actor);
@@ -3207,10 +3225,10 @@ async function performAction(actor,m,mult,block){
     if(t===act(t.side)){ if(block<1&&B.defKind==='dodge')dodgeAnim(t,B.defDir==='up'); else if(block<1)guardAnim(t,actor,block<=.25); else impact(t,mm,{throw:mm>=1.5&&!juggle&&t.hp>0,weak:mm<=.5,react:t.hp>0?reactKind(actor,m,mi):null}); } else shake(t);
     portraitFx(t,'ouch'); if(mm>=1.5){ (actor.side==='A'?B.allies:B.enemies).forEach(f=>{ if(f.hp>0)portraitFx(f,f===actor?'happy':'cheer'); }); }
     if(t===act(t.side)&&!juggle&&mm<1.5){ if(m.k==='all')comic(t,'KABOOM!','#ff9a3c'); else if(Math.random()<.35)comic(t,pick(['PAF!','TUD!','BAM!','POW!']),'#fff'); }
-    if(t.hp<=0&&t===act(t.side))setTimeout(()=>koFly(t),420);
+    if(t.hp<=0&&t===act(t.side)){ setTimeout(()=>koFly(t),420); setTimeout(()=>vox(t,'ko'),120); }
     sfxHit(actor,mm>=1.5); if(t.hp<=0)setTimeout(()=>sfx('ko'),250);
     if(t.side==='A')buzz(mm>=1.3?[60,40,90]:50); else if(r.mult>=1.5)buzz(30);
-    hitFx(t,r.mult,r.eff); if(t===act(t.side)&&(mi>0||mm>=1.5))groundMark(t,actor.d.type,mi===2||mm>=1.5); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
+    hitFx(t,r.mult,r.eff); if(t===act(t.side)){ weaponFx(actor,t,mm,mi); if(t.hp>0&&Math.random()<.75)setTimeout(()=>vox(t,'hurt'),60); } if(t===act(t.side)&&(mi>0||mm>=1.5))groundMark(t,actor.d.type,mi===2||mm>=1.5); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
     if(t===act(t.side))dmgNum(t,r.dmg,actor.d.type,r.mult>=1.5,r.eff); else floatTxt(t,'-'+r.dmg,'#fff','');
     refresh();
     return r.dmg;
@@ -4264,6 +4282,65 @@ function ambientInit(ar){ const host=fieldEl(); if(!host||!document.createElemen
     for(let i=0;i<m;i++){ const e=document.createElement('i'); e.className='amb a-'+kind; if(AMB_ICON[kind])e.textContent=pick(AMB_ICON[kind]);
       const sz=front?rnd(1.4,2.2):rnd(.6,1.2); e.style.cssText=`left:${rnd(-5,100)}%;top:${rnd(-10,95)}%;--s:${sz.toFixed(2)};animation-duration:${rnd(6,14).toFixed(1)}s;animation-delay:-${rnd(0,14).toFixed(1)}s;--dx:${rnd(-80,80)|0}px`;
       L.appendChild(e); } } }
+
+// ===================== EFFETTI DELLE ARMI: onde che attraversano il campo =====================
+// spada = mezzaluna di luce che vola; lancia = raggio che trapassa; ascia/mazza = onda lungo il terreno; arco/pugni = anelli d'aria
+function wfxEl(cls,col,x,y){ const host=fieldEl(); if(!host)return null; const d=document.createElement('div'); d.className='wfx '+cls; d.style.setProperty('--c',col); d.style.left=x+'px'; d.style.top=y+'px'; host.appendChild(d); return d; }
+function slashWave(p0,p1,col,big){
+  const dx=p1.x-p0.x, dy=p1.y-p0.y, ang=Math.atan2(dy,dx)*180/Math.PI, dist=Math.hypot(dx,dy), over=big?320:140;
+  const d=wfxEl('wf-slash'+(big?' big':''),col,p0.x,p0.y); if(!d)return; const ux=dx/dist, uy=dy/dist;
+  d.animate([{transform:`translate(-50%,-50%) rotate(${ang}deg) scale(.4)`,opacity:0},{transform:`translate(calc(-50% + ${dx*.15}px),calc(-50% + ${dy*.15}px)) rotate(${ang}deg) scale(1)`,opacity:1,offset:.15},
+    {transform:`translate(calc(-50% + ${dx+ux*over}px),calc(-50% + ${dy+uy*over}px)) rotate(${ang}deg) scale(${big?1.6:1.1})`,opacity:0}],{duration:big?520:360,easing:'cubic-bezier(.2,.7,.4,1)'});
+  setTimeout(()=>d.remove(),big?540:380);
+  for(let i=0;i<(big?18:8);i++)setTimeout(()=>{ const k=i/(big?18:8); P({x:p0.x+dx*k,y:p0.y+dy*k+rnd(-18,18),vx:rnd(-40,40),vy:rnd(-60,20),color:col,core:'#fff',size:rnd(4,8),max:.45}); },i*14);
+}
+function thrustBeam(p0,p1,col,big){
+  const dx=p1.x-p0.x, dy=p1.y-p0.y, ang=Math.atan2(dy,dx)*180/Math.PI, len=Math.hypot(dx,dy)+(big?260:90);
+  const d=wfxEl('wf-beam'+(big?' big':''),col,p0.x,p0.y); if(!d)return; d.style.width=len+'px'; d.style.transform=`translateY(-50%) rotate(${ang}deg)`;
+  d.animate([{clipPath:'inset(0 100% 0 0)',opacity:1},{clipPath:'inset(0 0 0 0)',opacity:1,offset:.35},{clipPath:'inset(0 0 0 85%)',opacity:0}],{duration:big?420:300,easing:'ease-out'}); setTimeout(()=>d.remove(),440);
+  const x=wfxEl('wf-cross',col,p1.x,p1.y); if(x)setTimeout(()=>x.remove(),420);
+}
+function groundWave(p0,p1,col,big){
+  const host=fieldEl(); if(!host)return; const y=p1.bottom-6, dir=p1.x>p0.x?1:-1, x0=p0.x+dir*30;
+  const d=wfxEl('wf-ground'+(big?' big':''),col,x0,y); if(!d)return; const dist=(p1.x-x0)+dir*(big?220:60);
+  d.animate([{transform:'translate(-50%,-100%) scale(.5,.3)',opacity:.2},{transform:`translate(calc(-50% + ${dist*.8}px),-100%) scale(1,1)`,opacity:1,offset:.7},{transform:`translate(calc(-50% + ${dist}px),-100%) scale(1.3,.6)`,opacity:0}],{duration:big?560:420,easing:'ease-in'});
+  setTimeout(()=>d.remove(),580);
+  const n=big?16:8; for(let i=0;i<n;i++)setTimeout(()=>{ const x=x0+(dist*.8)*i/n; P({x,y:y-4,vx:rnd(-50,50),vy:-rnd(120,260),grav:900,size:rnd(4,8),max:.6,color:pick(['#8a6a4a','#b08a5a','#d8c8a0',col]),core:'#fff'}); },i*24);
+}
+function airRings(p1,col,big){ for(let i=0;i<(big?4:3);i++)setTimeout(()=>{ const d=wfxEl('wf-ring',col,p1.x,p1.y); if(d)setTimeout(()=>d.remove(),520); },i*70); }
+function weaponFx(actor,t,mm,mi){
+  if(LITE()||!B)return; const now=performance.now(); if(now-(t._wfx||0)<140)return; t._wfx=now;
+  const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword', col=TYPES[actor.d.type].color, big=mi===2||mm>=1.5;
+  const p0=fxPoint(actor,.45), p1=fxPoint(t,.45); if(!p0.h||!p1.h)return;
+  if(w==='sword'||w==='quick'){ if(mi>0||mm>=1.5)slashWave(p0,p1,col,big); else { const d=wfxEl('wf-arc',col,p1.x,p1.y); if(d)setTimeout(()=>d.remove(),320); } }
+  else if(w==='spear')thrustBeam(p0,p1,col,big||mi>0);
+  else if(w==='heavy'){ if(mi>0||mm>=1.5)groundWave(p0,p1,col,big); else airRings(p1,col,false); }
+  else airRings(p1,col,big);
+  if(big){ const r=wfxEl('wf-shock',col,p1.x,p1.bottom-10); if(r)setTimeout(()=>r.remove(),620); }
+}
+// ===================== VERSI DEI GUERRIERI (fatti dal gioco: grido, sforzo, colpito, KO) =====================
+const VOX_F=['giovanna','boudicca','takeko','tomoe','lakshmi','hatshepsut','artemisia','freydis','kabel','bradamante','mulan','amina','khutulun','batrieu','zenobia','amanirenas','idia','ippolita','vasilisa','brunilde','babayaga','medusa','sfinge'];
+const VOX_KID=['issunboshi','momotaro','kintaro'];
+const VOX_BEAST={fenrir:'wolf',nahual:'cat',lamassu:'bull',uccello:'bird',quetzal:'bird',tengu:'bird',oni_rosso:'ogre',oni_blu:'ogre',oni_verde:'ogre',kraken:'deep',idra:'deep',minotauro:'bull',crono:'titan',sunwukong:'kid'};
+function voxType(id){ return VOX_BEAST[id]||(VOX_F.includes(id)?'f':VOX_KID.includes(id)?'kid':'m'); }
+function vox(f,kind){
+  if(!f||!audioOn()||window.SIM_PROVA)return; sndInit(); const c=SND.ctx; if(!c)return; const now=performance.now(); if(now-(f._vox||0)<350)return; f._vox=now;
+  const type=voxType(f.id), seed=[...f.id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
+  const base={m:105,f:225,kid:300,ogre:62,bull:70,deep:48,titan:55,wolf:180,cat:140,bird:900}[type]*(1+((seed%7)-3)*.03);
+  const t=c.currentTime, dur={atk:.28,ult:.6,hurt:.22,ko:.75}[kind], out=c.createGain();
+  out.gain.setValueAtTime(.0001,t); out.gain.exponentialRampToValueAtTime(kind==='ult'?.5:.38,t+.02); out.gain.exponentialRampToValueAtTime(.0001,t+dur); out.connect(SND.master);
+  const o=c.createOscillator(); o.type=type==='bird'?'triangle':'sawtooth';
+  const f0=base*{atk:1.25,ult:1.1,hurt:1.45,ko:1.2}[kind], f1=base*{atk:.85,ult:1.3,hurt:.9,ko:.55}[kind];
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+  const vib=c.createOscillator(), vg=c.createGain(); vib.frequency.value=type==='ogre'||type==='titan'?28:6; vg.gain.value=type==='ogre'||type==='titan'||type==='deep'?18:base*.02; vib.connect(vg); vg.connect(o.frequency);
+  // vocale: «ah» per grido/sforzo, «uh» per colpito/KO (filtri a formante)
+  const F=kind==='hurt'||kind==='ko'?[[420,8,1],[900,9,.5],[2400,12,.2]]:[[780,7,1],[1180,9,.6],[2600,12,.25]];
+  const sc=type==='f'||type==='kid'?1.18:type==='ogre'||type==='deep'||type==='titan'||type==='bull'?.72:1;
+  F.forEach(([fq,q,v])=>{ const bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=fq*sc; bp.Q.value=q; const g=c.createGain(); g.gain.value=v; o.connect(bp); bp.connect(g); g.connect(out); });
+  if(type==='ogre'||type==='bull'||type==='deep'||type==='titan'||type==='wolf'||type==='cat'){ const ws=c.createWaveShaper(), cur=new Float32Array(256); for(let i=0;i<256;i++){const x=i/128-1; cur[i]=Math.tanh(x*4);} ws.curve=cur; const g=c.createGain(); g.gain.value=.25; o.connect(ws); ws.connect(g); g.connect(out); }
+  o.start(t); o.stop(t+dur+.05); vib.start(t); vib.stop(t+dur+.05);
+  noise(Math.min(.18,dur),kind==='hurt'?.12:.08,'bandpass',type==='f'||type==='kid'?2600:1600,null,0,1.2); // fiato
+}
 function camFollow(actor){
   const ar=document.querySelector('.arena'), bg=document.querySelector('.bgl'); if(!ar||!bg)return;
   camReset(true); const dir=actor.side==='A'?-1:1;
