@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Guerrieri delle Ere</title>
+<title>Warriors of the Ages</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2b1f63">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1048,11 +1048,14 @@ html{background:#0c0f2c}
 .langmenu button{border:0;border-radius:10px;padding:8px 14px;background:#ffffff12;color:#fff;font:400 16px 'Lilita One',sans-serif;text-align:left;cursor:pointer}
 .langmenu button.on{background:#ffd75a;color:#3a2400}
 
-.logo-css{display:flex;flex-direction:column;align-items:center;text-align:center;margin:6px auto 0!important;width:auto!important}
-.logo-css b{font:400 clamp(44px,11vw,84px)/.95 'Lilita One',sans-serif;letter-spacing:1px;color:#ffd75a;background:linear-gradient(180deg,#fff6b0 0%,#ffd23a 45%,#f39a12 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  -webkit-text-stroke:3px #1c2a6a;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #0d1640) drop-shadow(0 10px 14px #000a)}
-.logo-css span{margin-top:-4px;padding:4px 22px;border-radius:10px;background:linear-gradient(180deg,#e2483d,#a81f2a);box-shadow:inset 0 2px 0 #ff9a8a,0 4px 0 #6a0f18,0 8px 14px #0008;
+.logo-css{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto!important;width:auto!important;padding-top:clamp(70px,16vw,118px)}
+.logo-css .lg-emb{position:absolute;top:0;left:50%;width:clamp(150px,34vw,250px);transform:translateX(-50%);filter:drop-shadow(0 6px 0 #0d1640) drop-shadow(0 12px 18px #000a);z-index:-1}
+.logo-css b{position:relative;font:400 clamp(46px,11.5vw,88px)/.92 'Lilita One',sans-serif;letter-spacing:1px;background:linear-gradient(180deg,#fff8c4 0%,#ffd23a 48%,#f08a0c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:3.5px #1c2a6a;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #0d1640) drop-shadow(0 10px 14px #000a)}
+.logo-css span{position:relative;margin-top:-2px;padding:4px 26px;font:400 clamp(17px,4.2vw,29px) 'Lilita One',sans-serif;color:#fff3dc;letter-spacing:3px;text-shadow:0 2px 0 #6a0f18;
+  background:linear-gradient(180deg,#ef5a4a,#a81f2a);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);box-shadow:inset 0 2px 0 #ff9a8a;filter:drop-shadow(0 4px 0 #6a0f18) drop-shadow(0 8px 10px #0008)}
   font:400 clamp(18px,4.4vw,30px) 'Lilita One',sans-serif;color:#fff3dc;letter-spacing:2px;text-shadow:0 2px 0 #6a0f18}
+.captier{margin-top:6px;padding:4px 12px;border-radius:999px;background:linear-gradient(90deg,#ffd75a,#ff9a1a);color:#3a2400;font:400 15px 'Lilita One',sans-serif;display:flex;gap:8px;align-items:center}.captier span{font:800 12px Nunito,sans-serif}
 /* ================= TELEFONO IN ORIZZONTALE ================= */
 @media (orientation:landscape) and (max-height:540px){
   /* battaglia: campo a sinistra, mosse in colonna a destra */
@@ -1813,8 +1816,10 @@ const gradeRow=g=>'◆'.repeat(g)+'<span class="soff">'+'◆'.repeat(MAX_GRADE-g
 // tre capsule: più costano, più è facile trovare epici e leggendari
 const CAPSULES=[
   {id:'bronzo',n:'Capsula di Bronzo',cost:100,w:{C:72,R:25,E:3,L:0},top:'#e0a060',deep:'#8a4a1a',d:'Guerrieri comuni e rari'},
-  {id:'argento',n:"Capsula d'Argento",cost:350,w:{C:0,R:55,E:38,L:7},top:'#e6eef8',deep:'#6a7a96',d:'Niente comuni: rari, epici e a volte leggendari'},
-  {id:'oro',n:"Capsula d'Oro",cost:1000,w:{C:0,R:0,E:70,L:30},top:'#ffe27a',deep:'#b07a00',d:'Solo epici e leggendari!'}];
+  {id:'argento',n:"Capsula d'Argento",cost:500,w:{C:0,R:50,E:40,L:10},top:'#e6eef8',deep:'#6a7a96',d:'Niente comuni: rari, epici e a volte leggendari, già allenati (grado 2)'},
+  {id:'oro',n:"Capsula d'Oro",cost:2000,w:{C:0,R:0,E:55,L:45},top:'#ffe27a',deep:'#b07a00',d:'Solo epici e leggendari, veterani (grado 3 e livello più alto)!'}];
+// chi esce da una capsula migliore arriva già più forte: grado e livello di partenza (e più frammenti se lo hai già)
+const CAP_TIER=[{grade:1,lv:0,sh:1},{grade:2,lv:1,sh:1.5},{grade:3,lv:3,sh:2}];
 function pickByRarity(w){ w=w||Object.fromEntries(Object.entries(RARITY).map(([k,r])=>[k,r.w]));
   const tot=Object.values(w).reduce((a,b)=>a+b,0); let x=Math.random()*tot, k='C';
   for(const [kk,v] of Object.entries(w)){ if(v>0&&(x-=v)<0){k=kk;break;} }
@@ -1953,15 +1958,16 @@ const LANGS={it:['🇮🇹','Italiano'],en:['🇬🇧','English'],es:['🇪🇸'
 let LANG=S.lang||(()=>{const l=((typeof navigator!=='undefined'&&navigator.language)||'it').slice(0,2); return S.team&&S.team.length?'it':(LANGS[l]?l:'en');})();
 { const q=((typeof location!=='undefined'&&location.search)||'').match(/[?&]lang=(it|en|es)/); if(q)LANG=q[1]; }
 if(!LANGS[LANG])LANG='it';
-const L10N={ui:{},rules:[],data:null}; const L10N_MISS=new Set(); const trDone=new WeakSet();
+// L10N.out: testi già tradotti, da non ritradurre mai
+const L10N={ui:{},rules:[],data:null,out:new Set()}; const L10N_MISS=new Set(); const trDone=new WeakSet();
 function trText(txt){
-  if(LANG==='it'||!txt)return txt; const t=txt.trim().replace(/\s+/g,' '); if(!t||!/\p{L}/u.test(t))return txt; const lead=txt.match(/^\s*/)[0], trail=txt.match(/\s*$/)[0];
+  if(LANG==='it'||!txt)return txt; const t=txt.trim().replace(/\s+/g,' '); if(!t||!/\p{L}/u.test(t))return txt; const lead=txt.match(/^\s*/)[0], trail=txt.match(/\s*$/)[0]; if(L10N.out.has(t))return txt;
   const D=L10N.ui; let r=D[t];
   if(r==null){ const k=t.replace(/\d+/g,'#'); if(k!==t&&D[k]!=null){ const nums=t.match(/\d+/g); let i=0; r=D[k].replace(/#/g,()=>nums[i++]); } }
   if(r==null){ const m=t.match(/^([^\p{L}\d]+)(.*)$/u); if(m){ const u=m[2]; if(D[u]!=null)r=m[1]+D[u]; else { const k=u.replace(/\d+/g,'#'); if(D[k]!=null){ const nums=u.match(/\d+/g)||[]; let i=0; r=m[1]+D[k].replace(/#/g,()=>nums[i++]); } } } }
   if(r==null){ for(const [re,rp] of L10N.rules){ if(re.test(t)){ r=t.replace(re,rp); break; } } }
   if(r==null){ if(window.L10N_COLLECT)L10N_MISS.add(t); return txt; }
-  return lead+r+trail;
+  L10N.out.add(r.trim().replace(/\s+/g,' ')); return lead+r+trail;
 }
 function trNode(root){
   if(LANG==='it'||!root)return;
@@ -1977,7 +1983,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
   const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=1`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
-  Object.assign(L10N.ui,P.ui||{}); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
+  Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
     if(h.name)d.name=h.name; if(h.era)d.era=h.era; if(h.title)d.title=h.title; if(h.bio)d.bio=h.bio; if(h.p)d.passive={n:h.p[0],d:h.p[1]};
     if(h.moves)d.moves.forEach((m,i)=>{ if(h.moves[i])m.n=h.moves[i]; }); if(h.quote&&typeof QUOTES!=='undefined')QUOTES[d.id]=h.quote; });
@@ -2323,8 +2329,20 @@ function hdr(title,back=true){
   return `<div class="hdr">${back?`<button class="btn small ghost" onclick="home()">◀ Indietro</button>`:'<span></span>'}
     ${title?`<span class="ttl">${title}</span>`:''}${coinChip()}</div>`;
 }
-const LOGO_TXT={en:['WARRIORS','OF THE AGES'],es:['GUERREROS','DE LAS ERAS']};
-const logoHtml=()=>LOGO_TXT[LANG]?`<div class="logo logo-css"><b>${LOGO_TXT[LANG][0]}</b><span>${LOGO_TXT[LANG][1]}</span></div>`:`<img class="logo" src="assets/ui/logo.webp" alt="Guerrieri delle Ere" onerror="this.outerHTML='<div class=&quot;logo-txt&quot;>GUERRIERI<br>DELLE ERE</div>'">`;
+// logo del gioco (uguale in tutte le lingue): stemma con scudo, clessidra, spada e lancia + scritta
+const logoHtml=()=>`<div class="logo logo-css"><svg class="lg-emb" viewBox="0 0 240 190" aria-hidden="true">
+  <defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffc23a"/><stop offset="1" stop-color="#d9800f"/></linearGradient>
+  <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63d8"/><stop offset="1" stop-color="#16246a"/></linearGradient>
+  <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef4ff"/><stop offset=".5" stop-color="#b9c6dc"/><stop offset="1" stop-color="#7c8aa6"/></linearGradient></defs>
+  <g transform="rotate(-40 120 95)"><rect x="113" y="-12" width="14" height="150" rx="4" fill="url(#lgS)" stroke="#1c2a6a" stroke-width="3"/><path d="M113 -12 L120 -30 L127 -12Z" fill="url(#lgS)" stroke="#1c2a6a" stroke-width="3"/>
+    <rect x="92" y="136" width="56" height="12" rx="6" fill="url(#lgG)" stroke="#1c2a6a" stroke-width="3"/><rect x="114" y="146" width="12" height="30" rx="4" fill="#7a3f1a" stroke="#1c2a6a" stroke-width="3"/><circle cx="120" cy="182" r="8" fill="url(#lgG)" stroke="#1c2a6a" stroke-width="3"/></g>
+  <g transform="rotate(40 120 95)"><rect x="116" y="0" width="8" height="190" rx="3" fill="#8a4a1e" stroke="#1c2a6a" stroke-width="3"/><path d="M107 6 L120 -34 L133 6 Z" fill="url(#lgS)" stroke="#1c2a6a" stroke-width="3"/><rect x="112" y="4" width="16" height="10" rx="3" fill="url(#lgG)" stroke="#1c2a6a" stroke-width="3"/></g>
+  <path d="M120 22 L178 42 V96 C178 136 150 160 120 172 C90 160 62 136 62 96 V42 Z" fill="url(#lgB)" stroke="url(#lgG)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M120 22 L178 42 V96 C178 136 150 160 120 172 C90 160 62 136 62 96 V42 Z" fill="none" stroke="#1c2a6a" stroke-width="2.5" stroke-linejoin="round"/>
+  <g transform="translate(120 96)"><rect x="-24" y="-46" width="48" height="8" rx="4" fill="url(#lgG)" stroke="#1c2a6a" stroke-width="2.5"/><rect x="-24" y="38" width="48" height="8" rx="4" fill="url(#lgG)" stroke="#1c2a6a" stroke-width="2.5"/>
+    <path d="M-18 -38 H18 C18 -14 4 -6 4 0 C4 6 18 14 18 38 H-18 C-18 14 -4 6 -4 0 C-4 -6 -18 -14 -18 -38Z" fill="#cfe8ff88" stroke="#fff" stroke-width="2.5"/>
+    <path d="M-12 -26 H12 C10 -14 2 -8 0 -3 C-2 -8 -10 -14 -12 -26Z" fill="#ffd75a"/><path d="M0 2 L0 22" stroke="#ffd75a" stroke-width="2.5"/><path d="M-14 36 C-8 24 8 24 14 36Z" fill="#ffd75a"/></g>
+  <circle cx="120" cy="8" r="5" fill="#fff6c0" opacity=".9"/></svg><b>WARRIORS</b><span>OF THE AGES</span></div>`;
 const nextStage=()=>Math.min(S.cleared+1,MAX_STAGE);
 // arena di ogni battaglia, scelta in base al luogo della tappa (le altre modalità ruotano le arene nella natura)
 const STAGE_ARENA=['altopiano2','autunno','vichinghi','deserto','colosseo','altopiano','tempio','deserto','egitto','altopiano2',
@@ -2472,7 +2490,7 @@ function howTo(){
     ${gi('📊','5 caratteristiche: ⚔️ Attacco, ✨ Speciale (mosse ★ e cure), 🛡️ Difesa, ❤️ Vita e 💨 Velocità (chi attacca per primo e schivate). Ognuno ha un ruolo e un\'<b>abilità passiva</b> ispirata alla sua storia (la trovi nella scheda 📜).')}
     ${h('🗺️ Il viaggio')}
     ${gi('👑','50 battaglie in 10 mondi, fino a Crono, il Titano del Tempo. Ogni 5 battaglie c\'è un <b>boss</b>: a metà vita entra nella <b>seconda fase</b> e diventa più forte. I boss regalano un guerriero!')}
-    ${gi('🎁','Con le monete apri le <b>capsule</b>: 🥉 Bronzo (100) per comuni e rari, 🥈 Argento (350) per rari, epici e qualche leggendario, 🥇 Oro (1000) solo epici e leggendari.')}
+    ${gi('🎁','Con le monete apri le <b>capsule</b>: 🥉 Bronzo (100) per comuni e rari, 🥈 Argento (500) per rari, epici e qualche leggendario già allenati, 🥇 Oro (2000) solo epici e leggendari veterani, più forti fin da subito.')}
     ${gi('◆','Se trovi un guerriero che hai già ricevi frammenti per farlo salire di <b>grado</b> e renderlo più forte.')}
     ${gi('📱','Se sul telefono va a scatti, nella schermata iniziale puoi scegliere <b>Effetti: leggeri</b>.')}</div>`);
 }
@@ -2554,23 +2572,25 @@ function tavern(sel){
       ${can?'':`<div class="subt">Ti mancano <b>${c.cost-S.gold}</b> monete: vinci battaglie per guadagnarle!</div>`}
     </div></div>`);
 }
-function grantWarrior(id){
-  if(S.owned[id]){S.owned[id].shards=(S.owned[id].shards||0)+RARITY[byId(id).rar].sh;return false;}
-  S.owned[id]={lvl:1,xp:0,grade:1,shards:0};
+function grantWarrior(id,tier=0){
+  const T=CAP_TIER[tier]||CAP_TIER[0];
+  if(S.owned[id]){S.owned[id].shards=(S.owned[id].shards||0)+Math.round(RARITY[byId(id).rar].sh*T.sh);return false;}
+  const avg=S.team.length?Math.round(S.team.reduce((a,t)=>a+((S.owned[t]||{}).lvl||1),0)/S.team.length):1;
+  S.owned[id]={lvl:tier?Math.max(1+T.lv,avg-1+T.lv):1,xp:0,grade:T.grade,shards:0};
   if(S.team.length<3)S.team.push(id);
   return true;
 }
 async function recruit(){
   const c=CAPSULES[S.capSel||0]; if(S.gold<c.cost)return;
   S.gold-=c.cost; missionEv('cap');
-  const d=pickByRarity(c.w), isNew=grantWarrior(d.id); save();
+  const tier=S.capSel||0, d=pickByRarity(c.w), isNew=grantWarrior(d.id,tier), o=S.owned[d.id]; save();
   const btn=document.getElementById('capBtn'); btn.disabled=true;
   const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); sfx('pop');
   cap.classList.remove('shake'); cap.classList.add('open'); await sleep(350);
   const m=document.getElementById('machine');
   m.innerHTML=`<div class="capwrap" style="height:auto;width:auto"><div class="rays"></div>
       <div class="reveal">${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}
-      <div class="stamp ${isNew?'new':'dup'}">${isNew?'NUOVO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>${rarBadge(d)}</div></div>
+      <div class="stamp ${isNew?'new':'dup'}">${isNew?'NUOVO!':'+'+Math.round(RARITY[d.rar].sh*CAP_TIER[tier].sh)+' frammenti'}</div>${isNew&&tier?`<div class="captier">${tier===2?'🏅 Veterano':'⭐ Già allenato'}<span>Grado ${o.grade} · Lv ${o.lvl}</span></div>`:''}${rarBadge(d)}</div></div>
     <p style="max-width:460px;text-align:center;color:#e8defc;font-size:14px;line-height:1.5;font-weight:700">${d.bio}</p>
     <div class="rbtns"><button class="btn gold" ${S.gold<c.cost?'disabled':''} onclick="tavern()">Un'altra · ● ${c.cost}</button><button class="btn ghost" onclick="teamScreen()">Vai alla squadra</button></div>`;
   app.querySelector('.chip').innerHTML=`<span class="coin">●</span>${S.gold}`;
@@ -4728,8 +4748,8 @@ async function shareChallenge(){
   if(!S.team.length){ banner('Prima scegli la tua squadra!','#ffd84a'); return; }
   if(!S.nick){ const n=(prompt('Come vuoi firmare la sfida? (il tuo nome o soprannome)','')||'').trim().slice(0,20); if(!n)return; S.nick=n; save(); }
   const code=encodeChal({n:S.nick,t:S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1])});
-  const url=location.origin+location.pathname+'#sfida='+code, text=`${S.nick} ti sfida a Guerrieri delle Ere! Riesci a battere la mia squadra?`;
-  try{ if(navigator.share){ await navigator.share({title:'Guerrieri delle Ere · Sfida',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError')return; }
+  const url=location.origin+location.pathname+'#sfida='+code, text=`${S.nick} ti sfida a Warriors of the Ages! Riesci a battere la mia squadra?`;
+  try{ if(navigator.share){ await navigator.share({title:'Warriors of the Ages',text,url}); return; } }catch(e){ if(e&&e.name==='AbortError')return; }
   let copied=false; try{ await navigator.clipboard.writeText(url); copied=true; }catch(e){}
   resultOverlay(`<div class="rpanel"><div class="ribbon">🔗 LA TUA SFIDA</div><div class="subt">${copied?'Link copiato! Mandalo a un amico.':'Copia questo link e mandalo a un amico:'}</div>
     <input class="chal-link" readonly value="${url}" onclick="this.select()"><div class="rbtns"><button class="btn ghost" onclick="this.closest('.overlay').remove()">Chiudi</button></div></div>`);
@@ -5259,7 +5279,7 @@ function finale(){
     <img class="fin-img" src="assets/warriors/crono.webp" alt="">
     <p>Crono è sconfitto e la grande clessidra si è fermata. Le crepe del tempo si richiudono una dopo l'altra:
     ogni guerriero torna nella sua epoca… ma nessuno dimenticherà l'Arena, dove eroi di mille anni diversi hanno combattuto fianco a fianco.</p>
-    <p class="fin-s">Grazie per aver giocato a <b>Guerrieri delle Ere</b>! Puoi rigiocare ogni battaglia per prendere tutte le stelle,
+    <p class="fin-s">Grazie per aver giocato a <b>Warriors of the Ages</b>! Puoi rigiocare ogni battaglia per prendere tutte le stelle,
     sfidare il Torneo infinito e collezionare tutti i guerrieri.</p>
     <div class="rbtns"><button class="btn gold" onclick="home()">Torna all'Arena</button></div></div>`);
 }

@@ -489,7 +489,6 @@
 "e diventa più forte. I boss regalano un guerriero!": "y se vuelve más fuerte. ¡Los jefes regalan un guerrero!",
 "Con le monete apri le": "Con las monedas abres las",
 "capsule": "cápsulas",
-": 🥉 Bronzo (100) per comuni e rari, 🥈 Argento (350) per rari, epici e qualche leggendario, 🥇 Oro (1000) solo epici e leggendari.": ": 🥉 Bronce (100) para comunes y raros, 🥈 Plata (350) para raros, épicos y algún legendario, 🥇 Oro (1000) solo épicos y legendarios.",
 "Se trovi un guerriero che hai già ricevi frammenti per farlo salire di": "Si encuentras un guerrero que ya tienes recibes fragmentos para subirlo de",
 "grado": "grado",
 "e renderlo più forte.": "y hacerlo más fuerte.",
@@ -570,6 +569,13 @@
 "⏳ IL TEMPO È SALVO!": "⏳ ¡EL TIEMPO ESTÁ A SALVO!",
 "IL TEMPO È SALVO!": "¡EL TIEMPO ESTÁ A SALVO!",
 "Crono è sconfitto e la grande clessidra si è fermata. Le crepe del tempo si richiudono una dopo l'altra: ogni guerriero torna nella sua epoca… ma nessuno dimenticherà l'Arena, dove eroi di mille anni diversi hanno combattuto fianco a fianco.": "Crono ha sido derrotado y el gran reloj de arena se ha detenido. Las grietas del tiempo se cierran una tras otra: cada guerrero vuelve a su época… pero nadie olvidará la Arena, donde héroes de mil años distintos lucharon codo con codo.",
-"Guerrieri delle Ere": "Guerreros de las Eras",
-"! Puoi rigiocare ogni battaglia per prendere tutte le stelle, sfidare il Torneo infinito e collezionare tutti i guerrieri.": "! Puedes repetir cada batalla para conseguir todas las estrellas, desafiar el Torneo infinito y coleccionar a todos los guerreros."
+"Guerrieri delle Ere": "Warriors of the Ages",
+"! Puoi rigiocare ogni battaglia per prendere tutte le stelle, sfidare il Torneo infinito e collezionare tutti i guerrieri.": "! Puedes repetir cada batalla para conseguir todas las estrellas, desafiar el Torneo infinito y coleccionar a todos los guerreros.",
+"Warriors of the Ages": "Warriors of the Ages",
+": 🥉 Bronzo (100) per comuni e rari, 🥈 Argento (500) per rari, epici e qualche leggendario già allenati, 🥇 Oro (2000) solo epici e leggendari veterani, più forti fin da subito.": ": 🥉 Bronce (100) para comunes y raros, 🥈 Plata (500) para raros, épicos y algún legendario ya entrenados, 🥇 Oro (2000) solo épicos y legendarios veteranos, más fuertes desde el principio.",
+"Veterano": "Veterano",
+"Già allenato": "Ya entrenado",
+"Grado # · Lv #": "Grado # · Nv #",
+"NUOVO!": "¡NUEVO!",
+"+# frammenti": "+# fragmentos"
 }
