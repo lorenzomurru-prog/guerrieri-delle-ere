@@ -260,7 +260,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .wpb b{font-size:11px}.wpb small{font-size:10px;opacity:.8;font-weight:700;text-align:center}
 .wpb.ready{background:linear-gradient(180deg,#ffd75a,#e8a020);color:#3a2300;animation:pulse 1.2s infinite;cursor:pointer}
 .wpb .wimg{height:30px!important;width:auto!important;max-width:44px;margin:0!important}.wpb{max-height:84px;align-self:flex-start}
-.wxbadge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:5;background:#0d1030aa;color:#fff;font-size:12px;padding:3px 10px;border-radius:12px;pointer-events:none}
+.wxbadge{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:6;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#0d1030d8;box-shadow:inset 0 0 0 2px #ffffff40,0 4px 10px #0008;cursor:help}
 .finale p{max-width:420px;margin:8px auto;line-height:1.4;font-size:14px}.finale .fin-s{font-size:12px;opacity:.85}.fin-img{height:150px}
 .scrwrap{background:linear-gradient(180deg,#0c0f2c99,#0c0f2cdd),var(--bg) center/cover no-repeat;border-radius:20px;padding-top:14px;padding-bottom:18px;min-height:70vh}
 .scrwrap .tw-trophy{display:block;text-align:center;margin:4px auto 0;font-size:64px;line-height:1.15;position:relative}
@@ -1138,8 +1138,8 @@ html{background:#0c0f2c}
 .inmoves .screen:has(>.field2) .skill .kpow{top:-4px;bottom:auto;right:-4px;font-size:10px;padding:1px 6px;background:#0b0e2c;box-shadow:0 0 0 2px #ffffff60}
 .inmoves .screen:has(>.field2) .skill:disabled{filter:grayscale(.6) brightness(.75)}
 .inmoves .screen:has(>.field2) #slotA.wheelon .flip{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 3px var(--wc,#fff))}
-.inmoves .screen:has(>.field2) .fa .wimg{height:clamp(120px,min(22vh,34vw),220px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(130px,min(24vh,37vw),235px)}
-.inmoves .screen:has(>.field2) .arena{bottom:clamp(60px,12%,110px)}
+.inmoves .screen:has(>.field2) .fa .wimg{height:clamp(100px,min(18vh,29vw),200px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(108px,min(19.5vh,31vw),212px)}
+.inmoves .screen:has(>.field2) .arena{bottom:clamp(80px,24%,260px)}
 @media(max-width:560px){.inmoves .screen:has(>.field2) .skill{width:64px;height:64px;margin:-32px 0 0 -32px}.inmoves .screen:has(>.field2) .skill.s2{width:72px;height:72px;margin:-36px 0 0 -36px}
   .inmoves .screen:has(>.field2) .skill .kic{width:48px;height:48px}.inmoves .screen:has(>.field2) .skill .kicon{font-size:24px}
   .inmoves .screen:has(>.field2) .skill.s0{--dx:-39px;--dy:-108px}.inmoves .screen:has(>.field2) .skill.s1{--dx:66px;--dy:-94px}.inmoves .screen:has(>.field2) .skill.s2{--dx:112px;--dy:0px}
@@ -2667,7 +2667,7 @@ function grassInit(arena){
 function renderBattle(){
   screen(`<div class="bbar"><button class="btn small ghost" onclick="if(confirm('Ritirarsi dalla battaglia?'))home()">🏳️ Fuga</button>
     <span class="disp" style="font-size:20px">${B.boss?'👑 BOSS ':'Battaglia '}${B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
-    <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().d}">${weatherNow().ic} ${weatherNow().n}</div>`:''}
+    <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
       <div class="arena"><div class="fa" id="slotA"></div><div class="fa enemy" id="slotE"></div></div><canvas id="grass"></canvas><canvas id="fx"></canvas>
     </div>
@@ -2755,7 +2755,7 @@ async function playerTurn(skip){
     B.phase='tick'; B.busy=true; if(await tick('A'))return;
   }
   B.inTick=false; B.phase='player'; B.busy=false;
-  if(!B.synShown){ B.synShown=1; const sy=synOf('A').list; if(sy.length)setTimeout(()=>banner2('✦ Bonus squadra: '+sy.map(x=>x.c.ic+' '+SYN_TXT[x.c.k][x.lv]).join(' · ')),600); }
+  if(!B.synShown){ B.synShown=1; const sy=synOf('A').list, W=weatherNow(); if(W)setTimeout(()=>banner2(W.ic+' '+W.n+': '+W.d),300); if(sy.length)setTimeout(()=>banner2('✦ Bonus squadra: '+sy.map(x=>x.c.ic+' '+SYN_TXT[x.c.k][x.lv]).join(' · ')),W?2100:600); }
   if(B.mode==='daily'&&B.daily.maxT){ B.turns=(B.turns||0)+1; if(B.turns>B.daily.maxT){ banner('⏱️ TEMPO SCADUTO!','#ff8a7a'); B.busy=true; setTimeout(defeat,900); return; } setMsg(`⏱️ Turno ${B.turns} di ${B.daily.maxT}`); }
   if(PROVA&&!B.pvp)planEnemy();
   const f=act('A');
@@ -3080,7 +3080,7 @@ const ANIM_PRE={};
 function sprHtml(d){ const a=ANIMS&&ANIMS[d.id]; if(!a)return '';
   for(const k of ['idle','attack','special','hurt'])if(a[k]&&!ANIM_PRE[d.id+k]){const i=new Image(); i.src=`assets/anim/${d.id}_${k}.webp`; ANIM_PRE[d.id+k]=i;}
   return `<div class="spr"></div>`; }
-function sprPlace(sp,fl){ const img=fl.querySelector('.pz.on')||fl.querySelector('.pz'); if(!img||!img.offsetHeight)return false; const m=ANIMS._m;
+function sprPlace(sp,fl){ const img=fl.querySelector('.pz.on')||fl.querySelector('.pz'); if(!img||!img.complete||!img.naturalWidth||!img.offsetHeight||!img.offsetWidth)return false; const m=ANIMS._m; sp._pw=img.offsetWidth; sp._ph=img.offsetHeight;
   sp.style.left=(img.offsetLeft-m.l*img.offsetWidth)+'px'; sp.style.top=(img.offsetTop-m.t*img.offsetHeight)+'px';
   sp.style.width=(img.offsetWidth*(1+m.l+m.r))+'px'; sp.style.height=(img.offsetHeight*(1+m.t+m.b))+'px'; return true; }
 function sprMode(fl,id,p){ const sp=fl&&fl.querySelector('.spr'); if(!sp)return; const a=ANIMS[id];
@@ -3104,6 +3104,10 @@ let SPR_RAF=0;
 function sprKick(){ if(!SPR_RAF)SPR_RAF=setTimeout(()=>sprLoop(performance.now()),33); }
 function sprLoop(now){ SPR_RAF=0; const all=document.querySelectorAll('.fa .flip .spr'); if(!all.length||!ANIMS)return;
   all.forEach(sp=>{ const fl=sp.parentElement;
+    // rete di sicurezza: se la posa cambia misura (immagine appena scaricata, schermo ruotato…) ricalcola; se non si può, mostra la posa ferma
+    if(sp._k&&now-(sp._chk||0)>500){ sp._chk=now; const img=fl.querySelector('.pz.on')||fl.querySelector('.pz');
+      if(!img||!img.naturalWidth||!img.offsetWidth){ sp._k=null; fl.classList.remove('anim'); return; }
+      if(img.offsetWidth!==sp._pw||img.offsetHeight!==sp._ph){ if(!sprPlace(sp,fl)){ sp._k=null; fl.classList.remove('anim'); return; } } }
     if(!sp._k){ const on=fl.querySelector('.pz.on'); const id=sp.dataset.id; if(on&&on.dataset.p.startsWith('idle')&&id)sprMode(fl,id,'idle'); return; }
     sprDraw(sp,now); });
   SPR_RAF=setTimeout(()=>sprLoop(performance.now()),33); }
