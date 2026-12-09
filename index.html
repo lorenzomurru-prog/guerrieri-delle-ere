@@ -1955,13 +1955,13 @@ let LANG=S.lang||(()=>{const l=((typeof navigator!=='undefined'&&navigator.langu
 if(!LANGS[LANG])LANG='it';
 const L10N={ui:{},rules:[],data:null}; const L10N_MISS=new Set(); const trDone=new WeakSet();
 function trText(txt){
-  if(LANG==='it'||!txt)return txt; const t=txt.trim(); if(!t||!/\p{L}/u.test(t))return txt;
+  if(LANG==='it'||!txt)return txt; const t=txt.trim().replace(/\s+/g,' '); if(!t||!/\p{L}/u.test(t))return txt; const lead=txt.match(/^\s*/)[0], trail=txt.match(/\s*$/)[0];
   const D=L10N.ui; let r=D[t];
   if(r==null){ const k=t.replace(/\d+/g,'#'); if(k!==t&&D[k]!=null){ const nums=t.match(/\d+/g); let i=0; r=D[k].replace(/#/g,()=>nums[i++]); } }
   if(r==null){ const m=t.match(/^([^\p{L}\d]+)(.*)$/u); if(m){ const u=m[2]; if(D[u]!=null)r=m[1]+D[u]; else { const k=u.replace(/\d+/g,'#'); if(D[k]!=null){ const nums=u.match(/\d+/g)||[]; let i=0; r=m[1]+D[k].replace(/#/g,()=>nums[i++]); } } } }
   if(r==null){ for(const [re,rp] of L10N.rules){ if(re.test(t)){ r=t.replace(re,rp); break; } } }
   if(r==null){ if(window.L10N_COLLECT)L10N_MISS.add(t); return txt; }
-  return txt.replace(t,r);
+  return lead+r+trail;
 }
 function trNode(root){
   if(LANG==='it'||!root)return;

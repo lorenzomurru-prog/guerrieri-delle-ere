@@ -68,7 +68,7 @@
 "Vita": "Vida",
 "Velocità": "Velocidad",
 "Storia": "Historia",
-"unica": "única",
+"unica": "único",
 "livello #": "nivel #",
 "Grado": "Grado",
 "Grado massimo!": "¡Grado máximo!",
@@ -479,7 +479,7 @@
 "(danno x#.#).": "(daño x#.#).",
 "La mossa ★ ha una ricarica; la mossa ★★ è": "El movimiento ★ tiene una recarga; el movimiento ★★ es",
 "per ogni guerriero e si sblocca al livello #.": "para cada guerrero y se desbloquea en el nivel #.",
-"5 caratteristiche: ⚔️ Attacco, ✨ Speciale (mosse ★ e cure), 🛡️ Difesa, ❤️ Vita e 💨 Velocità (chi attacca per primo e schivate). Ognuno ha un ruolo e un'": "5 características: ⚔️ Ataque, ✨ Especial (movimientos ★ y curas), 🛡️ Defensa, ❤️ Vida y 💨 Velocidad (quién ataca primero y esquivas). Cada uno tiene un papel y una",
+"5 caratteristiche: ⚔️ Attacco, ✨ Speciale (mosse ★ e cure), 🛡️ Difesa, ❤️ Vita e 💨 Velocità (chi attacca per primo e schivate). Ognuno ha un ruolo e un'": "5 características: ⚔️ Ataque, ✨ Especial (movimientos ★ y curas), 🛡️ Defensa, ❤️ Vida y 💨 Velocidad (quién ataca primero y esquivas). Cada uno tiene un papel y una ",
 "abilità passiva": "habilidad pasiva",
 "ispirata alla sua storia (la trovi nella scheda 📜).": "inspirada en su historia (la encontrarás en la ficha 📜).",
 "boss": "jefe",
@@ -566,5 +566,10 @@
 "CARICA!": "¡CARGA!",
 "RILASCIA!": "¡SUELTA!",
 "SCHIVA!": "¡ESQUIVA!",
-"Scegli una mossa!": "¡Elige un movimiento!"
+"Scegli una mossa!": "¡Elige un movimiento!",
+"⏳ IL TEMPO È SALVO!": "⏳ ¡EL TIEMPO ESTÁ A SALVO!",
+"IL TEMPO È SALVO!": "¡EL TIEMPO ESTÁ A SALVO!",
+"Crono è sconfitto e la grande clessidra si è fermata. Le crepe del tempo si richiudono una dopo l'altra: ogni guerriero torna nella sua epoca… ma nessuno dimenticherà l'Arena, dove eroi di mille anni diversi hanno combattuto fianco a fianco.": "Crono ha sido derrotado y el gran reloj de arena se ha detenido. Las grietas del tiempo se cierran una tras otra: cada guerrero vuelve a su época… pero nadie olvidará la Arena, donde héroes de mil años distintos lucharon codo con codo.",
+"Guerrieri delle Ere": "Guerreros de las Eras",
+"! Puoi rigiocare ogni battaglia per prendere tutte le stelle, sfidare il Torneo infinito e collezionare tutti i guerrieri.": "! Puedes repetir cada batalla para conseguir todas las estrellas, desafiar el Torneo infinito y coleccionar a todos los guerreros."
 }
