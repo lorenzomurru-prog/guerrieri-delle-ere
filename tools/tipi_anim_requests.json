@@ -1,0 +1,346 @@
+{
+"map": {
+"0": "legionario_attack",
+"1": "legionario_idle",
+"2": "oplita_attack",
+"3": "oplita_idle",
+"4": "vichingo_attack",
+"5": "vichingo_idle",
+"6": "mongolo_attack",
+"7": "mongolo_idle",
+"8": "zulu_attack",
+"9": "zulu_idle",
+"10": "samurai_attack",
+"11": "samurai_idle",
+"12": "cavaliere_attack",
+"13": "cavaliere_idle",
+"14": "aquila_attack",
+"15": "aquila_idle",
+"16": "shaolin_attack",
+"17": "shaolin_idle",
+"18": "ussaro_attack",
+"19": "ussaro_idle"
+},
+"requests": [
+{
+"index": 0,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs one strong sword slash toward the right: draws back, steps forward with a wide diagonal slash, then steps back. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "35501262-8176-4cab-aaad-ed4189dfca80",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 1,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "35501262-8176-4cab-aaad-ed4189dfca80",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 2,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs one strong spear thrust toward the right: crouches, lunges forward stabbing with the spear held firmly in his hands (never dropping it), then steps back. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "8652d30a-314a-4211-b64b-30195a51a7bc",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 3,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "8652d30a-314a-4211-b64b-30195a51a7bc",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 4,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs one powerful overhead swing with his heavy weapon toward the right: winds up high, smashes down in front of him with weight and impact, then recovers. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "a259614b-a9c4-4663-b344-7c6aaa672326",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 5,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "a259614b-a9c4-4663-b344-7c6aaa672326",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 6,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior draws the bow string back, aims to the right and releases an arrow, the bow recoils, then lowers the bow. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "01c8b7fd-3b61-4798-b258-2dab7c4ea901",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 7,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "01c8b7fd-3b61-4798-b258-2dab7c4ea901",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 8,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs one strong spear thrust toward the right: crouches, lunges forward stabbing with the spear held firmly in his hands (never dropping it), then steps back. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "7b7e9a64-634f-41af-818d-17678b740075",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 9,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "7b7e9a64-634f-41af-818d-17678b740075",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 10,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs a fast combo of two quick slashes toward the right with his blade: short step forward, slash, slash, then steps back. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "7af6a6b8-f746-4481-8961-1125fe9392bb",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 11,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "7af6a6b8-f746-4481-8961-1125fe9392bb",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 12,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs one strong sword slash toward the right: draws back, steps forward with a wide diagonal slash, then steps back. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "60e378f5-1f1f-4e0f-8320-199eaf3db466",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 13,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "60e378f5-1f1f-4e0f-8320-199eaf3db466",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 14,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs one powerful overhead swing with his heavy weapon toward the right: winds up high, smashes down in front of him with weight and impact, then recovers. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "919b3757-602c-4194-a475-12b89eb8243d",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 15,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "919b3757-602c-4194-a475-12b89eb8243d",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 16,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs a fast kung fu staff strike toward the right: spins the wooden staff, steps forward and thrusts it, then steps back. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "4ee2e5cd-5f55-4aa8-9d0d-67c2443005db",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 17,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "4ee2e5cd-5f55-4aa8-9d0d-67c2443005db",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 18,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 4,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior performs one strong spear thrust toward the right: crouches, lunges forward stabbing with the spear held firmly in his hands (never dropping it), then steps back. Then returns exactly to the starting pose. Smooth energetic game animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "ad65e52a-c34d-4b56-a671-725aa2d840e7",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 19,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior stands in a battle-ready idle stance facing right: breathes gently, small bounce on the knees, slight sway of the weapon and clothes, a blink. Calm looping game idle animation, he ends in exactly the same pose as the start so the clip loops seamlessly. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no effects, no text. Same character design, stays fully inside the frame.",
+"medias": [
+{
+"value": "ad65e52a-c34d-4b56-a671-725aa2d840e7",
+"role": "start_image"
+}
+]
+}
+}
+]
+}

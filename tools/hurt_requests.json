@@ -1,0 +1,516 @@
+{
+"map": {
+"100": "harald_hurt",
+"101": "arminio_hurt",
+"102": "takeko_hurt",
+"103": "cavallopazzo_hurt",
+"104": "dartagnan_hurt",
+"105": "freydis_hurt",
+"106": "kabel_hurt",
+"107": "kintaro_hurt",
+"108": "giovanna_hurt",
+"109": "saladino_hurt",
+"110": "lakshmi_hurt",
+"111": "cuchulainn_hurt",
+"112": "ulisse_hurt",
+"113": "sunwukong_hurt",
+"114": "momotaro_hurt",
+"115": "ragnar_hurt",
+"116": "teseo_hurt",
+"117": "merlino_hurt",
+"118": "leonida_hurt",
+"119": "cesare_hurt",
+"120": "alessandro_hurt",
+"121": "achille_hurt",
+"122": "ercole_hurt",
+"123": "artu_hurt",
+"124": "musashi_hurt",
+"125": "legionario_hurt",
+"126": "oplita_hurt",
+"127": "vichingo_hurt",
+"128": "mongolo_hurt",
+"129": "zulu_hurt"
+},
+"requests": [
+{
+"index": 100,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "b469100b-0a75-4cba-9a05-cc10b80b7329",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 101,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "5474b8a8-d14e-4cb4-8183-de84ad2bcef9",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 102,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "482a304c-c3f0-4c30-b7a4-8f106d14b1cf",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 103,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "87c069fb-dfe6-4fb0-87ec-2ce85c0aefd8",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 104,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "6419434b-dd9c-4739-8233-91e75ebbca65",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 105,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "4196d6ce-ece1-4326-85c9-a574cf90e299",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 106,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "8f165158-36ca-4831-9537-222ae7d72009",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 107,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "4619bfcf-e473-4dd0-8184-b178698ec541",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 108,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "5110c661-906c-459e-bd92-a8cd2c017fa7",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 109,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "de565295-fd26-4d39-aeca-1d04418e56d8",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 110,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "69d1a29c-a3c4-4908-b2a4-5521090c8e68",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 111,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "015e8f66-9f53-48ae-8288-abe1870545fe",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 112,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "6d8b99cd-1fbd-4bdc-b55e-2ff53b4780f1",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 113,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "2b25fcc9-43cc-4138-b0d5-8efee4f37b58",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 114,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "24ae35c9-7e4d-435f-887d-fb7af45491a3",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 115,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "219635cb-4ed7-4947-b434-5a2c42fe0c2a",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 116,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "4d27ef86-97b0-47c7-b755-ac8724d94d27",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 117,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "c52a56a2-757c-4b83-9b38-cab23ab40336",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 118,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "c949ae8e-6149-486a-a776-98f3960fba0c",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 119,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "9fe9a289-e38b-4cb2-9d12-896275a0c088",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 120,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "f4cfd743-cf9e-4f52-86f4-ff042c25bf76",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 121,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "b37fd0b2-6a58-4c66-b488-d6378cb92199",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 122,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "e574f2d4-1649-418c-9716-1ef4f84ad214",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 123,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "0bbc30a2-3469-4883-9af1-2a0316fc27c3",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 124,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "f36314ba-6e62-4a9b-abff-675576c7b372",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 125,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "35501262-8176-4cab-aaad-ed4189dfca80",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 126,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "8652d30a-314a-4211-b64b-30195a51a7bc",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 127,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "a259614b-a9c4-4663-b344-7c6aaa672326",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 128,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "01c8b7fd-3b61-4798-b258-2dab7c4ea901",
+"role": "start_image"
+}
+]
+}
+},
+{
+"index": 129,
+"params": {
+"model": "grok_video_v15_lite",
+"duration": 3,
+"resolution": "720p",
+"aspect_ratio": "16:9",
+"prompt": "The chibi vinyl toy warrior is hit by a strong invisible blow coming from the right: he flinches, recoils and staggers one step backward to the left with a pained grimace, then recovers and returns exactly to the starting pose. Quick, clear game hit-reaction animation. Locked static camera, no camera movement, no zoom. Flat solid pure green chroma key background that never changes, no ground, no shadows, no props, no extra effects, no text. Same character design, keeps all his gear, stays fully inside the frame.",
+"medias": [
+{
+"value": "7b7e9a64-634f-41af-818d-17678b740075",
+"role": "start_image"
+}
+]
+}
+}
+]
+}
