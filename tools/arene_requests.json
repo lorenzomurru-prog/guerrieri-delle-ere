@@ -1,0 +1,262 @@
+[
+ {
+  "index": 0,
+  "name": "altopiano2",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "1b7c8224-9e4f-41fd-ac60-f0dbab331ad8",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: green rolling hills with pine trees and far snowy mountains, wildflowers, warm sunny morning. A wide flat empty grassy dirt fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 1,
+  "name": "camelot",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "ab5102a4-9f07-4f03-bca6-5c87c062a19f",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: the courtyard of a fairytale medieval castle with blue banners with golden lilies, stone towers, a sword in a stone at one side, bright day. A wide flat empty cobblestone fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 2,
+  "name": "colosseo",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "8dcdeeff-68fa-44ec-8a0d-e159e5cefec5",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: inside a Roman colosseum with arches, red banners, cheering crowd shapes in soft focus, warm golden afternoon light. A wide flat empty sand fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 3,
+  "name": "deserto",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "525154b0-849b-4ec7-9a0b-86aaf6ab64fb",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: ancient Egyptian desert ruins with broken columns, the pyramids, a sphinx and an oasis with palms, bright sun. A wide flat empty sandy stone fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 4,
+  "name": "foresta",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "6cca94b9-c233-440d-b120-de0f83cedabe",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: an enchanted dusk forest with tall pines and birches, a hut on chicken legs, glowing mushrooms and lanterns, purple twilight. A wide flat empty mossy grass fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 5,
+  "name": "giappone",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "cca5af1f-50f5-4214-9cf9-b711622ebf16",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: a Japanese castle garden with cherry blossom trees, a red bridge, a waterfall and stone lanterns, soft spring light, falling petals. A wide flat empty stone-paved fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 6,
+  "name": "isola",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "5624e32a-7ff4-49d0-80f0-4cc755dd68da",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: a floating island in a sea of pink clouds at sunset, cherry trees, distant floating pagodas with waterfalls. A wide flat empty grassy stone platform as fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 7,
+  "name": "isola_oni",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "59ea1bb1-cf3c-4fce-96b1-f4ef6d0da8ad",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: the island of the oni demons: a red torii gate, an erupting volcano with lava streams, bamboo, horned huts, a waterfall, dramatic warm light. A wide flat empty dark stone fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 8,
+  "name": "labirinto",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "00dd87bf-eeb1-4d2c-a226-ad0f76ec53dd",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: inside the Minoan palace of the labyrinth of Knossos: red columns, bull frescoes, torches, a dark corridor entrance, warm torchlight. A wide flat empty sandy stone fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 9,
+  "name": "mare",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "5e876f11-0c6b-48ff-8a96-bc0c8a4c8796",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: the deck of a sailing ship in a thunderstorm at sea: masts, striped sails, ropes, lanterns, huge waves and lightning in a dark blue sky. A wide flat empty wet wooden deck as fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 10,
+  "name": "medusa",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "3e1c0d6a-013f-4691-985f-50a5a60baa65",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: the garden of Medusa on a Greek island: white marble temple ruins, stone statues of petrified warriors, ivy and flowers, turquoise sea. A wide flat empty white marble fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 11,
+  "name": "palude",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "bb8b0660-7e60-4b0b-89c5-86e1efb1f065",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: a misty swamp with mossy twisted trees, hanging moss, water lilies, reeds and lanterns, soft green light. A wide flat empty muddy mossy fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ },
+ {
+  "index": 12,
+  "name": "tempo",
+  "params": {
+   "model": "gpt_image_2_6",
+   "aspect_ratio": "16:9",
+   "quality": "high",
+   "medias": [
+    {
+     "value": "0b6986f4-6294-472a-8763-951bdd98836f",
+     "role": "image_references"
+    },
+    {
+     "value": "1d21cdec-88dc-4110-824d-c85ef7865706",
+     "role": "image_references"
+    }
+   ],
+   "prompt": "Repaint the battle arena of the first reference image in exactly the same painting style, lighting, colour palette, depth and level of detail as the second reference image (a lush highland arena with a waterfall): soft painterly 3D game background, atmospheric perspective, rich textures, decorative props at the sides. Keep the theme of the first image: the Arena of Time floating in a starry purple cosmos: giant golden hourglasses, clock faces and gears, floating fragments of ancient eras (a viking ship, a pyramid, a pagoda, columns). A wide flat empty round marble platform with a clock pattern as fighting ground across the lower third, uncluttered in the middle for two fighters. No characters, no text, no UI."
+  }
+ }
+]
