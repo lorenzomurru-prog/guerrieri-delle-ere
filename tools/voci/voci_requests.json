@@ -1,0 +1,434 @@
+[
+ {
+  "index": 0,
+  "name": "m_atk_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 1,
+  "name": "m_atk_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 2,
+  "name": "m_ult_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 3,
+  "name": "m_ult_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 4,
+  "name": "m_hurt_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 5,
+  "name": "m_hurt_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 6,
+  "name": "m_ko_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 7,
+  "name": "m_ko_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a deep powerful adult man warrior. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 8,
+  "name": "y_atk_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 9,
+  "name": "y_atk_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 10,
+  "name": "y_ult_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 11,
+  "name": "y_ult_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 12,
+  "name": "y_hurt_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 13,
+  "name": "y_hurt_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 14,
+  "name": "y_ko_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 15,
+  "name": "y_ko_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a young adult man warrior, lighter tenor voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 16,
+  "name": "f_atk_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 17,
+  "name": "f_atk_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 18,
+  "name": "f_ult_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 19,
+  "name": "f_ult_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 20,
+  "name": "f_hurt_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 21,
+  "name": "f_hurt_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 22,
+  "name": "f_ko_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 23,
+  "name": "f_ko_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a adult woman warrior, strong fierce voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 24,
+  "name": "g_atk_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 25,
+  "name": "g_atk_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 26,
+  "name": "g_ult_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 27,
+  "name": "g_ult_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 28,
+  "name": "g_hurt_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 29,
+  "name": "g_hurt_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 30,
+  "name": "g_ko_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 31,
+  "name": "g_ko_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a young girl hero, high bright voice. Non-verbal human vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 32,
+  "name": "o_atk_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 33,
+  "name": "o_atk_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 34,
+  "name": "o_ult_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 35,
+  "name": "o_ult_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 36,
+  "name": "o_hurt_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 37,
+  "name": "o_hurt_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 38,
+  "name": "o_ko_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 39,
+  "name": "o_ko_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a huge monstrous ogre, very deep guttural growling voice. Non-verbal monster vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 40,
+  "name": "c_atk_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 41,
+  "name": "c_atk_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short fierce battle cry shout as he attacks, one single \"HAAH!\" exclamation, voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.5
+  }
+ },
+ {
+  "index": 42,
+  "name": "c_ult_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 43,
+  "name": "c_ult_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "powerful long effort roar charging a super attack, building up then exploding \"RAAAAAH!\", voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.5
+  }
+ },
+ {
+  "index": 44,
+  "name": "c_hurt_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 45,
+  "name": "c_hurt_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "short pained grunt when hit by a punch, \"UGH!\", one single sound, voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 1.0
+  }
+ },
+ {
+  "index": 46,
+  "name": "c_ko_1",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ },
+ {
+  "index": 47,
+  "name": "c_ko_2",
+  "params": {
+   "model": "mirelo_text_to_audio",
+   "prompt": "defeated dying groan falling down, long fading \"aaaahhh...\", voiced by a magical creature, otherworldly echoing inhuman voice. Non-verbal creature vocalization only, no words, no music, no background, no other sounds, isolated dry close-mic voice, cartoon video game character.",
+   "duration": 2.0
+  }
+ }
+]

@@ -533,6 +533,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .pvpteam>div{display:flex;gap:6px;justify-content:center}.pvpvs{font:400 34px 'Lilita One',sans-serif;color:#fff27a;text-shadow:0 3px 0 #000}
 .pvpslot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font:400 20px 'Lilita One';color:#fff8;background:#0006}
 .pvpslot.blu{box-shadow:0 0 0 3px #4a8aff}.pvpslot.rosso{box-shadow:0 0 0 3px #ff5a4a}.pvpslot .wimg{width:120%;height:auto;margin-top:18%}
+.pvptop{gap:8px}@media(max-width:430px){.pvpslot{width:40px;height:40px;font-size:16px}.pvpteam>div{gap:4px}.pvpvs{font-size:26px}}
 .pvpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
 .pvpcard{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:14px;border:2px solid #ffffff22;background:#ffffff12;color:#fff;cursor:pointer;font:800 11px Nunito,sans-serif}
 .pvpcard .wimg{height:72px;width:auto}.pvpcard span{margin-top:2px;text-align:center;line-height:1.1}.pvpcard i{position:absolute;top:4px;right:6px;font-style:normal}
@@ -568,6 +569,18 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .a3node.boss{background:linear-gradient(180deg,#7a2a8a,#3a1a5a);border-color:#ff8aff88}.a3node.cur{box-shadow:0 0 0 3px #ffd75a,0 0 16px #ffd75a}.a3node.locked{opacity:.45}.a3node.done{background:#1f4a3a}
 @media(max-width:560px){.mode small{display:none}.fa.giant .wimg.emo{font-size:clamp(120px,34vw,200px)}}
 /* ---- mappamondo ---- */
+.tmap-wrap{position:relative;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:auto;overflow-x:hidden;background:#2a7fc0;-webkit-overflow-scrolling:touch;padding-bottom:170px;box-sizing:border-box}
+.tmap{position:relative;width:min(100%,560px);margin:0 auto}.tmap img{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.tnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font-family:inherit}
+.tnode .tn-i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:24px;background:radial-gradient(circle at 35% 30%,#fff6c8,#e0a020 60%,#9a6208);border:3px solid #fff;box-shadow:0 4px 0 #6a4206,0 6px 14px #0008}
+.tnode.locked .tn-i{width:32px;height:32px;background:radial-gradient(circle at 35% 30%,#8a8aa8cc,#4a4a66cc);font-size:14px;border-width:2px;box-shadow:0 3px 0 #2228,0 4px 10px #0006}
+.tnode.done .tn-i{background:radial-gradient(circle at 35% 30%,#d8ffd0,#3ab04a 60%,#1a6a24);box-shadow:0 4px 0 #0e4416,0 6px 14px #0008}
+.tnode small{margin-top:3px;padding:2px 8px;border-radius:10px;background:#000a;font:400 12px 'Lilita One',sans-serif;white-space:nowrap;text-shadow:0 1px 0 #000}
+.tnode em{position:absolute;top:-6px;right:-14px;font:800 10px Nunito,sans-serif;font-style:normal;background:#fff;color:#333;border-radius:8px;padding:1px 5px}
+.tnode.cur .tn-i{animation:gpulse 1.2s infinite;box-shadow:0 0 0 4px #ffd75a,0 0 22px #ffd75a}.tnode.sel .tn-i{outline:3px solid #7fffb0;outline-offset:3px}
+.tnode.next{flex-direction:column-reverse}.tnode.next small{margin:0 0 3px}
+.ttravel{position:absolute;display:none;transform:translate(-50%,-80%);font-size:34px;filter:drop-shadow(0 3px 3px #0008);pointer-events:none;z-index:3}
+.tinfo{position:fixed;bottom:10px;z-index:5;padding:8px 12px}.tinfo .gi-s{font-size:12px}.tinfo .gi-b .btn.gold{white-space:nowrap;padding:10px 18px;font-size:17px}
 .globe-wrap{position:relative;height:calc(100vh - 64px);min-height:460px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1a2a6a,#060818 70%)}
 #globe{position:absolute;inset:0;touch-action:none}#globe canvas{display:block;cursor:grab}
 #gnodes{position:absolute;inset:0;pointer-events:none}
@@ -2704,6 +2717,7 @@ function grassInit(arena){
   requestAnimationFrame(loop);
 }
 function renderBattle(){
+  try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
   screen(`<div class="bbar"><button class="btn small ghost" onclick="if(confirm('Ritirarsi dalla battaglia?'))home()">🏳️ Fuga</button>
     <span class="disp" style="font-size:20px">${B.boss?'👑 BOSS ':'Battaglia '}${B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
     <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
@@ -4349,8 +4363,27 @@ const VOX_F=['giovanna','boudicca','takeko','tomoe','lakshmi','hatshepsut','arte
 const VOX_KID=['issunboshi','momotaro','kintaro'];
 const VOX_BEAST={fenrir:'wolf',nahual:'cat',lamassu:'bull',uccello:'bird',quetzal:'bird',tengu:'bird',oni_rosso:'ogre',oni_blu:'ogre',oni_verde:'ogre',kraken:'deep',idra:'deep',minotauro:'bull',crono:'titan',sunwukong:'kid'};
 function voxType(id){ return VOX_BEAST[id]||(VOX_F.includes(id)?'f':VOX_KID.includes(id)?'kid':'m'); }
+// ---- voci vere (registrate): 6 voci × grido/sforzo/colpito/KO, 2 varianti ciascuna. Se un file non c'è, resta il verso sintetico ----
+const VOX_YOUNG=['dartagnan','cuchulainn','sigfrido','perseo','teseo','robinhood','tell','hanzo','ettore','orlando','arminio','cavallopazzo','harald','ragnar','achille','spartaco','wallace','ilya','beowulf','legionario','oplita','ussaro','aquila','shaolin'];
+const VOX_GIRL=['takeko','vasilisa','giovanna','mulan','tomoe','batrieu','lakshmi'];
+const VOX_MAGIC=['sfinge','medusa','babayaga','merlino','anansi','tengu'];
+const VOXS={buf:{},loading:{}};
+function voxVoice(id){ const t=voxType(id), seed=[...id].reduce((a,ch)=>a+ch.charCodeAt(0),0), r=1+((seed%7)-3)*.025;
+  if(VOX_MAGIC.includes(id))return ['c',r];
+  if(t==='kid')return ['y',1.22*r]; if(t==='f')return [VOX_GIRL.includes(id)?'g':'f',r];
+  if(t==='ogre'||t==='bull')return ['o',r]; if(t==='deep'||t==='titan')return ['o',.86*r]; if(t==='wolf'||t==='cat')return ['o',1.18*r]; if(t==='bird')return ['c',1.3*r];
+  return [VOX_YOUNG.includes(id)?'y':'m',r]; }
+function voxLoad(v){ if(!SND.ctx||VOXS.loading[v])return; VOXS.loading[v]=1;
+  ['atk','ult','hurt','ko'].forEach(k=>[1,2].forEach(j=>{ const n=`${v}_${k}_${j}`;
+    fetch(`assets/voci/${n}.m4a`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,ko)=>SND.ctx.decodeAudioData(a,ok,ko))).then(b=>{VOXS.buf[n]=b;}).catch(()=>{}); })); }
+// carica in anticipo le voci dei guerrieri in campo
+function voxPreload(list){ if(!audioOn()||window.SIM_PROVA)return; sndInit(); if(!SND.ctx)return; (list||[]).forEach(f=>f&&voxLoad(voxVoice(f.id||f)[0])); }
 function vox(f,kind){
   if(!f||!audioOn()||window.SIM_PROVA)return; sndInit(); const c=SND.ctx; if(!c)return; const now=performance.now(); if(now-(f._vox||0)<350)return; f._vox=now;
+  const [vv,rate]=voxVoice(f.id); voxLoad(vv); const b=VOXS.buf[`${vv}_${kind}_${1+Math.floor(Math.random()*2)}`]||VOXS.buf[`${vv}_${kind}_1`]||VOXS.buf[`${vv}_${kind}_2`];
+  if(b){ const src=c.createBufferSource(); src.buffer=b; src.playbackRate.value=rate*(.97+Math.random()*.06); const g=c.createGain(); g.gain.value=kind==='ult'?1.1:kind==='hurt'?.8:.95;
+    src.connect(g); g.connect(SND.master); if(vv==='c'){ const d=c.createDelay(); d.delayTime.value=.11; const fb=c.createGain(); fb.gain.value=.32; g.connect(d); d.connect(fb); fb.connect(d); fb.connect(SND.master); }
+    src.start(); return; }
   const type=voxType(f.id), seed=[...f.id].reduce((a,ch)=>a+ch.charCodeAt(0),0);
   const base={m:105,f:225,kid:300,ogre:62,bull:70,deep:48,titan:55,wolf:180,cat:140,bird:900}[type]*(1+((seed%7)-3)*.03);
   const t=c.currentTime, dur={atk:.28,ult:.6,hurt:.22,ko:.75}[kind], out=c.createGain();
@@ -4824,19 +4857,24 @@ function pvpSetup(){
 }
 function pvpDraw(){
   const side=PVP.order[PVP.k], who=side==='A'?1:2, col=side==='A'?'#7fb8ff':'#ff8a7a';
-  const taken=new Set([...PVP.A,...PVP.E]);
+  const pool=pvpPool(), taken=new Set(pool.length>=6?[...PVP.A,...PVP.E]:PVP[side]);
   const slot=(s)=>[0,1,2].map(i=>{const id=PVP[s][i]; return `<div class="pvpslot ${s==='A'?'blu':'rosso'}">${id?warriorImg(byId(id)):'?'}</div>`;}).join('');
-  const grid=ROSTER.map(d=>`<button class="pvpcard ${taken.has(d.id)?'taken':''} t-${d.type}" ${taken.has(d.id)?'disabled':''} onclick="pvpPick('${d.id}')">${warriorImg(d)}<span>${d.name}</span><i>${TYPES[d.type].icon}</i></button>`).join('');
+  const grid=pool.map(d=>`<button class="pvpcard ${taken.has(d.id)?'taken':''} t-${d.type}" ${taken.has(d.id)?'disabled':''} onclick="pvpPick('${d.id}')">${warriorImg(d)}<span>${d.name}</span><i>${TYPES[d.type].icon}</i></button>`).join('');
   screen(`${hdr('Sfida a due')}<div class="wrap">
     <div class="pvptop"><div class="pvpteam"><b style="color:#7fb8ff">🔵 Giocatore 1</b><div>${slot('A')}</div></div><div class="pvpvs">VS</div><div class="pvpteam"><b style="color:#ff8a7a">🔴 Giocatore 2</b><div>${slot('E')}</div></div></div>
     <div class="subt" style="color:${col};font-size:17px"><b>${side==='A'?'🔵':'🔴'} Giocatore ${who}</b>: scegli un guerriero (${PVP[side].length+1}/3) · tutti al livello ${PVP_LVL}</div>
     <div class="rbtns" style="margin:6px 0 10px"><button class="btn small" onclick="pvpRandom()">🎲 Squadre a caso</button></div>
+    <div class="subt" style="font-size:13px;opacity:.8">Si gioca con i guerrieri che hai sbloccato (${pool.length})</div>
     <div class="pvpgrid">${grid}</div></div>`);
 }
-function pvpPick(id){ const side=PVP.order[PVP.k]; if(PVP.A.includes(id)||PVP.E.includes(id))return; PVP[side].push(id); PVP.k++; sfx('pop');
+// solo i guerrieri già sbloccati; con meno di 6 le due squadre possono avere lo stesso guerriero
+function pvpPool(){ return ROSTER.filter(d=>S.owned&&S.owned[d.id]); }
+function pvpPick(id){ const side=PVP.order[PVP.k]; if(PVP[side].includes(id)||(pvpPool().length>=6&&(PVP.A.includes(id)||PVP.E.includes(id))))return; PVP[side].push(id); PVP.k++; sfx('pop');
   if(PVP.k>=PVP.order.length)return pvpStart(); pvpDraw(); }
-function pvpRandom(){ const pool=ROSTER.map(d=>d.id).filter(id=>!PVP.A.includes(id)&&!PVP.E.includes(id)).sort(()=>Math.random()-.5);
-  while(PVP.A.length<3)PVP.A.push(pool.pop()); while(PVP.E.length<3)PVP.E.push(pool.pop()); PVP.k=PVP.order.length; pvpStart(); }
+function pvpRandom(){ const ids=pvpPool().map(d=>d.id), uniq=ids.length>=6, mix=()=>[...ids].sort(()=>Math.random()-.5);
+  if(uniq){ const pool=mix().filter(id=>!PVP.A.includes(id)&&!PVP.E.includes(id)); while(PVP.A.length<3)PVP.A.push(pool.pop()); while(PVP.E.length<3)PVP.E.push(pool.pop()); }
+  else ['A','E'].forEach(sd=>{ const pool=mix().filter(id=>!PVP[sd].includes(id)); while(PVP[sd].length<3&&pool.length)PVP[sd].push(pool.pop()); });
+  PVP.k=PVP.order.length; pvpStart(); }
 function pvpStart(){ PVP.last={A:[...PVP.A],E:[...PVP.E]}; launchMode('pvp',teamFighters(PVP.A,'A'),teamFighters(PVP.E,'E'),1+Math.floor(Math.random()*30)); }
 function pvpRematch(){ if(!PVP||!PVP.last)return pvpSetup(); launchMode('pvp',teamFighters(PVP.last.A,'A'),teamFighters(PVP.last.E,'E'),1+Math.floor(Math.random()*30)); }
 // turno del giocatore 2 (squadra rossa)
@@ -5270,79 +5308,38 @@ function worldsList(){
     return `<button class="wcard ${open?'':'locked'} ${i===curWorld()?'cur':''}" ${open?`onclick="worldScreen(${i})"`:'disabled'} style="background-image:url(assets/map/w${i+1}.webp)">
       <span class="wc-n">${open?W.ic:'🔒'}</span><span class="wc-t"><small>Mondo ${i+1}</small><b>${W.name}</b><em>${CHAPTERS[i].split(' · ')[1]}</em></span><span class="wc-p">${d}/5</span></button>`; }).join('')}</div>`);
 }
-async function globeScreen(){
-  if(LITE()||!window.WebGLRenderingContext){ return worldsList(); }
-  const sel0=curWorld();
-  screen(`${hdr('Mappa del mondo')}<div class="globe-wrap"><div id="globe"></div><div id="gnodes"></div>
-    <div class="gzoom"><button onclick="globeZoom(-1)">＋</button><button onclick="globeZoom(1)">－</button></div>
-    <div class="ginfo" id="ginfo"></div><button class="gclassic" onclick="worldsList()">Elenco dei mondi</button></div>`);
-  let THREE; try{ THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }catch(e){ return worldsList(); }
-  const host=document.getElementById('globe'); if(!host)return;
-  const W=host.clientWidth, H=host.clientHeight;
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(W,H); host.appendChild(renderer.domElement);
-  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,W/H,.1,100); cam.position.set(0,0,3.1);
-  scene.add(new THREE.AmbientLight(0xffffff,.75)); const sun=new THREE.DirectionalLight(0xffffff,1.15); sun.position.set(-3,2,4); scene.add(sun);
-  const world=new THREE.Group(); scene.add(world);
-  const tex=new THREE.CanvasTexture(paintWorld(2048,1024)); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
-  const wmat=new THREE.MeshStandardMaterial({map:tex,roughness:.9,metalness:0});
-  world.add(new THREE.Mesh(new THREE.SphereGeometry(1,72,72),wmat));
-  // il mondo dipinto (stessa mappa, ridisegnata nello stile del gioco); se non si carica resta quello disegnato dal codice
-  new THREE.TextureLoader().load('assets/map/world.webp',t=>{ t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; wmat.map=t; wmat.needsUpdate=true; });
-  const ctex=new THREE.CanvasTexture(paintClouds(1024,512)); const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.025,48,48),new THREE.MeshStandardMaterial({map:ctex,transparent:true,depthWrite:false,opacity:.55}));
-  world.add(clouds);
-  scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.09,48,48),new THREE.MeshBasicMaterial({color:0x7fd0ff,transparent:true,opacity:.12,side:THREE.BackSide})));
-  const sg=new THREE.BufferGeometry(), sp=[]; for(let i=0;i<900;i++){const v=new THREE.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).normalize().multiplyScalar(rnd(18,30)); sp.push(v.x,v.y,v.z);} sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
-  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.08})));
-  const ll=(lat,lon,r=1)=>{ const ph=(90-lat)*Math.PI/180, th=(lon+180)*Math.PI/180; return new THREE.Vector3(-r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)); };
-  // archi tra le tappe
-  for(let n=1;n<WORLDS.length;n++){ const a=ll(WORLDS[n-1].geo[0],WORLDS[n-1].geo[1]), b=ll(WORLDS[n].geo[0],WORLDS[n].geo[1]), pts=[];
-    const ang=a.angleTo(b); for(let k=0;k<=32;k++){ const t=k/32; const v=a.clone().lerp(b,t).normalize().multiplyScalar(1.006+Math.sin(t*Math.PI)*Math.min(.25,ang*.35)); pts.push(v); }
-    if(n>curWorld()+1)continue; // la strada si vede solo fino al prossimo mondo
-    const done=worldOpen(n), geo=new THREE.BufferGeometry().setFromPoints(pts);
-    const line=done?new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffd75a})):new THREE.Line(geo,new THREE.LineDashedMaterial({color:0xffffff,dashSize:.02,gapSize:.018,transparent:true,opacity:.7}));
-    if(!done)line.computeLineDistances(); world.add(line); }
-  // nodi (sopra in HTML, così si toccano facilmente)
-  const layer=document.getElementById('gnodes'); const nodes=[];
-  WORLDS.forEach((W,i)=>{ const open=worldOpen(i), done=worldDone(i)===5;
-    const far=!open&&i>curWorld()+1;
-    const el2=document.createElement('button'); el2.className=`gnode gworld ${open?(done?'done':''):'locked'} ${i===curWorld()?'cur':''} ${far?'far':''}`;
-    el2.innerHTML=far?'':`<span>${open?W.ic:'🔒'}</span><small>${i+1} · ${W.name}</small>`; el2.onclick=()=>globeSelect(i,true); layer.appendChild(el2); nodes.push({n:i,el:el2,v:ll(W.geo[0],W.geo[1],1.012)}); });
-  LEGEND_ISLES.forEach(([la,lo,ic,name])=>{ const el2=document.createElement('div'); el2.className='gisle'; el2.innerHTML=`<span>${ic}</span><small>${name}</small>`; layer.appendChild(el2); nodes.push({isle:1,el:el2,v:ll(la,lo,1.28)}); });
-  // viaggio dopo una vittoria
-  const trav=document.createElement('div'); trav.className='gtravel'; layer.appendChild(trav);
-  const from=Math.max(0,Math.min(S.mapSeenG??sel0,LASTW)), to=sel0; const travelling=from<to;
-  GLOBE={THREE,renderer,scene,cam,world,clouds,nodes,ll,target:{x:0,y:0},dist:2.35,drag:null,sel:sel0,t0:performance.now(),trav,travel:travelling?{a:ll(WORLDS[from].geo[0],WORLDS[from].geo[1]),b:ll(WORLDS[to].geo[0],WORLDS[to].geo[1]),t0:performance.now()+700}:null};
-  S.mapSeenG=sel0; save();
-  globeSelect(travelling?from:sel0,false); world.rotation.x=GLOBE.target.x; world.rotation.y=GLOBE.target.y; if(travelling)setTimeout(()=>globeSelect(to,false),900);
-  // rotazione con il dito, zoom con la rotella
-  const dom=renderer.domElement;
-  dom.addEventListener('pointerdown',e=>{GLOBE.drag={x:e.clientX,y:e.clientY,tx:GLOBE.target.x,ty:GLOBE.target.y}; dom.setPointerCapture(e.pointerId);});
-  dom.addEventListener('pointermove',e=>{ const d=GLOBE.drag; if(!d)return; GLOBE.target.y=d.ty+(e.clientX-d.x)*.006; GLOBE.target.x=Math.max(-1.2,Math.min(1.2,d.tx+(e.clientY-d.y)*.006)); });
-  dom.addEventListener('pointerup',()=>{GLOBE.drag=null;});
-  dom.addEventListener('wheel',e=>{e.preventDefault(); globeZoom(Math.sign(e.deltaY));},{passive:false});
-  const tmp=new THREE.Vector3(), camDir=new THREE.Vector3();
-  const loop=()=>{ if(!document.getElementById('globe')){ renderer.dispose(); GLOBE=null; return; } requestAnimationFrame(loop);
-    const G=GLOBE; world.rotation.x+=(G.target.x-world.rotation.x)*.08; world.rotation.y+=(G.target.y-world.rotation.y)*.08; clouds.rotation.y+=.0006;
-    cam.position.z+=(G.dist-cam.position.z)*.1; renderer.render(scene,cam);
-    const rect=dom.getBoundingClientRect(); camDir.copy(cam.position).normalize();
-    nodes.forEach(o=>{ tmp.copy(o.v).applyMatrix4(world.matrixWorld); const vis=tmp.clone().normalize().dot(camDir)>(o.isle?-.1:.12); const p=tmp.project(cam);
-      o.el.style.display=vis?'':'none'; if(vis){o.el.style.left=((p.x+1)/2*rect.width)+'px'; o.el.style.top=((1-p.y)/2*rect.height)+'px';} });
-    if(G.travel){ const k=Math.min(1,Math.max(0,(performance.now()-G.travel.t0)/1600)); const v=G.travel.a.clone().lerp(G.travel.b,k).normalize().multiplyScalar(1.02+Math.sin(k*Math.PI)*.12).applyMatrix4(world.matrixWorld); const p=v.project(cam);
-      trav.style.display=''; trav.textContent=k<1?'⛵':''; trav.style.left=((p.x+1)/2*rect.width)+'px'; trav.style.top=((1-p.y)/2*rect.height)+'px'; if(k>=1)G.travel=null; } else trav.style.display='none'; };
-  loop();
+// ===================== MAPPA DEL TEMPO: mappa dipinta in verticale, i 10 mondi lungo il sentiero =====================
+const TMAP_POS=[[46.7,87.6],[53.3,72.2],[40,61.6],[60,55.1],[35.8,47],[62,38.1],[38.3,31.7],[63,24.1],[39.7,17.9],[60.8,11.5]];
+let TMAP=null;
+function globeScreen(){
+  const cur=curWorld(), from=Math.max(0,Math.min(S.mapSeenG??cur,LASTW)), travel=from<cur;
+  const nodes=WORLDS.map((W,i)=>{ const open=worldOpen(i), done=worldDone(i)===5, next=i===cur+1, [x,y]=TMAP_POS[i];
+    return `<button class="tnode ${open?(done?'done':'open'):'locked'} ${i===cur?'cur':''} ${next&&!open?'next':''}" style="left:${x}%;top:${y}%" onclick="globeSelect(${i},true)">
+      <span class="tn-i">${open?W.ic:'🔒'}</span>${open||next?`<small>${i+1} · ${W.name}</small>`:''}${open?`<em>${worldDone(i)}/5</em>`:''}</button>`; }).join('');
+  screen(`${hdr('Mappa del mondo')}<div style="position:relative"><div class="tmap-wrap" id="tmapWrap"><div class="tmap" id="tmap">
+      <img src="assets/map/tempo.webp" alt="" draggable="false" onerror="worldsList()">${nodes}<div class="ttravel" id="ttravel">⛵</div></div></div>
+    <div class="ginfo tinfo" id="ginfo"></div><button class="gclassic" onclick="worldsList()">Elenco dei mondi</button></div>`);
+  TMAP={sel:cur}; S.mapSeenG=cur; save();
+  const wrap=document.getElementById('tmapWrap'), map=document.getElementById('tmap');
+  const scrollTo=(w,smooth)=>{ if(!wrap||!map)return; const y=map.offsetHeight*TMAP_POS[w][1]/100-wrap.clientHeight*.42; wrap.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'}); };
+  const go=()=>{ scrollTo(travel?from:cur,false); globeSelect(travel?from:cur,false);
+    if(travel){ const t=document.getElementById('ttravel'), [x0,y0]=TMAP_POS[from], [x1,y1]=TMAP_POS[cur];
+      t.style.display='block'; t.style.left=x0+'%'; t.style.top=y0+'%';
+      setTimeout(()=>{ scrollTo(cur,true); const an=t.animate([{left:x0+'%',top:y0+'%'},{left:((x0+x1)/2)+'%',top:(Math.min(y0,y1)-4)+'%',offset:.5},{left:x1+'%',top:y1+'%'}],{duration:1600,easing:'ease-in-out',fill:'forwards'});
+        an.onfinish=()=>{ t.style.display='none'; globeSelect(cur,false); sfx('pop'); }; },700); } };
+  const img=map.querySelector('img'); if(img.complete)go(); else img.onload=go;
 }
 function globeSelect(w,manual){
-  const G=GLOBE; if(!G)return; G.sel=w; const [la,lo]=WORLDS[w].geo;
-  G.target.y=-(lo+90)*Math.PI/180; G.target.x=Math.max(-1.2,Math.min(1.2,la*Math.PI/180)); if(manual)sfx('click');
-  document.querySelectorAll('.gworld').forEach((b,i)=>b.classList.toggle('sel',i===w));
+  if(!TMAP)return; TMAP.sel=w; if(manual)sfx('click');
+  document.querySelectorAll('.tnode').forEach((b,i)=>b.classList.toggle('sel',i===w));
   const info=document.getElementById('ginfo'); if(!info)return; const open=worldOpen(w), d=worldDone(w);
   const places=[1,2,3,4,5].map(k=>STAGE_GEO[w*5+k-1][2]).join(' · ');
   info.innerHTML=`<div class="gi-ch">Mondo ${w+1} di ${NW} · ${d}/5 vinte</div><div class="gi-t">${WORLDS[w].ic} ${CHAPTERS[w].split(' · ')[1]}</div>
     <div class="gi-s">${places}</div>
-    <div class="gi-b">${open?`<button class="btn gold" onclick="worldScreen(${w})">Entra nel mondo ▶</button>`:'<span class="gi-lock">🔒 Finisci il mondo precedente</span>'}
-    <button class="btn small ghost" onclick="globeSelect(Math.max(0,GLOBE.sel-1),true)">◀</button><button class="btn small ghost" onclick="globeSelect(Math.min(LASTW,GLOBE.sel+1),true)">▶</button></div>`;
+    <div class="gi-b"><button class="btn small ghost" onclick="globeSelect(Math.max(0,TMAP.sel-1),true)">◀</button>${open?`<button class="btn gold" onclick="worldScreen(${w})">Entra nel mondo ▶</button>`:'<span class="gi-lock">🔒 Finisci il mondo precedente</span>'}
+    <button class="btn small ghost" onclick="globeSelect(Math.min(LASTW,TMAP.sel+1),true)">▶</button></div>`;
 }
-function globeZoom(d){ if(GLOBE)GLOBE.dist=Math.max(1.55,Math.min(3.4,GLOBE.dist+d*.3)); }
+
 
 function checkEnd(){
   if(!alive(B.enemies).length){victory();return true;}

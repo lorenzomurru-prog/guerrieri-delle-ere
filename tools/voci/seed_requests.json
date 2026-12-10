@@ -1,0 +1,626 @@
+[
+ {
+  "index": 0,
+  "name": "m_atk_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyah!",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 1,
+  "name": "m_atk_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Haah!",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 2,
+  "name": "m_ult_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Raaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 3,
+  "name": "m_ult_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyaaaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 4,
+  "name": "m_hurt_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Ugh!",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 5,
+  "name": "m_hurt_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Agh!",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 6,
+  "name": "m_ko_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Aaargh...",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 7,
+  "name": "m_ko_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Nooo...",
+   "voice_type": "preset",
+   "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e",
+   "format": "mp3",
+   "pitch_rate": -3,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 8,
+  "name": "y_atk_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyah!",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 9,
+  "name": "y_atk_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Haah!",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 10,
+  "name": "y_ult_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Raaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 11,
+  "name": "y_ult_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyaaaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 12,
+  "name": "y_hurt_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Ugh!",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 13,
+  "name": "y_hurt_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Agh!",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 14,
+  "name": "y_ko_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Aaargh...",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 15,
+  "name": "y_ko_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Nooo...",
+   "voice_type": "preset",
+   "voice_id": "95429266-c0ac-4137-a209-63b8812b0f23",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 16,
+  "name": "f_atk_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyah!",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 17,
+  "name": "f_atk_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Haah!",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 18,
+  "name": "f_ult_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Raaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 19,
+  "name": "f_ult_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyaaaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 20,
+  "name": "f_hurt_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Ugh!",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 21,
+  "name": "f_hurt_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Agh!",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 22,
+  "name": "f_ko_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Aaargh...",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 23,
+  "name": "f_ko_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Nooo...",
+   "voice_type": "preset",
+   "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+   "format": "mp3",
+   "pitch_rate": 0,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 24,
+  "name": "g_atk_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyah!",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 25,
+  "name": "g_atk_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Haah!",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 26,
+  "name": "g_ult_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Raaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 27,
+  "name": "g_ult_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyaaaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 28,
+  "name": "g_hurt_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Ugh!",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 29,
+  "name": "g_hurt_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Agh!",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 30,
+  "name": "g_ko_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Aaargh...",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 31,
+  "name": "g_ko_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Nooo...",
+   "voice_type": "preset",
+   "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4",
+   "format": "mp3",
+   "pitch_rate": 1,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 32,
+  "name": "o_atk_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Grah!",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 33,
+  "name": "o_atk_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hrraah!",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 34,
+  "name": "o_ult_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Grrraaaawr!",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 35,
+  "name": "o_ult_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Rooooaaar!",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 36,
+  "name": "o_hurt_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hrngh!",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 37,
+  "name": "o_hurt_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Gruh!",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 38,
+  "name": "o_ko_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Grrooaaagh...",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 39,
+  "name": "o_ko_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Uuuurgh...",
+   "voice_type": "preset",
+   "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+   "format": "mp3",
+   "pitch_rate": -12,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 40,
+  "name": "c_atk_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyah!",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 41,
+  "name": "c_atk_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Haah!",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 42,
+  "name": "c_ult_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Raaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 43,
+  "name": "c_ult_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Hyaaaaaaah!",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 44,
+  "name": "c_hurt_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Ugh!",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 45,
+  "name": "c_hurt_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Agh!",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 46,
+  "name": "c_ko_1",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Aaargh...",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ },
+ {
+  "index": 47,
+  "name": "c_ko_2",
+  "params": {
+   "model": "seed_audio",
+   "prompt": "Nooo...",
+   "voice_type": "preset",
+   "voice_id": "c3204739-4084-41a3-9dc5-c805b307ec18",
+   "format": "mp3",
+   "pitch_rate": 5,
+   "loudness_rate": 20
+  }
+ }
+]

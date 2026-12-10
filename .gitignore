@@ -13,6 +13,7 @@
 /assets/*
 !/assets/arenas/
 !/assets/anim/
+!/assets/voci/
 !/assets/audio/
 !/assets/icons/
 !/assets/map/
@@ -26,3 +27,9 @@
 
 !/assets/lang/
 /assets/vfx/src2/
+/assets/map/src/
+/tools/voci/raw/
+/tools/voci/wav/
+/tools/voci/seed/
+/tools/voci/trim/
+/tools/voci/t2/
