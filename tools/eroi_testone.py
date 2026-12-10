@@ -6,7 +6,8 @@ import json, glob, os
 import numpy as np
 from PIL import Image
 
-S = 1.3  # quanto ingrandire la testa
+S = 1.45  # quanto ingrandire la testa
+B = 0.8   # quanto accorciare il corpo sotto il collo (gli altri guerrieri sono bassi e tozzi)
 O = 'assets/originali_protagonisti'
 
 def hsvmask(a, lo, hi):
@@ -35,7 +36,13 @@ def neck(a):
     return cx, ny, H, hair
 
 def bighead(a):
-    h, w = a.shape[:2]; cx, ny, H, hair = neck(a); Y = np.arange(h)[:, None]
+    cx, ny, H, hair = neck(a)
+    # corpo più corto: tutto ciò che sta sotto il collo viene schiacciato in verticale
+    im0 = Image.fromarray(a.astype(np.uint8), 'RGBA'); w, h = im0.size
+    bot = im0.crop((0, ny, w, h)).resize((w, max(1, round((h - ny) * B))), Image.LANCZOS)
+    n = Image.new('RGBA', (w, ny + bot.height)); n.paste(im0.crop((0, 0, w, ny)), (0, 0)); n.paste(bot, (0, ny))
+    a = np.asarray(n).astype(np.float32); hair = hsvmask(a, 270, 345)
+    h, w = a.shape[:2]; Y = np.arange(h)[:, None]
     reg = (a[..., 3] > 40) & (Y < ny + .03 * H)
     core = ero(reg, 5)  # aste e lame sottili restano fuori dalla testa
     seed = core & dil(hair & (Y < ny - .1 * H), 3)

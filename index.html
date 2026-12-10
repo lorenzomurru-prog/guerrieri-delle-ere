@@ -1284,7 +1284,7 @@ html{background:#0c0f2c}
 .cr-el.on{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a,0 0 18px color-mix(in srgb,var(--c) 70%,#0000)}.cr-el .cr-eli{font-size:34px;filter:drop-shadow(0 3px 4px #0008)}.cr-el b{font-size:17px}.cr-el small{font-size:11px;opacity:.85}
 .he-els{grid-template-columns:repeat(4,1fr);gap:6px}.he-els .cr-el{padding:8px 2px;border-radius:14px}.he-els .cr-el .cr-eli{font-size:24px}.he-els .cr-el b{font-size:13px}.he-els .cr-el small{display:none}
 .flip .heroimg{animation:heroBreath 2.6s ease-in-out infinite;transform-origin:50% 96%}
-.fa .heroimg{height:clamp(88px,15.8vw,148px)} /* i disegni dell'eroe sono ritagliati a filo: più piccoli per stare alla pari degli altri */
+.fa .heroimg{scale:.8} /* i disegni dell'eroe sono ritagliati a filo, quelli degli altri hanno margine: più piccolo per stare alla pari */
 #slotA .flip:has(.heroimg){transform:none} #slotE .flip:has(.heroimg){transform:scaleX(-1)} /* l'eroe è disegnato già rivolto a destra */
 @keyframes heroBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
 </style>
