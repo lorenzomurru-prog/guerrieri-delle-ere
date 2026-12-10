@@ -1,5 +1,9 @@
 [
 [
+"^🎁 Un regalo per iniziare: apri gratis una (.+)!$",
+"🎁 A gift to get you started: open a free $1!"
+],
+[
 "^(.+) · (\\d+)/(\\d+) tesori trovati$",
 "$1 · $2/$3 treasures found"
 ],

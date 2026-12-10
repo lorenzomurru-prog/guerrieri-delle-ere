@@ -654,17 +654,22 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .blade .perfect{position:absolute;top:3px;bottom:3px;left:45%;width:10%;background:#2fd46ecc;box-shadow:0 0 14px #2fd46e}
 .blade .needle{position:absolute;top:-2px;bottom:-2px;width:8px;margin-left:-4px;background:#1b1238;border-radius:4px;box-shadow:0 0 8px #fff}
 .tip{width:48px;height:48px;background:#1b1238;clip-path:polygon(0 0,100% 50%,0 100%);position:relative}
-/* spada dipinta del minigioco: le zone sono disegnate sopra la lama */
-.sword.sw-img{display:block;position:relative;width:min(600px,98%);aspect-ratio:1328/372;filter:drop-shadow(0 8px 10px #000a);animation:swIn .35s cubic-bezier(.3,1.5,.5,1)}
-.sw-img>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.sw-img .blade{position:absolute;left:30.5%;width:58.5%;top:35.5%;height:29%;flex:none;background:none;box-shadow:none;overflow:visible;border-radius:3px}
-.sw-img .blade .good{top:0;bottom:0;background:linear-gradient(180deg,#ffd76a99,#ffb21acc 50%,#ffd76a99);border-radius:3px;box-shadow:0 0 10px #ffb21a88;mix-blend-mode:normal}
-.sw-img .blade .perfect{top:-4%;bottom:-4%;background:linear-gradient(180deg,#8dffb0,#22d462 50%,#8dffb0);border-radius:3px;box-shadow:0 0 16px #2fd46e,0 0 30px #2fd46e88;animation:swPerf 1s ease-in-out infinite}
-.sw-img .blade .needle{top:-38%;bottom:-38%;width:7px;margin-left:-3.5px;border-radius:4px;background:linear-gradient(180deg,#fff0,#fff 25%,#fff6c8 50%,#fff 75%,#fff0);box-shadow:0 0 10px #fff,0 0 22px #ffe27a}
-.sw-img .blade::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(100deg,#fff0 40%,#ffffff80 50%,#fff0 60%) 0 0/250% 100%;animation:swShine 1.6s linear infinite;pointer-events:none}
-.sw-img.block .blade .perfect{background:linear-gradient(180deg,#9fdcff,#2fa8ff 50%,#9fdcff);box-shadow:0 0 16px #2fa8ff,0 0 30px #2fa8ff88}
+/* spada del minigioco: semplice, disegnata in CSS (pomolo, impugnatura, elsa, lama con scanalatura e punta) */
+.sword.nice{width:min(580px,94%);filter:drop-shadow(0 8px 10px #000a);animation:swIn .35s cubic-bezier(.3,1.5,.5,1)}
+.nice .pommel{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff6c4,#f2b81c 55%,#8f5a00);box-shadow:0 0 0 3px #1b1238;position:relative;z-index:1}
+.nice .grip{flex:none;width:72px;height:22px;margin-left:-4px;border-radius:5px;background:repeating-linear-gradient(118deg,#7a4422 0 8px,#4a2410 8px 11px);box-shadow:0 0 0 3px #1b1238,inset 0 4px 0 #ffffff26}
+.nice .guard{flex:none;width:22px;height:84px;margin-left:-2px;border-radius:11px;background:linear-gradient(90deg,#fff2b0,#f2b81c 45%,#a06a00);box-shadow:0 0 0 3px #1b1238,inset 0 0 0 2px #ffffff40;position:relative;z-index:1}
+.nice .blade{height:46px;margin-left:-3px;border-radius:0;background:linear-gradient(180deg,#ffffff,#e4eaf2 42%,#b4bfcd 50%,#d3dbe6 58%,#eef2f7);box-shadow:inset 0 0 0 3px #1b1238}
+.nice .blade::before{content:"";position:absolute;left:3%;right:0;top:45%;height:10%;background:linear-gradient(180deg,#8d9aab,#c3ccd8);border-radius:4px;opacity:.8}
+.nice .blade::after{content:"";position:absolute;inset:3px 0;background:linear-gradient(100deg,#fff0 42%,#ffffffb0 50%,#fff0 58%) 0 0/260% 100%;animation:swShine 1.8s linear infinite;pointer-events:none}
+.nice .blade .good{top:3px;bottom:3px;background:linear-gradient(180deg,#ffd76ab0,#ffb21ad0 50%,#ffd76ab0)}
+.nice .blade .perfect{top:3px;bottom:3px;background:linear-gradient(180deg,#9cffbc,#22d462 50%,#9cffbc);box-shadow:0 0 16px #2fd46e;animation:swPerf 1s ease-in-out infinite;z-index:1}
+.nice.block .blade .perfect{background:linear-gradient(180deg,#a8e2ff,#2fa8ff 50%,#a8e2ff);box-shadow:0 0 16px #2fa8ff}
+.nice .blade .needle{z-index:2;top:-8px;bottom:-8px;width:8px;margin-left:-4px;border-radius:4px;background:#1b1238;box-shadow:0 0 0 2px #fff,0 0 12px #fff}
+.nice .tip{flex:none;width:54px;height:46px;margin-left:-3px;background:#1b1238;clip-path:polygon(0 0,100% 50%,0 100%)}
+.nice .tip::before{content:"";position:absolute;left:0;top:3px;width:47px;height:40px;background:linear-gradient(180deg,#ffffff,#e4eaf2 42%,#b4bfcd 50%,#d3dbe6 58%,#eef2f7);clip-path:polygon(0 0,100% 50%,0 100%)}
 @keyframes swShine{from{background-position:150% 0}to{background-position:-100% 0}}
-@keyframes swPerf{50%{filter:brightness(1.35)}}
+@keyframes swPerf{50%{filter:brightness(1.3)}}
 @keyframes swIn{from{transform:scale(.6) rotate(-6deg);opacity:0}}
 .tip::after{content:"";position:absolute;left:0;top:4px;width:41px;height:40px;background:linear-gradient(#ffffff,#d4dbe4 55%,#a8b4c2);clip-path:polygon(0 0,100% 50%,0 100%)}
 
@@ -1269,6 +1274,12 @@ html{background:#0c0f2c}
 .cr-look{display:flex;gap:12px;align-items:center;margin:4px 0 8px}.cr-look .cr-prev{flex:0 0 42%}.cr-story{flex:1;margin:0;font-size:13.5px;line-height:1.4;opacity:.92;text-align:left}
 .cr-sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}.cr-sug button{font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;border:2px solid #fff3;background:#ffffff14;color:#fff;cursor:pointer}.cr-sug button.on{background:#ffd75a;color:#3a2200;border-color:#ffd75a}
 .cr-more{display:block;margin:4px auto 8px}
+.cap-gift{margin:6px auto 10px;max-width:520px;padding:10px 16px;border-radius:16px;background:linear-gradient(90deg,#ffcf4a,#ff9d2a);color:#3a2200;font-weight:900;text-align:center;box-shadow:0 4px 0 #a85f00;animation:crGo 1.4s ease-in-out infinite}
+.cr-sum{display:flex;gap:14px;align-items:center;padding:14px;border-radius:22px;background:linear-gradient(160deg,#ffffff14,#ffffff05);border:2px solid #ffd75a55;margin:6px 0 12px;text-align:left}
+.cr-sumimg{flex:0 0 40%}.cr-sumimg .wimg{width:100%;height:auto;max-height:260px;object-fit:contain;filter:drop-shadow(0 6px 8px #0008)}
+.cr-sumtx{flex:1}.cr-sumtx h2{margin:0;font-size:26px}.cr-sumtx p{font-size:13px;line-height:1.4;opacity:.9;margin:8px 0 0}.cr-sumrow{margin-top:8px}.cr-sumrow small{color:#ffd77a}
+.cr-go{font-size:20px;padding:14px 34px;display:block;margin:4px auto 6px;animation:crGo 1.4s ease-in-out infinite}
+@keyframes crGo{50%{transform:scale(1.05);box-shadow:0 0 22px #ffd75a88}}
 .cr-els{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.cr-el{font:inherit;color:#fff;cursor:pointer;border-radius:18px;padding:12px 8px;border:3px solid color-mix(in srgb,var(--c) 70%,#fff0);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,#1a1440),#1a1440);display:flex;flex-direction:column;align-items:center;gap:2px}
 .cr-el.on{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a,0 0 18px color-mix(in srgb,var(--c) 70%,#0000)}.cr-el .cr-eli{font-size:34px;filter:drop-shadow(0 3px 4px #0008)}.cr-el b{font-size:17px}.cr-el small{font-size:11px;opacity:.85}
 .he-els{grid-template-columns:repeat(4,1fr);gap:6px}.he-els .cr-el{padding:8px 2px;border-radius:14px}.he-els .cr-el .cr-eli{font-size:24px}.he-els .cr-el b{font-size:13px}.he-els .cr-el small{display:none}
@@ -2238,17 +2249,23 @@ const heroArtSrc=h=>`assets/eroi/${h.pop}_${heroSex(h)}_${h.arma||popOf(h.pop).a
 const colOf=(L,n,def)=>(L.find(x=>x[0]===n)||L.find(x=>x[0]===def))[1];
 const HERO_PAINT={}, HERO_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const heroElmo=h=>h.elmo&&(OGGETTI[h.pop]||[]).some(o=>o[0]===h.elmo&&o[4]==='elmo')?h.elmo:'';
-const heroPaintKey=h=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h);
+// barba e baffi (solo uomini): il disegno di base ne ha già alcuni; gli altri sono strati come gli elmi
+const BARBA_ART={celti:'baffi',germani:'barba',arabi:'barba'}, BARBA_DEF={germani:'barba',arabi:'barba'}, BARBE=[['no','Senza'],['baffi','Baffi'],['barba','Barba']];
+const heroBarba=h=>heroSex(h)==='m'?(h.barba||BARBA_DEF[h.pop]||'no'):'no';
+const heroBarbaL=h=>{ const b=heroBarba(h); return heroSex(h)==='m'&&b!==(BARBA_ART[h.pop]||'no')?'f_'+b:''; };
+const heroPaintKey=h=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h)+'|'+heroBarbaL(h);
 function heroPaint(h){ const k=heroPaintKey(h); if(HERO_PAINT[k]&&HERO_PAINT[k]!==1)return HERO_PAINT[k]; if(HERO_PAINT[k]===1)return null; HERO_PAINT[k]=1;
   const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), hc=hx(colOf(HAIR,h.hair,'castani')), cc=hx(colOf(CAPE,h.cape,'rosso'));
-  const el=heroElmo(h), body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id;
+  const body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id, ids=[heroBarbaL(h),heroElmo(h)].filter(Boolean);
   const img=src=>new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=src; });
-  const parts=el?ELMI_P.then(()=>{ const bx=((ELMI_POS[body]||{})[el]||{})[arma]; return bx?Promise.all([img(`assets/eroi/elmi/${body}_${el}.webp`),img(`assets/eroi/elmi/${body}_${el}_m.webp`)]).then(r=>[...r,bx]):null; }).catch(()=>null):Promise.resolve(null);
-  const im=new Image(); im.onload=()=>parts.then(P=>{ try{ const cv=document.createElement('canvas'); cv.width=im.naturalWidth; cv.height=im.naturalHeight; const x=cv.getContext('2d');
-      let ox=0, oy=0; if(P){ const [L,Mk,[bx,by,bw,bh]]=P; ox=Math.max(0,Math.ceil(-bx)); oy=Math.max(0,Math.ceil(-by)); // l'elmo può uscire dal bordo: allarga la tela
-        cv.width=Math.max(im.naturalWidth+ox,Math.ceil(bx+bw)+ox); cv.height=im.naturalHeight+oy; }
-      x.drawImage(im,ox,oy);
-      if(P){ const [L,Mk,[bx,by,bw,bh]]=P; x.globalCompositeOperation='destination-out'; x.drawImage(Mk,bx+ox,by+oy,bw,bh); x.globalCompositeOperation='source-over'; x.drawImage(L,bx+ox,by+oy,bw,bh); }
+  // strati da sovrapporre, nell'ordine: prima barba, poi elmo
+  const parts=ids.length?ELMI_P.then(()=>Promise.all(ids.map(id=>{ const bx=((ELMI_POS[body]||{})[id]||{})[arma]; return bx?Promise.all([img(`assets/eroi/elmi/${body}_${id}.webp`),img(`assets/eroi/elmi/${body}_${id}_m.webp`)]).then(r=>[...r,bx]).catch(()=>null):null; }))).then(L=>L.filter(Boolean)).catch(()=>[]):Promise.resolve([]);
+  const im=new Image(); im.onload=()=>parts.then(P=>{ try{ const cv=document.createElement('canvas'); const x=cv.getContext('2d');
+      let ox=0, oy=0, W=im.naturalWidth, H=im.naturalHeight; // gli strati possono uscire dal bordo: allarga la tela
+      P.forEach(([,,[bx,by,bw]])=>{ ox=Math.max(ox,Math.ceil(-bx)); oy=Math.max(oy,Math.ceil(-by)); });
+      P.forEach(([,,[bx,by,bw]])=>{ W=Math.max(W,Math.ceil(bx+bw)); });
+      cv.width=W+ox; cv.height=H+oy; x.drawImage(im,ox,oy);
+      P.forEach(([L,Mk,[bx,by,bw,bh]])=>{ x.globalCompositeOperation='destination-out'; x.drawImage(Mk,bx+ox,by+oy,bw,bh); x.globalCompositeOperation='source-over'; x.drawImage(L,bx+ox,by+oy,bw,bh); });
       const D=x.getImageData(0,0,cv.width,cv.height), q=D.data;
       for(let i=0;i<q.length;i+=4){ if(q[i+3]<10)continue; const r=q[i],g=q[i+1],b=q[i+2], mx=Math.max(r,g,b), d=mx-Math.min(r,g,b); if(!mx||d/mx<.3)continue;
         let hu=(mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60; if(hu<0)hu+=360;
@@ -2330,19 +2347,19 @@ heroSync();
 
 // ---------- creazione dell'eroe: popolo → tipologia → aspetto e nome → arma ----------
 let HC=null;
-function heroCreate(first){ HC={first:!!first,step:0,pop:null,hair:'castani',cape:'rosso',sex:'m',name:'',sug:[],el:null,arma:null}; heroCreateDraw(); }
+function heroCreate(first){ HC={first:!!first,step:0,pop:null,hair:'castani',cape:'rosso',sex:'m',barba:null,name:'',sug:[],el:null,arma:null}; heroCreateDraw(); }
 function hcBack(){ if(!HC)return; if(HC.step===0){ HC.first?null:home(); return; } hcKeepName(); HC.step--; heroCreateDraw(); }
 function hcKeepName(){ const e=document.getElementById('hcName'); if(e)HC.name=e.value.trim(); }
 function hcNomi(){ hcKeepName(); HC.sug=heroNomi(HC.pop,HC.sex,4,HC.sug); if(HC.sug.length<4)HC.sug=heroNomi(HC.pop,HC.sex,4); sfx('pop'); heroCreateDraw(); }
 function hcPick(k,v){ hcKeepName(); const old=HC[k]; HC[k]=v; sfx('pop');
-  if(k==='pop'){ HC.tipo=HERO_BASE[v]; HC.sug=heroNomi(v,HC.sex); HC.name=HC.sug[0]; HC.el=null; HC.arma=null; }
+  if(k==='pop'){ HC.tipo=HERO_BASE[v]; HC.sug=heroNomi(v,HC.sex); HC.name=HC.sug[0]; HC.el=null; HC.arma=null; HC.barba=null; }
   if(k==='sex'&&old!==v){ const wasSug=!HC.name||Object.values(HERO_NOMI[HC.pop]||{}).flat().includes(HC.name); HC.sug=heroNomi(HC.pop,v); if(wasSug)HC.name=HC.sug[0]; }
-  if(k==='pop'||k==='el')HC.step++; heroCreateDraw(); }
+  if(k==='pop'||k==='el'||k==='arma')HC.step++; heroCreateDraw(); }
 function hcNext(){ hcKeepName(); if(!HC.name)HC.name=HC.sug[0]||tipoOf(HC).nome; HC.step++; sfx('pop'); heroCreateDraw(); }
 const elCard=(e,on,fn)=>{ const T=TYPES[e], win=BEATS[e], lose=Object.keys(BEATS).find(k=>BEATS[k]===e);
   return `<button class="cr-el t-${e} ${on?'on':''}" style="--c:${T.color}" onclick="${fn}"><span class="cr-eli">${T.icon}</span><b>${T.name}</b><small>Forte contro ${TYPES[win].icon} ${TYPES[win].name}</small><small>Debole contro ${TYPES[lose].icon} ${TYPES[lose].name}</small></button>`; };
 function heroCreateDraw(){
-  const steps=['Popolo','Aspetto','Elemento','Arma'], p=HC.pop&&popOf(HC.pop);
+  const steps=['Popolo','Aspetto','Elemento','Arma','Riepilogo'], p=HC.pop&&popOf(HC.pop);
   const bar=`<div class="cr-steps">${steps.map((n,i)=>`<span class="${i===HC.step?'on':i<HC.step?'ok':''}">${i+1}. ${n}</span>`).join('')}</div>`;
   let body='';
   if(HC.step===0) body=`<div class="subt">Da quale popolo viene il tuo eroe?</div><div class="cr-grid">${POPOLI.map(q=>`<button class="cr-card" style="--c:${q.col}" onclick="hcPick('pop','${q.id}')"><span class="cr-pi">${heroImg({pop:q.id,sex:'m',hair:'castani',cape:'rosso'})}</span><b>${q.ic} ${q.n}</b><small>${q.d}</small></button>`).join('')}</div>`;
@@ -2353,23 +2370,31 @@ function heroCreateDraw(){
       <div class="cr-sug">${HC.sug.map(n=>`<button class="${HC.name===n?'on':''}" onclick="hcPick('name','${n}')">${n}</button>`).join('')}</div>
       <button class="btn small ghost cr-more" onclick="hcNomi()">🎲 Proponimi altri nomi dell'epoca</button>
       <input class="cr-name" id="hcName" maxlength="14" placeholder="${trText('oppure scrivi il tuo nome')}" value="${(HC.name||'').replace(/"/g,'')}">
+      ${HC.sex==='m'?`<div class="subt" style="margin-top:10px">Barba e baffi</div><div class="cr-sex">${BARBE.map(([k,n])=>`<button class="${heroBarba(HC)===k?'on':''}" onclick="hcPick('barba','${k}')">${n}</button>`).join('')}</div>`:''}
       <div class="subt" style="margin-top:10px">Colore dei capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${HC.hair===n?'on':''}" style="background:${c}" title="${HAIR_N[n]||n}" onclick="hcPick('hair','${n}')"></button>`).join('')}</div>
       <div class="subt" style="margin-top:10px">Colore del mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${HC.cape===n?'on':''}" style="background:${c}" title="${CAPE_N[n]||n}" onclick="hcPick('cape','${n}')"></button>`).join('')}</div>
       <button class="btn gold" style="margin-top:12px" onclick="hcNext()">Avanti ▶</button>`; }
   else if(HC.step===2) body=`<div class="subt">Quale elemento scorre nelle vene di ${HC.name}?</div><div class="cr-els">${Object.keys(BEATS).map(e=>elCard(e,HC.el===e,`hcPick('el','${e}')`)).join('')}</div>
       <div class="cr-note">Colpire l'elemento giusto fa quasi il doppio dei danni. Potrai cambiarlo quando vuoi dalla scheda dell'eroe.</div>`;
-  else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.filter(a=>!a.leg).map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
+  else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.filter(a=>!a.leg).map(a=>`<button class="cr-arma" onclick="hcPick('arma','${a.id}')"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
+  else if(HC.step===4){ const a=p.armi.find(x=>x.id===HC.arma)||p.armi[0], T=TYPES[HC.el];
+    body=`<div class="subt">Ecco il tuo eroe: è tutto giusto?</div><div class="cr-sum t-${HC.el}"><div class="cr-sumimg">${heroImg(HC)}</div>
+      <div class="cr-sumtx"><h2>${HC.name}</h2><div class="era">${p.ic} ${p.n}</div><div class="st-badges">${typeBadge(HC.el)}</div>
+      <div class="cr-sumrow">⚔️ <b>${a.n}</b> <small>${fxTxt(a.fx)}</small></div><p>${HERO_ST[HC.pop]}</p></div></div>
+      <button class="btn gold cr-go" onclick="heroCreateDone()">⚔️ Genera eroe</button>
+      <div class="cr-note">Potrai cambiare aspetto, elemento e arma quando vuoi dalla scheda dell'eroe.</div>`; }
   screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
     ${HC.step>0?`<button class="btn small ghost" style="margin-top:12px" onclick="hcBack()">◀ Indietro</button>`:''}</div>`);
 }
 const FX_N={atk:'⚔️ Attacco',hp:'❤️ Vita',spc:'✨ Speciale'};
 const fxTxt=fx=>Object.entries(fx||{}).map(([k,v])=>`${FX_N[k]} +${Math.round(v*100)}%`).join(' · ');
 function heroCreateDone(){
-  const first=HC.first; S.hero={pop:HC.pop,tipo:HERO_BASE[HC.pop],el:HC.el,name:HC.name,hair:HC.hair,cape:HC.cape,sex:HC.sex||'m',arma:HC.arma,items:[],elmo:'',skill:0,ult:0}; HC=null;
+  const first=HC.first; S.hero={pop:HC.pop,tipo:HERO_BASE[HC.pop],el:HC.el,name:HC.name,hair:HC.hair,cape:HC.cape,sex:HC.sex||'m',barba:heroBarba(HC),arma:HC.arma,items:[],elmo:'',skill:0,ult:0}; HC=null;
   if(first||!S.team.length){ S.owned=S.owned||{}; S.owned[HERO_ID]={lvl:1,xp:0,grade:1,shards:0}; S.team=[HERO_ID]; delete S.offer; }
   else { const lv=Object.values(S.owned).map(o=>o.lvl||1), avg=Math.max(1,Math.round(lv.reduce((a,b)=>a+b,0)/lv.length));
     S.owned[HERO_ID]={lvl:avg,xp:0,grade:1,shards:0}; S.team=[HERO_ID,...S.team.filter(x=>x!==HERO_ID).slice(0,2)]; }
-  heroSync(); save(); sfx('victory'); banner2(`${S.hero.name} è pronto a combattere!`); heroScreen();
+  if(first)S.freeCap=(S.freeCap||0)+1; // regalo di benvenuto: una capsula di bronzo
+  heroSync(); save(); sfx('victory'); banner2(`${S.hero.name} è pronto a combattere!`); if(first){ S.capSel=0; tavern(0); } else heroScreen();
 }
 // ---------- scheda dell'eroe: oggetti (massimo 2), mosse da imparare, aspetto ----------
 const HERO_SKILL_LV=8, HERO_ULT_LV=15;
@@ -2389,6 +2414,7 @@ function heroScreen(){
     <h3 class="he-h">📜 Mossa speciale</h3><div class="he-moves">${mv(t.sk.map(m=>m.n),h.skill||0,HERO_SKILL_LV,'heroSkill')}</div>
     <h3 class="he-h">★★ Mossa suprema</h3><div class="he-moves">${mv([t.ul[0],t.ul[2]],h.ult?1:0,HERO_ULT_LV,'heroUlt')}</div>
     <h3 class="he-h">🎨 Aspetto</h3><div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${heroSex(h)===k?'on':''}" onclick="heroSet('sex','${k}')">${n}</button>`).join('')}</div>
+    ${heroSex(h)==='m'?`<div class="cr-note">Barba e baffi</div><div class="cr-sex">${BARBE.map(([k,n])=>`<button class="${heroBarba(h)===k?'on':''}" onclick="heroSet('barba','${k}')">${n}</button>`).join('')}</div>`:''}
     <div class="cr-note">Capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${h.hair===n?'on':''}" style="background:${c}" onclick="heroSet('hair','${n}')"></button>`).join('')}</div>
     <div class="cr-note">Mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${(h.cape||'rosso')===n?'on':''}" style="background:${c}" onclick="heroSet('cape','${n}')"></button>`).join('')}</div>
     <div class="rbtns" style="margin:12px 0 30px"><button class="btn small ghost" onclick="heroRename()">✏️ Cambia nome</button></div></div>`);
@@ -3033,15 +3059,16 @@ function showBio(id){
 
 const RECRUIT_COST=100; // la capsula più economica
 function tavern(sel){
-  if(sel!==undefined)S.capSel=sel; const ci=S.capSel||0, c=CAPSULES[ci], can=S.gold>=c.cost;
+  if(sel!==undefined)S.capSel=sel; const ci=S.capSel||0, c=CAPSULES[ci], free=S.freeCap>0&&ci===0, can=free||S.gold>=c.cost;
   const tabs=CAPSULES.map((k,i)=>`<button class="captab ${i===ci?'on':''}" style="--top:${k.top};--deep:${k.deep}" onclick="tavern(${i})">
       <span class="minicap"></span><b>${k.n.replace('Capsula ','')}</b><small><span class="coin">●</span> ${k.cost}</small></button>`).join('');
   screen(`${hdr('Capsule del Tempo')}<div class="wrap scrwrap" style="--bg:url(assets/ui/scr_capsule.webp)">
+    ${free?`<div class="cap-gift">🎁 Un regalo per iniziare: apri gratis una ${c.n}!</div>`:''}
     <div class="captabs">${tabs}</div>
     <div class="subt"><b>${c.n}</b> · ${c.d}<br><span class="rates">${Object.entries(c.w).filter(([k,v])=>v>0).map(([k,v])=>`<b style="color:${RARITY[k].col}">${RARITY[k].n} ${v}%</b>`).join(' · ')}</span><br><small>Se hai già il guerriero ricevi frammenti per farlo salire di grado.</small></div>
     <div class="machine" id="machine">
       <div class="capwrap"><div class="rays"></div><div class="capsule cap-${c.id}" id="cap" style="--top:${c.top};--deep:${c.deep}"><div class="ctop"></div><div class="cbot"></div><div class="cband"></div><div class="cq">?</div></div></div>
-      <button class="btn gold big" id="capBtn" ${can?'':'disabled'} onclick="recruit()">Apri · <span class="coin" style="vertical-align:middle">●</span> ${c.cost}</button>
+      <button class="btn gold big" id="capBtn" ${can?'':'disabled'} onclick="recruit()">${free?'🎁 Apri gratis':`Apri · <span class="coin" style="vertical-align:middle">●</span> ${c.cost}`}</button>
       ${can?'':`<div class="subt">Ti mancano <b>${c.cost-S.gold}</b> monete: vinci battaglie per guadagnarle!</div>`}
     </div></div>`);
 }
@@ -3054,8 +3081,8 @@ function grantWarrior(id,tier=0){
   return true;
 }
 async function recruit(){
-  const c=CAPSULES[S.capSel||0]; if(S.gold<c.cost)return;
-  S.gold-=c.cost; missionEv('cap');
+  const c=CAPSULES[S.capSel||0], free=S.freeCap>0&&!(S.capSel||0); if(!free&&S.gold<c.cost)return;
+  if(free)S.freeCap--; else S.gold-=c.cost; missionEv('cap');
   const tier=S.capSel||0, d=pickByRarity(c.w), isNew=grantWarrior(d.id,tier), o=S.owned[d.id]; save();
   const btn=document.getElementById('capBtn'); btn.disabled=true;
   const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); sfx('pop');
@@ -4354,8 +4381,8 @@ function runMeter(mode){
     const host=document.querySelector('.field2')||app;
     const ov=document.createElement('div');ov.className='meter-ov';
     ov.innerHTML=`<div class="result"></div><div class="meter-title">${mode==='attack'?'⚔️ COLPISCI!':'🛡️ PARA!'}</div>
-      <div class="sword sw-img ${mode}"><img src="assets/ui/spada_meter.webp" alt="" draggable="false">
-        <div class="blade"><div class="good"></div><div class="perfect"></div><div class="needle"></div></div></div>
+      <div class="sword nice ${mode}"><div class="pommel"></div><div class="grip"></div><div class="guard"></div>
+        <div class="blade"><div class="good"></div><div class="perfect"></div><div class="needle"></div></div><div class="tip"></div></div>
       <div class="hint">Clicca / tocca o premi SPAZIO quando l'indicatore è sul verde</div>`;
     host.appendChild(ov);
     const needle=ov.querySelector('.needle'), out=ov.querySelector('.result');

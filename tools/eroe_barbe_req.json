@@ -1,0 +1,349 @@
+{
+ "reqs": [
+  {
+   "index": 0,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "c354576b-67f7-40c5-9496-5450353f09bf",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has only a thick moustache (no beard on the chin and cheeks), coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "c354576b-67f7-40c5-9496-5450353f09bf",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has a full thick beard with moustache, coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "0caef3c0-d63c-44ad-a9b4-c6d76731c8b0",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: remove all facial hair completely, he is clean-shaven with smooth skin where the moustache and beard were. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "0caef3c0-d63c-44ad-a9b4-c6d76731c8b0",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has a full thick beard with moustache, coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "adb294a1-b0f6-4a0c-a422-b7355ea1fd1b",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: remove all facial hair completely, he is clean-shaven with smooth skin where the moustache and beard were. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "adb294a1-b0f6-4a0c-a422-b7355ea1fd1b",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has only a thick moustache (no beard on the chin and cheeks), coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "baeeb0cb-c833-47b9-84ef-adeb1ce93b7f",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: remove all facial hair completely, he is clean-shaven with smooth skin where the moustache and beard were. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "baeeb0cb-c833-47b9-84ef-adeb1ce93b7f",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has only a thick moustache (no beard on the chin and cheeks), coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "60381107-faaf-40cf-b04b-3f38170537b5",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has only a thick moustache (no beard on the chin and cheeks), coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "60381107-faaf-40cf-b04b-3f38170537b5",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has a full thick beard with moustache, coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "dbe73ab7-61dc-4c61-8392-c076031d5c97",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has only a thick moustache (no beard on the chin and cheeks), coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "dbe73ab7-61dc-4c61-8392-c076031d5c97",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has a full thick beard with moustache, coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "cedf5f11-0067-43cb-9824-87fcc03b2b89",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has only a thick moustache (no beard on the chin and cheeks), coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "cedf5f11-0067-43cb-9824-87fcc03b2b89",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has a full thick beard with moustache, coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "e8200c2b-a257-4c52-b74c-bad2aa76b1d4",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has only a thick moustache (no beard on the chin and cheeks), coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "gpt_image_2_6",
+    "quality": "medium",
+    "background": "transparent",
+    "aspect_ratio": "1:1",
+    "medias": [
+     {
+      "value": "e8200c2b-a257-4c52-b74c-bad2aa76b1d4",
+      "role": "image_references"
+     }
+    ],
+    "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same skin, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same accessories, same chibi 3D vinyl-toy style, lighting and framing, same weapon and same position in the frame. Change only the face: he has a full thick beard with moustache, coloured the same flat bright pure magenta (#FF00FF) as his hair. Change nothing else. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+   }
+  }
+ ],
+ "meta": [
+  [
+   "romani_m",
+   "f_baffi"
+  ],
+  [
+   "romani_m",
+   "f_barba"
+  ],
+  [
+   "celti_m",
+   "f_no"
+  ],
+  [
+   "celti_m",
+   "f_barba"
+  ],
+  [
+   "germani_m",
+   "f_no"
+  ],
+  [
+   "germani_m",
+   "f_baffi"
+  ],
+  [
+   "arabi_m",
+   "f_no"
+  ],
+  [
+   "arabi_m",
+   "f_baffi"
+  ],
+  [
+   "greci_m",
+   "f_baffi"
+  ],
+  [
+   "greci_m",
+   "f_barba"
+  ],
+  [
+   "giapponesi_m",
+   "f_baffi"
+  ],
+  [
+   "giapponesi_m",
+   "f_barba"
+  ],
+  [
+   "mongoli_m",
+   "f_baffi"
+  ],
+  [
+   "mongoli_m",
+   "f_barba"
+  ],
+  [
+   "africani_m",
+   "f_baffi"
+  ],
+  [
+   "africani_m",
+   "f_barba"
+  ]
+ ],
+ "base": {
+  "celti": "baffi",
+  "germani": "barba",
+  "arabi": "barba"
+ },
+ "jobs": {
+  "0": "2d386e4c-9857-4c0f-8cf8-bba76e858f6f",
+  "1": "422c5424-1825-443c-a969-cca77d52a228",
+  "2": "a5e6b4b4-777f-4b9a-8121-ca5c1d28c380",
+  "3": "7fc82e35-4f80-4f77-bad0-67fac8534f78",
+  "4": "4fccca6f-1ee6-477c-8886-0e402d64bb44",
+  "5": "13a5a929-e21c-4b8b-b325-35834229c749",
+  "6": "18226d2b-6f28-4739-a3d7-aae4e618233d",
+  "7": "a9320f43-b247-4f1c-9472-bfbe0f8a0ea4",
+  "8": "71cbce0f-b750-47bb-81bb-22fcdd82f9f9",
+  "9": "73f5b815-0942-4483-8040-869ed826d988",
+  "10": "c46945b9-6061-4c6c-a85e-328c4a9cbc8d",
+  "11": "a0dfd904-ae56-4faa-9c82-ec07fe52109e",
+  "12": "2618cb0b-cf68-42b4-a908-377de5f94728",
+  "13": "b691d5d2-6279-4a7a-af70-632da3d4ecdc",
+  "14": "69503e6c-eec9-4b00-b5fb-83e02bbbee1f",
+  "15": "9f4a7ade-62c2-48f1-a594-da4950e585c3"
+ }
+}

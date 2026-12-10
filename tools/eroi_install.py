@@ -1,5 +1,7 @@
-# installa i disegni dell'eroe: ritaglia sul contorno, altezza 560, webp in assets/eroi/<popolo>_<m|f>_<arma>.webp
+# installa i disegni dell'eroe: ritaglia sul contorno, altezza 560, webp in assets/originali_protagonisti/piccoli/<popolo>_<m|f>_<arma>.webp
+# (poi tools/eroi_elmi.py ritaglia elmi e barbe e tools/eroi_testone.py ingrandisce la testa e scrive in assets/eroi)
 import json,os
+os.makedirs('assets/originali_protagonisti/piccoli',exist_ok=True)
 from PIL import Image
 import numpy as np
 v=json.load(open('tools/protagonisti_varianti.json')); n=0
@@ -14,5 +16,5 @@ for k,f in sorted(src.items()):
     im=Image.open(f).convert('RGBA'); a=np.asarray(im)[...,3]; ys,xs=np.where(a>16)
     im=im.crop((max(0,xs.min()-4),max(0,ys.min()-4),min(im.width,xs.max()+5),min(im.height,ys.max()+5)))
     h=560; w=round(im.width*h/im.height); im=im.resize((w,h),Image.LANCZOS)
-    im.save(f'assets/eroi/{k}.webp',quality=88,method=4); n+=1
+    im.save(f'assets/originali_protagonisti/piccoli/{k}.webp',quality=88,method=4); n+=1
 print(n,'disegni installati')

@@ -3,7 +3,9 @@
 #  1. allinea il disegno "con elmo" al corpo base usando i vestiti azzurri (non cambiano con l'elmo né con l'arma)
 #  2. tiene solo i pixel cambiati attorno alla testa (zona dei capelli magenta) -> strato dell'elmo + maschera
 #  3. allinea il corpo base a ogni variante d'arma e salva dove disegnare lo strato nei webp installati
-# Uscita: assets/eroi/elmi/<corpo>_<elmo>.webp (strato), <corpo>_<elmo>_m.webp (maschera), assets/eroi/elmi.json
+# Stessa cosa per barba e baffi (tools/eroe_barbe_req.json, disegni in assets/originali_protagonisti/barbe/).
+# Uscita: assets/eroi/elmi/<corpo>_<strato>.webp (strato), <corpo>_<strato>_m.webp (maschera), assets/originali_protagonisti/elmi_piccoli.json
+# (posizioni sui disegni con la testa normale: tools/eroi_testone.py le porta su quelli con la testa grande)
 import json, os
 import numpy as np
 from PIL import Image
@@ -11,6 +13,7 @@ from PIL import Image
 O = 'assets/originali_protagonisti'
 v = json.load(open('tools/protagonisti_varianti.json'))
 ogg = json.load(open('tools/eroe_oggetti.json'))
+barbe = json.load(open('tools/eroe_barbe_req.json'))
 os.makedirs('assets/eroi/elmi', exist_ok=True)
 
 Z, P = 1280, 128  # si lavora su una tela 1280 con l'immagine 1024 al centro: l'elmo può sporgere oltre il bordo
@@ -74,7 +77,8 @@ def crop_info(path):
     x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4); y1 = min(H, ys.max() + 5)
     return x0, y0, 560 / (y1 - y0), W
 
-out = {}; report = []
+SOLO_F = os.environ.get('SOLO_BARBE') == '1'  # ricalcola solo barbe e baffi
+out = json.load(open(f'{O}/elmi_piccoli.json')) if SOLO_F else {}; report = []
 for body, dw in v['def'].items():
     pop = body.split('_')[0]
     base_p = f'{O}/{body}.png'
@@ -101,29 +105,36 @@ for body, dw in v['def'].items():
             T = load(tp); q, s, tx, ty = register(Bc, keymask(T, 160, 205))
         x0, y0, k, W0 = crop_info(tp); f = W0 / 1024  # i webp vengono dall'originale alla sua risoluzione
         place[wid] = [s, tx, ty, x0 / f + P, y0 / f + P, k * f, round(float(q), 3)]
-    for it in ogg['elmi'][pop]:
-        hp = f'{O}/oggetti/{body}_{it[0]}.png'
+    layers = [(it[0], f'{O}/oggetti/{body}_{it[0]}.png') for it in ogg['elmi'][pop]] + [(m[1], f'{O}/barbe/{body}_{m[1]}.png') for m in barbe['meta'] if m[0] == body]
+    al = B[..., 3] > 40; fy = np.where(al.any(1))[0]; FH = fy.max() - fy.min()
+    face = np.zeros((Z, Z), bool); face[hy0:int(hy0 + .45 * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
+    box0 = box
+    for lid, hp in layers:
+        it = [lid]; isf = lid.startswith('f_')
+        if SOLO_F and not isf: continue  # barba/baffi: stanno sul viso, anche lontano dai capelli
+        box = box0 | face if isf else box0
         if not os.path.exists(hp): continue
         Hh = load(hp)
         q, s, tx, ty = register(keymask(Hh, 160, 205), Bc)  # porta il disegno con l'elmo sul corpo base
         Ha = warp(Hh, s, tx, ty)
         # differenza tollerante a piccoli spostamenti (il modello ridisegna l'arma qualche pixel più in là)
         dc = np.full((Z, Z), 1e9, np.float32); da = np.full((Z, Z), 1e9, np.float32)
-        for dy in range(-4, 5):
-            for dx in range(-4, 5):
+        R = 1 if isf else 4  # le barbe hanno contorni sottili: niente tolleranza
+        for dy in range(-R, R + 1):
+            for dx in range(-R, R + 1):
                 Bs = np.roll(np.roll(B, dy, 0), dx, 1)
                 dc = np.minimum(dc, np.abs(Ha[..., :3] - Bs[..., :3]).sum(-1) * np.maximum(Ha[..., 3], Bs[..., 3]) / 255)
                 da = np.minimum(da, np.abs(Ha[..., 3] - Bs[..., 3]))
         diff = ((dc > 70) | (da > 100)) & box
         # solo ciò che è collegato alla testa, passando per zone "spesse" (così aste e lame sottili restano fuori)
         core = (1 - dilate(1 - diff.astype(np.float32), 4)) > 0
-        seed = core & (dilate(hair, 10) > 0)
+        seed = core & ((dilate(hair, 10) > 0) | (face if isf else False))
         for _ in range(400):
             g = (dilate(seed.astype(np.float32), 2) > 0) & core
             if (g == seed).all(): break
             seed = g
         draw = (dilate(seed.astype(np.float32), 6) > 0) & diff
-        draw &= ~((keymask(Ha, 270, 345) > 0) & ~(dilate(hair, 4) > 0))  # ciocche finite fuori dalla testa originale
+        if not isf: draw &= ~((keymask(Ha, 270, 345) > 0) & ~(dilate(hair, 4) > 0))  # ciocche finite fuori dalla testa originale
         # capelli del corpo base spariti (dove ora c'è vuoto) o coperti dall'elmo
         near = dilate(hair, 8) > 0
         gone = near & box & (((B[..., 3] > 60) & (Ha[..., 3] < 90)) | ((hair > 0) & (keymask(Ha, 270, 345) == 0) & (dilate(draw.astype(np.float32), 6) > 0)))
@@ -142,5 +153,5 @@ for body, dw in v['def'].items():
             boxes[wid] = [round((s2 * lx0 + tx2 - cx) * k, 1), round((s2 * ly0 + ty2 - cy) * k, 1), round(s2 * (lx1 - lx0) * k, 1), round(s2 * (ly1 - ly0) * k, 1)]
         out.setdefault(body, {})[it[0]] = boxes
         report.append((body, it[0], round(float(q), 3), {w: p[6] for w, p in place.items()}))
-json.dump(out, open('assets/eroi/elmi.json', 'w'), separators=(',', ':'))
+json.dump(out, open(f'{O}/elmi_piccoli.json', 'w'), separators=(',', ':'))
 for r in report: print(r)
