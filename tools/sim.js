@@ -164,7 +164,22 @@ function campagna(runs=200){
   console.log('batt. | tentativi medi | % vittoria | livello medio squadra | guerrieri in squadra');
   stages.forEach((s,i)=>{ if(!s.wins)return; console.log(`${String(i+1).padStart(4)}${i%5===4?'B':' '} | ${(s.tries/s.wins).toFixed(2).padStart(6)} | ${(s.wins/s.tries*100).toFixed(0).padStart(4)}% | ${(s.lvl/s.wins).toFixed(1).padStart(5)} | ${(s.team/s.wins).toFixed(1)}`); });
 }
+// --- EROE: ogni tipologia del protagonista in squadra con 2 guerrieri a caso contro 3 a caso (50% = nella media) ---
+function eroe(N=1500,lvl=5){
+  const POP=vm.runInContext('POPOLI',ctx), ids=ctx.ROSTER.map(d=>d.id), rows=[];
+  const draw=k=>[...ids].sort(()=>Math.random()-.5).slice(0,k);
+  for(const eq of [0,2]) for(const p of POP) for(const t of p.tipi){
+    const items=vm.runInContext(`OGGETTI['${p.id}'].map(o=>[o[0],Object.values(o[3]).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[1]-a[1]).slice(0,${eq}).map(o=>o[0])`,ctx);
+    vm.runInContext(`S.hero={pop:'${p.id}',tipo:'${t.id}',arma:'${p.armi[0].id}',items:${JSON.stringify(items)},eq:${JSON.stringify(items)},skill:0,ult:0}; heroSync();`,ctx);
+    let w=0; for(let k=0;k<N;k++){ const r=vm.runInContext(`teamFight(${JSON.stringify(['eroe',...draw(2)])},${JSON.stringify(draw(3))},${lvl})`,ctx); w+=r==='A'?1:r==='pari'?.5:0; }
+    rows.push({eq,id:p.id+'.'+t.id,r:t.r,wr:w/N}); }
+  for(const eq of [0,2]){ const R=rows.filter(x=>x.eq===eq).sort((a,b)=>b.wr-a.wr);
+    console.log(`\n=== EROE ${eq?'con i 2 oggetti migliori':'senza oggetti'} (squadra con l'eroe, livello ${lvl}, ${N} battaglie) ===`);
+    R.forEach(x=>console.log(`${(x.wr*100).toFixed(1).padStart(5)}%  ${x.id.padEnd(22)} ${x.r}`));
+    console.log('media: '+(R.reduce((a,x)=>a+x.wr,0)/R.length*100).toFixed(1)+'%'); }
+}
 const mode=process.argv[2]||'tutto';
 if(mode==='torneo'||mode==='tutto')torneo(+process.argv[3]||60);
 if(mode==='squadre'||mode==='tutto')squadre(+process.argv[3]||20000);
 if(mode==='campagna'||mode==='tutto')campagna(+process.argv[3]||200);
+if(mode==='eroe')eroe(+process.argv[3]||1500);

@@ -16,6 +16,8 @@ for L in sys.argv[1:]:
     uniq={}
     for f in sorted(glob.glob(os.path.join(H,f'{L}_uniq*.json'))): uniq.update(json.load(open(f)))
     data=json.load(open(os.path.join(H,f'{L}_misc.json'))); data['heroes']=heroes; data['uniq']=uniq; data['bios']=bool(bios)
+    pf=os.path.join(H,f'{L}_popoli.json')
+    if os.path.exists(pf): data['popoli']=json.load(open(pf))
     ui=json.load(open(os.path.join(H,f'{L}_ui.json')))
     rules=json.load(open(os.path.join(H,f'{L}_rules.json')))
     js='window.LANG_PACK='+json.dumps({'ui':ui,'rules':rules,'data':data},ensure_ascii=False,separators=(',',':'))+';\n'

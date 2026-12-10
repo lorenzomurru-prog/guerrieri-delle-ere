@@ -1,25 +1,118 @@
 [
-["^Mondo (\\d+) di (\\d+) · (.+)$","Mundo $1 de $2 · $3"],
-["^(\\W*)(.+) usa$","$1$2 usa"],
-["^(\\W*)(.+) prepara$","$1$2 prepara"],
-["^(\\W*)(.+) scende in campo!$","$1¡$2 entra en el campo!"],
-["^(\\W*)(.+) entra in campo!$","$1¡$2 entra en el campo!"],
-["^(\\W*)(.+) è stordito e perde il turno! Mossa interrotta!$","$1¡$2 está aturdido y pierde el turno! ¡Movimiento interrumpido!"],
-["^(\\W*)(.+) è stordito e perde il turno!$","$1¡$2 está aturdido y pierde el turno!"],
-["^(\\W*)(.+) è più veloce!$","$1¡$2 es más rápido!"],
-["^(\\W*)Il nemico richiama (.+) e manda in campo (.+)!$","$1¡El enemigo retira a $2 y manda al campo a $3!"],
-["^(.+) si unisce a te!$","¡$1 se une a ti!"],
-["^(.+): grado (\\d+)!$","$1: ¡grado $2!"],
-["^(.+): più facile nelle capsule$","$1: más fácil en las cápsulas"],
-["^Battaglia (\\d+) · (.+)$","Batalla $1 · $2"],
-["^\\+(\\d+) monete · 🧩 \\+(\\d+) frammenti di (.+)$","+$1 monedas · 🧩 +$2 fragmentos de $3"],
-["^(\\W*)Leggi la storia di (.+) nella sua scheda!$","$1¡Lee la historia de $2 en su ficha!"],
-["^Vinci con un guerriero (.+) in squadra$","Gana con un guerrero de $1 en el equipo"],
-["^Da dove viene (.+)\\?$","¿De dónde viene $1?"],
-["^Scegli (.+)$","Elegir a $1"],
-["^(.+) ha vinto questa volta\\.$","$1 ha ganado esta vez."],
-["^Boss: (.+)$","Jefe: $1"],
-["^(\\W*)(.+) ti ha sfidato! Accetta la sfida ▶$","$1¡$2 te ha desafiado! Aceptar el desafío ▶"],
-["^(\\d+)/(\\d+) completate · (.*)$","$1/$2 completadas · $3"],
-["^(.*) · 🔒 livello (\\d+)$","$1 · 🔒 nivel $2"]
+[
+"^(\\W*)Hai trovato: (.+)!$",
+"$1¡Has encontrado: $2!"
+],
+[
+"^(.+) · (\\d+)/2 oggetti · (\\d+)/(\\d+) trovati$",
+"$1 · $2/2 objetos · $3/$4 encontrados"
+],
+[
+"^Il tuo eroe: (.+)$",
+"Tu héroe: $1"
+],
+[
+"^(.+) è pronto a combattere!$",
+"¡$1 está listo para luchar!"
+],
+[
+"^Scegli l'arma principale di (.+)$",
+"Elige el arma principal de $1"
+],
+[
+"^(.+): che tipo di guerriero sei\\?$",
+"$1: ¿qué tipo de guerrero eres?"
+],
+[
+"^Mondo (\\d+) di (\\d+) · (.+)$",
+"Mundo $1 de $2 · $3"
+],
+[
+"^(\\W*)(.+) usa$",
+"$1$2 usa"
+],
+[
+"^(\\W*)(.+) prepara$",
+"$1$2 prepara"
+],
+[
+"^(\\W*)(.+) scende in campo!$",
+"$1¡$2 entra en el campo!"
+],
+[
+"^(\\W*)(.+) entra in campo!$",
+"$1¡$2 entra en el campo!"
+],
+[
+"^(\\W*)(.+) è stordito e perde il turno! Mossa interrotta!$",
+"$1¡$2 está aturdido y pierde el turno! ¡Movimiento interrumpido!"
+],
+[
+"^(\\W*)(.+) è stordito e perde il turno!$",
+"$1¡$2 está aturdido y pierde el turno!"
+],
+[
+"^(\\W*)(.+) è più veloce!$",
+"$1¡$2 es más rápido!"
+],
+[
+"^(\\W*)Il nemico richiama (.+) e manda in campo (.+)!$",
+"$1¡El enemigo retira a $2 y manda al campo a $3!"
+],
+[
+"^(.+) si unisce a te!$",
+"¡$1 se une a ti!"
+],
+[
+"^(.+): grado (\\d+)!$",
+"$1: ¡grado $2!"
+],
+[
+"^(.+): più facile nelle capsule$",
+"$1: más fácil en las cápsulas"
+],
+[
+"^Battaglia (\\d+) · (.+)$",
+"Batalla $1 · $2"
+],
+[
+"^\\+(\\d+) monete · 🧩 \\+(\\d+) frammenti di (.+)$",
+"+$1 monedas · 🧩 +$2 fragmentos de $3"
+],
+[
+"^(\\W*)Leggi la storia di (.+) nella sua scheda!$",
+"$1¡Lee la historia de $2 en su ficha!"
+],
+[
+"^Vinci con un guerriero (.+) in squadra$",
+"Gana con un guerrero de $1 en el equipo"
+],
+[
+"^Da dove viene (.+)\\?$",
+"¿De dónde viene $1?"
+],
+[
+"^Scegli (.+)$",
+"Elegir a $1"
+],
+[
+"^(.+) ha vinto questa volta\\.$",
+"$1 ha ganado esta vez."
+],
+[
+"^Boss: (.+)$",
+"Jefe: $1"
+],
+[
+"^(\\W*)(.+) ti ha sfidato! Accetta la sfida ▶$",
+"$1¡$2 te ha desafiado! Aceptar el desafío ▶"
+],
+[
+"^(\\d+)/(\\d+) completate · (.*)$",
+"$1/$2 completadas · $3"
+],
+[
+"^(.*) · 🔒 livello (\\d+)$",
+"$1 · 🔒 nivel $2"
+]
 ]

@@ -2175,6 +2175,7 @@ const OGGETTI={
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
 const HERO_ID='eroe';
 const popOf=id=>POPOLI.find(p=>p.id===id), tipoOf=h=>{const p=popOf(h.pop); return p&&p.tipi.find(t=>t.id===h.tipo);};
+const HAIR_N={}, CAPE_N={}; // nomi dei colori tradotti (i salvataggi usano sempre le chiavi italiane)
 const CAPE=[['rosso','#aa2823'],['verde','#2a7040'],['blu','#2a46a0'],['viola','#7a3590'],['oro','#c49a2a'],['nero','#2c2c32'],['bianco','#d8d6cf'],['marrone','#7a4e2c']];
 // disegni: assets/eroi/<popolo>_<m|f>_<arma>.webp con capelli magenta e vestiti azzurro puro, ricolorati qui sotto con i colori scelti
 const heroSex=h=>h.sex||(FEM_T.includes(h.pop+'.'+h.tipo)?'f':'m');
@@ -2273,8 +2274,8 @@ function heroCreateDraw(){
   else if(HC.step===2){
     body=`<div class="cr-prev">${heroImg(HC)}</div><div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${heroSex(HC)===k?'on':''}" onclick="hcPick('sex','${k}')">${n}</button>`).join('')}</div><div class="subt">Come si chiama?</div>
       <input class="cr-name" id="hcName" maxlength="14" value="${HC.name.replace(/"/g,'')}" oninput="HC.name=this.value">
-      <div class="subt" style="margin-top:10px">Colore dei capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${HC.hair===n?'on':''}" style="background:${c}" title="${n}" onclick="hcPick('hair','${n}')"></button>`).join('')}</div>
-      <div class="subt" style="margin-top:10px">Colore del mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${HC.cape===n?'on':''}" style="background:${c}" title="${n}" onclick="hcPick('cape','${n}')"></button>`).join('')}</div>
+      <div class="subt" style="margin-top:10px">Colore dei capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${HC.hair===n?'on':''}" style="background:${c}" title="${HAIR_N[n]||n}" onclick="hcPick('hair','${n}')"></button>`).join('')}</div>
+      <div class="subt" style="margin-top:10px">Colore del mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${HC.cape===n?'on':''}" style="background:${c}" title="${CAPE_N[n]||n}" onclick="hcPick('cape','${n}')"></button>`).join('')}</div>
       <button class="btn gold" style="margin-top:12px" onclick="HC.name=(document.getElementById('hcName').value||'').trim()||tipoOf(HC).nome; HC.step=3; sfx('pop'); heroCreateDraw()">Avanti ▶</button>`; }
   else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
   screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
@@ -2317,7 +2318,7 @@ function heroEquip(id){ const h=S.hero; if(h.eq.includes(id))h.eq=h.eq.filter(x=
 function heroSet(k,v){ const y=window.scrollY; S.hero[k]=v; sfx('pop'); heroSync(); save(); heroScreen(); window.scrollTo(0,y); }
 function heroSkill(i){ S.hero.skill=i; sfx('pop'); heroSync(); save(); heroScreen(); }
 function heroUlt(i){ S.hero.ult=i; sfx('pop'); heroSync(); save(); heroScreen(); }
-function heroRename(){ const n=prompt('Nuovo nome del tuo eroe',S.hero.name); if(n&&n.trim()){ S.hero.name=n.trim().slice(0,14); heroSync(); save(); heroScreen(); } }
+function heroRename(){ const n=prompt(trText('Nuovo nome del tuo eroe'),S.hero.name); if(n&&n.trim()){ S.hero.name=n.trim().slice(0,14); heroSync(); save(); heroScreen(); } }
 // oggetti trovati: dopo una vittoria nella campagna (boss più spesso) e nei forzieri dei mondi
 function heroLoot(chance){ if(!S.hero||window.SIM_PROVA||Math.random()>chance)return null;
   const miss=OGGETTI[S.hero.pop].map(x=>x[0]).filter(id=>!S.hero.items.includes(id)); if(!miss.length)return null;
@@ -2390,6 +2391,13 @@ function applyLang(P){
   if(D.quiz)QUIZ.splice(0,QUIZ.length,...D.quiz);
   if(D.elname)Object.assign(ELN,D.elname);
   if(D.syn)Object.entries(D.syn).forEach(([k,v])=>SYN_TXT[k]=v);
+  if(D.popoli){ const Q=D.popoli; // il tuo eroe: popoli, armi, tipologie, oggetti, passive
+    POPOLI.forEach(p=>{ const q=(Q.pop||{})[p.id]; if(!q)return; if(q.n)p.n=q.n; if(q.d)p.d=q.d;
+      p.armi.forEach(a=>{ const x=(q.armi||{})[a.id]; if(x){a.n=x[0]; a.m=x[1];} });
+      p.tipi.forEach(t=>{ const x=(q.tipi||{})[t.id]; if(!x)return; t.n=x[0]; t.st=x[1]; (x[2]||[]).forEach((n,i)=>{ if(t.sk[i])t.sk[i].n=n; }); if(x[3]){t.ul[0]=x[3][0]; t.ul[2]=x[3][1];} });
+      (OGGETTI[p.id]||[]).forEach(o=>{ const n=(q.oggetti||{})[o[0]]; if(n)o[1]=n; }); });
+    Object.assign(HERO_PAS,Q.pas||{}); Object.assign(FX_N,Q.fx||{}); Object.assign(HAIR_N,Q.hair||{}); Object.assign(CAPE_N,Q.cape||{});
+    try{ heroSync(); }catch(e){} }
   document.documentElement.lang=LANG; if(D.title)document.title=D.title;
 }
 function setLang(l){ if(!LANGS[l])return; S.lang=l; save(); location.reload(); }

@@ -1,5 +1,29 @@
 [
 [
+"^(\\W*)Hai trovato: (.+)!$",
+"$1You found: $2!"
+],
+[
+"^(.+) · (\\d+)/2 oggetti · (\\d+)/(\\d+) trovati$",
+"$1 · $2/2 items · $3/$4 found"
+],
+[
+"^Il tuo eroe: (.+)$",
+"Your hero: $1"
+],
+[
+"^(.+) è pronto a combattere!$",
+"$1 is ready to fight!"
+],
+[
+"^Scegli l'arma principale di (.+)$",
+"Choose $1's main weapon"
+],
+[
+"^(.+): che tipo di guerriero sei\\?$",
+"$1: what kind of warrior are you?"
+],
+[
 "^Mondo (\\d+) di (\\d+) · (.+)$",
 "World $1 of $2 · $3"
 ],
