@@ -610,5 +610,10 @@
 "Capelli": "Hair",
 "Mantello": "Cloak",
 "Cambia nome": "Change name",
-"Nuovo nome del tuo eroe": "Your hero's new name"
+"Nuovo nome del tuo eroe": "Your hero's new name",
+"#. Elemento": "#. Element",
+"🎲 Proponimi altri nomi dell'epoca": "🎲 Suggest more names from the era",
+"oppure scrivi il tuo nome": "or type your own name",
+"Colpire l'elemento giusto fa quasi il doppio dei danni. Potrai cambiarlo quando vuoi dalla scheda dell'eroe.": "Hitting the right element deals almost double damage. You can change it whenever you like from your hero's page.",
+"Elemento": "Element"
 }

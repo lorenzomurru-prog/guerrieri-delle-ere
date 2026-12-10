@@ -654,6 +654,18 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .blade .perfect{position:absolute;top:3px;bottom:3px;left:45%;width:10%;background:#2fd46ecc;box-shadow:0 0 14px #2fd46e}
 .blade .needle{position:absolute;top:-2px;bottom:-2px;width:8px;margin-left:-4px;background:#1b1238;border-radius:4px;box-shadow:0 0 8px #fff}
 .tip{width:48px;height:48px;background:#1b1238;clip-path:polygon(0 0,100% 50%,0 100%);position:relative}
+/* spada dipinta del minigioco: le zone sono disegnate sopra la lama */
+.sword.sw-img{display:block;position:relative;width:min(600px,98%);aspect-ratio:1328/372;filter:drop-shadow(0 8px 10px #000a);animation:swIn .35s cubic-bezier(.3,1.5,.5,1)}
+.sw-img>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sw-img .blade{position:absolute;left:30.5%;width:58.5%;top:35.5%;height:29%;flex:none;background:none;box-shadow:none;overflow:visible;border-radius:3px}
+.sw-img .blade .good{top:0;bottom:0;background:linear-gradient(180deg,#ffd76a99,#ffb21acc 50%,#ffd76a99);border-radius:3px;box-shadow:0 0 10px #ffb21a88;mix-blend-mode:normal}
+.sw-img .blade .perfect{top:-4%;bottom:-4%;background:linear-gradient(180deg,#8dffb0,#22d462 50%,#8dffb0);border-radius:3px;box-shadow:0 0 16px #2fd46e,0 0 30px #2fd46e88;animation:swPerf 1s ease-in-out infinite}
+.sw-img .blade .needle{top:-38%;bottom:-38%;width:7px;margin-left:-3.5px;border-radius:4px;background:linear-gradient(180deg,#fff0,#fff 25%,#fff6c8 50%,#fff 75%,#fff0);box-shadow:0 0 10px #fff,0 0 22px #ffe27a}
+.sw-img .blade::after{content:"";position:absolute;inset:0;border-radius:3px;background:linear-gradient(100deg,#fff0 40%,#ffffff80 50%,#fff0 60%) 0 0/250% 100%;animation:swShine 1.6s linear infinite;pointer-events:none}
+.sw-img.block .blade .perfect{background:linear-gradient(180deg,#9fdcff,#2fa8ff 50%,#9fdcff);box-shadow:0 0 16px #2fa8ff,0 0 30px #2fa8ff88}
+@keyframes swShine{from{background-position:150% 0}to{background-position:-100% 0}}
+@keyframes swPerf{50%{filter:brightness(1.35)}}
+@keyframes swIn{from{transform:scale(.6) rotate(-6deg);opacity:0}}
 .tip::after{content:"";position:absolute;left:0;top:4px;width:41px;height:40px;background:linear-gradient(#ffffff,#d4dbe4 55%,#a8b4c2);clip-path:polygon(0 0,100% 50%,0 100%)}
 
 /* ---------- vittoria / sconfitta ---------- */
@@ -1247,7 +1259,16 @@ html{background:#0c0f2c}
 .he-arms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .he-arm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:#1a2036;color:#fff;font:inherit;cursor:pointer}
 .he-arm span{width:78px;height:78px}.he-arm .wimg{width:100%;height:100%;object-fit:contain}.he-arm b{font-size:12px}.he-arm small{font-size:10px;color:#ffd77a}.he-arm.on{border-color:var(--gold);background:rgba(255,194,58,.12)}
+.cr-card .cr-pi{display:block;height:92px;margin:-4px auto 2px}.cr-card .cr-pi .wimg{height:100%;width:auto;margin:0 auto;display:block;filter:drop-shadow(0 4px 4px #0006)}
+.cr-look{display:flex;gap:12px;align-items:center;margin:4px 0 8px}.cr-look .cr-prev{flex:0 0 42%}.cr-story{flex:1;margin:0;font-size:13.5px;line-height:1.4;opacity:.92;text-align:left}
+.cr-sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}.cr-sug button{font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;border:2px solid #fff3;background:#ffffff14;color:#fff;cursor:pointer}.cr-sug button.on{background:#ffd75a;color:#3a2200;border-color:#ffd75a}
+.cr-more{display:block;margin:4px auto 8px}
+.cr-els{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.cr-el{font:inherit;color:#fff;cursor:pointer;border-radius:18px;padding:12px 8px;border:3px solid color-mix(in srgb,var(--c) 70%,#fff0);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,#1a1440),#1a1440);display:flex;flex-direction:column;align-items:center;gap:2px}
+.cr-el.on{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a,0 0 18px color-mix(in srgb,var(--c) 70%,#0000)}.cr-el .cr-eli{font-size:34px;filter:drop-shadow(0 3px 4px #0008)}.cr-el b{font-size:17px}.cr-el small{font-size:11px;opacity:.85}
+.he-els{grid-template-columns:repeat(4,1fr);gap:6px}.he-els .cr-el{padding:8px 2px;border-radius:14px}.he-els .cr-el .cr-eli{font-size:24px}.he-els .cr-el b{font-size:13px}.he-els .cr-el small{display:none}
 .flip .heroimg{animation:heroBreath 2.6s ease-in-out infinite;transform-origin:50% 96%}
+.fa .heroimg{height:clamp(88px,15.8vw,148px)} /* i disegni dell'eroe sono ritagliati a filo: più piccoli per stare alla pari degli altri */
+#slotA .flip:has(.heroimg){transform:none} #slotE .flip:has(.heroimg){transform:scaleX(-1)} /* l'eroe è disegnato già rivolto a destra */
 @keyframes heroBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
 </style>
 </head>
@@ -1261,8 +1282,9 @@ const TYPES={
   AIR:{name:'Aria',color:'#20bfae',icon:'🌪️'},
   BOLT:{name:'Fulmine',color:'#e0a800',icon:'⚡'}
 };
-// ciclo dei vantaggi (danno x1.5): Acqua > Fuoco > Aria > Fulmine > Acqua
+// ciclo dei vantaggi (danno x1.8): Acqua > Fuoco > Aria > Fulmine > Acqua
 const BEATS={WATER:'FIRE',FIRE:'AIR',AIR:'BOLT',BOLT:'WATER'};
+const TYPE_ADV=1.8, TYPE_DIS=.65; // elemento giusto / sbagliato
 
 // Guerrieri realmente esistiti (alcuni a metà tra storia e leggenda). type: STR=Forza, AGI=Agilità, MAG=Astuzia
 const M=(n,p,k,cd)=>({n,p,k,cd});
@@ -2030,7 +2052,7 @@ const KIND_TXT={dmg:'Colpo',all:'Colpisce anche la panchina',heal:'Cura la squad
 // caricamento furbo: subito solo quello che serve, il resto con calma quando il telefono è libero
 const whenIdle=(fn,ms=2500)=>setTimeout(()=>{ (typeof requestIdleCallback!=='undefined'?requestIdleCallback:f=>setTimeout(f,1))(fn); },ms);
 const preImg=src=>{const i=new Image(); i.decoding='async'; i.src=src; return i;};
-function preloadSoon(){ if(typeof S==='undefined'||!S.owned)return; Object.keys(S.owned).forEach(id=>{const d=byId(id); if(d&&!d.emo)preImg(`assets/warriors/${d.art||id}.webp`);}); }
+function preloadSoon(){ if(typeof S==='undefined'||!S.owned)return; Object.keys(S.owned).forEach(id=>{const d=byId(id); if(d&&!d.emo&&!d.heroH)preImg(`assets/warriors/${d.art||id}.webp`);}); }
 whenIdle(()=>{ const ids=ROSTER.filter(d=>!d.emo).map(d=>d.id); let k=0; const step=()=>{ ids.slice(k,k+8).forEach(id=>preImg(`assets/warriors/${id}.webp`)); k+=8; if(k<ids.length)whenIdle(step,400); }; step(); },6000);
 
 // ===================== SALVATAGGIO =====================
@@ -2174,7 +2196,29 @@ const OGGETTI={
 };
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
 const HERO_ID='eroe';
-const popOf=id=>POPOLI.find(p=>p.id===id), tipoOf=h=>{const p=popOf(h.pop); return p&&p.tipi.find(t=>t.id===h.tipo);};
+// un solo guerriero per popolo: statistiche, passiva e mosse vengono dalla sua tipologia di base; l'elemento lo sceglie il giocatore
+const HERO_BASE={romani:'legionario',celti:'guerriero',germani:'berserker',arabi:'faris',greci:'oplita',giapponesi:'samurai',mongoli:'arciere',africani:'impi'};
+const popOf=id=>POPOLI.find(p=>p.id===id), tipoOf=h=>{const p=popOf(h.pop); return p&&(p.tipi.find(t=>t.id===HERO_BASE[p.id])||p.tipi[0]);};
+const HERO_ST={
+ romani:"Viene da un villaggio del Lazio e ha giurato fedeltà alla Legione. Ha marciato dalle nebbie della Britannia ai deserti d'Egitto: ora l'Arena del Tempo aspetta il suo nome.",
+ celti:"Viene da un villaggio fortificato sulle colline della Gallia, dove i druidi raccontano storie di eroi intorno al fuoco. Prima di ogni battaglia si dipinge il volto di blu: ora l'Arena del Tempo aspetta il suo nome.",
+ germani:"Viene da un villaggio sul fiordo, da dove le navi drago partono a primavera. Conosce le rune e le saghe degli antenati: ora l'Arena del Tempo aspetta il suo nome.",
+ arabi:"Viene da una città di cupole azzurre sulla Via della Seta, tra mercanti, poeti e astronomi. Attraversa il deserto a cavallo guidato dalle stelle: ora l'Arena del Tempo aspetta il suo nome.",
+ greci:"Viene da una piccola città sul mare, tra ulivi e templi di marmo. Ha combattuto nella falange spalla a spalla con i vicini: ora l'Arena del Tempo aspetta il suo nome.",
+ giapponesi:"Viene da un castello tra i ciliegi, da una famiglia di guerrieri che segue il bushidō. Ogni mattina lucida la sua lama come un tesoro: ora l'Arena del Tempo aspetta il suo nome.",
+ mongoli:"Viene dalla steppa infinita, dove si impara a cavalcare prima che a camminare. Colpisce con l'arco anche al galoppo: ora l'Arena del Tempo aspetta il suo nome.",
+ africani:"Viene da un grande regno dell'Africa, dove i griot cantano le imprese degli eroi suonando la kora. Corre per chilometri sotto il sole senza fermarsi: ora l'Arena del Tempo aspetta il suo nome."};
+const HERO_NOMI={ // nomi tipici di ogni popolo e della sua epoca
+ romani:{m:['Marco','Lucio','Gaio','Tito','Quinto','Decimo','Aulo','Sesto','Publio','Servio','Gneo','Valerio'],f:['Giulia','Livia','Claudia','Cornelia','Aurelia','Flavia','Valeria','Ottavia','Antonia','Fulvia','Camilla','Lucilla']},
+ celti:{m:['Cathal','Fergus','Bran','Eoghan','Conall','Cormac','Ronan','Niall','Aedan','Torin','Lorcan','Donal'],f:['Brigid','Aine','Niamh','Maeve','Deirdre','Siobhan','Orla','Eithne','Caoimhe','Roisin','Grainne','Una']},
+ germani:{m:['Ragnar','Bjorn','Leif','Sigurd','Ulf','Erik','Gunnar','Harald','Ivar','Thorvald','Arne','Halvar'],f:['Astrid','Freya','Ingrid','Sigrid','Gudrun','Helga','Solveig','Thyra','Ylva','Runa','Kari','Hilda']},
+ arabi:{m:['Tariq','Karim','Yusuf','Dariush','Kaveh','Farid','Omar','Jamal','Bahram','Samir','Nasir','Arash'],f:['Layla','Shirin','Yasmin','Zahra','Parisa','Soraya','Amira','Nadia','Roxana','Samira','Farah','Darya']},
+ greci:{m:['Demetrio','Aristide','Timoteo','Leandro','Callia','Nicandro','Filippo','Cleone','Eraclide','Damone','Teagene','Lisandro'],f:['Elena','Ione','Dafne','Callisto','Fedra','Irene','Ermione','Cassandra','Talia','Leda','Eudora','Aglaia']},
+ giapponesi:{m:['Kenji','Hiro','Takeshi','Ryu','Daisuke','Haruto','Kaito','Isamu','Jiro','Masato','Shin','Yoshi'],f:['Sakura','Aiko','Yuki','Hana','Akane','Emi','Kaede','Mei','Rin','Sora','Natsu','Chiyo']},
+ mongoli:{m:['Batu','Temur','Bataar','Chagan','Ganbold','Arslan','Erdene','Bold','Tomor','Otgon','Sukh','Khongor'],f:['Altan','Saran','Oyun','Khulan','Nomin','Solongo','Tsetseg','Enkhjin','Anu','Bolor','Gerel','Sarnai']},
+ africani:{m:['Sipho','Themba','Kofi','Kwame','Seydou','Mandla','Jabari','Amadou','Bongani','Sekou','Tunde','Jelani'],f:['Amara','Nala','Zola','Ayana','Thandi','Nia','Imani','Adaeze','Kesi','Lindiwe','Nomvula','Abeni']}};
+const heroNomi=(pop,sex,n=4,not=[])=>{ const L=((HERO_NOMI[pop]||{})[sex]||[]).filter(x=>!not.includes(x)); return [...L].sort(()=>Math.random()-.5).slice(0,n); };
+const heroEl=h=>h.el||(tipoOf(h)||{}).type||'FIRE';
 const HAIR_N={}, CAPE_N={}; // nomi dei colori tradotti (i salvataggi usano sempre le chiavi italiane)
 const CAPE=[['rosso','#aa2823'],['verde','#2a7040'],['blu','#2a46a0'],['viola','#7a3590'],['oro','#c49a2a'],['nero','#2c2c32'],['bianco','#d8d6cf'],['marrone','#7a4e2c']];
 // disegni: assets/eroi/<popolo>_<m|f>_<arma>.webp con capelli magenta e vestiti azzurro puro, ricolorati qui sotto con i colori scelti
@@ -2202,9 +2246,9 @@ function buildHeroD(h){
   const p=popOf(h.pop), t=tipoOf(h); if(!p||!t)return null; const w=p.armi.find(a=>a.id===h.arma)||p.armi[0];
   const lvl=(h.lvl||1), sk=t.sk[(h.skill||0)%t.sk.length], uk=h.ult?2:0, base=uniqMove(t.ul[uk+1])||{p:1.5,k:'dmg',cd:4};
   const [atk,spc,def,hp,spd]=t.s, fx=heroFx(h);
-  const d={id:HERO_ID,name:h.name||t.nome,type:t.type,r:t.r,role:t.r,rar:'E',s:t.s,st:{atk,spc,def,hp,spd},tipo:1,hero:1,pas:t.pas,
+  const d={id:HERO_ID,name:h.name||t.nome,type:heroEl(h),r:t.r,role:t.r,rar:'E',s:t.s,st:{atk,spc,def,hp,spd},tipo:1,hero:1,pas:t.pas,
     heroH:h, w:w.w,
-    era:`${p.n} · ${t.n}`,bio:t.st,passive:heroPassive(t,h.pop),quote:'',
+    era:`${p.n}`,bio:HERO_ST[h.pop]||t.st,passive:heroPassive(t,h.pop),quote:'',
     moves:[M(w.m,1,'dmg'),sk,U(t.ul[uk],base.p,base.k,base.cd,t.ul[uk+1])]};
   d.hp=Math.round((80+hp*16)*(1+(fx.hp||0))); d.atk=(12+atk*1.8)*(1+(fx.atk||0)); d.spc=(12+spc*1.8)*(1+(fx.spc||0));
   return d;
@@ -2252,7 +2296,9 @@ function heroFx(h){ const p=popOf(h.pop), out={}; const add=fx=>Object.entries(f
 var HERO_D=null;
 const FEM_T=['celti.auriga','germani.scudiera','arabi.arciera','greci.spartana','giapponesi.onna','mongoli.lottatrice','africani.amazzone'];
 function heroSync(){
-  let h=null; try{ h=S&&S.hero; }catch(e){ h=HERO_BOOT; } h=h||HERO_BOOT; HERO_D=h?buildHeroD(h):null; if(!HERO_D)return null;
+  let h=null; try{ h=S&&S.hero; }catch(e){ h=HERO_BOOT; } h=h||HERO_BOOT;
+  if(h&&!h.el){ const p=popOf(h.pop), o=p&&p.tipi.find(t=>t.id===h.tipo); h.el=(o||tipoOf(h)||{}).type; } // vecchi salvataggi: tiene l'elemento della tipologia scelta allora
+  HERO_D=h?buildHeroD(h):null; if(!HERO_D)return null;
   if(heroSex(h)==='f')HERO_D.fem=1;
   try{ WEAPON[HERO_ID]=HERO_D.w; }catch(e){} try{ delete POSES[HERO_ID]; POSE.delete(HERO_ID); }catch(e){} return HERO_D; }
 // all'avvio la scheda serve prima di caricare il salvataggio (altrimenti l'eroe verrebbe scartato)
@@ -2261,22 +2307,34 @@ heroSync();
 
 // ---------- creazione dell'eroe: popolo → tipologia → aspetto e nome → arma ----------
 let HC=null;
-function heroCreate(first){ HC={first:!!first,step:0,pop:null,tipo:null,hair:'castani',cape:'rosso',sex:null,name:'',arma:null}; heroCreateDraw(); }
-function hcBack(){ if(!HC)return; if(HC.step===0){ HC.first?null:home(); return; } HC.step--; heroCreateDraw(); }
-function hcPick(k,v){ HC[k]=v; sfx('pop'); if(k==='tipo'){ const t=tipoOf(HC); HC.name=t.nome; HC.sex=FEM_T.includes(HC.pop+'.'+HC.tipo)?'f':'m'; } if(!['hair','cape','sex'].includes(k)){ HC.step++; } heroCreateDraw(); }
+function heroCreate(first){ HC={first:!!first,step:0,pop:null,hair:'castani',cape:'rosso',sex:'m',name:'',sug:[],el:null,arma:null}; heroCreateDraw(); }
+function hcBack(){ if(!HC)return; if(HC.step===0){ HC.first?null:home(); return; } hcKeepName(); HC.step--; heroCreateDraw(); }
+function hcKeepName(){ const e=document.getElementById('hcName'); if(e)HC.name=e.value.trim(); }
+function hcNomi(){ hcKeepName(); HC.sug=heroNomi(HC.pop,HC.sex,4,HC.sug); if(HC.sug.length<4)HC.sug=heroNomi(HC.pop,HC.sex,4); sfx('pop'); heroCreateDraw(); }
+function hcPick(k,v){ hcKeepName(); const old=HC[k]; HC[k]=v; sfx('pop');
+  if(k==='pop'){ HC.tipo=HERO_BASE[v]; HC.sug=heroNomi(v,HC.sex); HC.name=HC.sug[0]; HC.el=null; HC.arma=null; }
+  if(k==='sex'&&old!==v){ const wasSug=!HC.name||Object.values(HERO_NOMI[HC.pop]||{}).flat().includes(HC.name); HC.sug=heroNomi(HC.pop,v); if(wasSug)HC.name=HC.sug[0]; }
+  if(k==='pop'||k==='el')HC.step++; heroCreateDraw(); }
+function hcNext(){ hcKeepName(); if(!HC.name)HC.name=HC.sug[0]||tipoOf(HC).nome; HC.step++; sfx('pop'); heroCreateDraw(); }
+const elCard=(e,on,fn)=>{ const T=TYPES[e], win=BEATS[e], lose=Object.keys(BEATS).find(k=>BEATS[k]===e);
+  return `<button class="cr-el t-${e} ${on?'on':''}" style="--c:${T.color}" onclick="${fn}"><span class="cr-eli">${T.icon}</span><b>${T.name}</b><small>Forte contro ${TYPES[win].icon} ${TYPES[win].name}</small><small>Debole contro ${TYPES[lose].icon} ${TYPES[lose].name}</small></button>`; };
 function heroCreateDraw(){
-  const steps=['Popolo','Guerriero','Aspetto','Arma'], p=HC.pop&&popOf(HC.pop), t=HC.tipo&&tipoOf(HC);
+  const steps=['Popolo','Aspetto','Elemento','Arma'], p=HC.pop&&popOf(HC.pop);
   const bar=`<div class="cr-steps">${steps.map((n,i)=>`<span class="${i===HC.step?'on':i<HC.step?'ok':''}">${i+1}. ${n}</span>`).join('')}</div>`;
   let body='';
-  if(HC.step===0) body=`<div class="subt">Da quale popolo viene il tuo eroe?</div><div class="cr-grid">${POPOLI.map(q=>`<button class="cr-card" style="--c:${q.col}" onclick="hcPick('pop','${q.id}')"><span class="cr-ic">${q.ic}</span><b>${q.n}</b><small>${q.d}</small></button>`).join('')}</div>`;
-  else if(HC.step===1) body=`<div class="subt">${p.ic} ${p.n}: che tipo di guerriero sei?</div><div class="cr-list">${p.tipi.map(x=>{ const d=byIdRaw(x.ph);
-      return `<button class="cr-tipo t-${x.type}" onclick="hcPick('tipo','${x.id}')"><span class="cr-ti">${heroImg({pop:HC.pop,tipo:x.id,hair:HC.hair,cape:HC.cape})}</span><span class="cr-tt"><span><b>${x.nome}</b> · ${x.n}</span><small>${TYPES[x.type].icon} ${TYPES[x.type].name} · ${ROLES[x.r].ic} ${ROLES[x.r].n}</small><em>${x.st}</em></span></button>`; }).join('')}</div>`;
-  else if(HC.step===2){
-    body=`<div class="cr-prev">${heroImg(HC)}</div><div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${heroSex(HC)===k?'on':''}" onclick="hcPick('sex','${k}')">${n}</button>`).join('')}</div><div class="subt">Come si chiama?</div>
-      <input class="cr-name" id="hcName" maxlength="14" value="${HC.name.replace(/"/g,'')}" oninput="HC.name=this.value">
+  if(HC.step===0) body=`<div class="subt">Da quale popolo viene il tuo eroe?</div><div class="cr-grid">${POPOLI.map(q=>`<button class="cr-card" style="--c:${q.col}" onclick="hcPick('pop','${q.id}')"><span class="cr-pi">${heroImg({pop:q.id,sex:'m',hair:'castani',cape:'rosso'})}</span><b>${q.ic} ${q.n}</b><small>${q.d}</small></button>`).join('')}</div>`;
+  else if(HC.step===1){
+    body=`<div class="cr-look"><div class="cr-prev">${heroImg(HC)}</div><p class="cr-story">${HERO_ST[HC.pop]}</p></div>
+      <div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${HC.sex===k?'on':''}" onclick="hcPick('sex','${k}')">${n}</button>`).join('')}</div>
+      <div class="subt">Come si chiama?</div>
+      <div class="cr-sug">${HC.sug.map(n=>`<button class="${HC.name===n?'on':''}" onclick="hcPick('name','${n}')">${n}</button>`).join('')}</div>
+      <button class="btn small ghost cr-more" onclick="hcNomi()">🎲 Proponimi altri nomi dell'epoca</button>
+      <input class="cr-name" id="hcName" maxlength="14" placeholder="${trText('oppure scrivi il tuo nome')}" value="${(HC.name||'').replace(/"/g,'')}">
       <div class="subt" style="margin-top:10px">Colore dei capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${HC.hair===n?'on':''}" style="background:${c}" title="${HAIR_N[n]||n}" onclick="hcPick('hair','${n}')"></button>`).join('')}</div>
       <div class="subt" style="margin-top:10px">Colore del mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${HC.cape===n?'on':''}" style="background:${c}" title="${CAPE_N[n]||n}" onclick="hcPick('cape','${n}')"></button>`).join('')}</div>
-      <button class="btn gold" style="margin-top:12px" onclick="HC.name=(document.getElementById('hcName').value||'').trim()||tipoOf(HC).nome; HC.step=3; sfx('pop'); heroCreateDraw()">Avanti ▶</button>`; }
+      <button class="btn gold" style="margin-top:12px" onclick="hcNext()">Avanti ▶</button>`; }
+  else if(HC.step===2) body=`<div class="subt">Quale elemento scorre nelle vene di ${HC.name}?</div><div class="cr-els">${Object.keys(BEATS).map(e=>elCard(e,HC.el===e,`hcPick('el','${e}')`)).join('')}</div>
+      <div class="cr-note">Colpire l'elemento giusto fa quasi il doppio dei danni. Potrai cambiarlo quando vuoi dalla scheda dell'eroe.</div>`;
   else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
   screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
     ${HC.step>0?`<button class="btn small ghost" style="margin-top:12px" onclick="hcBack()">◀ Indietro</button>`:''}</div>`);
@@ -2284,7 +2342,7 @@ function heroCreateDraw(){
 const FX_N={atk:'⚔️ Attacco',hp:'❤️ Vita',spc:'✨ Speciale'};
 const fxTxt=fx=>Object.entries(fx||{}).map(([k,v])=>`${FX_N[k]} +${Math.round(v*100)}%`).join(' · ');
 function heroCreateDone(){
-  const first=HC.first; S.hero={pop:HC.pop,tipo:HC.tipo,name:HC.name,hair:HC.hair,cape:HC.cape,sex:heroSex(HC),arma:HC.arma,items:[],eq:[],skill:0,ult:0}; HC=null;
+  const first=HC.first; S.hero={pop:HC.pop,tipo:HERO_BASE[HC.pop],el:HC.el,name:HC.name,hair:HC.hair,cape:HC.cape,sex:HC.sex||'m',arma:HC.arma,items:[],eq:[],skill:0,ult:0}; HC=null;
   if(first||!S.team.length){ S.owned=S.owned||{}; S.owned[HERO_ID]={lvl:1,xp:0,grade:1,shards:0}; S.team=[HERO_ID]; delete S.offer; }
   else { const lv=Object.values(S.owned).map(o=>o.lvl||1), avg=Math.max(1,Math.round(lv.reduce((a,b)=>a+b,0)/lv.length));
     S.owned[HERO_ID]={lvl:avg,xp:0,grade:1,shards:0}; S.team=[HERO_ID,...S.team.filter(x=>x!==HERO_ID).slice(0,2)]; }
@@ -2302,8 +2360,9 @@ function heroScreen(){
     return `<button class="he-item ${have?'':'locked'} ${on?'on':''}" ${have?`onclick="heroEquip('${it.id}')"`:'disabled'}><span>${have?it.ic:'❔'}</span><b>${have?it.n:'Da trovare'}</b><small>${have?fxTxt(it.fx):''}</small>${on?'<i>✔</i>':''}</button>`; }).join('');
   const mv=(arr,cur,unl,fn)=>arr.map((m,i)=>{ const ok=i===0||lv>=unl; return `<button class="he-move ${cur===i?'on':''} ${ok?'':'locked'}" ${ok?`onclick="${fn}(${i})"`:'disabled'}><b>${ok?m:'🔒 '+m}</b><small>${ok?(cur===i?'In uso':'Usa questa'):`Si impara al livello ${unl}`}</small></button>`; }).join('');
   screen(`${hdr('Il tuo eroe')}<div class="wrap he-wrap">
-    <div class="he-top t-${d.type}"><div class="he-img">${warriorImg(d)}</div><div class="he-info"><h2>${d.name}</h2><div class="era">${p.ic} ${p.n} · ${t.n} · Lv ${lv}</div>
-      <div class="st-badges">${typeBadge(d.type)} ${roleBadge(d)}</div><p>${t.st}</p><div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div></div></div>
+    <div class="he-top t-${d.type}"><div class="he-img">${warriorImg(d)}</div><div class="he-info"><h2>${d.name}</h2><div class="era">${p.ic} ${p.n} · Lv ${lv}</div>
+      <div class="st-badges">${typeBadge(d.type)} ${roleBadge(d)}</div><p>${HERO_ST[h.pop]||t.st}</p><div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div></div></div>
+    <h3 class="he-h">🌀 Elemento</h3><div class="cr-els he-els">${Object.keys(BEATS).map(e=>elCard(e,d.type===e,`heroSet('el','${e}')`)).join('')}</div>
     <h3 class="he-h">⚔️ Arma principale</h3><div class="he-arms">${p.armi.map(a=>`<button class="he-arm ${h.arma===a.id?'on':''}" onclick="heroSet('arma','${a.id}')"><span>${heroImg({...h,arma:a.id})}</span><b>${a.n}</b><small>${fxTxt(a.fx)}</small></button>`).join('')}</div>
     <h3 class="he-h">🎒 Equipaggiamento <small>(massimo 2)</small></h3><div class="he-slots">${slot(0)}${slot(1)}</div>
     <div class="he-items">${items}</div><div class="cr-note">Gli oggetti del tuo popolo si trovano vincendo le battaglie, soprattutto contro i boss, e nei forzieri dei mondi.</div>
@@ -2396,7 +2455,7 @@ function applyLang(P){
       p.armi.forEach(a=>{ const x=(q.armi||{})[a.id]; if(x){a.n=x[0]; a.m=x[1];} });
       p.tipi.forEach(t=>{ const x=(q.tipi||{})[t.id]; if(!x)return; t.n=x[0]; t.st=x[1]; (x[2]||[]).forEach((n,i)=>{ if(t.sk[i])t.sk[i].n=n; }); if(x[3]){t.ul[0]=x[3][0]; t.ul[2]=x[3][1];} });
       (OGGETTI[p.id]||[]).forEach(o=>{ const n=(q.oggetti||{})[o[0]]; if(n)o[1]=n; }); });
-    Object.assign(HERO_PAS,Q.pas||{}); Object.assign(FX_N,Q.fx||{}); Object.assign(HAIR_N,Q.hair||{}); Object.assign(CAPE_N,Q.cape||{});
+    Object.assign(HERO_PAS,Q.pas||{}); Object.assign(HERO_ST,Q.st||{}); Object.assign(FX_N,Q.fx||{}); Object.assign(HAIR_N,Q.hair||{}); Object.assign(CAPE_N,Q.cape||{});
     try{ heroSync(); }catch(e){} }
   document.documentElement.lang=LANG; if(D.title)document.title=D.title;
 }
@@ -2879,7 +2938,7 @@ function howTo(){
     ${gi('🌪️','Con un <b>colpo critico</b> lanci il nemico in aria: quando compare <b>TOCCA!</b> colpiscilo ancora al volo!')}
     ${gi('🔄','Tocca un ritratto in alto a sinistra per cambiare guerriero (usa il turno). Il pulsante ▶ in alto accelera la battaglia.')}
     ${h('🧭 Guerrieri ed elementi')}
-    ${gi('🧭',`Ogni guerriero ha un elemento: ${typeBadge('WATER')} batte ${typeBadge('FIRE')} batte ${typeBadge('AIR')} batte ${typeBadge('BOLT')} batte ${typeBadge('WATER')} (danno x1.5).`)}
+    ${gi('🧭',`Ogni guerriero ha un elemento: ${typeBadge('WATER')} batte ${typeBadge('FIRE')} batte ${typeBadge('AIR')} batte ${typeBadge('BOLT')} batte ${typeBadge('WATER')} (danno x1.8).`)}
     ${gi('⭐','La mossa ★ ha una ricarica; la mossa ★★ è <b>unica</b> per ogni guerriero e si sblocca al livello 3.')}
     ${gi('📊','5 caratteristiche: ⚔️ Attacco, ✨ Speciale (mosse ★ e cure), 🛡️ Difesa, ❤️ Vita e 💨 Velocità (chi attacca per primo e schivate). Ognuno ha un ruolo e un\'<b>abilità passiva</b> ispirata alla sua storia (la trovi nella scheda 📜).')}
     ${h('🗺️ Il viaggio')}
@@ -3170,7 +3229,7 @@ function showMoves(side='A'){
   if(!B.pvp)setTimeout(()=>{
     if(B.turns===1) tutorial('moves','<b>Benvenuto nell\'Arena del Tempo!</b><br>Questo è il tuo turno. La prima mossa è un colpo semplice, la ★ è la mossa speciale del suo elemento (poi deve ricaricarsi), la ★★ si sblocca al livello 3.<br>Scegli una mossa!','.panel');
     else if(B.turns===2&&B.allies.length>1) tutorial('switch','<b>Cambio guerriero</b><br>Tocca un ritratto qui in alto per mandare in campo un altro guerriero. Attenzione: usa il tuo turno!','#hudA .bench');
-    else if(B.turns===3) tutorial('element',`<b>Gli elementi</b><br>${typeBadge('WATER')} batte ${typeBadge('FIRE')} batte ${typeBadge('AIR')} batte ${typeBadge('BOLT')} batte ${typeBadge('WATER')}.<br>Colpire l\'elemento giusto fa danni x1.5! Guarda l\'icona vicino al nome del nemico.`,'#hudE .hmain');
+    else if(B.turns===3) tutorial('element',`<b>Gli elementi</b><br>${typeBadge('WATER')} batte ${typeBadge('FIRE')} batte ${typeBadge('AIR')} batte ${typeBadge('BOLT')} batte ${typeBadge('WATER')}.<br>Colpire l\'elemento giusto fa danni x1.8! Guarda l\'icona vicino al nome del nemico.`,'#hudE .hmain');
   },350);
   setMoves(f.d.moves.map((m,i)=>{const cd=f.cd[i], lock=!moveUnlocked(f,i), max=m.cd||1;
     return `<button class="skill s${i} ${i?'el-'+f.d.type:'el-BASE'}" ${cd||lock?'disabled':''} onclick="chooseMove(${i},'${side}')">
@@ -3272,7 +3331,7 @@ async function enemyTurn(skip){
   await sleep(300); playerTurn();
 }
 function calcDmg(actor,target,m,mult,block,pierce){
-  let t=1; if(BEATS[actor.d.type]===target.d.type)t=1.5; else if(BEATS[target.d.type]===actor.d.type)t=.75;
+  let t=1; if(BEATS[actor.d.type]===target.d.type)t=TYPE_ADV; else if(BEATS[target.d.type]===actor.d.type)t=TYPE_DIS;
   const mi=actor.d.moves.indexOf(m), base=mi>0?effSpc(actor):effAtk(actor);
   const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*(hasP(target,'bellerofonte')&&m.k==='all'?.5:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target,mi)*rnd(.9,1.1);
   return {dmg:Math.max(1,Math.round(k)),eff:t};
@@ -4275,8 +4334,8 @@ function runMeter(mode){
     const host=document.querySelector('.field2')||app;
     const ov=document.createElement('div');ov.className='meter-ov';
     ov.innerHTML=`<div class="result"></div><div class="meter-title">${mode==='attack'?'⚔️ COLPISCI!':'🛡️ PARA!'}</div>
-      <div class="sword"><div class="grip"></div><div class="guard"></div>
-        <div class="blade"><div class="good"></div><div class="perfect"></div><div class="needle"></div></div><div class="tip"></div></div>
+      <div class="sword sw-img ${mode}"><img src="assets/ui/spada_meter.webp" alt="" draggable="false">
+        <div class="blade"><div class="good"></div><div class="perfect"></div><div class="needle"></div></div></div>
       <div class="hint">Clicca / tocca o premi SPAZIO quando l'indicatore è sul verde</div>`;
     host.appendChild(ov);
     const needle=ov.querySelector('.needle'), out=ov.querySelector('.result');

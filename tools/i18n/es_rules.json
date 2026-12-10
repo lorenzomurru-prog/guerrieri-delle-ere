@@ -1,5 +1,17 @@
 [
 [
+"^Quale elemento scorre nelle vene di (.+)\\?$",
+"¿Qué elemento corre por las venas de $1?"
+],
+[
+"^Debole contro (\\W*)(.+)$",
+"Débil contra $1$2"
+],
+[
+"^Forte contro (\\W*)(.+)$",
+"Fuerte contra $1$2"
+],
+[
 "^(\\W*)Hai trovato: (.+)!$",
 "$1¡Has encontrado: $2!"
 ],

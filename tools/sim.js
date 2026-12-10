@@ -168,11 +168,12 @@ function campagna(runs=200){
 function eroe(N=1500,lvl=5){
   const POP=vm.runInContext('POPOLI',ctx), ids=ctx.ROSTER.map(d=>d.id), rows=[];
   const draw=k=>[...ids].sort(()=>Math.random()-.5).slice(0,k);
-  for(const eq of [0,2]) for(const p of POP) for(const t of p.tipi){
+  const ELS=['WATER','FIRE','AIR','BOLT'];
+  for(const eq of [0,2]) for(const p of POP) for(const el of ELS){ const t=vm.runInContext(`tipoOf({pop:'${p.id}'})`,ctx);
     const items=vm.runInContext(`OGGETTI['${p.id}'].map(o=>[o[0],Object.values(o[3]).reduce((a,b)=>a+b,0)]).sort((a,b)=>b[1]-a[1]).slice(0,${eq}).map(o=>o[0])`,ctx);
-    vm.runInContext(`S.hero={pop:'${p.id}',tipo:'${t.id}',arma:'${p.armi[0].id}',items:${JSON.stringify(items)},eq:${JSON.stringify(items)},skill:0,ult:0}; heroSync();`,ctx);
+    vm.runInContext(`S.hero={pop:'${p.id}',tipo:'${t.id}',el:'${el}',arma:'${p.armi[0].id}',items:${JSON.stringify(items)},eq:${JSON.stringify(items)},skill:0,ult:0}; heroSync();`,ctx);
     let w=0; for(let k=0;k<N;k++){ const r=vm.runInContext(`teamFight(${JSON.stringify(['eroe',...draw(2)])},${JSON.stringify(draw(3))},${lvl})`,ctx); w+=r==='A'?1:r==='pari'?.5:0; }
-    rows.push({eq,id:p.id+'.'+t.id,r:t.r,wr:w/N}); }
+    rows.push({eq,id:p.id+'.'+el,r:t.r,wr:w/N}); }
   for(const eq of [0,2]){ const R=rows.filter(x=>x.eq===eq).sort((a,b)=>b.wr-a.wr);
     console.log(`\n=== EROE ${eq?'con i 2 oggetti migliori':'senza oggetti'} (squadra con l'eroe, livello ${lvl}, ${N} battaglie) ===`);
     R.forEach(x=>console.log(`${(x.wr*100).toFixed(1).padStart(5)}%  ${x.id.padEnd(22)} ${x.r}`));

@@ -1,105 +1,775 @@
 {
- "fx": {"atk": "⚔️ Attack", "hp": "❤️ Health", "spc": "✨ Special"},
+ "fx": {
+  "atk": "⚔️ Attack",
+  "hp": "❤️ Health",
+  "spc": "✨ Special"
+ },
  "pop": {
-  "romani": {"n": "Romans", "d": "Discipline, shields and straight roads to the edge of the world.",
-   "armi": {"gladio": ["Gladius and shield", "Gladius Strike"], "pilum": ["Pilum", "Pilum Thrust"], "arco": ["Composite bow", "Roman Arrow"]},
+  "romani": {
+   "n": "Romans",
+   "d": "Discipline, shields and straight roads to the edge of the world.",
+   "armi": {
+    "gladio": [
+     "Gladius and shield",
+     "Gladius Strike"
+    ],
+    "pilum": [
+     "Pilum",
+     "Pilum Thrust"
+    ],
+    "arco": [
+     "Composite bow",
+     "Roman Arrow"
+    ]
+   },
    "tipi": {
-    "legionario": ["Legionary", "A farmer's son from Latium, he joined the legion at seventeen to see the world. He marches thirty kilometres a day and never leaves a comrade behind.", ["Pilum Throw", "Shield Wall"], ["The Tortoise", "Forward, Legion!"]],
-    "centurione": ["Centurion", "He served twenty years along the Rhine and commands a hundred men he knows by name. His vine staff is as feared as his sword.", ["Order to Charge", "Vine Staff"], ["Forward, Legion!", "The Tortoise"]],
-    "gladiatore": ["Gladiator", "He fought in the arena of Capua in front of thousands. He won his freedom with the sword and now fights by choice.", ["Net and Trident", "Fury of the Arena"], ["Broken Chains", "Flying Axe"]],
-    "sagittario": ["Archer", "An auxiliary archer from the island of Crete, where children learn to shoot. He can hit a helmet at a hundred paces.", ["Rain of Arrows", "Precise Arrow"], ["Parthian Shot", "The Tortoise"]]},
-   "oggetti": {"elmo": "Sacred helmet of Mars", "aquila": "Eagle of the Legion", "scudo": "Legion shield", "corona": "Laurel crown", "sandali": "Hobnailed caligae", "anello": "Senator's ring"}},
-  "celti": {"n": "Celts", "d": "Wild courage, druids and war tattoos.",
-   "armi": {"spadalunga": ["Long sword", "Celtic Slash"], "lancia": ["Hunting spear", "Clan Spear"], "fionda": ["Sling", "Sling Stone"]},
+    "legionario": [
+     "Legionary",
+     "A farmer's son from Latium, he joined the legion at seventeen to see the world. He marches thirty kilometres a day and never leaves a comrade behind.",
+     [
+      "Pilum Throw",
+      "Shield Wall"
+     ],
+     [
+      "The Tortoise",
+      "Forward, Legion!"
+     ]
+    ],
+    "centurione": [
+     "Centurion",
+     "He served twenty years along the Rhine and commands a hundred men he knows by name. His vine staff is as feared as his sword.",
+     [
+      "Order to Charge",
+      "Vine Staff"
+     ],
+     [
+      "Forward, Legion!",
+      "The Tortoise"
+     ]
+    ],
+    "gladiatore": [
+     "Gladiator",
+     "He fought in the arena of Capua in front of thousands. He won his freedom with the sword and now fights by choice.",
+     [
+      "Net and Trident",
+      "Fury of the Arena"
+     ],
+     [
+      "Broken Chains",
+      "Flying Axe"
+     ]
+    ],
+    "sagittario": [
+     "Archer",
+     "An auxiliary archer from the island of Crete, where children learn to shoot. He can hit a helmet at a hundred paces.",
+     [
+      "Rain of Arrows",
+      "Precise Arrow"
+     ],
+     [
+      "Parthian Shot",
+      "The Tortoise"
+     ]
+    ]
+   },
+   "oggetti": {
+    "elmo": "Sacred helmet of Mars",
+    "aquila": "Eagle of the Legion",
+    "scudo": "Legion shield",
+    "corona": "Laurel crown",
+    "sandali": "Hobnailed caligae",
+    "anello": "Senator's ring"
+   }
+  },
+  "celti": {
+   "n": "Celts",
+   "d": "Wild courage, druids and war tattoos.",
+   "armi": {
+    "spadalunga": [
+     "Long sword",
+     "Celtic Slash"
+    ],
+    "lancia": [
+     "Hunting spear",
+     "Clan Spear"
+    ],
+    "fionda": [
+     "Sling",
+     "Sling Stone"
+    ]
+   },
    "tipi": {
-    "guerriero": ["Clan warrior", "Before every battle he paints his body blue and charges the enemy shouting the names of his ancestors.", ["Screaming Charge", "Cry of the Ancestors"], ["Forest Ambush", "Flying Axe"]],
-    "druido": ["Druid", "He studied for twenty years in the sacred woods, learning laws, stars and plants by heart. He cuts mistletoe with a golden sickle.", ["Sacred Mistletoe", "Forest Mist"], ["Healing Herbs", "The Stone Circle"]],
-    "auriga": ["Chariot warrior", "She drives her war chariot standing on the pole, at full speed. The wheels of her chariot make the ground shake.", ["Chariot Charge", "Quick Turn"], ["The Charge", "Forest Ambush"]],
-    "cacciatore": ["Marsh hunter", "He knows every path through the marshes and moves without a sound. He strikes when the enemy least expects it.", ["Mud Trap", "Strike from the Reeds"], ["Forest Ambush", "The Labyrinth"]]},
-   "oggetti": {"tatuaggio": "War tattoo", "torque": "Golden torque", "vischio": "Golden mistletoe", "corno": "Clan horn", "mantello": "Wolf cloak", "triskele": "Triskele brooch"}},
-  "germani": {"n": "Germans and Norse", "d": "Axes, runes and dragon ships from the lands of the cold.",
-   "armi": {"ascia": ["Dane axe", "Axe Blow"], "framea": ["Framea", "Framea Spear"], "spada": ["Rune sword", "Rune Blade"]},
+    "guerriero": [
+     "Clan warrior",
+     "Before every battle he paints his body blue and charges the enemy shouting the names of his ancestors.",
+     [
+      "Screaming Charge",
+      "Cry of the Ancestors"
+     ],
+     [
+      "Forest Ambush",
+      "Flying Axe"
+     ]
+    ],
+    "druido": [
+     "Druid",
+     "He studied for twenty years in the sacred woods, learning laws, stars and plants by heart. He cuts mistletoe with a golden sickle.",
+     [
+      "Sacred Mistletoe",
+      "Forest Mist"
+     ],
+     [
+      "Healing Herbs",
+      "The Stone Circle"
+     ]
+    ],
+    "auriga": [
+     "Chariot warrior",
+     "She drives her war chariot standing on the pole, at full speed. The wheels of her chariot make the ground shake.",
+     [
+      "Chariot Charge",
+      "Quick Turn"
+     ],
+     [
+      "The Charge",
+      "Forest Ambush"
+     ]
+    ],
+    "cacciatore": [
+     "Marsh hunter",
+     "He knows every path through the marshes and moves without a sound. He strikes when the enemy least expects it.",
+     [
+      "Mud Trap",
+      "Strike from the Reeds"
+     ],
+     [
+      "Forest Ambush",
+      "The Labyrinth"
+     ]
+    ]
+   },
+   "oggetti": {
+    "tatuaggio": "War tattoo",
+    "torque": "Golden torque",
+    "vischio": "Golden mistletoe",
+    "corno": "Clan horn",
+    "mantello": "Wolf cloak",
+    "triskele": "Triskele brooch"
+   }
+  },
+  "germani": {
+   "n": "Germans and Norse",
+   "d": "Axes, runes and dragon ships from the lands of the cold.",
+   "armi": {
+    "ascia": [
+     "Dane axe",
+     "Axe Blow"
+    ],
+    "framea": [
+     "Framea",
+     "Framea Spear"
+    ],
+    "spada": [
+     "Rune sword",
+     "Rune Blade"
+    ]
+   },
    "tipi": {
-    "berserker": ["Berserker", "He wears the skin of the bear he faced alone. In battle he seems to feel no pain.", ["Bear's Fury", "Howl"], ["Berserker Fury", "Flying Axe"]],
-    "scudiera": ["Shieldmaiden", "She swore to protect her village on the fjord. Her painted shield has stopped a hundred blows.", ["Shield Wall", "Shield Bash"], ["Choice of the Valkyries", "Berserker Fury"]],
-    "cacciatore": ["Forest hunter", "Raised in the forests of Germania, he follows a deer's tracks for days. Nobody hears him coming.", ["Ambush", "Framea Throw"], ["Forest Ambush", "Odin's Raven"]],
-    "scaldo": ["Rune skald", "He sings the sagas of heroes and carves runes into stones. They say his words give courage to all who hear them.", ["Lightning Rune", "War Song"], ["Odin's Raven", "The Stone Circle"]]},
-   "oggetti": {"pelle": "Bear skin", "runa": "Rune stone", "corno": "Mead horn", "amuleto": "Thor's hammer", "scudo": "Painted shield", "bracciale": "Silver arm ring"}},
-  "arabi": {"n": "Arabs", "d": "Desert riders, gleaming sabres and the stars as their guide.",
-   "armi": {"scimitarra": ["Scimitar", "Scimitar Slash"], "lancia": ["Cavalry lance", "Galloping Thrust"], "arco": ["Desert bow", "Desert Arrow"]},
+    "berserker": [
+     "Berserker",
+     "He wears the skin of the bear he faced alone. In battle he seems to feel no pain.",
+     [
+      "Bear's Fury",
+      "Howl"
+     ],
+     [
+      "Berserker Fury",
+      "Flying Axe"
+     ]
+    ],
+    "scudiera": [
+     "Shieldmaiden",
+     "She swore to protect her village on the fjord. Her painted shield has stopped a hundred blows.",
+     [
+      "Shield Wall",
+      "Shield Bash"
+     ],
+     [
+      "Choice of the Valkyries",
+      "Berserker Fury"
+     ]
+    ],
+    "cacciatore": [
+     "Forest hunter",
+     "Raised in the forests of Germania, he follows a deer's tracks for days. Nobody hears him coming.",
+     [
+      "Ambush",
+      "Framea Throw"
+     ],
+     [
+      "Forest Ambush",
+      "Odin's Raven"
+     ]
+    ],
+    "scaldo": [
+     "Rune skald",
+     "He sings the sagas of heroes and carves runes into stones. They say his words give courage to all who hear them.",
+     [
+      "Lightning Rune",
+      "War Song"
+     ],
+     [
+      "Odin's Raven",
+      "The Stone Circle"
+     ]
+    ]
+   },
+   "oggetti": {
+    "pelle": "Bear skin",
+    "runa": "Rune stone",
+    "corno": "Mead horn",
+    "amuleto": "Thor's hammer",
+    "scudo": "Painted shield",
+    "bracciale": "Silver arm ring"
+   }
+  },
+  "arabi": {
+   "n": "Arabs",
+   "d": "Desert riders, gleaming sabres and the stars as their guide.",
+   "armi": {
+    "scimitarra": [
+     "Scimitar",
+     "Scimitar Slash"
+    ],
+    "lancia": [
+     "Cavalry lance",
+     "Galloping Thrust"
+    ],
+    "arco": [
+     "Desert bow",
+     "Desert Arrow"
+    ]
+   },
    "tipi": {
-    "faris": ["Desert rider", "He learned to ride before he could walk. On his horse he crosses the desert in a single night.", ["Charge through the Sand", "Whirl of Blades"], ["Blinding Sands", "The Charge"]],
-    "guardia": ["Palace guard", "He watches over the gates of Baghdad, the greatest city in the world. He has never let an enemy through.", ["Round Shield", "Mace Blow"], ["The Oath", "Blinding Sands"]],
-    "arciera": ["Caravan archer", "She protects the caravans on the incense road. She can read the stars and find water even in the emptiest desert.", ["Rain of Arrows", "Arrow in the Wind"], ["Parthian Shot", "Blinding Sands"]],
-    "sapiente": ["Scholar of Baghdad", "He studies at the House of Wisdom: astronomy, medicine and numbers. He fights with his mind before his sword.", ["Shining Powder", "Ancient Medicine"], ["The Riddle", "Healing Herbs"]]},
-   "oggetti": {"damasco": "Damascus blade", "mantello": "Desert cloak", "astrolabio": "Astrolabe", "lanterna": "Brass lantern", "turbante": "Silk turban", "cavallo": "Thoroughbred saddle"}},
-  "greci": {"n": "Greeks", "d": "Phalanxes, cunning and the favour of the gods of Olympus.",
-   "armi": {"dory": ["Spear and shield", "Spear Strike"], "xiphos": ["Xiphos sword", "Xiphos Thrust"], "arco": ["Cretan bow", "Arrow of Crete"]},
+    "faris": [
+     "Desert rider",
+     "He learned to ride before he could walk. On his horse he crosses the desert in a single night.",
+     [
+      "Charge through the Sand",
+      "Whirl of Blades"
+     ],
+     [
+      "Blinding Sands",
+      "The Charge"
+     ]
+    ],
+    "guardia": [
+     "Palace guard",
+     "He watches over the gates of Baghdad, the greatest city in the world. He has never let an enemy through.",
+     [
+      "Round Shield",
+      "Mace Blow"
+     ],
+     [
+      "The Oath",
+      "Blinding Sands"
+     ]
+    ],
+    "arciera": [
+     "Caravan archer",
+     "She protects the caravans on the incense road. She can read the stars and find water even in the emptiest desert.",
+     [
+      "Rain of Arrows",
+      "Arrow in the Wind"
+     ],
+     [
+      "Parthian Shot",
+      "Blinding Sands"
+     ]
+    ],
+    "sapiente": [
+     "Scholar of Baghdad",
+     "He studies at the House of Wisdom: astronomy, medicine and numbers. He fights with his mind before his sword.",
+     [
+      "Shining Powder",
+      "Ancient Medicine"
+     ],
+     [
+      "The Riddle",
+      "Healing Herbs"
+     ]
+    ]
+   },
+   "oggetti": {
+    "damasco": "Damascus blade",
+    "mantello": "Desert cloak",
+    "astrolabio": "Astrolabe",
+    "lanterna": "Brass lantern",
+    "turbante": "Silk turban",
+    "cavallo": "Thoroughbred saddle"
+   }
+  },
+  "greci": {
+   "n": "Greeks",
+   "d": "Phalanxes, cunning and the favour of the gods of Olympus.",
+   "armi": {
+    "dory": [
+     "Spear and shield",
+     "Spear Strike"
+    ],
+    "xiphos": [
+     "Xiphos sword",
+     "Xiphos Thrust"
+    ],
+    "arco": [
+     "Cretan bow",
+     "Arrow of Crete"
+    ]
+   },
    "tipi": {
-    "oplita": ["Hoplite", "A farmer in peace and a soldier in war, he fights shoulder to shoulder with his neighbours. His shield also protects the comrade beside him.", ["Shield Wall", "Phalanx Push"], ["The Phalanx", "The Tortoise"]],
-    "spartana": ["Spartan", "In Sparta girls also run, wrestle and throw the javelin. She won the Olympic race with her chariot.", ["Javelin", "Cry of Sparta"], ["The Phalanx", "The Trojan Horse"]],
-    "peltasta": ["Peltast", "A light soldier with a small crescent shield. He throws javelins and runs off before the enemy can reach him.", ["Volley of Javelins", "Hit and Run"], ["Ariadne's Thread", "The Trojan Horse"]],
-    "stratego": ["Strategist", "He studied with the philosophers of Athens and knows every battle in history. He wins with cunning, like Odysseus.", ["Trickery", "Battle Order"], ["The Trojan Horse", "The Riddle"]]},
-   "oggetti": {"elmo": "Corinthian helmet", "scudo": "Hoplite shield", "ulivo": "Olive crown", "civetta": "Athena's owl", "schinieri": "Bronze greaves", "anfora": "Amphora of Olympus"}},
-  "giapponesi": {"n": "Japanese", "d": "Honour, perfect katanas and cherry blossoms.",
-   "armi": {"katana": ["Katana", "Katana Cut"], "naginata": ["Naginata", "Naginata Slash"], "yumi": ["Yumi bow", "Yumi Arrow"]},
+    "oplita": [
+     "Hoplite",
+     "A farmer in peace and a soldier in war, he fights shoulder to shoulder with his neighbours. His shield also protects the comrade beside him.",
+     [
+      "Shield Wall",
+      "Phalanx Push"
+     ],
+     [
+      "The Phalanx",
+      "The Tortoise"
+     ]
+    ],
+    "spartana": [
+     "Spartan",
+     "In Sparta girls also run, wrestle and throw the javelin. She won the Olympic race with her chariot.",
+     [
+      "Javelin",
+      "Cry of Sparta"
+     ],
+     [
+      "The Phalanx",
+      "The Trojan Horse"
+     ]
+    ],
+    "peltasta": [
+     "Peltast",
+     "A light soldier with a small crescent shield. He throws javelins and runs off before the enemy can reach him.",
+     [
+      "Volley of Javelins",
+      "Hit and Run"
+     ],
+     [
+      "Ariadne's Thread",
+      "The Trojan Horse"
+     ]
+    ],
+    "stratego": [
+     "Strategist",
+     "He studied with the philosophers of Athens and knows every battle in history. He wins with cunning, like Odysseus.",
+     [
+      "Trickery",
+      "Battle Order"
+     ],
+     [
+      "The Trojan Horse",
+      "The Riddle"
+     ]
+    ]
+   },
+   "oggetti": {
+    "elmo": "Corinthian helmet",
+    "scudo": "Hoplite shield",
+    "ulivo": "Olive crown",
+    "civetta": "Athena's owl",
+    "schinieri": "Bronze greaves",
+    "anfora": "Amphora of Olympus"
+   }
+  },
+  "giapponesi": {
+   "n": "Japanese",
+   "d": "Honour, perfect katanas and cherry blossoms.",
+   "armi": {
+    "katana": [
+     "Katana",
+     "Katana Cut"
+    ],
+    "naginata": [
+     "Naginata",
+     "Naginata Slash"
+    ],
+    "yumi": [
+     "Yumi bow",
+     "Yumi Arrow"
+    ]
+   },
    "tipi": {
-    "samurai": ["Samurai", "He swore loyalty to his lord and follows bushidō, the way of the warrior. Every morning he polishes his katana like a treasure.", ["Iaijutsu", "Cross Cut"], ["Iai: the Flash", "Lesson of the Tengu"]],
-    "onna": ["Onna-bugeisha", "A woman warrior from a samurai family, she defends the castle when the men are away. With her naginata she keeps anyone at bay.", ["Naginata Circle", "Firm Guard"], ["Iai: the Flash", "The Oath"]],
-    "ninja": ["Ninja", "Raised in the mountains of Iga, he can vanish into the night. Nobody knows his true face.", ["Smoke Bomb", "Rain of Shuriken"], ["Lesson of the Tengu", "Iai: the Flash"]],
-    "monaco": ["Warrior monk", "He lives in a temple on Mount Hiei and prays every day, but when needed he takes up the naginata to defend the weak.", ["Prayer", "Staff Strike"], ["The Five Animals", "Healing Herbs"]]},
-   "oggetti": {"katana": "Master's katana", "omamori": "Temple charm", "kabuto": "Kabuto helmet", "ventaglio": "War fan", "sakura": "Cherry branch", "maschera": "Mempo mask"}},
-  "mongoli": {"n": "Mongols", "d": "The horse people of the endless steppe.",
-   "armi": {"arco": ["Composite bow", "Steppe Arrow"], "sciabola": ["Sabre", "Sabre Slash"], "lazo": ["Hooked spear", "Hook"]},
+    "samurai": [
+     "Samurai",
+     "He swore loyalty to his lord and follows bushidō, the way of the warrior. Every morning he polishes his katana like a treasure.",
+     [
+      "Iaijutsu",
+      "Cross Cut"
+     ],
+     [
+      "Iai: the Flash",
+      "Lesson of the Tengu"
+     ]
+    ],
+    "onna": [
+     "Onna-bugeisha",
+     "A woman warrior from a samurai family, she defends the castle when the men are away. With her naginata she keeps anyone at bay.",
+     [
+      "Naginata Circle",
+      "Firm Guard"
+     ],
+     [
+      "Iai: the Flash",
+      "The Oath"
+     ]
+    ],
+    "ninja": [
+     "Ninja",
+     "Raised in the mountains of Iga, he can vanish into the night. Nobody knows his true face.",
+     [
+      "Smoke Bomb",
+      "Rain of Shuriken"
+     ],
+     [
+      "Lesson of the Tengu",
+      "Iai: the Flash"
+     ]
+    ],
+    "monaco": [
+     "Warrior monk",
+     "He lives in a temple on Mount Hiei and prays every day, but when needed he takes up the naginata to defend the weak.",
+     [
+      "Prayer",
+      "Staff Strike"
+     ],
+     [
+      "The Five Animals",
+      "Healing Herbs"
+     ]
+    ]
+   },
+   "oggetti": {
+    "katana": "Master's katana",
+    "omamori": "Temple charm",
+    "kabuto": "Kabuto helmet",
+    "ventaglio": "War fan",
+    "sakura": "Cherry branch",
+    "maschera": "Mempo mask"
+   }
+  },
+  "mongoli": {
+   "n": "Mongols",
+   "d": "The horse people of the endless steppe.",
+   "armi": {
+    "arco": [
+     "Composite bow",
+     "Steppe Arrow"
+    ],
+    "sciabola": [
+     "Sabre",
+     "Sabre Slash"
+    ],
+    "lazo": [
+     "Hooked spear",
+     "Hook"
+    ]
+   },
    "tipi": {
-    "arciere": ["Horse archer", "He learned to shoot standing up in the saddle. He hits his target even turning backwards at a gallop.", ["Rain of Arrows", "Falcon Arrow"], ["Parthian Shot", "The Charge"]],
-    "lottatrice": ["Steppe wrestler", "No boy in her tribe has ever beaten her at wrestling. Whoever challenges her must bet a horse.", ["Wrestling Hold", "Throw"], ["The Charge", "Berserker Fury"]],
-    "guardia": ["Khan's guard", "He is part of the elite guard that watches the Khan's tent day and night. He has a horse for every season.", ["Leather Shield", "Guard's Charge"], ["The Oath", "Parthian Shot"]],
-    "sciamano": ["Shaman", "He speaks with the Eternal Sky and reads the future in bones. His drum calls the wind of the steppe.", ["Drum of the Sky", "Blessing"], ["Odin's Raven", "Healing Herbs"]]},
-   "oggetti": {"arco": "Khan's bow", "cavallo": "Steppe horse", "stendardo": "Horsehair standard", "pelliccia": "Fox fur", "tamburo": "Shaman's drum", "paiza": "Golden pass"}},
-  "africani": {"n": "Africans", "d": "The Zulu impis and the great kingdoms of Mali and Benin.",
-   "armi": {"iklwa": ["Iklwa and shield", "Iklwa Strike"], "knobkerrie": ["Knobkerrie club", "Club Blow"], "arco": ["Hunting bow", "Hunting Arrow"]},
+    "arciere": [
+     "Horse archer",
+     "He learned to shoot standing up in the saddle. He hits his target even turning backwards at a gallop.",
+     [
+      "Rain of Arrows",
+      "Falcon Arrow"
+     ],
+     [
+      "Parthian Shot",
+      "The Charge"
+     ]
+    ],
+    "lottatrice": [
+     "Steppe wrestler",
+     "No boy in her tribe has ever beaten her at wrestling. Whoever challenges her must bet a horse.",
+     [
+      "Wrestling Hold",
+      "Throw"
+     ],
+     [
+      "The Charge",
+      "Berserker Fury"
+     ]
+    ],
+    "guardia": [
+     "Khan's guard",
+     "He is part of the elite guard that watches the Khan's tent day and night. He has a horse for every season.",
+     [
+      "Leather Shield",
+      "Guard's Charge"
+     ],
+     [
+      "The Oath",
+      "Parthian Shot"
+     ]
+    ],
+    "sciamano": [
+     "Shaman",
+     "He speaks with the Eternal Sky and reads the future in bones. His drum calls the wind of the steppe.",
+     [
+      "Drum of the Sky",
+      "Blessing"
+     ],
+     [
+      "Odin's Raven",
+      "Healing Herbs"
+     ]
+    ]
+   },
+   "oggetti": {
+    "arco": "Khan's bow",
+    "cavallo": "Steppe horse",
+    "stendardo": "Horsehair standard",
+    "pelliccia": "Fox fur",
+    "tamburo": "Shaman's drum",
+    "paiza": "Golden pass"
+   }
+  },
+  "africani": {
+   "n": "Africans",
+   "d": "The Zulu impis and the great kingdoms of Mali and Benin.",
+   "armi": {
+    "iklwa": [
+     "Iklwa and shield",
+     "Iklwa Strike"
+    ],
+    "knobkerrie": [
+     "Knobkerrie club",
+     "Club Blow"
+    ],
+    "arco": [
+     "Hunting bow",
+     "Hunting Arrow"
+    ]
+   },
    "tipi": {
-    "impi": ["Zulu warrior", "He runs barefoot for miles under the sun without stopping. His regiment attacks in the buffalo horns formation, surrounding the enemy.", ["Barefoot Charge", "Buffalo Horns"], ["The Buffalo Horns", "The Charge"]],
-    "cavaliere": ["Knight of Mali", "A knight of the Mali Empire, the richest kingdom in the world. His horse wears golden bells.", ["Golden Charge", "Hide Shield"], ["The Legend of Kirina", "The Oath"]],
-    "amazzone": ["Dahomey warrior", "She belongs to the famous regiment of women warriors of the kingdom of Dahomey. She trains by leaping over thorns.", ["Leap over the Thorns", "War Cry"], ["The Buffalo Horns", "Parthian Shot"]],
-    "griot": ["Griot", "Keeper of his people's stories, he tells them playing the kora. His songs remind heroes who they are.", ["Song of the Kora", "Ancient Tale"], ["All the Stories", "Healing Herbs"]]},
-   "oggetti": {"scudo": "Hide shield", "collana": "Lion necklace", "maschera": "Benin mask", "oro": "Gold of Mali", "kora": "Griot's kora", "piume": "Ostrich feathers"}}
+    "impi": [
+     "Zulu warrior",
+     "He runs barefoot for miles under the sun without stopping. His regiment attacks in the buffalo horns formation, surrounding the enemy.",
+     [
+      "Barefoot Charge",
+      "Buffalo Horns"
+     ],
+     [
+      "The Buffalo Horns",
+      "The Charge"
+     ]
+    ],
+    "cavaliere": [
+     "Knight of Mali",
+     "A knight of the Mali Empire, the richest kingdom in the world. His horse wears golden bells.",
+     [
+      "Golden Charge",
+      "Hide Shield"
+     ],
+     [
+      "The Legend of Kirina",
+      "The Oath"
+     ]
+    ],
+    "amazzone": [
+     "Dahomey warrior",
+     "She belongs to the famous regiment of women warriors of the kingdom of Dahomey. She trains by leaping over thorns.",
+     [
+      "Leap over the Thorns",
+      "War Cry"
+     ],
+     [
+      "The Buffalo Horns",
+      "Parthian Shot"
+     ]
+    ],
+    "griot": [
+     "Griot",
+     "Keeper of his people's stories, he tells them playing the kora. His songs remind heroes who they are.",
+     [
+      "Song of the Kora",
+      "Ancient Tale"
+     ],
+     [
+      "All the Stories",
+      "Healing Herbs"
+     ]
+    ]
+   },
+   "oggetti": {
+    "scudo": "Hide shield",
+    "collana": "Lion necklace",
+    "maschera": "Benin mask",
+    "oro": "Gold of Mali",
+    "kora": "Griot's kora",
+    "piume": "Ostrich feathers"
+   }
+  }
  },
  "pas": {
-  "romani.legionario": ["Discipline", "Trained every day: takes 10% less damage."],
-  "romani.centurione": ["Commander", "While teammates are still standing, takes 20% less damage."],
-  "romani.gladiatore": ["Fury of the arena", "Below half health deals +25% damage."],
-  "romani.sagittario": ["Eye of Crete", "+10% dodge."],
-  "celti.guerriero": ["Fury of the clan", "Below half health deals +25% damage."],
-  "celti.druido": ["Wisdom of the woods", "+20% damage against faster enemies."],
-  "celti.auriga": ["Revenge of the clan", "When an ally is knocked out, deals +30% damage for the rest of the battle."],
-  "celti.cacciatore": ["Ambush", "+30% damage against an enemy that has just entered the field."],
-  "germani.berserker": ["Bear skin", "Below half health deals +25% damage."],
-  "germani.scudiera": ["Oath of the shield", "When a teammate is knocked out, recovers 20% health and deals +20% damage."],
-  "germani.cacciatore": ["Ambush", "+30% damage against an enemy that has just entered the field."],
-  "germani.scaldo": ["Song of heroes", "Teammates entering the field deal +20% damage with their first hit."],
-  "arabi.faris": ["Desert courage", "+30% damage against enemies healthier or higher level than him."],
-  "arabi.guardia": ["Chain mail", "Enemy basic attacks deal 15% less damage to him."],
-  "arabi.arciera": ["Light step", "+10% dodge."],
-  "arabi.sapiente": ["Shining mirror", "The first special attack he takes deals half damage, and the other half goes back to the enemy."],
-  "greci.oplita": ["Shoulder to shoulder", "While teammates are still standing, takes 20% less damage."],
-  "greci.spartana": ["Pride of Sparta", "+25% damage when she has more health (in %) than the enemy."],
-  "greci.peltasta": ["Hit and run", "+10% dodge."],
-  "greci.stratego": ["Cunning of Odysseus", "The first special attack he takes deals half damage, and the other half goes back to the enemy."],
-  "giapponesi.samurai": ["Bushidō", "The first hit after entering the field deals 30% more damage."],
-  "giapponesi.onna": ["Lacquered armour", "Enemy basic attacks deal 15% less damage to her."],
-  "giapponesi.ninja": ["Shadow", "+10% dodge."],
-  "giapponesi.monaco": ["Calm of the temple", "+20% damage against faster enemies."],
-  "mongoli.arciere": ["Falcon's eye", "+20% damage against faster enemies."],
-  "mongoli.lottatrice": ["Never defeated", "Her basic attacks break the enemy's shield and fury."],
-  "mongoli.guardia": ["Khan's guard", "Takes 10% less damage."],
-  "mongoli.sciamano": ["Voice of the Sky", "Teammates entering the field deal +20% damage with their first hit."],
-  "africani.impi": ["Barefoot run", "Trained to run for miles: +10% dodge."],
-  "africani.cavaliere": ["Heart of Mali", "The first time he drops below 25% health he recovers 20%. His special move weakens enemies."],
-  "africani.amazzone": ["Leap over the thorns", "+10% dodge."],
-  "africani.griot": ["Memory of the people", "Teammates entering the field deal +20% damage with their first hit."]
+  "romani.legionario": [
+   "Discipline",
+   "Trained every day: takes 10% less damage."
+  ],
+  "romani.centurione": [
+   "Commander",
+   "While teammates are still standing, takes 20% less damage."
+  ],
+  "romani.gladiatore": [
+   "Fury of the arena",
+   "Below half health deals +25% damage."
+  ],
+  "romani.sagittario": [
+   "Eye of Crete",
+   "+10% dodge."
+  ],
+  "celti.guerriero": [
+   "Fury of the clan",
+   "Below half health deals +25% damage."
+  ],
+  "celti.druido": [
+   "Wisdom of the woods",
+   "+20% damage against faster enemies."
+  ],
+  "celti.auriga": [
+   "Revenge of the clan",
+   "When an ally is knocked out, deals +30% damage for the rest of the battle."
+  ],
+  "celti.cacciatore": [
+   "Ambush",
+   "+30% damage against an enemy that has just entered the field."
+  ],
+  "germani.berserker": [
+   "Bear skin",
+   "Below half health deals +25% damage."
+  ],
+  "germani.scudiera": [
+   "Oath of the shield",
+   "When a teammate is knocked out, recovers 20% health and deals +20% damage."
+  ],
+  "germani.cacciatore": [
+   "Ambush",
+   "+30% damage against an enemy that has just entered the field."
+  ],
+  "germani.scaldo": [
+   "Song of heroes",
+   "Teammates entering the field deal +20% damage with their first hit."
+  ],
+  "arabi.faris": [
+   "Desert courage",
+   "+30% damage against enemies healthier or higher level than him."
+  ],
+  "arabi.guardia": [
+   "Chain mail",
+   "Enemy basic attacks deal 15% less damage to him."
+  ],
+  "arabi.arciera": [
+   "Light step",
+   "+10% dodge."
+  ],
+  "arabi.sapiente": [
+   "Shining mirror",
+   "The first special attack he takes deals half damage, and the other half goes back to the enemy."
+  ],
+  "greci.oplita": [
+   "Shoulder to shoulder",
+   "While teammates are still standing, takes 20% less damage."
+  ],
+  "greci.spartana": [
+   "Pride of Sparta",
+   "+25% damage when she has more health (in %) than the enemy."
+  ],
+  "greci.peltasta": [
+   "Hit and run",
+   "+10% dodge."
+  ],
+  "greci.stratego": [
+   "Cunning of Odysseus",
+   "The first special attack he takes deals half damage, and the other half goes back to the enemy."
+  ],
+  "giapponesi.samurai": [
+   "Bushidō",
+   "The first hit after entering the field deals 30% more damage."
+  ],
+  "giapponesi.onna": [
+   "Lacquered armour",
+   "Enemy basic attacks deal 15% less damage to her."
+  ],
+  "giapponesi.ninja": [
+   "Shadow",
+   "+10% dodge."
+  ],
+  "giapponesi.monaco": [
+   "Calm of the temple",
+   "+20% damage against faster enemies."
+  ],
+  "mongoli.arciere": [
+   "Falcon's eye",
+   "+20% damage against faster enemies."
+  ],
+  "mongoli.lottatrice": [
+   "Never defeated",
+   "Her basic attacks break the enemy's shield and fury."
+  ],
+  "mongoli.guardia": [
+   "Khan's guard",
+   "Takes 10% less damage."
+  ],
+  "mongoli.sciamano": [
+   "Voice of the Sky",
+   "Teammates entering the field deal +20% damage with their first hit."
+  ],
+  "africani.impi": [
+   "Barefoot run",
+   "Trained to run for miles: +10% dodge."
+  ],
+  "africani.cavaliere": [
+   "Heart of Mali",
+   "The first time he drops below 25% health he recovers 20%. His special move weakens enemies."
+  ],
+  "africani.amazzone": [
+   "Leap over the thorns",
+   "+10% dodge."
+  ],
+  "africani.griot": [
+   "Memory of the people",
+   "Teammates entering the field deal +20% damage with their first hit."
+  ]
  },
- "hair": {"castani": "brown", "biondi": "blond", "neri": "black", "rossi": "red", "bianchi": "white", "blu": "blue"},
- "cape": {"rosso": "red", "verde": "green", "blu": "blue", "viola": "purple", "oro": "gold", "nero": "black", "bianco": "white", "marrone": "brown"}
+ "hair": {
+  "castani": "brown",
+  "biondi": "blond",
+  "neri": "black",
+  "rossi": "red",
+  "bianchi": "white",
+  "blu": "blue"
+ },
+ "cape": {
+  "rosso": "red",
+  "verde": "green",
+  "blu": "blue",
+  "viola": "purple",
+  "oro": "gold",
+  "nero": "black",
+  "bianco": "white",
+  "marrone": "brown"
+ },
+ "st": {
+  "romani": "Comes from a village in Latium and swore loyalty to the Legion. Has marched from the mists of Britain to the deserts of Egypt: now the Arena of Time awaits their name.",
+  "celti": "Comes from a hillfort in Gaul, where druids tell tales of heroes around the fire. Paints their face blue before every battle: now the Arena of Time awaits their name.",
+  "germani": "Comes from a village on the fjord, where the dragon ships set sail every spring. Knows the runes and the sagas of the ancestors: now the Arena of Time awaits their name.",
+  "arabi": "Comes from a city of blue domes on the Silk Road, among merchants, poets and astronomers. Crosses the desert on horseback guided by the stars: now the Arena of Time awaits their name.",
+  "greci": "Comes from a small town by the sea, among olive trees and marble temples. Has fought in the phalanx shoulder to shoulder with their neighbours: now the Arena of Time awaits their name.",
+  "giapponesi": "Comes from a castle among the cherry trees, from a family of warriors who follow bushidō. Every morning polishes their blade like a treasure: now the Arena of Time awaits their name.",
+  "mongoli": "Comes from the endless steppe, where you learn to ride before you can walk. Hits the target with the bow even at a gallop: now the Arena of Time awaits their name.",
+  "africani": "Comes from a great African kingdom, where griots sing the deeds of heroes playing the kora. Runs for miles under the sun without stopping: now the Arena of Time awaits their name."
+ }
 }
