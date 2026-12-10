@@ -1,0 +1,232 @@
+{
+ "def": {
+  "romani_m": "gladio",
+  "romani_f": "gladio",
+  "celti_m": "spadalunga",
+  "celti_f": "lancia",
+  "germani_m": "ascia",
+  "germani_f": "framea",
+  "arabi_m": "scimitarra",
+  "arabi_f": "arco",
+  "greci_m": "dory",
+  "greci_f": "dory",
+  "giapponesi_m": "katana",
+  "giapponesi_f": "naginata",
+  "mongoli_m": "arco",
+  "mongoli_f": "sciabola",
+  "africani_m": "iklwa",
+  "africani_f": "arco"
+ },
+ "reqs": [
+  {
+   "index": 0,
+   "body": "romani_m",
+   "arma": "pilum",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a short Roman gladius sword, he now holds a Roman pilum javelin with a long wooden shaft and a long thin iron point, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 1,
+   "body": "romani_m",
+   "arma": "arco",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a short Roman gladius sword, he now holds a wooden composite bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 2,
+   "body": "romani_f",
+   "arma": "pilum",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a short Roman gladius sword, she now holds a Roman pilum javelin with a long wooden shaft and a long thin iron point, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 3,
+   "body": "romani_f",
+   "arma": "arco",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a short Roman gladius sword, she now holds a wooden composite bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 4,
+   "body": "celti_m",
+   "arma": "lancia",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a long iron Celtic sword, he now holds a hunting spear with a wooden shaft, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 5,
+   "body": "celti_m",
+   "arma": "fionda",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a long iron Celtic sword, he now holds a leather sling with a round stone, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 6,
+   "body": "celti_f",
+   "arma": "spadalunga",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a hunting spear with a wooden shaft, she now holds a long iron Celtic sword, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 7,
+   "body": "celti_f",
+   "arma": "fionda",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a hunting spear with a wooden shaft, she now holds a leather sling with a round stone, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 8,
+   "body": "germani_m",
+   "arma": "framea",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a Viking bearded axe, he now holds a spear with a wooden shaft, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 9,
+   "body": "germani_m",
+   "arma": "spada",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a Viking bearded axe, he now holds a Viking sword with runes engraved on the blade, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 10,
+   "body": "germani_f",
+   "arma": "ascia",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a spear with a wooden shaft, she now holds a Viking bearded axe, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 11,
+   "body": "germani_f",
+   "arma": "spada",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a spear with a wooden shaft, she now holds a Viking sword with runes engraved on the blade, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 12,
+   "body": "arabi_m",
+   "arma": "lancia",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a curved scimitar, he now holds a long cavalry lance with a wooden shaft, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 13,
+   "body": "arabi_m",
+   "arma": "arco",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a curved scimitar, he now holds a wooden composite bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 14,
+   "body": "arabi_f",
+   "arma": "scimitarra",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a wooden composite bow, she now holds a curved scimitar, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 15,
+   "body": "arabi_f",
+   "arma": "lancia",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a wooden composite bow, she now holds a long cavalry lance with a wooden shaft, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 16,
+   "body": "greci_m",
+   "arma": "xiphos",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a long spear with a wooden shaft, he now holds a short leaf-shaped xiphos sword, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 17,
+   "body": "greci_m",
+   "arma": "arco",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a long spear with a wooden shaft, he now holds a wooden bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 18,
+   "body": "greci_f",
+   "arma": "xiphos",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a long spear with a wooden shaft, she now holds a short leaf-shaped xiphos sword, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 19,
+   "body": "greci_f",
+   "arma": "arco",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a long spear with a wooden shaft, she now holds a wooden bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 20,
+   "body": "giapponesi_m",
+   "arma": "naginata",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a katana, he now holds a naginata polearm, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 21,
+   "body": "giapponesi_m",
+   "arma": "yumi",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a katana, he now holds a tall Japanese yumi bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 22,
+   "body": "giapponesi_f",
+   "arma": "katana",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a naginata polearm, she now holds a katana, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 23,
+   "body": "giapponesi_f",
+   "arma": "yumi",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a naginata polearm, she now holds a tall Japanese yumi bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 24,
+   "body": "mongoli_m",
+   "arma": "sciabola",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a wooden composite bow, he now holds a curved sabre, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 25,
+   "body": "mongoli_m",
+   "arma": "lazo",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a wooden composite bow, he now holds a spear with a small hook under the blade, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 26,
+   "body": "mongoli_f",
+   "arma": "arco",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a curved sabre, she now holds a wooden composite bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 27,
+   "body": "mongoli_f",
+   "arma": "lazo",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a curved sabre, she now holds a spear with a small hook under the blade, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 28,
+   "body": "africani_m",
+   "arma": "knobkerrie",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a short iklwa stabbing spear, he now holds a wooden knobkerrie club, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 29,
+   "body": "africani_m",
+   "arma": "arco",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a short iklwa stabbing spear, he now holds a wooden hunting bow, gripped firmly in the hand in a natural way. If there is a shield, it is now carried on the back. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 30,
+   "body": "africani_f",
+   "arma": "iklwa",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a wooden hunting bow, she now holds a short iklwa stabbing spear, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  },
+  {
+   "index": 31,
+   "body": "africani_f",
+   "arma": "knobkerrie",
+   "prompt": "Exactly the same character as the reference image: same pose, same face, same body, same flat bright pure magenta (#FF00FF) hair, same flat bright pure cyan (#00FFFF) clothes, same armour and accessories, same chibi 3D vinyl-toy style and lighting. Change only the weapon: instead of a wooden hunting bow, she now holds a wooden knobkerrie club, gripped firmly in the hand in a natural way. If there is a shield it stays exactly the same. No other magenta, pink, purple, cyan, blue or teal anywhere. Transparent background, no shadow on the ground, no text."
+  }
+ ],
+ "jobs": {
+  "romani_m": "c354576b-67f7-40c5-9496-5450353f09bf",
+  "romani_f": "543bc0e6-e8df-4b49-be41-a0bb62f897df",
+  "celti_m": "0caef3c0-d63c-44ad-a9b4-c6d76731c8b0",
+  "celti_f": "4fd43615-1987-451e-afa9-73dbd9cc6622",
+  "germani_m": "adb294a1-b0f6-4a0c-a422-b7355ea1fd1b",
+  "germani_f": "a95d6b25-246b-4e6a-b0c6-9d0f94633c3e",
+  "arabi_m": "435382b9-175a-41bc-972f-2b382726576c",
+  "arabi_f": "121d458f-542e-407d-841f-15fc764c837b",
+  "greci_m": "60381107-faaf-40cf-b04b-3f38170537b5",
+  "greci_f": "eafc05eb-f394-4de2-a74a-c2e3f2143fb9",
+  "giapponesi_m": "dbe73ab7-61dc-4c61-8392-c076031d5c97",
+  "giapponesi_f": "8fc8d4f0-fa3c-4f31-8c37-50c8742eb98c",
+  "mongoli_m": "cedf5f11-0067-43cb-9824-87fcc03b2b89",
+  "mongoli_f": "868c535d-278f-486f-990e-045ae09a4291",
+  "africani_m": "4abd900a-04a0-4a89-9168-2d2104824243",
+  "africani_f": "9e4ffe02-93a6-4d11-b0e2-77ba1f27f93f"
+ }
+}

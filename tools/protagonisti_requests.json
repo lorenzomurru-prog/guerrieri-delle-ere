@@ -1,0 +1,77 @@
+[
+ {
+  "index": 0,
+  "name": "romani_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Roman legionary man, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Short messy hair coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His tunic and his cape are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: segmented steel armour, brown leather straps, sandals, a gladius sword in hand, a rectangular brown leather scutum shield with bronze edges. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 1,
+  "name": "romani_f",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Roman woman warrior, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Hair tied in a braided bun coloured a flat bright pure magenta (#FF00FF) with simple soft shading. Her tunic and her short cape are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: bronze and leather armour, sandals, a gladius sword in hand, a round bronze shield. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 2,
+  "name": "celti_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Celtic man warrior, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Long wild hair and a moustache coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His cloak and his tunic are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather belt and boots, bronze torque necklace, a long iron sword in hand, an oval wooden shield with bronze boss. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 3,
+  "name": "germani_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Viking Germanic man warrior, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Long hair with braids and a braided beard coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His tunic and his cloak are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown fur on the shoulders, leather belt and boots, a bearded axe in hand, a round wooden shield with iron boss. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 4,
+  "name": "germani_f",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Viking shieldmaiden, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Long hair with two braids coloured a flat bright pure magenta (#FF00FF) with simple soft shading. Her tunic and her cloak are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather vest and boots, silver arm ring, a spear in hand, a round wooden shield with iron boss. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 5,
+  "name": "arabi_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Arab desert cavalry warrior man with olive skin, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Short curly hair and a short beard, both coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His long robe and his cloak are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather belt and boots, golden details, a thin golden headband, a curved scimitar in hand, a small round leather shield. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 6,
+  "name": "arabi_f",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Arab woman archer with olive skin, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Long hair tied in a high ponytail coloured a flat bright pure magenta (#FF00FF) with simple soft shading. Her long robe and her sash are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather bracers and boots, golden details, a composite bow in hand, a leather quiver of arrows on her back. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 7,
+  "name": "greci_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young ancient Greek hoplite man, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Short curly hair coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His short chiton tunic and his cape are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: bronze cuirass and greaves, sandals, a long spear in hand, a round bronze aspis shield. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 8,
+  "name": "greci_f",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Spartan woman warrior, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Hair in a long ponytail coloured a flat bright pure magenta (#FF00FF) with simple soft shading. Her short chiton tunic and her cape are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: bronze breastplate and greaves, sandals, a long spear in hand, a round bronze shield. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 9,
+  "name": "giapponesi_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Japanese samurai man, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Hair tied in a samurai topknot coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His kimono, his hakama trousers and his haori jacket are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: dark brown lacquered armour plates, straw sandals, a katana in hand. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 10,
+  "name": "giapponesi_f",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Japanese onna-bugeisha woman warrior, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Long hair tied with a white ribbon coloured a flat bright pure magenta (#FF00FF) with simple soft shading. Her kimono and her hakama trousers are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather armour plates, straw sandals, a naginata polearm in hand. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 11,
+  "name": "mongoli_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Mongol steppe warrior man, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Hair in braided loops at the sides coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His long deel robe is coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather belt and boots, brown fur trim, golden buttons, a composite bow in hand, a sabre at the belt. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 12,
+  "name": "mongoli_f",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Mongol woman warrior wrestler, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Two long braids coloured a flat bright pure magenta (#FF00FF) with simple soft shading. Her long deel robe is coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather belt and boots, brown fur trim, golden buttons, a sabre in hand. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 13,
+  "name": "africani_m",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Zulu warrior man with dark skin, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Short afro hair coloured a flat bright pure magenta (#FF00FF) with simple soft shading. His loincloth and his short shoulder cape are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown and white cowhide oval shield, leather arm bands, an iklwa short spear in hand. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ },
+ {
+  "index": 14,
+  "name": "africani_f",
+  "prompt": "Same chibi 3D vinyl-toy character style, proportions, lighting and rendering as the reference images. A young Dahomey woman warrior with dark skin, full body, three-quarter view facing right, standing heroic pose, no helmet and no hat so the hair is fully visible. Hair in long braids coloured a flat bright pure magenta (#FF00FF) with simple soft shading. Her tunic and her waist wrap are coloured a flat bright pure cyan (#00FFFF) with simple soft shading. Everything else in natural earthy colours: brown leather belt, cowrie shell necklace, a hunting bow in hand, a leather quiver of arrows on her back. No other magenta, pink, purple, cyan, blue or teal anywhere in the image, no tattoos, no face paint. Transparent background, no shadow on the ground, no text."
+ }
+]

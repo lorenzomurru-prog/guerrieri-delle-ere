@@ -1241,6 +1241,14 @@ html{background:#0c0f2c}
 .he-moves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .he-move{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:#1a2036;color:#fff;font:inherit;cursor:pointer;text-align:center}
 .he-move.on{border-color:var(--gold)}.he-move.locked{opacity:.5;cursor:default}.he-move small{font-size:11px;color:#9fb0c8}
+.cr-sex{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.cr-sex button{font:inherit;font-weight:800;padding:8px 22px;border-radius:99px;border:2px solid rgba(255,255,255,.2);background:#1a2036;color:#fff;cursor:pointer}.cr-sex button.on{border-color:var(--gold);background:rgba(255,194,58,.18)}
+.cr-wp{width:96px;height:96px;flex:none}.cr-wp .wimg{width:100%;height:100%;object-fit:contain}
+.he-arms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.he-arm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:#1a2036;color:#fff;font:inherit;cursor:pointer}
+.he-arm span{width:78px;height:78px}.he-arm .wimg{width:100%;height:100%;object-fit:contain}.he-arm b{font-size:12px}.he-arm small{font-size:10px;color:#ffd77a}.he-arm.on{border-color:var(--gold);background:rgba(255,194,58,.12)}
+.flip .heroimg{animation:heroBreath 2.6s ease-in-out infinite;transform-origin:50% 96%}
+@keyframes heroBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
 </style>
 </head>
 <body>
@@ -2010,7 +2018,7 @@ function onAllyKO(dead){
 const byId=id=>(id==='eroe'&&HERO_D)||ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id)||NUOVI.find(r=>r.id===id);
 
 // ===================== GRAFICA =====================
-const warriorImg=(d,cls='')=>d.emo?`<span class="wimg emo ${cls}" style="--hue:${d.hue||0}deg">${d.emo}</span>`:`<img class="wimg ${cls}" src="assets/warriors/${d.art||d.id}.webp" alt="${d.name}" draggable="false" loading="lazy" decoding="async">`;
+const warriorImg=(d,cls='')=>d.heroH?heroImg(d.heroH,cls):d.emo?`<span class="wimg emo ${cls}" style="--hue:${d.hue||0}deg">${d.emo}</span>`:`<img class="wimg ${cls}" src="assets/warriors/${d.art||d.id}.webp" alt="${d.name}" draggable="false" loading="lazy" decoding="async">`;
 // guerrieri che hanno la posa di combattimento di tre quarti (rivolta a destra)
 // guerrieri con le 5 pose animate di tre quarti (assets/pose/<id>_<posa>.webp)
 const POSES=Object.fromEntries([...ROSTER,...MONSTERS].filter(d=>!d.emo).map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
@@ -2167,8 +2175,25 @@ const OGGETTI={
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
 const HERO_ID='eroe';
 const popOf=id=>POPOLI.find(p=>p.id===id), tipoOf=h=>{const p=popOf(h.pop); return p&&p.tipi.find(t=>t.id===h.tipo);};
-const heroArt=h=>`pr_${h.pop}_${h.tipo}`;
-const HERO_ART_READY=[]; // disegni del protagonista già fatti (pr_<popolo>_<tipo>)
+const CAPE=[['rosso','#aa2823'],['verde','#2a7040'],['blu','#2a46a0'],['viola','#7a3590'],['oro','#c49a2a'],['nero','#2c2c32'],['bianco','#d8d6cf'],['marrone','#7a4e2c']];
+// disegni: assets/eroi/<popolo>_<m|f>_<arma>.webp con capelli magenta e vestiti azzurro puro, ricolorati qui sotto con i colori scelti
+const heroSex=h=>h.sex||(FEM_T.includes(h.pop+'.'+h.tipo)?'f':'m');
+const heroArtSrc=h=>`assets/eroi/${h.pop}_${heroSex(h)}_${h.arma||popOf(h.pop).armi[0].id}.webp`;
+const colOf=(L,n,def)=>(L.find(x=>x[0]===n)||L.find(x=>x[0]===def))[1];
+const HERO_PAINT={}, HERO_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const heroPaintKey=h=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso');
+function heroPaint(h){ const k=heroPaintKey(h); if(HERO_PAINT[k]&&HERO_PAINT[k]!==1)return HERO_PAINT[k]; if(HERO_PAINT[k]===1)return null; HERO_PAINT[k]=1;
+  const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), hc=hx(colOf(HAIR,h.hair,'castani')), cc=hx(colOf(CAPE,h.cape,'rosso'));
+  const im=new Image(); im.onload=()=>{ try{ const cv=document.createElement('canvas'); cv.width=im.naturalWidth; cv.height=im.naturalHeight; const x=cv.getContext('2d'); x.drawImage(im,0,0);
+      const D=x.getImageData(0,0,cv.width,cv.height), q=D.data;
+      for(let i=0;i<q.length;i+=4){ if(q[i+3]<10)continue; const r=q[i],g=q[i+1],b=q[i+2], mx=Math.max(r,g,b), d=mx-Math.min(r,g,b); if(!mx||d/mx<.3)continue;
+        let hu=(mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60; if(hu<0)hu+=360;
+        const c=hu>270&&hu<345?hc:hu>160&&hu<205?cc:null; if(!c)continue; const f=Math.min(1.4,mx/255*1.15);
+        q[i]=Math.min(255,c[0]*f); q[i+1]=Math.min(255,c[1]*f); q[i+2]=Math.min(255,c[2]*f); }
+      x.putImageData(D,0,0); HERO_PAINT[k]=cv.toDataURL('image/png'); }catch(e){ HERO_PAINT[k]=im.src; }
+    document.querySelectorAll('img.heroimg').forEach(e=>{ if(e.dataset.k===k)e.src=HERO_PAINT[k]; }); };
+  im.onerror=()=>{ delete HERO_PAINT[k]; }; im.src=heroArtSrc(h); return null; }
+const heroImg=(h,cls='')=>{ const k=heroPaintKey(h), src=heroPaint(h); return `<img class="wimg heroimg ${cls}" data-k="${k}" src="${src||HERO_BLANK}" alt="" draggable="false">`; };
 const itemOf=(pop,id)=>{const o=(OGGETTI[pop]||[]).find(x=>x[0]===id); return o&&{id:o[0],n:o[1],ic:o[2],fx:o[3]};};
 function uniqMove(key){ for(const d of [...ROSTER,...MONSTERS,...NUOVI]){ const u=d.moves&&d.moves.find(m=>m.u===key); if(u)return u; } return null; }
 // costruisce la scheda del tuo eroe a partire dalle scelte
@@ -2177,7 +2202,7 @@ function buildHeroD(h){
   const lvl=(h.lvl||1), sk=t.sk[(h.skill||0)%t.sk.length], uk=h.ult?2:0, base=uniqMove(t.ul[uk+1])||{p:1.5,k:'dmg',cd:4};
   const [atk,spc,def,hp,spd]=t.s, fx=heroFx(h);
   const d={id:HERO_ID,name:h.name||t.nome,type:t.type,r:t.r,role:t.r,rar:'E',s:t.s,st:{atk,spc,def,hp,spd},tipo:1,hero:1,pas:t.pas,
-    art:HERO_ART_READY.includes(heroArt(h))?heroArt(h):t.ph, hair:h.hair, w:w.w,
+    heroH:h, w:w.w,
     era:`${p.n} · ${t.n}`,bio:t.st,passive:heroPassive(t,h.pop),quote:'',
     moves:[M(w.m,1,'dmg'),sk,U(t.ul[uk],base.p,base.k,base.cd,t.ul[uk+1])]};
   d.hp=Math.round((80+hp*16)*(1+(fx.hp||0))); d.atk=(12+atk*1.8)*(1+(fx.atk||0)); d.spc=(12+spc*1.8)*(1+(fx.spc||0));
@@ -2227,38 +2252,38 @@ var HERO_D=null;
 const FEM_T=['celti.auriga','germani.scudiera','arabi.arciera','greci.spartana','giapponesi.onna','mongoli.lottatrice','africani.amazzone'];
 function heroSync(){
   let h=null; try{ h=S&&S.hero; }catch(e){ h=HERO_BOOT; } h=h||HERO_BOOT; HERO_D=h?buildHeroD(h):null; if(!HERO_D)return null;
-  if(FEM_T.includes(h.pop+'.'+h.tipo))HERO_D.fem=1;
-  try{ WEAPON[HERO_ID]=HERO_D.w; }catch(e){} try{ POSES[HERO_ID]=1; POSE.add(HERO_ID); }catch(e){} return HERO_D; }
+  if(heroSex(h)==='f')HERO_D.fem=1;
+  try{ WEAPON[HERO_ID]=HERO_D.w; }catch(e){} try{ delete POSES[HERO_ID]; POSE.delete(HERO_ID); }catch(e){} return HERO_D; }
 // all'avvio la scheda serve prima di caricare il salvataggio (altrimenti l'eroe verrebbe scartato)
 const HERO_BOOT=(()=>{ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); return s&&s.hero||null; }catch(e){ return null; } })();
 heroSync();
 
 // ---------- creazione dell'eroe: popolo → tipologia → aspetto e nome → arma ----------
 let HC=null;
-function heroCreate(first){ HC={first:!!first,step:0,pop:null,tipo:null,hair:'castani',name:'',arma:null}; heroCreateDraw(); }
+function heroCreate(first){ HC={first:!!first,step:0,pop:null,tipo:null,hair:'castani',cape:'rosso',sex:null,name:'',arma:null}; heroCreateDraw(); }
 function hcBack(){ if(!HC)return; if(HC.step===0){ HC.first?null:home(); return; } HC.step--; heroCreateDraw(); }
-function hcPick(k,v){ HC[k]=v; sfx('pop'); if(k==='tipo'){ const t=tipoOf(HC); HC.name=t.nome; } if(k!=='hair'){ HC.step++; } heroCreateDraw(); }
+function hcPick(k,v){ HC[k]=v; sfx('pop'); if(k==='tipo'){ const t=tipoOf(HC); HC.name=t.nome; HC.sex=FEM_T.includes(HC.pop+'.'+HC.tipo)?'f':'m'; } if(!['hair','cape','sex'].includes(k)){ HC.step++; } heroCreateDraw(); }
 function heroCreateDraw(){
   const steps=['Popolo','Guerriero','Aspetto','Arma'], p=HC.pop&&popOf(HC.pop), t=HC.tipo&&tipoOf(HC);
   const bar=`<div class="cr-steps">${steps.map((n,i)=>`<span class="${i===HC.step?'on':i<HC.step?'ok':''}">${i+1}. ${n}</span>`).join('')}</div>`;
   let body='';
   if(HC.step===0) body=`<div class="subt">Da quale popolo viene il tuo eroe?</div><div class="cr-grid">${POPOLI.map(q=>`<button class="cr-card" style="--c:${q.col}" onclick="hcPick('pop','${q.id}')"><span class="cr-ic">${q.ic}</span><b>${q.n}</b><small>${q.d}</small></button>`).join('')}</div>`;
   else if(HC.step===1) body=`<div class="subt">${p.ic} ${p.n}: che tipo di guerriero sei?</div><div class="cr-list">${p.tipi.map(x=>{ const d=byIdRaw(x.ph);
-      return `<button class="cr-tipo t-${x.type}" onclick="hcPick('tipo','${x.id}')"><span class="cr-ti">${d?warriorImg(d):''}</span><span class="cr-tt"><span><b>${x.nome}</b> · ${x.n}</span><small>${TYPES[x.type].icon} ${TYPES[x.type].name} · ${ROLES[x.r].ic} ${ROLES[x.r].n}</small><em>${x.st}</em></span></button>`; }).join('')}</div>`;
-  else if(HC.step===2){ const d=byIdRaw(t.ph);
-    body=`<div class="cr-prev">${d?warriorImg(d):''}</div><div class="subt">Come si chiama?</div>
+      return `<button class="cr-tipo t-${x.type}" onclick="hcPick('tipo','${x.id}')"><span class="cr-ti">${heroImg({pop:HC.pop,tipo:x.id,hair:HC.hair,cape:HC.cape})}</span><span class="cr-tt"><span><b>${x.nome}</b> · ${x.n}</span><small>${TYPES[x.type].icon} ${TYPES[x.type].name} · ${ROLES[x.r].ic} ${ROLES[x.r].n}</small><em>${x.st}</em></span></button>`; }).join('')}</div>`;
+  else if(HC.step===2){
+    body=`<div class="cr-prev">${heroImg(HC)}</div><div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${heroSex(HC)===k?'on':''}" onclick="hcPick('sex','${k}')">${n}</button>`).join('')}</div><div class="subt">Come si chiama?</div>
       <input class="cr-name" id="hcName" maxlength="14" value="${HC.name.replace(/"/g,'')}" oninput="HC.name=this.value">
       <div class="subt" style="margin-top:10px">Colore dei capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${HC.hair===n?'on':''}" style="background:${c}" title="${n}" onclick="hcPick('hair','${n}')"></button>`).join('')}</div>
-      <div class="cr-note">${HERO_ART_READY.includes(`pr_${HC.pop}_${HC.tipo}`)?'':'🎨 Il disegno definitivo del tuo eroe sta arrivando: per ora vedi un guerriero simile.'}</div>
+      <div class="subt" style="margin-top:10px">Colore del mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${HC.cape===n?'on':''}" style="background:${c}" title="${n}" onclick="hcPick('cape','${n}')"></button>`).join('')}</div>
       <button class="btn gold" style="margin-top:12px" onclick="HC.name=(document.getElementById('hcName').value||'').trim()||tipoOf(HC).nome; HC.step=3; sfx('pop'); heroCreateDraw()">Avanti ▶</button>`; }
-  else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-ic">${a.ic}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
+  else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
   screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
     ${HC.step>0?`<button class="btn small ghost" style="margin-top:12px" onclick="hcBack()">◀ Indietro</button>`:''}</div>`);
 }
 const FX_N={atk:'⚔️ Attacco',hp:'❤️ Vita',spc:'✨ Speciale'};
 const fxTxt=fx=>Object.entries(fx||{}).map(([k,v])=>`${FX_N[k]} +${Math.round(v*100)}%`).join(' · ');
 function heroCreateDone(){
-  const first=HC.first; S.hero={pop:HC.pop,tipo:HC.tipo,name:HC.name,hair:HC.hair,arma:HC.arma,items:[],eq:[],skill:0,ult:0}; HC=null;
+  const first=HC.first; S.hero={pop:HC.pop,tipo:HC.tipo,name:HC.name,hair:HC.hair,cape:HC.cape,sex:heroSex(HC),arma:HC.arma,items:[],eq:[],skill:0,ult:0}; HC=null;
   if(first||!S.team.length){ S.owned=S.owned||{}; S.owned[HERO_ID]={lvl:1,xp:0,grade:1,shards:0}; S.team=[HERO_ID]; delete S.offer; }
   else { const lv=Object.values(S.owned).map(o=>o.lvl||1), avg=Math.max(1,Math.round(lv.reduce((a,b)=>a+b,0)/lv.length));
     S.owned[HERO_ID]={lvl:avg,xp:0,grade:1,shards:0}; S.team=[HERO_ID,...S.team.filter(x=>x!==HERO_ID).slice(0,2)]; }
@@ -2278,15 +2303,18 @@ function heroScreen(){
   screen(`${hdr('Il tuo eroe')}<div class="wrap he-wrap">
     <div class="he-top t-${d.type}"><div class="he-img">${warriorImg(d)}</div><div class="he-info"><h2>${d.name}</h2><div class="era">${p.ic} ${p.n} · ${t.n} · Lv ${lv}</div>
       <div class="st-badges">${typeBadge(d.type)} ${roleBadge(d)}</div><p>${t.st}</p><div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div></div></div>
-    <h3 class="he-h">⚔️ Arma: ${(p.armi.find(a=>a.id===h.arma)||p.armi[0]).n}</h3>
+    <h3 class="he-h">⚔️ Arma principale</h3><div class="he-arms">${p.armi.map(a=>`<button class="he-arm ${h.arma===a.id?'on':''}" onclick="heroSet('arma','${a.id}')"><span>${heroImg({...h,arma:a.id})}</span><b>${a.n}</b><small>${fxTxt(a.fx)}</small></button>`).join('')}</div>
     <h3 class="he-h">🎒 Equipaggiamento <small>(massimo 2)</small></h3><div class="he-slots">${slot(0)}${slot(1)}</div>
     <div class="he-items">${items}</div><div class="cr-note">Gli oggetti del tuo popolo si trovano vincendo le battaglie, soprattutto contro i boss, e nei forzieri dei mondi.</div>
     <h3 class="he-h">📜 Mossa speciale</h3><div class="he-moves">${mv(t.sk.map(m=>m.n),h.skill||0,HERO_SKILL_LV,'heroSkill')}</div>
     <h3 class="he-h">★★ Mossa suprema</h3><div class="he-moves">${mv([t.ul[0],t.ul[2]],h.ult?1:0,HERO_ULT_LV,'heroUlt')}</div>
-    <h3 class="he-h">🎨 Aspetto</h3><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${h.hair===n?'on':''}" style="background:${c}" onclick="S.hero.hair='${n}';save();heroScreen()"></button>`).join('')}</div>
+    <h3 class="he-h">🎨 Aspetto</h3><div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${heroSex(h)===k?'on':''}" onclick="heroSet('sex','${k}')">${n}</button>`).join('')}</div>
+    <div class="cr-note">Capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${h.hair===n?'on':''}" style="background:${c}" onclick="heroSet('hair','${n}')"></button>`).join('')}</div>
+    <div class="cr-note">Mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${(h.cape||'rosso')===n?'on':''}" style="background:${c}" onclick="heroSet('cape','${n}')"></button>`).join('')}</div>
     <div class="rbtns" style="margin:12px 0 30px"><button class="btn small ghost" onclick="heroRename()">✏️ Cambia nome</button></div></div>`);
 }
 function heroEquip(id){ const h=S.hero; if(h.eq.includes(id))h.eq=h.eq.filter(x=>x!==id); else { if(h.eq.length>=2)h.eq.shift(); h.eq.push(id); } sfx('pop'); heroSync(); save(); heroScreen(); }
+function heroSet(k,v){ const y=window.scrollY; S.hero[k]=v; sfx('pop'); heroSync(); save(); heroScreen(); window.scrollTo(0,y); }
 function heroSkill(i){ S.hero.skill=i; sfx('pop'); heroSync(); save(); heroScreen(); }
 function heroUlt(i){ S.hero.ult=i; sfx('pop'); heroSync(); save(); heroScreen(); }
 function heroRename(){ const n=prompt('Nuovo nome del tuo eroe',S.hero.name); if(n&&n.trim()){ S.hero.name=n.trim().slice(0,14); heroSync(); save(); heroScreen(); } }
