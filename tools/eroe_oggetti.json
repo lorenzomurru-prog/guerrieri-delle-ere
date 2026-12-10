@@ -1,0 +1,38 @@
+{
+ "armi": {
+  "romani":[["gladio_marte","gladio","Gladio di Marte","🔥",{"atk":0.12},"fire","a legendary gladius of Mars whose blade glows red-hot orange with small flames licking along it, golden hilt with a ruby"],
+            ["pilum_giove","pilum","Pilum di Giove","⚡",{"spc":0.12},"bolt","the legendary Pilum of Jupiter: a golden javelin crackling with bright yellow-white lightning bolts, small golden eagle wings near the head"]],
+  "celti":[["spada_luce","spadalunga","Spada di luce","✨",{"spc":0.12},"gold","a legendary Celtic sword of light: the long blade shines with brilliant white-gold light and golden spiral engravings, golden hilt"],
+           ["lancia_lugh","lancia","Lancia di Lugh","🔥",{"atk":0.12},"fire","the legendary spear of Lugh: a long spear whose wide leaf-shaped head burns with bright orange flames, golden bands on the shaft"]],
+  "germani":[["ascia_tuono","ascia","Ascia del tuono","⚡",{"atk":0.12},"bolt","a legendary thunder axe: a big rune-carved silver and gold axe head crackling with bright yellow-white lightning"],
+             ["spada_ghiaccio","spada","Spada di ghiaccio","❄️",{"hp":0.12},"ice","a legendary frost sword: the blade is made of clear white ice crystals with a frosty white mist, silver hilt (white and silver only, no blue at all)"]],
+  "arabi":[["scimitarra_fuoco","scimitarra","Scimitarra di fuoco","🔥",{"atk":0.12},"fire","a legendary fire scimitar: the curved blade burns with bright orange and red flames, ornate golden hilt with a ruby"],
+           ["arco_stelle","arco","Arco delle stelle","✨",{"spc":0.12},"gold","a legendary golden bow of the stars: an ornate golden recurve bow with small glowing white-gold stars around it and a shining golden arrow nocked"]],
+  "greci":[["lancia_achille","dory","Lancia di Achille","✨",{"atk":0.12},"gold","the legendary spear of Achilles: a long spear entirely of shining polished gold with a glowing golden head radiating golden light"],
+           ["spada_sole","xiphos","Spada del Sole","🔥",{"spc":0.12},"fire","a legendary sword of the sun: a short Greek xiphos sword with a glowing golden-orange blade surrounded by warm sunlight and golden sparks"]],
+  "giapponesi":[["katana_fuoco","katana","Katana infuocata","🔥",{"atk":0.12},"fire","a legendary flaming katana: the blade is wrapped in bright orange and red flames, red and gold guard"],
+                ["katana_fulmine","katana","Katana del fulmine","⚡",{"spc":0.12},"bolt","a legendary lightning katana: the blade crackles with bright yellow-white lightning bolts, black and gold hilt"]],
+  "mongoli":[["arco_fulmine","arco","Arco del fulmine","⚡",{"spc":0.12},"bolt","a legendary thunder bow: an ornate horn composite bow crackling with bright yellow-white lightning, with a lightning arrow nocked"],
+             ["sciabola_ghiaccio","sciabola","Sciabola di ghiaccio","❄️",{"hp":0.12},"ice","a legendary frost sabre: a curved blade made of clear white ice with a frosty white mist (white and silver only, no blue at all)"]],
+  "africani":[["iklwa_leone","iklwa","Iklwa del leone","✨",{"atk":0.12},"gold","the legendary lion iklwa: a short stabbing spear with a glowing golden blade and a small golden lion head at the base of the blade, radiating golden light"],
+              ["kerrie_tuono","knobkerrie","Mazza del tuono","⚡",{"spc":0.12},"bolt","a legendary thunder club: a knobkerrie club whose round head crackles with bright yellow-white lightning, golden bands on the handle"]]
+ },
+ "elmi": {
+  "romani":[["elmo_centurione","Elmo da centurione","⛑️",{"hp":0.1},"a polished steel Roman centurion helmet with cheek guards and a tall red transverse horsehair crest"],
+            ["elmo_pretoriano","Elmo d'oro del pretoriano","👑",{"atk":0.05,"hp":0.05},"an ornate golden Roman praetorian helmet with an eagle relief, cheek guards and a white plume"]],
+  "celti":[["elmo_corna","Elmo con le corna","🐂",{"atk":0.05,"hp":0.05},"a bronze Celtic helmet with two curved bronze horns and spiral decorations"],
+           ["elmo_cinghiale","Elmo del cinghiale","🐗",{"hp":0.1},"a Celtic iron helmet topped with a small bronze boar figure, with cheek guards"]],
+  "germani":[["elmo_occhiali","Elmo vichingo","⛑️",{"hp":0.1},"a Viking iron helmet with round spectacle eye-guards and a chainmail neck guard (no horns)"],
+             ["elmo_lupo","Testa di lupo","🐺",{"atk":0.05,"hp":0.05},"a wolf-head hood: the head and grey fur of a wolf worn as a helmet over the head, wolf ears and snout on top"]],
+  "arabi":[["elmo_persiano","Elmo persiano","⛑️",{"hp":0.1},"a pointed Persian steel helmet with gold inlay, a tall spike on top and a chainmail aventail"],
+           ["turbante_visir","Turbante del visir","💎",{"spc":0.05,"hp":0.05},"a large white and gold silk turban with a big red jewel and a white feather"]],
+  "greci":[["elmo_corinzio","Elmo corinzio","⛑️",{"hp":0.1},"a bronze Corinthian helmet with a tall red horsehair crest, the face visible through the openings"],
+           ["elmo_atena","Elmo d'oro di Atena","🦉",{"spc":0.05,"hp":0.05},"an ornate golden Attic helmet with a golden owl relief on the front and a red crest"]],
+  "giapponesi":[["kabuto_corna","Kabuto dalle corna d'oro","⛑️",{"atk":0.05,"hp":0.05},"a black lacquered samurai kabuto helmet with large golden kuwagata horns"],
+                ["kabuto_drago","Kabuto del drago","🐉",{"hp":0.1},"a red lacquered samurai kabuto helmet with a golden dragon crest on the front"]],
+  "mongoli":[["elmo_khan","Elmo del Khan","⛑️",{"hp":0.1},"a pointed Mongol steel helmet with a red horsehair tassel on top and leather neck flaps"],
+             ["colbacco","Cappello di volpe","🦊",{"spc":0.05,"hp":0.05},"a tall Mongol hat of red fox fur with a golden pointed top"]],
+  "africani":[["corona_benin","Corona di bronzo del Benin","👑",{"spc":0.05,"hp":0.05},"a tall Benin bronze crown with strands of red coral beads"],
+              ["piume_struzzo","Copricapo di piume","🪶",{"atk":0.05,"hp":0.05},"a tall headdress of white and black ostrich feathers on a leopard-skin headband"]]
+ }
+}

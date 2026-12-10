@@ -6,6 +6,9 @@ v=json.load(open('tools/protagonisti_varianti.json')); n=0
 src={}
 for body,a in v['def'].items(): src[f'{body}_{a}']=f'assets/originali_protagonisti/{body}.png'
 for r in v['reqs']: src[f"{r['body']}_{r['arma']}"]=f"assets/originali_protagonisti/v/{r['body']}_{r['arma']}.png"
+o=json.load(open('tools/eroe_oggetti.json'))  # armi leggendarie
+for body in v['def']:
+    for it in o['armi'][body.split('_')[0]]: src[f'{body}_{it[0]}']=f'assets/originali_protagonisti/oggetti/{body}_{it[0]}.png'
 for k,f in sorted(src.items()):
     if not os.path.exists(f): continue
     im=Image.open(f).convert('RGBA'); a=np.asarray(im)[...,3]; ys,xs=np.where(a>16)

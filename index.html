@@ -1258,6 +1258,12 @@ html{background:#0c0f2c}
 .cr-wp{width:96px;height:96px;flex:none}.cr-wp .wimg{width:100%;height:100%;object-fit:contain}
 .he-arms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .he-arm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:#1a2036;color:#fff;font:inherit;cursor:pointer}
+.he-arm.locked{opacity:.5;cursor:default}.he-arm .he-q{display:grid;place-items:center;height:100%;font-style:normal;font-size:34px}
+.he-arm.leg{border-color:#ffb43a55;background:linear-gradient(160deg,#2a2238,#1a2036)}.he-arm.leg.on{border-color:var(--gold)}
+.heroimg.leg-fire{filter:drop-shadow(0 0 6px #ff7a1acc)}.heroimg.leg-bolt{filter:drop-shadow(0 0 6px #ffe25acc)}.heroimg.leg-ice{filter:drop-shadow(0 0 6px #e8f4ffcc)}.heroimg.leg-gold{filter:drop-shadow(0 0 6px #ffc83acc)}
+.fa .heroimg[class*="leg-"]{animation:legGlow 1.6s ease-in-out infinite alternate}
+@keyframes legGlow{from{filter:drop-shadow(0 0 3px var(--lg,#ffc83a))}to{filter:drop-shadow(0 0 12px var(--lg,#ffc83a))}}
+.heroimg.leg-fire{--lg:#ff7a1a}.heroimg.leg-bolt{--lg:#ffe25a}.heroimg.leg-ice{--lg:#e8f4ff}.heroimg.leg-gold{--lg:#ffc83a}
 .he-arm span{width:78px;height:78px}.he-arm .wimg{width:100%;height:100%;object-fit:contain}.he-arm b{font-size:12px}.he-arm small{font-size:10px;color:#ffd77a}.he-arm.on{border-color:var(--gold);background:rgba(255,194,58,.12)}
 .cr-card .cr-pi{display:block;height:92px;margin:-4px auto 2px}.cr-card .cr-pi .wimg{height:100%;width:auto;margin:0 auto;display:block;filter:drop-shadow(0 4px 4px #0006)}
 .cr-look{display:flex;gap:12px;align-items:center;margin:4px 0 8px}.cr-look .cr-prev{flex:0 0 42%}.cr-story{flex:1;margin:0;font-size:13.5px;line-height:1.4;opacity:.92;text-align:left}
@@ -2183,17 +2189,22 @@ const POPOLI=[
     st:'Custode delle storie del suo popolo, le racconta suonando la kora. Le sue canzoni ricordano agli eroi chi sono.',
     sk:[M('Canto della Kora',1.4,'heal',4),M('Racconto Antico',.75,'all',3)],ul:['Tutte le Storie','storie','Erbe Guaritrici','erbe']}]},
 ];
-// oggetti: ogni popolo ne ha 6, se ne equipaggiano al massimo 2 (solo sul tuo eroe)
+// tesori del tuo eroe: per ogni popolo 2 armi leggendarie e 2 elmi, si vedono addosso al personaggio.
+// [id, nome, icona, bonus, 'arma'|'elmo', {base: arma normale da cui prende colpo e mossa, eff: bagliore}]
 const OGGETTI={
- romani:[['elmo','Elmo sacro di Marte','⛑️',{hp:.08}],['aquila','Aquila della Legione','🦅',{atk:.06}],['scudo','Scudo della Legione','🛡️',{hp:.06,atk:.02}],['corona','Corona d\'alloro','🌿',{spc:.08}],['sandali','Caligae chiodate','🥾',{atk:.04,hp:.04}],['anello','Anello del Senatore','💍',{spc:.05,hp:.03}]],
- celti:[['tatuaggio','Tatuaggio di guerra','🌀',{atk:.05}],['torque','Torque d\'oro','📿',{hp:.07}],['vischio','Vischio d\'oro','🌿',{spc:.08}],['corno','Corno del clan','📯',{atk:.04,spc:.03}],['mantello','Mantello di lupo','🐺',{hp:.05,atk:.02}],['triskele','Spilla triskele','☘️',{spc:.05,hp:.03}]],
- germani:[['pelle','Pelle d\'orso','🐻',{hp:.08}],['runa','Pietra runica','🪨',{spc:.08}],['corno','Corno di idromele','🍺',{atk:.06}],['amuleto','Martello di Thor','🔨',{atk:.04,hp:.04}],['scudo','Scudo dipinto','🛡️',{hp:.06,spc:.02}],['bracciale','Bracciale d\'argento','⭕',{atk:.03,spc:.04}]],
- arabi:[['damasco','Lama di Damasco','🗡️',{atk:.07}],['mantello','Mantello del deserto','🧥',{hp:.06}],['astrolabio','Astrolabio','🧭',{spc:.08}],['lanterna','Lanterna d\'ottone','🪔',{spc:.04,hp:.04}],['turbante','Turbante di seta','👳',{hp:.05,atk:.02}],['cavallo','Sella del purosangue','🐎',{atk:.04,spc:.03}]],
- greci:[['elmo','Elmo corinzio','⛑️',{hp:.07}],['scudo','Scudo oplitico','🛡️',{hp:.06,atk:.02}],['ulivo','Corona d\'ulivo','🫒',{spc:.07}],['civetta','Civetta di Atena','🦉',{spc:.05,atk:.03}],['schinieri','Schinieri di bronzo','🥾',{hp:.04,atk:.04}],['anfora','Anfora dell\'Olimpo','🏺',{atk:.06}]],
- giapponesi:[['katana','Katana del maestro','🗡️',{atk:.07}],['omamori','Amuleto del tempio','🧧',{hp:.07}],['kabuto','Elmo kabuto','⛑️',{hp:.05,atk:.02}],['ventaglio','Ventaglio di guerra','🪭',{spc:.07}],['sakura','Ramo di ciliegio','🌸',{spc:.04,hp:.04}],['maschera','Maschera mempo','👺',{atk:.04,spc:.03}]],
- mongoli:[['arco','Arco del Khan','🏹',{atk:.07}],['cavallo','Cavallo della steppa','🐎',{atk:.03,hp:.04}],['stendardo','Stendardo di crini','🎏',{spc:.07}],['pelliccia','Pelliccia di volpe','🦊',{hp:.07}],['tamburo','Tamburo dello sciamano','🥁',{spc:.05,hp:.03}],['paiza','Lasciapassare d\'oro','🥇',{atk:.04,spc:.03}]],
- africani:[['scudo','Scudo di pelle','🛡️',{hp:.07}],['collana','Collana del leone','🦁',{atk:.06}],['maschera','Maschera del Benin','🎭',{spc:.07}],['oro','Oro del Mali','🪙',{hp:.04,spc:.04}],['kora','Kora del griot','🪕',{spc:.05,hp:.03}],['piume','Piume di struzzo','🪶',{atk:.04,hp:.03}]],
+ romani:[["gladio_marte", "Gladio di Marte", "🔥", {"atk": 0.12}, "arma", {"base": "gladio", "eff": "fire"}], ["pilum_giove", "Pilum di Giove", "⚡", {"spc": 0.12}, "arma", {"base": "pilum", "eff": "bolt"}], ["elmo_centurione", "Elmo da centurione", "⛑️", {"hp": 0.1}, "elmo"], ["elmo_pretoriano", "Elmo d'oro del pretoriano", "👑", {"atk": 0.05, "hp": 0.05}, "elmo"]],
+ celti:[["spada_luce", "Spada di luce", "✨", {"spc": 0.12}, "arma", {"base": "spadalunga", "eff": "gold"}], ["lancia_lugh", "Lancia di Lugh", "🔥", {"atk": 0.12}, "arma", {"base": "lancia", "eff": "fire"}], ["elmo_corna", "Elmo con le corna", "🐂", {"atk": 0.05, "hp": 0.05}, "elmo"], ["elmo_cinghiale", "Elmo del cinghiale", "🐗", {"hp": 0.1}, "elmo"]],
+ germani:[["ascia_tuono", "Ascia del tuono", "⚡", {"atk": 0.12}, "arma", {"base": "ascia", "eff": "bolt"}], ["spada_ghiaccio", "Spada di ghiaccio", "❄️", {"hp": 0.12}, "arma", {"base": "spada", "eff": "ice"}], ["elmo_occhiali", "Elmo vichingo", "⛑️", {"hp": 0.1}, "elmo"], ["elmo_lupo", "Testa di lupo", "🐺", {"atk": 0.05, "hp": 0.05}, "elmo"]],
+ arabi:[["scimitarra_fuoco", "Scimitarra di fuoco", "🔥", {"atk": 0.12}, "arma", {"base": "scimitarra", "eff": "fire"}], ["arco_stelle", "Arco delle stelle", "✨", {"spc": 0.12}, "arma", {"base": "arco", "eff": "gold"}], ["elmo_persiano", "Elmo persiano", "⛑️", {"hp": 0.1}, "elmo"], ["turbante_visir", "Turbante del visir", "💎", {"spc": 0.05, "hp": 0.05}, "elmo"]],
+ greci:[["lancia_achille", "Lancia di Achille", "✨", {"atk": 0.12}, "arma", {"base": "dory", "eff": "gold"}], ["spada_sole", "Spada del Sole", "🔥", {"spc": 0.12}, "arma", {"base": "xiphos", "eff": "fire"}], ["elmo_corinzio", "Elmo corinzio", "⛑️", {"hp": 0.1}, "elmo"], ["elmo_atena", "Elmo d'oro di Atena", "🦉", {"spc": 0.05, "hp": 0.05}, "elmo"]],
+ giapponesi:[["katana_fuoco", "Katana infuocata", "🔥", {"atk": 0.12}, "arma", {"base": "katana", "eff": "fire"}], ["katana_fulmine", "Katana del fulmine", "⚡", {"spc": 0.12}, "arma", {"base": "katana", "eff": "bolt"}], ["kabuto_corna", "Kabuto dalle corna d'oro", "⛑️", {"atk": 0.05, "hp": 0.05}, "elmo"], ["kabuto_drago", "Kabuto del drago", "🐉", {"hp": 0.1}, "elmo"]],
+ mongoli:[["arco_fulmine", "Arco del fulmine", "⚡", {"spc": 0.12}, "arma", {"base": "arco", "eff": "bolt"}], ["sciabola_ghiaccio", "Sciabola di ghiaccio", "❄️", {"hp": 0.12}, "arma", {"base": "sciabola", "eff": "ice"}], ["elmo_khan", "Elmo del Khan", "⛑️", {"hp": 0.1}, "elmo"], ["colbacco", "Cappello di volpe", "🦊", {"spc": 0.05, "hp": 0.05}, "elmo"]],
+ africani:[["iklwa_leone", "Iklwa del leone", "✨", {"atk": 0.12}, "arma", {"base": "iklwa", "eff": "gold"}], ["kerrie_tuono", "Mazza del tuono", "⚡", {"spc": 0.12}, "arma", {"base": "knobkerrie", "eff": "bolt"}], ["corona_benin", "Corona di bronzo del Benin", "👑", {"spc": 0.05, "hp": 0.05}, "elmo"], ["piume_struzzo", "Copricapo di piume", "🪶", {"atk": 0.05, "hp": 0.05}, "elmo"]],
 };
+// le armi leggendarie entrano nella lista delle armi del popolo (bloccate finché non le trovi)
+POPOLI.forEach(p=>(OGGETTI[p.id]||[]).filter(o=>o[4]==='arma').forEach(o=>p.armi.push({id:o[0],n:o[1],ic:o[2],fx:o[3],leg:1,base:o[5].base,eff:o[5].eff})));
+const ELMI_POS={}; // dove disegnare ogni elmo su ogni arma: assets/eroi/elmi.json (fatto da tools/eroi_elmi.py)
+const ELMI_P=(typeof fetch==='function'?fetch('assets/eroi/elmi.json'):Promise.reject()).then(r=>r.json()).then(j=>Object.assign(ELMI_POS,j)).catch(()=>{});
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
 const HERO_ID='eroe';
 // un solo guerriero per popolo: statistiche, passiva e mosse vengono dalla sua tipologia di base; l'elemento lo sceglie il giocatore
@@ -2226,24 +2237,33 @@ const heroSex=h=>h.sex||(FEM_T.includes(h.pop+'.'+h.tipo)?'f':'m');
 const heroArtSrc=h=>`assets/eroi/${h.pop}_${heroSex(h)}_${h.arma||popOf(h.pop).armi[0].id}.webp`;
 const colOf=(L,n,def)=>(L.find(x=>x[0]===n)||L.find(x=>x[0]===def))[1];
 const HERO_PAINT={}, HERO_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-const heroPaintKey=h=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso');
+const heroElmo=h=>h.elmo&&(OGGETTI[h.pop]||[]).some(o=>o[0]===h.elmo&&o[4]==='elmo')?h.elmo:'';
+const heroPaintKey=h=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h);
 function heroPaint(h){ const k=heroPaintKey(h); if(HERO_PAINT[k]&&HERO_PAINT[k]!==1)return HERO_PAINT[k]; if(HERO_PAINT[k]===1)return null; HERO_PAINT[k]=1;
   const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), hc=hx(colOf(HAIR,h.hair,'castani')), cc=hx(colOf(CAPE,h.cape,'rosso'));
-  const im=new Image(); im.onload=()=>{ try{ const cv=document.createElement('canvas'); cv.width=im.naturalWidth; cv.height=im.naturalHeight; const x=cv.getContext('2d'); x.drawImage(im,0,0);
+  const el=heroElmo(h), body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id;
+  const img=src=>new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=src; });
+  const parts=el?ELMI_P.then(()=>{ const bx=((ELMI_POS[body]||{})[el]||{})[arma]; return bx?Promise.all([img(`assets/eroi/elmi/${body}_${el}.webp`),img(`assets/eroi/elmi/${body}_${el}_m.webp`)]).then(r=>[...r,bx]):null; }).catch(()=>null):Promise.resolve(null);
+  const im=new Image(); im.onload=()=>parts.then(P=>{ try{ const cv=document.createElement('canvas'); cv.width=im.naturalWidth; cv.height=im.naturalHeight; const x=cv.getContext('2d');
+      let ox=0, oy=0; if(P){ const [L,Mk,[bx,by,bw,bh]]=P; ox=Math.max(0,Math.ceil(-bx)); oy=Math.max(0,Math.ceil(-by)); // l'elmo può uscire dal bordo: allarga la tela
+        cv.width=Math.max(im.naturalWidth+ox,Math.ceil(bx+bw)+ox); cv.height=im.naturalHeight+oy; }
+      x.drawImage(im,ox,oy);
+      if(P){ const [L,Mk,[bx,by,bw,bh]]=P; x.globalCompositeOperation='destination-out'; x.drawImage(Mk,bx+ox,by+oy,bw,bh); x.globalCompositeOperation='source-over'; x.drawImage(L,bx+ox,by+oy,bw,bh); }
       const D=x.getImageData(0,0,cv.width,cv.height), q=D.data;
       for(let i=0;i<q.length;i+=4){ if(q[i+3]<10)continue; const r=q[i],g=q[i+1],b=q[i+2], mx=Math.max(r,g,b), d=mx-Math.min(r,g,b); if(!mx||d/mx<.3)continue;
         let hu=(mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60; if(hu<0)hu+=360;
         const c=hu>270&&hu<345?hc:hu>160&&hu<205?cc:null; if(!c)continue; const f=Math.min(1.4,mx/255*1.15);
         q[i]=Math.min(255,c[0]*f); q[i+1]=Math.min(255,c[1]*f); q[i+2]=Math.min(255,c[2]*f); }
       x.putImageData(D,0,0); HERO_PAINT[k]=cv.toDataURL('image/png'); }catch(e){ HERO_PAINT[k]=im.src; }
-    document.querySelectorAll('img.heroimg').forEach(e=>{ if(e.dataset.k===k)e.src=HERO_PAINT[k]; }); };
+    document.querySelectorAll('img.heroimg').forEach(e=>{ if(e.dataset.k===k)e.src=HERO_PAINT[k]; }); });
   im.onerror=()=>{ delete HERO_PAINT[k]; }; im.src=heroArtSrc(h); return null; }
-const heroImg=(h,cls='')=>{ const k=heroPaintKey(h), src=heroPaint(h); return `<img class="wimg heroimg ${cls}" data-k="${k}" src="${src||HERO_BLANK}" alt="" draggable="false">`; };
-const itemOf=(pop,id)=>{const o=(OGGETTI[pop]||[]).find(x=>x[0]===id); return o&&{id:o[0],n:o[1],ic:o[2],fx:o[3]};};
+const heroEff=h=>{ const p=popOf(h.pop), a=p&&p.armi.find(x=>x.id===h.arma); return a&&a.eff?'leg-'+a.eff:''; };
+const heroImg=(h,cls='')=>{ const k=heroPaintKey(h), src=heroPaint(h); return `<img class="wimg heroimg ${heroEff(h)} ${cls}" data-k="${k}" src="${src||HERO_BLANK}" alt="" draggable="false">`; };
+const itemOf=(pop,id)=>{const o=(OGGETTI[pop]||[]).find(x=>x[0]===id); return o&&{id:o[0],n:o[1],ic:o[2],fx:o[3],k:o[4]};};
 function uniqMove(key){ for(const d of [...ROSTER,...MONSTERS,...NUOVI]){ const u=d.moves&&d.moves.find(m=>m.u===key); if(u)return u; } return null; }
 // costruisce la scheda del tuo eroe a partire dalle scelte
 function buildHeroD(h){
-  const p=popOf(h.pop), t=tipoOf(h); if(!p||!t)return null; const w=p.armi.find(a=>a.id===h.arma)||p.armi[0];
+  const p=popOf(h.pop), t=tipoOf(h); if(!p||!t)return null; const w0=p.armi.find(a=>a.id===h.arma)||p.armi[0], w=w0.leg?{...(p.armi.find(a=>a.id===w0.base)||p.armi[0]),...w0,w:(p.armi.find(a=>a.id===w0.base)||p.armi[0]).w,m:(p.armi.find(a=>a.id===w0.base)||p.armi[0]).m}:w0;
   const lvl=(h.lvl||1), sk=t.sk[(h.skill||0)%t.sk.length], uk=h.ult?2:0, base=uniqMove(t.ul[uk+1])||{p:1.5,k:'dmg',cd:4};
   const [atk,spc,def,hp,spd]=t.s, fx=heroFx(h);
   const d={id:HERO_ID,name:h.name||t.nome,type:heroEl(h),r:t.r,role:t.r,rar:'E',s:t.s,st:{atk,spc,def,hp,spd},tipo:1,hero:1,pas:t.pas,
@@ -2289,15 +2309,18 @@ const HERO_PAS={ // nome e descrizione propri; l'effetto è quello della passiva
 };
 function heroPassive(t,pop){ const o=HERO_PAS[pop+'.'+t.id]; if(o)return {n:o[0],d:o[1]}; const src=byIdRaw(t.pas); return src&&src.passive?{n:src.passive.n,d:src.passive.d}:{n:'Coraggio',d:'Combatte con tutto il cuore.'}; }
 const byIdRaw=id=>ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id)||NUOVI.find(r=>r.id===id);
-// bonus totale: arma + oggetti equipaggiati (massimo 2)
+// bonus totale: arma (anche leggendaria) + elmo
 function heroFx(h){ const p=popOf(h.pop), out={}; const add=fx=>Object.entries(fx||{}).forEach(([k,v])=>out[k]=(out[k]||0)+v);
-  if(p)add((p.armi.find(a=>a.id===h.arma)||{}).fx); (h.eq||[]).slice(0,2).forEach(id=>{const o=itemOf(h.pop,id); if(o)add(o.fx);}); return out; }
+  if(p)add((p.armi.find(a=>a.id===h.arma)||{}).fx); const e=heroElmo(h); if(e)add(itemOf(h.pop,e).fx); return out; }
 // la scheda dell'eroe non sta nell'elenco dei guerrieri (niente capsule, atlante, collezioni): la trova byId
 var HERO_D=null;
 const FEM_T=['celti.auriga','germani.scudiera','arabi.arciera','greci.spartana','giapponesi.onna','mongoli.lottatrice','africani.amazzone'];
 function heroSync(){
   let h=null; try{ h=S&&S.hero; }catch(e){ h=HERO_BOOT; } h=h||HERO_BOOT;
   if(h&&!h.el){ const p=popOf(h.pop), o=p&&p.tipi.find(t=>t.id===h.tipo); h.el=(o||tipoOf(h)||{}).type; } // vecchi salvataggi: tiene l'elemento della tipologia scelta allora
+  if(h&&popOf(h.pop)){ const ids=(OGGETTI[h.pop]||[]).map(o=>o[0]); h.items=(h.items||[]).filter(x=>ids.includes(x)); delete h.eq; // vecchi oggetti: non esistono più
+    const a=popOf(h.pop).armi.find(x=>x.id===h.arma); if(!a||(a.leg&&!h.items.includes(a.id)))h.arma=popOf(h.pop).armi[0].id;
+    if(h.elmo&&!h.items.includes(h.elmo))h.elmo=''; }
   HERO_D=h?buildHeroD(h):null; if(!HERO_D)return null;
   if(heroSex(h)==='f')HERO_D.fem=1;
   try{ WEAPON[HERO_ID]=HERO_D.w; }catch(e){} try{ delete POSES[HERO_ID]; POSE.delete(HERO_ID); }catch(e){} return HERO_D; }
@@ -2335,37 +2358,34 @@ function heroCreateDraw(){
       <button class="btn gold" style="margin-top:12px" onclick="hcNext()">Avanti ▶</button>`; }
   else if(HC.step===2) body=`<div class="subt">Quale elemento scorre nelle vene di ${HC.name}?</div><div class="cr-els">${Object.keys(BEATS).map(e=>elCard(e,HC.el===e,`hcPick('el','${e}')`)).join('')}</div>
       <div class="cr-note">Colpire l'elemento giusto fa quasi il doppio dei danni. Potrai cambiarlo quando vuoi dalla scheda dell'eroe.</div>`;
-  else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
+  else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.filter(a=>!a.leg).map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
   screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
     ${HC.step>0?`<button class="btn small ghost" style="margin-top:12px" onclick="hcBack()">◀ Indietro</button>`:''}</div>`);
 }
 const FX_N={atk:'⚔️ Attacco',hp:'❤️ Vita',spc:'✨ Speciale'};
 const fxTxt=fx=>Object.entries(fx||{}).map(([k,v])=>`${FX_N[k]} +${Math.round(v*100)}%`).join(' · ');
 function heroCreateDone(){
-  const first=HC.first; S.hero={pop:HC.pop,tipo:HERO_BASE[HC.pop],el:HC.el,name:HC.name,hair:HC.hair,cape:HC.cape,sex:HC.sex||'m',arma:HC.arma,items:[],eq:[],skill:0,ult:0}; HC=null;
+  const first=HC.first; S.hero={pop:HC.pop,tipo:HERO_BASE[HC.pop],el:HC.el,name:HC.name,hair:HC.hair,cape:HC.cape,sex:HC.sex||'m',arma:HC.arma,items:[],elmo:'',skill:0,ult:0}; HC=null;
   if(first||!S.team.length){ S.owned=S.owned||{}; S.owned[HERO_ID]={lvl:1,xp:0,grade:1,shards:0}; S.team=[HERO_ID]; delete S.offer; }
   else { const lv=Object.values(S.owned).map(o=>o.lvl||1), avg=Math.max(1,Math.round(lv.reduce((a,b)=>a+b,0)/lv.length));
     S.owned[HERO_ID]={lvl:avg,xp:0,grade:1,shards:0}; S.team=[HERO_ID,...S.team.filter(x=>x!==HERO_ID).slice(0,2)]; }
-  // il primo oggetto del suo popolo, per iniziare
-  S.hero.items.push(OGGETTI[S.hero.pop][0][0]); S.hero.eq=[OGGETTI[S.hero.pop][0][0]];
   heroSync(); save(); sfx('victory'); banner2(`${S.hero.name} è pronto a combattere!`); heroScreen();
 }
 // ---------- scheda dell'eroe: oggetti (massimo 2), mosse da imparare, aspetto ----------
 const HERO_SKILL_LV=8, HERO_ULT_LV=15;
 function heroScreen(){
   if(!S.hero)return heroCreate(false); const h=S.hero, d=heroSync(), p=popOf(h.pop), t=tipoOf(h), o=S.owned[HERO_ID]||{lvl:1}, lv=o.lvl||1;
-  const all=OGGETTI[h.pop].map(x=>itemOf(h.pop,x[0]));
-  const slot=i=>{ const it=h.eq[i]&&itemOf(h.pop,h.eq[i]); return `<div class="he-slot ${it?'full':''}">${it?`<span>${it.ic}</span><b>${it.n}</b><small>${fxTxt(it.fx)}</small>`:'<span>＋</span><small>Slot libero</small>'}</div>`; };
-  const items=all.map(it=>{ const have=h.items.includes(it.id), on=h.eq.includes(it.id);
-    return `<button class="he-item ${have?'':'locked'} ${on?'on':''}" ${have?`onclick="heroEquip('${it.id}')"`:'disabled'}><span>${have?it.ic:'❔'}</span><b>${have?it.n:'Da trovare'}</b><small>${have?fxTxt(it.fx):''}</small>${on?'<i>✔</i>':''}</button>`; }).join('');
+  const have=id=>h.items.includes(id), elmi=OGGETTI[h.pop].filter(o=>o[4]==='elmo').map(o=>itemOf(h.pop,o[0]));
+  const arm=a=>{ const ok=!a.leg||have(a.id); return `<button class="he-arm ${h.arma===a.id?'on':''} ${a.leg?'leg':''} ${ok?'':'locked'}" ${ok?`onclick="heroSet('arma','${a.id}')"`:'disabled'}><span>${ok?heroImg({...h,arma:a.id}):`<i class="he-q">❔</i>`}</span><b>${ok?a.n:'Arma leggendaria'}</b><small>${ok?fxTxt(a.fx):'Da trovare'}</small></button>`; };
+  const elm=it=>{ const ok=!it||have(it.id), on=(heroElmo(h)||'')===(it?it.id:''); return `<button class="he-arm ${on?'on':''} ${ok?'':'locked'}" ${ok?`onclick="heroSet('elmo','${it?it.id:''}')"`:'disabled'}><span>${ok?heroImg({...h,elmo:it?it.id:''}):`<i class="he-q">❔</i>`}</span><b>${!it?'Senza elmo':ok?it.n:'Elmo da trovare'}</b><small>${it&&ok?fxTxt(it.fx):''}</small></button>`; };
   const mv=(arr,cur,unl,fn)=>arr.map((m,i)=>{ const ok=i===0||lv>=unl; return `<button class="he-move ${cur===i?'on':''} ${ok?'':'locked'}" ${ok?`onclick="${fn}(${i})"`:'disabled'}><b>${ok?m:'🔒 '+m}</b><small>${ok?(cur===i?'In uso':'Usa questa'):`Si impara al livello ${unl}`}</small></button>`; }).join('');
   screen(`${hdr('Il tuo eroe')}<div class="wrap he-wrap">
     <div class="he-top t-${d.type}"><div class="he-img">${warriorImg(d)}</div><div class="he-info"><h2>${d.name}</h2><div class="era">${p.ic} ${p.n} · Lv ${lv}</div>
       <div class="st-badges">${typeBadge(d.type)} ${roleBadge(d)}</div><p>${HERO_ST[h.pop]||t.st}</p><div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div></div></div>
     <h3 class="he-h">🌀 Elemento</h3><div class="cr-els he-els">${Object.keys(BEATS).map(e=>elCard(e,d.type===e,`heroSet('el','${e}')`)).join('')}</div>
-    <h3 class="he-h">⚔️ Arma principale</h3><div class="he-arms">${p.armi.map(a=>`<button class="he-arm ${h.arma===a.id?'on':''}" onclick="heroSet('arma','${a.id}')"><span>${heroImg({...h,arma:a.id})}</span><b>${a.n}</b><small>${fxTxt(a.fx)}</small></button>`).join('')}</div>
-    <h3 class="he-h">🎒 Equipaggiamento <small>(massimo 2)</small></h3><div class="he-slots">${slot(0)}${slot(1)}</div>
-    <div class="he-items">${items}</div><div class="cr-note">Gli oggetti del tuo popolo si trovano vincendo le battaglie, soprattutto contro i boss, e nei forzieri dei mondi.</div>
+    <h3 class="he-h">⚔️ Arma principale</h3><div class="he-arms">${p.armi.map(arm).join('')}</div>
+    <h3 class="he-h">⛑️ Elmo</h3><div class="he-arms">${[null,...elmi].map(elm).join('')}</div>
+    <div class="cr-note">Le armi leggendarie e gli elmi del tuo popolo si trovano vincendo le battaglie, soprattutto contro i boss, e nei forzieri dei mondi.</div>
     <h3 class="he-h">📜 Mossa speciale</h3><div class="he-moves">${mv(t.sk.map(m=>m.n),h.skill||0,HERO_SKILL_LV,'heroSkill')}</div>
     <h3 class="he-h">★★ Mossa suprema</h3><div class="he-moves">${mv([t.ul[0],t.ul[2]],h.ult?1:0,HERO_ULT_LV,'heroUlt')}</div>
     <h3 class="he-h">🎨 Aspetto</h3><div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${heroSex(h)===k?'on':''}" onclick="heroSet('sex','${k}')">${n}</button>`).join('')}</div>
@@ -2373,7 +2393,6 @@ function heroScreen(){
     <div class="cr-note">Mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${(h.cape||'rosso')===n?'on':''}" style="background:${c}" onclick="heroSet('cape','${n}')"></button>`).join('')}</div>
     <div class="rbtns" style="margin:12px 0 30px"><button class="btn small ghost" onclick="heroRename()">✏️ Cambia nome</button></div></div>`);
 }
-function heroEquip(id){ const h=S.hero; if(h.eq.includes(id))h.eq=h.eq.filter(x=>x!==id); else { if(h.eq.length>=2)h.eq.shift(); h.eq.push(id); } sfx('pop'); heroSync(); save(); heroScreen(); }
 function heroSet(k,v){ const y=window.scrollY; S.hero[k]=v; sfx('pop'); heroSync(); save(); heroScreen(); window.scrollTo(0,y); }
 function heroSkill(i){ S.hero.skill=i; sfx('pop'); heroSync(); save(); heroScreen(); }
 function heroUlt(i){ S.hero.ult=i; sfx('pop'); heroSync(); save(); heroScreen(); }
@@ -2381,7 +2400,7 @@ function heroRename(){ const n=prompt(trText('Nuovo nome del tuo eroe'),S.hero.n
 // oggetti trovati: dopo una vittoria nella campagna (boss più spesso) e nei forzieri dei mondi
 function heroLoot(chance){ if(!S.hero||window.SIM_PROVA||Math.random()>chance)return null;
   const miss=OGGETTI[S.hero.pop].map(x=>x[0]).filter(id=>!S.hero.items.includes(id)); if(!miss.length)return null;
-  const id=pick(miss); S.hero.items.push(id); if(S.hero.eq.length<2)S.hero.eq.push(id); heroSync(); save();
+  const id=pick(miss), it0=itemOf(S.hero.pop,id); S.hero.items.push(id); if(it0.k==='arma')S.hero.arma=id; else if(!heroElmo(S.hero))S.hero.elmo=id; heroSync(); save();
   const it=itemOf(S.hero.pop,id); setTimeout(()=>{ banner2(`${it.ic} Hai trovato: ${it.n}!`); sfx('coin'); },1800); return it; }
 
 let S=load();
@@ -2454,7 +2473,8 @@ function applyLang(P){
     POPOLI.forEach(p=>{ const q=(Q.pop||{})[p.id]; if(!q)return; if(q.n)p.n=q.n; if(q.d)p.d=q.d;
       p.armi.forEach(a=>{ const x=(q.armi||{})[a.id]; if(x){a.n=x[0]; a.m=x[1];} });
       p.tipi.forEach(t=>{ const x=(q.tipi||{})[t.id]; if(!x)return; t.n=x[0]; t.st=x[1]; (x[2]||[]).forEach((n,i)=>{ if(t.sk[i])t.sk[i].n=n; }); if(x[3]){t.ul[0]=x[3][0]; t.ul[2]=x[3][1];} });
-      (OGGETTI[p.id]||[]).forEach(o=>{ const n=(q.oggetti||{})[o[0]]; if(n)o[1]=n; }); });
+      (OGGETTI[p.id]||[]).forEach(o=>{ const n=(q.oggetti||{})[o[0]]; if(n)o[1]=n; });
+      p.armi.forEach(a=>{ if(a.leg)a.n=OGGETTI[p.id].find(o=>o[0]===a.id)[1]; }); });
     Object.assign(HERO_PAS,Q.pas||{}); Object.assign(HERO_ST,Q.st||{}); Object.assign(FX_N,Q.fx||{}); Object.assign(HAIR_N,Q.hair||{}); Object.assign(CAPE_N,Q.cape||{});
     try{ heroSync(); }catch(e){} }
   document.documentElement.lang=LANG; if(D.title)document.title=D.title;
@@ -2858,7 +2878,7 @@ function home(){
         ${hcard('c-team','teamScreen()',`assets/arenas/colosseo.webp`,'🛡️','Squadra',`${Object.keys(S.owned).length}/${ROSTER.length} guerrieri`,'',`<span class="hc-faces">${t.map(d=>`<span>${warriorImg(d)}</span>`).join('')}</span>`)}
         ${hcard('c-cap','tavern()','assets/ui/scr_capsule.webp','🎁','Capsule',`● ${RECRUIT_COST} per aprirne una`,S.gold>=RECRUIT_COST?'!':'')}
       </div>
-      ${S.hero&&HERO_D?`<div class="hsec one" style="margin:0 0 12px">${hcard('c-hero wide','heroScreen()','assets/arenas/colosseo.webp',popOf(S.hero.pop).ic,'Il tuo eroe: '+HERO_D.name,`${popOf(S.hero.pop).n} · ${S.hero.eq.length}/2 oggetti · ${S.hero.items.length}/${OGGETTI[S.hero.pop].length} trovati`,'',`<span class="hc-faces"><span>${warriorImg(HERO_D)}</span></span>`)}</div>`:''}
+      ${S.hero&&HERO_D?`<div class="hsec one" style="margin:0 0 12px">${hcard('c-hero wide','heroScreen()','assets/arenas/colosseo.webp',popOf(S.hero.pop).ic,'Il tuo eroe: '+HERO_D.name,`${popOf(S.hero.pop).n} · ${S.hero.items.length}/${OGGETTI[S.hero.pop].length} tesori trovati`,'',`<span class="hc-faces"><span>${warriorImg(HERO_D)}</span></span>`)}</div>`:''}
       <div class="hsec-t">🎁 Premi</div>
       ${(()=>{const M=ensureMissions(), dn=M.ids.filter(missDone).length; return `<div class="hsec one" style="margin:0 0 12px">${hcard('c-miss wide','missScreen()','assets/arenas/giappone.webp','📋','Missioni del giorno',`${dn}/3 completate · ${M.ids.map(id=>missDef(id).ic).join(' ')}`,missReady()||'',`<span class="hc-bar"><i style="width:${dn/3*100}%"></i></span>`)}</div>`;})()}
       <div class="hsec two">

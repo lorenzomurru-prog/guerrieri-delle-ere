@@ -73,12 +73,10 @@
     ]
    },
    "oggetti": {
-    "elmo": "Sacred helmet of Mars",
-    "aquila": "Eagle of the Legion",
-    "scudo": "Legion shield",
-    "corona": "Laurel crown",
-    "sandali": "Hobnailed caligae",
-    "anello": "Senator's ring"
+    "gladio_marte": "Gladius of Mars",
+    "pilum_giove": "Pilum of Jupiter",
+    "elmo_centurione": "Centurion's helmet",
+    "elmo_pretoriano": "Praetorian's golden helmet"
    }
   },
   "celti": {
@@ -149,12 +147,10 @@
     ]
    },
    "oggetti": {
-    "tatuaggio": "War tattoo",
-    "torque": "Golden torque",
-    "vischio": "Golden mistletoe",
-    "corno": "Clan horn",
-    "mantello": "Wolf cloak",
-    "triskele": "Triskele brooch"
+    "spada_luce": "Sword of light",
+    "lancia_lugh": "Spear of Lugh",
+    "elmo_corna": "Horned helmet",
+    "elmo_cinghiale": "Boar helmet"
    }
   },
   "germani": {
@@ -225,12 +221,10 @@
     ]
    },
    "oggetti": {
-    "pelle": "Bear skin",
-    "runa": "Rune stone",
-    "corno": "Mead horn",
-    "amuleto": "Thor's hammer",
-    "scudo": "Painted shield",
-    "bracciale": "Silver arm ring"
+    "ascia_tuono": "Thunder axe",
+    "spada_ghiaccio": "Frost sword",
+    "elmo_occhiali": "Viking helmet",
+    "elmo_lupo": "Wolf head"
    }
   },
   "arabi": {
@@ -301,12 +295,10 @@
     ]
    },
    "oggetti": {
-    "damasco": "Damascus blade",
-    "mantello": "Desert cloak",
-    "astrolabio": "Astrolabe",
-    "lanterna": "Brass lantern",
-    "turbante": "Silk turban",
-    "cavallo": "Thoroughbred saddle"
+    "scimitarra_fuoco": "Fire scimitar",
+    "arco_stelle": "Bow of the stars",
+    "elmo_persiano": "Persian helmet",
+    "turbante_visir": "Vizier's turban"
    }
   },
   "greci": {
@@ -377,12 +369,10 @@
     ]
    },
    "oggetti": {
-    "elmo": "Corinthian helmet",
-    "scudo": "Hoplite shield",
-    "ulivo": "Olive crown",
-    "civetta": "Athena's owl",
-    "schinieri": "Bronze greaves",
-    "anfora": "Amphora of Olympus"
+    "lancia_achille": "Spear of Achilles",
+    "spada_sole": "Sword of the Sun",
+    "elmo_corinzio": "Corinthian helmet",
+    "elmo_atena": "Athena's golden helmet"
    }
   },
   "giapponesi": {
@@ -453,12 +443,10 @@
     ]
    },
    "oggetti": {
-    "katana": "Master's katana",
-    "omamori": "Temple charm",
-    "kabuto": "Kabuto helmet",
-    "ventaglio": "War fan",
-    "sakura": "Cherry branch",
-    "maschera": "Mempo mask"
+    "katana_fuoco": "Flaming katana",
+    "katana_fulmine": "Lightning katana",
+    "kabuto_corna": "Golden-horned kabuto",
+    "kabuto_drago": "Dragon kabuto"
    }
   },
   "mongoli": {
@@ -529,12 +517,10 @@
     ]
    },
    "oggetti": {
-    "arco": "Khan's bow",
-    "cavallo": "Steppe horse",
-    "stendardo": "Horsehair standard",
-    "pelliccia": "Fox fur",
-    "tamburo": "Shaman's drum",
-    "paiza": "Golden pass"
+    "arco_fulmine": "Lightning bow",
+    "sciabola_ghiaccio": "Frost sabre",
+    "elmo_khan": "Khan's helmet",
+    "colbacco": "Fox fur hat"
    }
   },
   "africani": {
@@ -605,12 +591,10 @@
     ]
    },
    "oggetti": {
-    "scudo": "Hide shield",
-    "collana": "Lion necklace",
-    "maschera": "Benin mask",
-    "oro": "Gold of Mali",
-    "kora": "Griot's kora",
-    "piume": "Ostrich feathers"
+    "iklwa_leone": "Lion iklwa",
+    "kerrie_tuono": "Thunder club",
+    "corona_benin": "Bronze crown of Benin",
+    "piume_struzzo": "Feather headdress"
    }
   }
  },

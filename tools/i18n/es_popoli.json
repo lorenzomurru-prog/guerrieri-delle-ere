@@ -73,12 +73,10 @@
     ]
    },
    "oggetti": {
-    "elmo": "Yelmo sagrado de Marte",
-    "aquila": "Águila de la Legión",
-    "scudo": "Escudo de la Legión",
-    "corona": "Corona de laurel",
-    "sandali": "Cáligas claveteadas",
-    "anello": "Anillo del Senador"
+    "gladio_marte": "Gladio de Marte",
+    "pilum_giove": "Pilum de Júpiter",
+    "elmo_centurione": "Casco de centurión",
+    "elmo_pretoriano": "Casco de oro del pretoriano"
    }
   },
   "celti": {
@@ -149,12 +147,10 @@
     ]
    },
    "oggetti": {
-    "tatuaggio": "Tatuaje de guerra",
-    "torque": "Torques de oro",
-    "vischio": "Muérdago de oro",
-    "corno": "Cuerno del clan",
-    "mantello": "Capa de lobo",
-    "triskele": "Broche trisquel"
+    "spada_luce": "Espada de luz",
+    "lancia_lugh": "Lanza de Lugh",
+    "elmo_corna": "Casco con cuernos",
+    "elmo_cinghiale": "Casco del jabalí"
    }
   },
   "germani": {
@@ -225,12 +221,10 @@
     ]
    },
    "oggetti": {
-    "pelle": "Piel de oso",
-    "runa": "Piedra rúnica",
-    "corno": "Cuerno de hidromiel",
-    "amuleto": "Martillo de Thor",
-    "scudo": "Escudo pintado",
-    "bracciale": "Brazalete de plata"
+    "ascia_tuono": "Hacha del trueno",
+    "spada_ghiaccio": "Espada de hielo",
+    "elmo_occhiali": "Casco vikingo",
+    "elmo_lupo": "Cabeza de lobo"
    }
   },
   "arabi": {
@@ -301,12 +295,10 @@
     ]
    },
    "oggetti": {
-    "damasco": "Hoja de Damasco",
-    "mantello": "Capa del desierto",
-    "astrolabio": "Astrolabio",
-    "lanterna": "Linterna de latón",
-    "turbante": "Turbante de seda",
-    "cavallo": "Silla del pura sangre"
+    "scimitarra_fuoco": "Cimitarra de fuego",
+    "arco_stelle": "Arco de las estrellas",
+    "elmo_persiano": "Casco persa",
+    "turbante_visir": "Turbante del visir"
    }
   },
   "greci": {
@@ -377,12 +369,10 @@
     ]
    },
    "oggetti": {
-    "elmo": "Yelmo corintio",
-    "scudo": "Escudo hoplita",
-    "ulivo": "Corona de olivo",
-    "civetta": "Lechuza de Atenea",
-    "schinieri": "Grebas de bronce",
-    "anfora": "Ánfora del Olimpo"
+    "lancia_achille": "Lanza de Aquiles",
+    "spada_sole": "Espada del Sol",
+    "elmo_corinzio": "Casco corintio",
+    "elmo_atena": "Casco de oro de Atenea"
    }
   },
   "giapponesi": {
@@ -453,12 +443,10 @@
     ]
    },
    "oggetti": {
-    "katana": "Katana del maestro",
-    "omamori": "Amuleto del templo",
-    "kabuto": "Yelmo kabuto",
-    "ventaglio": "Abanico de guerra",
-    "sakura": "Rama de cerezo",
-    "maschera": "Máscara mempo"
+    "katana_fuoco": "Katana de fuego",
+    "katana_fulmine": "Katana del rayo",
+    "kabuto_corna": "Kabuto de cuernos de oro",
+    "kabuto_drago": "Kabuto del dragón"
    }
   },
   "mongoli": {
@@ -529,12 +517,10 @@
     ]
    },
    "oggetti": {
-    "arco": "Arco del Kan",
-    "cavallo": "Caballo de la estepa",
-    "stendardo": "Estandarte de crines",
-    "pelliccia": "Piel de zorro",
-    "tamburo": "Tambor del chamán",
-    "paiza": "Salvoconducto de oro"
+    "arco_fulmine": "Arco del rayo",
+    "sciabola_ghiaccio": "Sable de hielo",
+    "elmo_khan": "Casco del Kan",
+    "colbacco": "Gorro de zorro"
    }
   },
   "africani": {
@@ -605,12 +591,10 @@
     ]
    },
    "oggetti": {
-    "scudo": "Escudo de piel",
-    "collana": "Collar del león",
-    "maschera": "Máscara de Benín",
-    "oro": "Oro de Malí",
-    "kora": "Kora del griot",
-    "piume": "Plumas de avestruz"
+    "iklwa_leone": "Iklwa del león",
+    "kerrie_tuono": "Maza del trueno",
+    "corona_benin": "Corona de bronce de Benín",
+    "piume_struzzo": "Tocado de plumas"
    }
   }
  },
