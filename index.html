@@ -1205,6 +1205,42 @@ html{background:#0c0f2c}
   .inmoves .screen:has(>.field2) .fa .wimg{height:clamp(80px,27vh,130px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(88px,29vh,140px)}
   .inmoves .screen:has(>.field2) .arena{bottom:12%}
 }
+/* ===== il tuo eroe: creazione e scheda ===== */
+.cr-wrap,.he-wrap{position:relative;padding:8px 14px 30px;max-width:720px;margin:0 auto}
+.cr-steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 12px}
+.cr-steps span{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:#9fb0c8}
+.cr-steps span.on{background:var(--gold);color:#3a2600;font-weight:800}.cr-steps span.ok{background:rgba(47,196,110,.25);color:#bff5d3}
+.cr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.cr-grid{grid-template-columns:repeat(4,1fr)}}
+.cr-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:20px;border:2px solid var(--c);cursor:pointer;color:#fff;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,#1a1f33),#151a2c);text-align:center;font:inherit}
+.cr-card .cr-ic{font-size:38px}.cr-card b{font-size:17px}.cr-card small{font-size:11.5px;color:#c9d4e6;line-height:1.25}
+.cr-card:active,.cr-tipo:active,.cr-arma:active{transform:scale(.97)}
+.cr-list{display:flex;flex-direction:column;gap:10px}
+.cr-tipo,.cr-arma{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:20px;border:2px solid rgba(255,255,255,.12);cursor:pointer;color:#fff;font:inherit;background:#1a2036}
+.cr-ti{width:84px;height:84px;flex:none;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06)}.cr-ti .wimg{width:100%;height:100%;object-fit:contain}
+.cr-tt{display:flex;flex-direction:column;gap:2px}.cr-tt b{font-size:17px}.cr-tt small{font-size:12px;color:#ffd77a}.cr-tt em{font-style:normal;font-size:12.5px;color:#c9d4e6;line-height:1.3}
+.cr-arma .cr-ic{font-size:34px;width:50px;text-align:center}
+.cr-prev{width:170px;height:170px;margin:0 auto}.cr-prev .wimg{width:100%;height:100%;object-fit:contain}
+.cr-name{display:block;margin:6px auto;width:220px;max-width:90%;font:inherit;font-size:20px;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--gold);background:#111628;color:#fff}
+.cr-hair{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.cr-hair button{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.25);cursor:pointer}.cr-hair button.on{border-color:var(--gold);transform:scale(1.15);box-shadow:0 0 12px var(--gold)}
+.cr-note{font-size:12px;color:#9fb0c8;text-align:center;margin:8px 0}
+.he-top{display:flex;gap:14px;align-items:flex-start;background:#1a2036;border-radius:22px;padding:12px}
+.he-img{width:130px;height:150px;flex:none}.he-img .wimg{width:100%;height:100%;object-fit:contain}
+.he-info h2{margin:0;font-size:24px}.he-info p{font-size:13px;color:#c9d4e6;margin:6px 0}
+.he-h{font-size:16px;margin:16px 0 8px}.he-h small{color:#9fb0c8;font-weight:400}
+.he-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.he-slot{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:18px;border:2px dashed rgba(255,255,255,.2);min-height:84px;justify-content:center;text-align:center}
+.he-slot.full{border:2px solid var(--gold);background:rgba(255,194,58,.08)}.he-slot span{font-size:30px}.he-slot b{font-size:13px}.he-slot small{font-size:11px;color:#ffd77a}
+.he-items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.he-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:#1a2036;color:#fff;font:inherit;cursor:pointer;text-align:center}
+.he-item span{font-size:26px}.he-item b{font-size:11.5px;line-height:1.15}.he-item small{font-size:10px;color:#ffd77a}
+.he-item.on{border-color:var(--gold);background:rgba(255,194,58,.12)}.he-item.locked{opacity:.45;cursor:default}
+.he-item i{position:absolute;top:4px;right:6px;font-style:normal;color:var(--gold);font-size:13px}
+.he-moves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.he-move{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:#1a2036;color:#fff;font:inherit;cursor:pointer;text-align:center}
+.he-move.on{border-color:var(--gold)}.he-move.locked{opacity:.5;cursor:default}.he-move small{font-size:11px;color:#9fb0c8}
 </style>
 </head>
 <body>
@@ -1880,7 +1916,7 @@ function pickByRarity(w){ w=w||Object.fromEntries(Object.entries(RARITY).map(([k
 function promote(id){ const o=S.owned[id]; if(!o||o.grade>=MAX_GRADE||o.shards<gradeCost(o.grade))return;
   o.shards-=gradeCost(o.grade); o.grade++; save(); sfx('pop'); banner2(`${byId(id).name}: grado ${o.grade}!`);
   document.querySelector('.overlay')?.remove(); showBio(id); }
-const hasP=(f,id)=>f&&f.id===id;
+const hasP=(f,id)=>f&&(f.id===id||(f.d&&f.d.hero&&f.d.pas===id));
 const starRow=v=>'★'.repeat(v)+'<span class="soff">'+'★'.repeat(5-v)+'</span>';
 const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class="srow"><span class="sl">${ic} ${n}</span><span class="sv">${starRow(d.st[k])}</span></div>`).join('')}</div>`;
 const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}</span>`;
@@ -1888,7 +1924,7 @@ const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}<
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
 const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
 const wxDodge=()=>{const W=weatherNow(); return W&&W.dodge||0;};
-const dodgeChance=t=>synOf(t.side).dodge+wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
+const dodgeChance=t=>synOf(t.side).dodge+wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||(t.d.hero&&DODGE_P[t.d.pas])||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
 const critMult=f=>(hasP(f,'wallace')?2:hasP(f,'guanyu')?1.875:1.5)+((weatherNow()||{}).crit?.25:0);
 function passiveOut(a,t,m,mi){
@@ -1953,7 +1989,7 @@ function onEnter(f){
   { const team=f.side==='A'?B.allies:B.enemies;
     if(hasP(f,'amina')&&!f.walled){f.walled=1; f.shield=f.shield?Math.min(f.shield,.6):.6; passiveTell(f,'Mura di Zaria');}
     if(hasP(f,'zenobia')){team.forEach(x=>{if(x.hp>0)x.cd=x.cd.map((c,i)=>i?Math.max(0,c-1):c);}); passiveTell(f,"Regina d'Oriente");}
-    if(f.id!=='chirone'&&team.some(x=>x.id==='chirone'&&x.hp>0))f.maestro=1;
+    if(!hasP(f,'chirone')&&team.some(x=>hasP(x,'chirone')&&x.hp>0))f.maestro=1;
     if(hasP(f,'ussaro')){const foe=act(f.side==='A'?'E':'A'); if(foe&&foe.hp>0){foe.weak=Math.max(foe.weak||0,3); passiveTell(f,'Il rombo delle ali');}}
     if(hasP(f,'idia')){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){w.hp=Math.min(w.maxHp,w.hp+Math.round(w.maxHp*.15)); passiveTell(f,'Madre del re');}} }
   if(hasP(f,'giovanna')){const team=f.side==='A'?B.allies:B.enemies; let any=false;
@@ -1971,26 +2007,295 @@ function onAllyKO(dead){
   team.forEach(f=>{ if(f.hp>0&&hasP(f,'pachacutec')){f.shield=f.shield?Math.min(f.shield,.55):.55; passiveTell(f,'Le pietre guerriere');} });
 }
 
-const byId=id=>ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id)||NUOVI.find(r=>r.id===id);
+const byId=id=>(id==='eroe'&&HERO_D)||ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id)||NUOVI.find(r=>r.id===id);
 
 // ===================== GRAFICA =====================
-const warriorImg=(d,cls='')=>d.emo?`<span class="wimg emo ${cls}" style="--hue:${d.hue||0}deg">${d.emo}</span>`:`<img class="wimg ${cls}" src="assets/warriors/${d.id}.webp" alt="${d.name}" draggable="false" loading="lazy" decoding="async">`;
+const warriorImg=(d,cls='')=>d.emo?`<span class="wimg emo ${cls}" style="--hue:${d.hue||0}deg">${d.emo}</span>`:`<img class="wimg ${cls}" src="assets/warriors/${d.art||d.id}.webp" alt="${d.name}" draggable="false" loading="lazy" decoding="async">`;
 // guerrieri che hanno la posa di combattimento di tre quarti (rivolta a destra)
 // guerrieri con le 5 pose animate di tre quarti (assets/pose/<id>_<posa>.webp)
 const POSES=Object.fromEntries([...ROSTER,...MONSTERS].filter(d=>!d.emo).map(d=>[d.id,1])); // tutti i guerrieri hanno le pose
 const POSE=new Set(Object.keys(POSES));
-const battleImg=d=>POSES[d.id]?['idle','idle2','idle3','attack','jump','hurt','cast'].map(p=>`<img class="wimg pz ${p==='idle'?'on':''}" data-p="${p}" src="assets/pose/${d.id}_${p}.webp" alt="${d.name}" draggable="false" ${p.startsWith('idle')&&p!=='idle'?'onerror="this.remove()"':''}>`).join('')+sprHtml(d).replace('<div class="spr">',`<div class="spr" data-id="${d.id}">`):POSE.has(d.id)?`<img class="wimg" src="assets/pose/${d.id}.webp" alt="${d.name}" draggable="false">`:warriorImg(d);
+const battleImg=d=>POSES[d.id]?['idle','idle2','idle3','attack','jump','hurt','cast'].map(p=>`<img class="wimg pz ${p==='idle'?'on':''}" data-p="${p}" src="assets/pose/${d.art||d.id}_${p}.webp" alt="${d.name}" draggable="false" ${p.startsWith('idle')&&p!=='idle'?'onerror="this.remove()"':''}>`).join('')+sprHtml(d).replace('<div class="spr">',`<div class="spr" data-id="${d.art||d.id}">`):POSE.has(d.id)?`<img class="wimg" src="assets/pose/${d.id}.webp" alt="${d.name}" draggable="false">`:warriorImg(d);
 const ARENAS=['altopiano2','fiume','neve','autunno']; // arene nella natura, a rotazione
 const KIND_TXT={dmg:'Colpo',all:'Colpisce anche la panchina',heal:'Cura la squadra',stun:'Stordisce',drain:'Ruba vita',combo:'3 colpi rapidi',burn:'Brucia per 3 turni',shield:'Scudo sul prossimo colpo',rage:'Furia: +40% attacco'};
 // precarica le immagini
 // caricamento furbo: subito solo quello che serve, il resto con calma quando il telefono è libero
 const whenIdle=(fn,ms=2500)=>setTimeout(()=>{ (typeof requestIdleCallback!=='undefined'?requestIdleCallback:f=>setTimeout(f,1))(fn); },ms);
 const preImg=src=>{const i=new Image(); i.decoding='async'; i.src=src; return i;};
-function preloadSoon(){ if(typeof S==='undefined'||!S.owned)return; Object.keys(S.owned).forEach(id=>{const d=byId(id); if(d&&!d.emo)preImg(`assets/warriors/${id}.webp`);}); }
+function preloadSoon(){ if(typeof S==='undefined'||!S.owned)return; Object.keys(S.owned).forEach(id=>{const d=byId(id); if(d&&!d.emo)preImg(`assets/warriors/${d.art||id}.webp`);}); }
 whenIdle(()=>{ const ids=ROSTER.filter(d=>!d.emo).map(d=>d.id); let k=0; const step=()=>{ ids.slice(k,k+8).forEach(id=>preImg(`assets/warriors/${id}.webp`)); k+=8; if(k<ids.length)whenIdle(step,400); }; step(); },6000);
 
 // ===================== SALVATAGGIO =====================
 const SAVE_KEY='guerrieri-ere-v2';
+// ===================== IL TUO EROE: protagonista della storia (popolo, tipologia, aspetto, arma, oggetti) =====================
+// Si sceglie all'inizio. È un guerriero senza nome storico del suo popolo, con nome e storia tipici.
+// Disegni: assets/warriors|pose|anim/<art>; finché non ci sono usa il disegno provvisorio indicato da ph.
+// Capelli e mantello: i disegni nuovi hanno capelli magenta (#FF00FF) e il gioco li ricolora con il colore scelto.
+const POPOLI=[
+ {id:'romani',n:'Romani',ic:'🦅',col:'#c0392b',d:'Disciplina, scudi e strade dritte fino ai confini del mondo.',
+  armi:[{id:'gladio',n:'Gladio e scudo',ic:'🗡️',w:'sword',m:'Colpo di Gladio',fx:{hp:.05}},{id:'pilum',n:'Pilum',ic:'🔱',w:'spear',m:'Affondo di Pilum',fx:{atk:.05}},{id:'arco',n:'Arco composito',ic:'🏹',w:'bow',m:'Freccia Romana',fx:{spc:.05}}],
+  tipi:[
+   {id:'legionario',n:'Legionario',nome:'Marco',type:'BOLT',r:'COR',s:[3,2,5,4,1],pas:'legionario',ph:'legionario',
+    st:'Figlio di contadini del Lazio, si è arruolato a diciassette anni per vedere il mondo. Marcia trenta chilometri al giorno e non lascia mai indietro un compagno.',
+    sk:[M('Lancio del Pilum',1.6,'dmg',3),M('Muro di Scudi',0,'shield',3)],ul:['La Testuggine','testuggine','Avanti, Legione!','falange']},
+   {id:'centurione',n:'Centurione',nome:'Lucio',type:'WATER',r:'COR',s:[3,3,4,4,1],pas:'oplita',ph:'legionario',
+    st:'Ha servito vent\'anni lungo il Reno e comanda cento uomini che conosce per nome. Il suo bastone di vite è temuto quanto la sua spada.',
+    sk:[M('Ordine di Carica',.75,'all',3),M('Bastone di Vite',1.2,'stun',3)],ul:['Avanti, Legione!','falange','La Testuggine','testuggine']},
+   {id:'gladiatore',n:'Gladiatore',nome:'Gaio',type:'FIRE',r:'ASS',s:[5,2,2,3,3],pas:'harald',ph:'spartaco',
+    st:'Combatteva nell\'arena di Capua davanti a migliaia di spettatori. Ha vinto la libertà con la spada e ora combatte per scelta.',
+    sk:[M('Rete e Tridente',1.2,'stun',3),M('Furia dell\'Arena',1.9,'dmg',3)],ul:['Catene Spezzate','catene','Ascia Volante','boomerang']},
+   {id:'sagittario',n:'Sagittario',nome:'Tito',type:'AIR',r:'RAP',s:[4,3,2,2,4],pas:'quetzal',ph:'legionario',
+    st:'Arciere ausiliario arrivato dall\'isola di Creta, dove si impara a tirare da bambini. Colpisce un elmo a cento passi.',
+    sk:[M('Pioggia di Frecce',.75,'all',3),M('Freccia Precisa',1.8,'dmg',3)],ul:['Tiro del Parto','parto','La Testuggine','testuggine']}]},
+ {id:'celti',n:'Celti',ic:'☘️',col:'#27ae60',d:'Coraggio selvaggio, druidi e tatuaggi di guerra.',
+  armi:[{id:'spadalunga',n:'Spada lunga',ic:'🗡️',w:'sword',m:'Fendente Celtico',fx:{atk:.05}},{id:'lancia',n:'Lancia da caccia',ic:'🔱',w:'spear',m:'Lancia del Clan',fx:{hp:.05}},{id:'fionda',n:'Fionda',ic:'🪨',w:'bow',m:'Pietra di Fionda',fx:{spc:.05}}],
+  tipi:[
+   {id:'guerriero',n:'Guerriero del clan',nome:'Cathal',type:'FIRE',r:'ASS',s:[5,2,2,3,3],pas:'harald',ph:'cuchulainn',
+    st:'Si dipinge il corpo di blu prima di ogni battaglia e corre verso il nemico gridando il nome dei suoi antenati.',
+    sk:[M('Carica Urlante',1.9,'dmg',3),M('Grido degli Antenati',.75,'all',3)],ul:['Agguato nella Foresta','agguato','Ascia Volante','boomerang']},
+   {id:'druido',n:'Druido',nome:'Mael',type:'WATER',r:'SOS',s:[2,4,3,4,2],pas:'aquila',ph:'merlino',
+    st:'Ha studiato vent\'anni nei boschi sacri, imparando a memoria leggi, stelle e piante. Raccoglie il vischio con un falcetto d\'oro.',
+    sk:[M('Vischio Sacro',1.4,'heal',4),M('Nebbia del Bosco',1.2,'stun',3)],ul:['Erbe Guaritrici','erbe','Il Cerchio di Pietre','cerchio']},
+   {id:'auriga',n:'Guerriera dei carri',nome:'Brigid',type:'AIR',r:'RAP',s:[4,3,2,2,4],pas:'boudicca',ph:'boudicca',
+    st:'Guida il carro da guerra in piedi sul timone, a tutta velocità. Le ruote del suo carro fanno tremare la terra.',
+    sk:[M('Carica del Carro',1.55,'dmg',3),M('Giro Veloce',.75,'all',3)],ul:['La Carica','kopia','Agguato nella Foresta','agguato']},
+   {id:'cacciatore',n:'Cacciatore delle paludi',nome:'Fergus',type:'BOLT',r:'STR',s:[3,4,2,3,3],pas:'arminio',ph:'arminio',
+    st:'Conosce ogni sentiero delle paludi e sa muoversi senza far rumore. Colpisce quando il nemico meno se lo aspetta.',
+    sk:[M('Trappola nel Fango',1.2,'stun',3),M('Colpo dal Canneto',1.8,'dmg',3)],ul:['Agguato nella Foresta','agguato','Il Labirinto','labirinto']}]},
+ {id:'germani',n:'Germani e Norreni',ic:'🪓',col:'#7f8c8d',d:'Asce, rune e navi drago dalle terre del freddo.',
+  armi:[{id:'ascia',n:'Ascia danese',ic:'🪓',w:'heavy',m:'Colpo d\'Ascia',fx:{atk:.05}},{id:'framea',n:'Framea',ic:'🔱',w:'spear',m:'Lancia Framea',fx:{hp:.05}},{id:'spada',n:'Spada runica',ic:'🗡️',w:'sword',m:'Lama Runica',fx:{spc:.05}}],
+  tipi:[
+   {id:'berserker',n:'Berserker',nome:'Ulf',type:'FIRE',r:'ASS',s:[5,2,2,4,2],pas:'harald',ph:'vichingo',
+    st:'Indossa la pelle dell\'orso che ha affrontato da solo. In battaglia sembra non sentire il dolore.',
+    sk:[M('Furia dell\'Orso',1.9,'dmg',3),M('Ululato',1.2,'stun',3)],ul:['Furia Berserker','berserk','Ascia Volante','boomerang']},
+   {id:'scudiera',n:'Vergine dello scudo',nome:'Sigrun',type:'WATER',r:'COR',s:[3,3,4,4,1],pas:'brunilde',ph:'freydis',
+    st:'Ha giurato di proteggere il suo villaggio sul fiordo. Il suo scudo dipinto ha fermato cento colpi.',
+    sk:[M('Muro di Scudi',0,'shield',3),M('Colpo di Scudo',1.2,'stun',3)],ul:['La Scelta delle Valchirie','cerchio','Furia Berserker','berserk']},
+   {id:'cacciatore',n:'Cacciatore dei boschi',nome:'Arn',type:'AIR',r:'RAP',s:[4,3,2,2,4],pas:'arminio',ph:'arminio',
+    st:'Cresciuto nelle foreste della Germania, segue le tracce di un cervo per giorni. Nessuno lo sente arrivare.',
+    sk:[M('Imboscata',1.2,'stun',3),M('Lancio della Framea',1.8,'dmg',3)],ul:['Agguato nella Foresta','agguato','Il Corvo di Odino','corvo']},
+   {id:'scaldo',n:'Scaldo delle rune',nome:'Eirik',type:'BOLT',r:'STR',s:[2,5,3,3,2],pas:'chirone',ph:'harald',
+    st:'Canta le saghe degli eroi e incide rune sulle pietre. Dicono che le sue parole diano coraggio a chi le ascolta.',
+    sk:[M('Runa del Fulmine',.75,'all',3),M('Canto di Guerra',1.4,'heal',4)],ul:['Il Corvo di Odino','corvo','Il Cerchio di Pietre','cerchio']}]},
+ {id:'arabi',n:'Arabi',ic:'🌙',col:'#d4a017',d:'Cavalieri del deserto, sciabole lucenti e stelle per guida.',
+  armi:[{id:'scimitarra',n:'Scimitarra',ic:'🗡️',w:'quick',m:'Fendente di Scimitarra',fx:{atk:.05}},{id:'lancia',n:'Lancia da cavaliere',ic:'🔱',w:'spear',m:'Affondo al Galoppo',fx:{hp:.05}},{id:'arco',n:'Arco del deserto',ic:'🏹',w:'bow',m:'Freccia del Deserto',fx:{spc:.05}}],
+  tipi:[
+   {id:'faris',n:'Cavaliere del deserto',nome:'Tariq',type:'FIRE',r:'ASS',s:[4,3,2,3,3],pas:'cavallopazzo',ph:'saladino',
+    st:'Ha imparato a cavalcare prima che a camminare. Con il suo cavallo attraversa il deserto in una notte.',
+    sk:[M('Carica nella Sabbia',1.55,'dmg',3),M('Vortice di Lame',.75,'all',3)],ul:['Sabbie Accecanti','acceca','La Carica','kopia']},
+   {id:'guardia',n:'Guardia del palazzo',nome:'Yusuf',type:'WATER',r:'COR',s:[3,2,5,4,1],pas:'cavaliere',ph:'saladino',
+    st:'Veglia sulle porte di Baghdad, la città più grande del mondo. Non ha mai lasciato passare un nemico.',
+    sk:[M('Scudo Rotondo',0,'shield',3),M('Colpo di Mazza',1.2,'stun',3)],ul:['Il Giuramento','giuramento','Sabbie Accecanti','acceca']},
+   {id:'arciera',n:'Arciera delle carovane',nome:'Layla',type:'AIR',r:'RAP',s:[4,3,2,2,4],pas:'quetzal',ph:'amina',
+    st:'Protegge le carovane della via dell\'incenso. Sa leggere le stelle e trovare l\'acqua anche nel deserto più vuoto.',
+    sk:[M('Pioggia di Frecce',.75,'all',3),M('Freccia nel Vento',1.8,'dmg',3)],ul:['Tiro del Parto','parto','Sabbie Accecanti','acceca']},
+   {id:'sapiente',n:'Sapiente di Baghdad',nome:'Karim',type:'BOLT',r:'STR',s:[2,5,3,3,2],pas:'perseo',ph:'saladino',
+    st:'Studia nella Casa della Saggezza: astronomia, medicina e numeri. Combatte con la mente prima che con la spada.',
+    sk:[M('Polvere Lucente',1.2,'stun',3),M('Medicina Antica',1.4,'heal',4)],ul:['L\'Enigma','enigma_e','Erbe Guaritrici','erbe']}]},
+ {id:'greci',n:'Greci',ic:'🏛️',col:'#2e86c1',d:'Falangi, astuzia e il favore degli dei dell\'Olimpo.',
+  armi:[{id:'dory',n:'Lancia e scudo',ic:'🔱',w:'spear',m:'Colpo di Lancia',fx:{hp:.05}},{id:'xiphos',n:'Spada xiphos',ic:'🗡️',w:'sword',m:'Affondo di Xiphos',fx:{atk:.05}},{id:'arco',n:'Arco cretese',ic:'🏹',w:'bow',m:'Freccia di Creta',fx:{spc:.05}}],
+  tipi:[
+   {id:'oplita',n:'Oplita',nome:'Nikias',type:'WATER',r:'COR',s:[3,2,4,4,2],pas:'oplita',ph:'oplita',
+    st:'Contadino in pace e soldato in guerra, combatte spalla a spalla con i vicini di casa. Il suo scudo protegge anche il compagno a fianco.',
+    sk:[M('Muro di Scudi',0,'shield',3),M('Spinta della Falange',1.6,'dmg',3)],ul:['La Falange','falange','La Testuggine','testuggine']},
+   {id:'spartana',n:'Spartana',nome:'Kyniska',type:'FIRE',r:'ASS',s:[5,2,2,3,3],pas:'shaka',ph:'ippolita',
+    st:'A Sparta anche le ragazze corrono, lottano e lanciano il giavellotto. Ha vinto la corsa delle Olimpiadi con il suo carro.',
+    sk:[M('Giavellotto',1.8,'dmg',3),M('Grido di Sparta',.75,'all',3)],ul:['La Falange','falange','Il Cavallo di Troia','troia']},
+   {id:'peltasta',n:'Peltasta',nome:'Dion',type:'AIR',r:'RAP',s:[4,3,2,2,4],pas:'quetzal',ph:'teseo',
+    st:'Soldato leggero con un piccolo scudo a mezzaluna. Lancia giavellotti e scappa prima che il nemico lo raggiunga.',
+    sk:[M('Raffica di Giavellotti',.75,'all',3),M('Colpisci e Fuggi',1.6,'dmg',3)],ul:['Il Filo di Arianna','labirinto','Il Cavallo di Troia','troia']},
+   {id:'stratego',n:'Stratega',nome:'Aristide',type:'BOLT',r:'STR',s:[2,5,3,3,2],pas:'perseo',ph:'ulisse',
+    st:'Ha studiato con i filosofi di Atene e conosce ogni battaglia della storia. Vince con l\'astuzia, come Ulisse.',
+    sk:[M('Inganno',1.2,'stun',3),M('Ordine di Battaglia',1.4,'heal',4)],ul:['Il Cavallo di Troia','troia','L\'Enigma','enigma_e']}]},
+ {id:'giapponesi',n:'Giapponesi',ic:'⛩️',col:'#e74c3c',d:'Onore, katane perfette e fiori di ciliegio.',
+  armi:[{id:'katana',n:'Katana',ic:'🗡️',w:'quick',m:'Taglio di Katana',fx:{atk:.05}},{id:'naginata',n:'Naginata',ic:'🔱',w:'spear',m:'Fendente di Naginata',fx:{hp:.05}},{id:'yumi',n:'Arco yumi',ic:'🏹',w:'bow',m:'Freccia Yumi',fx:{spc:.05}}],
+  tipi:[
+   {id:'samurai',n:'Samurai',nome:'Kenji',type:'FIRE',r:'ASS',s:[5,2,3,3,2],pas:'samurai',ph:'samurai',
+    st:'Ha giurato fedeltà al suo signore e segue il bushidō, la via del guerriero. Ogni mattina lucida la sua katana come fosse un tesoro.',
+    sk:[M('Iaijutsu',1.9,'dmg',3),M('Taglio a Croce',.75,'all',3)],ul:['Iai: il Lampo','iai','Lezione del Tengu','lezione']},
+   {id:'onna',n:'Onna-bugeisha',nome:'Sakura',type:'WATER',r:'COR',s:[3,3,4,4,1],pas:'cavaliere',ph:'tomoe',
+    st:'Donna guerriera di una famiglia di samurai, difende il castello quando gli uomini sono lontani. Con la naginata tiene a distanza chiunque.',
+    sk:[M('Cerchio di Naginata',.75,'all',3),M('Guardia Ferma',0,'shield',3)],ul:['Iai: il Lampo','iai','Il Giuramento','giuramento']},
+   {id:'ninja',n:'Ninja',nome:'Kaito',type:'AIR',r:'RAP',s:[4,3,2,2,4],pas:'quetzal',ph:'hanzo',
+    st:'Cresciuto tra le montagne di Iga, sa diventare invisibile nella notte. Nessuno conosce il suo vero volto.',
+    sk:[M('Bomba di Fumo',1.2,'stun',3),M('Pioggia di Shuriken',.75,'all',3)],ul:['Lezione del Tengu','lezione','Iai: il Lampo','iai']},
+   {id:'monaco',n:'Monaco guerriero',nome:'Ryu',type:'BOLT',r:'SOS',s:[2,4,3,4,2],pas:'aquila',ph:'bodhidharma',
+    st:'Vive in un tempio sul monte Hiei e prega ogni giorno, ma quando serve impugna la naginata per difendere i deboli.',
+    sk:[M('Preghiera',1.4,'heal',4),M('Colpo di Bastone',1.2,'stun',3)],ul:['Le Cinque Bestie','cinque','Erbe Guaritrici','erbe']}]},
+ {id:'mongoli',n:'Mongoli',ic:'🐎',col:'#a0522d',d:'Il popolo a cavallo delle steppe infinite.',
+  armi:[{id:'arco',n:'Arco composito',ic:'🏹',w:'bow',m:'Freccia della Steppa',fx:{atk:.05}},{id:'sciabola',n:'Sciabola',ic:'🗡️',w:'quick',m:'Sciabolata',fx:{spc:.05}},{id:'lazo',n:'Lancia a uncino',ic:'🔱',w:'spear',m:'Uncino',fx:{hp:.05}}],
+  tipi:[
+   {id:'arciere',n:'Arciere a cavallo',nome:'Batu',type:'AIR',r:'RAP',s:[4,3,2,2,4],pas:'aquila',ph:'mongolo',
+    st:'Ha imparato a tirare con l\'arco stando in piedi sulla sella. Colpisce anche girandosi all\'indietro mentre galoppa.',
+    sk:[M('Pioggia di Frecce',.75,'all',3),M('Freccia del Falco',1.8,'dmg',3)],ul:['Tiro del Parto','parto','La Carica','kopia']},
+   {id:'lottatrice',n:'Lottatrice della steppa',nome:'Altan',type:'FIRE',r:'ASS',s:[5,2,2,4,2],pas:'khutulun',ph:'khutulun',
+    st:'Nessun ragazzo della sua tribù è mai riuscito a batterla nella lotta. Chi la sfida deve scommettere un cavallo.',
+    sk:[M('Presa della Lotta',1.2,'stun',3),M('Proiezione',1.9,'dmg',3)],ul:['La Carica','kopia','Furia Berserker','berserk']},
+   {id:'guardia',n:'Guardia del Khan',nome:'Temur',type:'WATER',r:'COR',s:[3,2,5,4,1],pas:'legionario',ph:'gengis',
+    st:'Fa parte della guardia scelta che veglia sulla tenda del Khan giorno e notte. Ha un cavallo per ogni stagione.',
+    sk:[M('Scudo di Cuoio',0,'shield',3),M('Carica della Guardia',1.55,'dmg',3)],ul:['Il Giuramento','giuramento','Tiro del Parto','parto']},
+   {id:'sciamano',n:'Sciamano',nome:'Kokochu',type:'BOLT',r:'STR',s:[2,5,3,3,2],pas:'chirone',ph:'gengis',
+    st:'Parla con il Cielo Eterno e legge il futuro nelle ossa. Il suo tamburo chiama il vento della steppa.',
+    sk:[M('Tamburo del Cielo',.75,'all',3),M('Benedizione',1.4,'heal',4)],ul:['Il Corvo di Odino','corvo','Erbe Guaritrici','erbe']}]},
+ {id:'africani',n:'Africani',ic:'🦁',col:'#e67e22',d:'Gli impi zulu e i grandi regni del Mali e del Benin.',
+  armi:[{id:'iklwa',n:'Iklwa e scudo',ic:'🔱',w:'spear',m:'Colpo di Iklwa',fx:{atk:.05}},{id:'knobkerrie',n:'Mazza knobkerrie',ic:'🪵',w:'heavy',m:'Colpo di Mazza',fx:{hp:.05}},{id:'arco',n:'Arco di caccia',ic:'🏹',w:'bow',m:'Freccia di Caccia',fx:{spc:.05}}],
+  tipi:[
+   {id:'impi',n:'Guerriero zulu',nome:'Sipho',type:'AIR',r:'ASS',s:[4,3,2,3,3],pas:'zulu',ph:'zulu',
+    st:'Corre scalzo per chilometri sotto il sole senza fermarsi. Il suo reggimento attacca a corna di bufalo, circondando il nemico.',
+    sk:[M('Carica Scalza',1.55,'dmg',3),M('Corna di Bufalo',.75,'all',3)],ul:['Le Corna di Bufalo','corna','La Carica','kopia']},
+   {id:'cavaliere',n:'Cavaliere del Mali',nome:'Mamadou',type:'FIRE',r:'COR',s:[3,2,4,4,2],pas:'sundiata',ph:'sundiata',
+    st:'Cavaliere dell\'impero del Mali, il regno più ricco del mondo. Il suo cavallo porta campanelli d\'oro.',
+    sk:[M('Carica d\'Oro',1.55,'dmg',3),M('Scudo di Pelle',0,'shield',3)],ul:['La Leggenda di Kirina','kirina','Il Giuramento','giuramento']},
+   {id:'amazzone',n:'Guerriera del Dahomey',nome:'Nawi',type:'WATER',r:'RAP',s:[4,3,2,2,4],pas:'quetzal',ph:'amina',
+    st:'Fa parte del famoso reggimento di donne guerriere del regno del Dahomey. Si allena saltando tra le spine.',
+    sk:[M('Salto tra le Spine',1.8,'dmg',3),M('Grido di Guerra',1.2,'stun',3)],ul:['Le Corna di Bufalo','corna','Tiro del Parto','parto']},
+   {id:'griot',n:'Griot',nome:'Seydou',type:'BOLT',r:'SOS',s:[2,4,3,4,2],pas:'chirone',ph:'mwindo',
+    st:'Custode delle storie del suo popolo, le racconta suonando la kora. Le sue canzoni ricordano agli eroi chi sono.',
+    sk:[M('Canto della Kora',1.4,'heal',4),M('Racconto Antico',.75,'all',3)],ul:['Tutte le Storie','storie','Erbe Guaritrici','erbe']}]},
+];
+// oggetti: ogni popolo ne ha 6, se ne equipaggiano al massimo 2 (solo sul tuo eroe)
+const OGGETTI={
+ romani:[['elmo','Elmo sacro di Marte','⛑️',{hp:.08}],['aquila','Aquila della Legione','🦅',{atk:.06}],['scudo','Scudo della Legione','🛡️',{hp:.06,atk:.02}],['corona','Corona d\'alloro','🌿',{spc:.08}],['sandali','Caligae chiodate','🥾',{atk:.04,hp:.04}],['anello','Anello del Senatore','💍',{spc:.05,hp:.03}]],
+ celti:[['tatuaggio','Tatuaggio di guerra','🌀',{atk:.05}],['torque','Torque d\'oro','📿',{hp:.07}],['vischio','Vischio d\'oro','🌿',{spc:.08}],['corno','Corno del clan','📯',{atk:.04,spc:.03}],['mantello','Mantello di lupo','🐺',{hp:.05,atk:.02}],['triskele','Spilla triskele','☘️',{spc:.05,hp:.03}]],
+ germani:[['pelle','Pelle d\'orso','🐻',{hp:.08}],['runa','Pietra runica','🪨',{spc:.08}],['corno','Corno di idromele','🍺',{atk:.06}],['amuleto','Martello di Thor','🔨',{atk:.04,hp:.04}],['scudo','Scudo dipinto','🛡️',{hp:.06,spc:.02}],['bracciale','Bracciale d\'argento','⭕',{atk:.03,spc:.04}]],
+ arabi:[['damasco','Lama di Damasco','🗡️',{atk:.07}],['mantello','Mantello del deserto','🧥',{hp:.06}],['astrolabio','Astrolabio','🧭',{spc:.08}],['lanterna','Lanterna d\'ottone','🪔',{spc:.04,hp:.04}],['turbante','Turbante di seta','👳',{hp:.05,atk:.02}],['cavallo','Sella del purosangue','🐎',{atk:.04,spc:.03}]],
+ greci:[['elmo','Elmo corinzio','⛑️',{hp:.07}],['scudo','Scudo oplitico','🛡️',{hp:.06,atk:.02}],['ulivo','Corona d\'ulivo','🫒',{spc:.07}],['civetta','Civetta di Atena','🦉',{spc:.05,atk:.03}],['schinieri','Schinieri di bronzo','🥾',{hp:.04,atk:.04}],['anfora','Anfora dell\'Olimpo','🏺',{atk:.06}]],
+ giapponesi:[['katana','Katana del maestro','🗡️',{atk:.07}],['omamori','Amuleto del tempio','🧧',{hp:.07}],['kabuto','Elmo kabuto','⛑️',{hp:.05,atk:.02}],['ventaglio','Ventaglio di guerra','🪭',{spc:.07}],['sakura','Ramo di ciliegio','🌸',{spc:.04,hp:.04}],['maschera','Maschera mempo','👺',{atk:.04,spc:.03}]],
+ mongoli:[['arco','Arco del Khan','🏹',{atk:.07}],['cavallo','Cavallo della steppa','🐎',{atk:.03,hp:.04}],['stendardo','Stendardo di crini','🎏',{spc:.07}],['pelliccia','Pelliccia di volpe','🦊',{hp:.07}],['tamburo','Tamburo dello sciamano','🥁',{spc:.05,hp:.03}],['paiza','Lasciapassare d\'oro','🥇',{atk:.04,spc:.03}]],
+ africani:[['scudo','Scudo di pelle','🛡️',{hp:.07}],['collana','Collana del leone','🦁',{atk:.06}],['maschera','Maschera del Benin','🎭',{spc:.07}],['oro','Oro del Mali','🪙',{hp:.04,spc:.04}],['kora','Kora del griot','🪕',{spc:.05,hp:.03}],['piume','Piume di struzzo','🪶',{atk:.04,hp:.03}]],
+};
+const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
+const HERO_ID='eroe';
+const popOf=id=>POPOLI.find(p=>p.id===id), tipoOf=h=>{const p=popOf(h.pop); return p&&p.tipi.find(t=>t.id===h.tipo);};
+const heroArt=h=>`pr_${h.pop}_${h.tipo}`;
+const HERO_ART_READY=[]; // disegni del protagonista già fatti (pr_<popolo>_<tipo>)
+const itemOf=(pop,id)=>{const o=(OGGETTI[pop]||[]).find(x=>x[0]===id); return o&&{id:o[0],n:o[1],ic:o[2],fx:o[3]};};
+function uniqMove(key){ for(const d of [...ROSTER,...MONSTERS,...NUOVI]){ const u=d.moves&&d.moves.find(m=>m.u===key); if(u)return u; } return null; }
+// costruisce la scheda del tuo eroe a partire dalle scelte
+function buildHeroD(h){
+  const p=popOf(h.pop), t=tipoOf(h); if(!p||!t)return null; const w=p.armi.find(a=>a.id===h.arma)||p.armi[0];
+  const lvl=(h.lvl||1), sk=t.sk[(h.skill||0)%t.sk.length], uk=h.ult?2:0, base=uniqMove(t.ul[uk+1])||{p:1.5,k:'dmg',cd:4};
+  const [atk,spc,def,hp,spd]=t.s, fx=heroFx(h);
+  const d={id:HERO_ID,name:h.name||t.nome,type:t.type,r:t.r,role:t.r,rar:'E',s:t.s,st:{atk,spc,def,hp,spd},tipo:1,hero:1,pas:t.pas,
+    art:HERO_ART_READY.includes(heroArt(h))?heroArt(h):t.ph, hair:h.hair, w:w.w,
+    era:`${p.n} · ${t.n}`,bio:t.st,passive:heroPassive(t,h.pop),quote:'',
+    moves:[M(w.m,1,'dmg'),sk,U(t.ul[uk],base.p,base.k,base.cd,t.ul[uk+1])]};
+  d.hp=Math.round((80+hp*16)*(1+(fx.hp||0))); d.atk=(12+atk*1.8)*(1+(fx.atk||0)); d.spc=(12+spc*1.8)*(1+(fx.spc||0));
+  return d;
+}
+const HERO_PAS={ // nome e descrizione propri; l'effetto è quello della passiva indicata in pas
+ 'romani.legionario':['Disciplina','Allenato ogni giorno: subisce il 10% di danni in meno.'],
+ 'romani.centurione':['Comandante','Finché ha compagni ancora in piedi subisce il 20% di danni in meno.'],
+ 'romani.gladiatore':['Furia dell\'arena','Sotto metà vita fa +25% danni.'],
+ 'romani.sagittario':['Occhio di Creta','+10% di schivata.'],
+ 'celti.guerriero':['Furia del clan','Sotto metà vita fa +25% danni.'],
+ 'celti.druido':['Saggezza del bosco','+20% di danni contro i nemici più veloci di lui.'],
+ 'celti.auriga':['Vendetta del clan','Quando un alleato va KO, fa +30% danni per il resto della battaglia.'],
+ 'celti.cacciatore':['Agguato','+30% danni contro un nemico appena entrato in campo.'],
+ 'germani.berserker':['Pelle d\'orso','Sotto metà vita fa +25% danni.'],
+ 'germani.scudiera':['Giuramento dello scudo','Quando un compagno va KO recupera il 20% della vita e fa +20% danni.'],
+ 'germani.cacciatore':['Agguato','+30% danni contro un nemico appena entrato in campo.'],
+ 'germani.scaldo':['Canto degli eroi','I compagni che entrano in campo fanno +20% danni al loro primo colpo.'],
+ 'arabi.faris':['Coraggio del deserto','+30% danni contro nemici più in salute di lui o di livello più alto.'],
+ 'arabi.guardia':['Cotta di maglia','I colpi base nemici gli fanno il 15% di danni in meno.'],
+ 'arabi.arciera':['Passo leggero','+10% di schivata.'],
+ 'arabi.sapiente':['Specchio lucente','Il primo colpo speciale che riceve gli fa metà danni e l\'altra metà torna al nemico.'],
+ 'greci.oplita':['Spalla a spalla','Finché ha compagni ancora in piedi subisce il 20% di danni in meno.'],
+ 'greci.spartana':['Orgoglio di Sparta','+25% danni se ha più vita (in %) del nemico.'],
+ 'greci.peltasta':['Colpisci e fuggi','+10% di schivata.'],
+ 'greci.stratego':['Astuzia di Ulisse','Il primo colpo speciale che riceve gli fa metà danni e l\'altra metà torna al nemico.'],
+ 'giapponesi.samurai':['Bushidō','Il primo colpo dopo essere entrato in campo fa il 30% di danni in più.'],
+ 'giapponesi.onna':['Armatura laccata','I colpi base nemici le fanno il 15% di danni in meno.'],
+ 'giapponesi.ninja':['Ombra','+10% di schivata.'],
+ 'giapponesi.monaco':['Calma del tempio','+20% di danni contro i nemici più veloci di lui.'],
+ 'mongoli.arciere':['Occhio del falco','+20% di danni contro i nemici più veloci di lui.'],
+ 'mongoli.lottatrice':['Mai sconfitta','I suoi colpi base spezzano scudo e furia del nemico.'],
+ 'mongoli.guardia':['Guardia del Khan','Subisce il 10% di danni in meno.'],
+ 'mongoli.sciamano':['Voce del Cielo','I compagni che entrano in campo fanno +20% danni al loro primo colpo.'],
+ 'africani.impi':['Corsa scalza','Allenato a correre per chilometri: +10% di schivata.'],
+ 'africani.cavaliere':['Cuore del Mali','La prima volta che scende sotto il 25% di vita recupera il 20%. La sua mossa speciale indebolisce i nemici.'],
+ 'africani.amazzone':['Salto tra le spine','+10% di schivata.'],
+ 'africani.griot':['Memoria del popolo','I compagni che entrano in campo fanno +20% danni al loro primo colpo.'],
+};
+function heroPassive(t,pop){ const o=HERO_PAS[pop+'.'+t.id]; if(o)return {n:o[0],d:o[1]}; const src=byIdRaw(t.pas); return src&&src.passive?{n:src.passive.n,d:src.passive.d}:{n:'Coraggio',d:'Combatte con tutto il cuore.'}; }
+const byIdRaw=id=>ROSTER.find(r=>r.id===id)||MONSTERS.find(r=>r.id===id)||NUOVI.find(r=>r.id===id);
+// bonus totale: arma + oggetti equipaggiati (massimo 2)
+function heroFx(h){ const p=popOf(h.pop), out={}; const add=fx=>Object.entries(fx||{}).forEach(([k,v])=>out[k]=(out[k]||0)+v);
+  if(p)add((p.armi.find(a=>a.id===h.arma)||{}).fx); (h.eq||[]).slice(0,2).forEach(id=>{const o=itemOf(h.pop,id); if(o)add(o.fx);}); return out; }
+// la scheda dell'eroe non sta nell'elenco dei guerrieri (niente capsule, atlante, collezioni): la trova byId
+var HERO_D=null;
+const FEM_T=['celti.auriga','germani.scudiera','arabi.arciera','greci.spartana','giapponesi.onna','mongoli.lottatrice','africani.amazzone'];
+function heroSync(){
+  let h=null; try{ h=S&&S.hero; }catch(e){ h=HERO_BOOT; } h=h||HERO_BOOT; HERO_D=h?buildHeroD(h):null; if(!HERO_D)return null;
+  if(FEM_T.includes(h.pop+'.'+h.tipo))HERO_D.fem=1;
+  try{ WEAPON[HERO_ID]=HERO_D.w; }catch(e){} try{ POSES[HERO_ID]=1; POSE.add(HERO_ID); }catch(e){} return HERO_D; }
+// all'avvio la scheda serve prima di caricare il salvataggio (altrimenti l'eroe verrebbe scartato)
+const HERO_BOOT=(()=>{ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); return s&&s.hero||null; }catch(e){ return null; } })();
+heroSync();
+
+// ---------- creazione dell'eroe: popolo → tipologia → aspetto e nome → arma ----------
+let HC=null;
+function heroCreate(first){ HC={first:!!first,step:0,pop:null,tipo:null,hair:'castani',name:'',arma:null}; heroCreateDraw(); }
+function hcBack(){ if(!HC)return; if(HC.step===0){ HC.first?null:home(); return; } HC.step--; heroCreateDraw(); }
+function hcPick(k,v){ HC[k]=v; sfx('pop'); if(k==='tipo'){ const t=tipoOf(HC); HC.name=t.nome; } if(k!=='hair'){ HC.step++; } heroCreateDraw(); }
+function heroCreateDraw(){
+  const steps=['Popolo','Guerriero','Aspetto','Arma'], p=HC.pop&&popOf(HC.pop), t=HC.tipo&&tipoOf(HC);
+  const bar=`<div class="cr-steps">${steps.map((n,i)=>`<span class="${i===HC.step?'on':i<HC.step?'ok':''}">${i+1}. ${n}</span>`).join('')}</div>`;
+  let body='';
+  if(HC.step===0) body=`<div class="subt">Da quale popolo viene il tuo eroe?</div><div class="cr-grid">${POPOLI.map(q=>`<button class="cr-card" style="--c:${q.col}" onclick="hcPick('pop','${q.id}')"><span class="cr-ic">${q.ic}</span><b>${q.n}</b><small>${q.d}</small></button>`).join('')}</div>`;
+  else if(HC.step===1) body=`<div class="subt">${p.ic} ${p.n}: che tipo di guerriero sei?</div><div class="cr-list">${p.tipi.map(x=>{ const d=byIdRaw(x.ph);
+      return `<button class="cr-tipo t-${x.type}" onclick="hcPick('tipo','${x.id}')"><span class="cr-ti">${d?warriorImg(d):''}</span><span class="cr-tt"><span><b>${x.nome}</b> · ${x.n}</span><small>${TYPES[x.type].icon} ${TYPES[x.type].name} · ${ROLES[x.r].ic} ${ROLES[x.r].n}</small><em>${x.st}</em></span></button>`; }).join('')}</div>`;
+  else if(HC.step===2){ const d=byIdRaw(t.ph);
+    body=`<div class="cr-prev">${d?warriorImg(d):''}</div><div class="subt">Come si chiama?</div>
+      <input class="cr-name" id="hcName" maxlength="14" value="${HC.name.replace(/"/g,'')}" oninput="HC.name=this.value">
+      <div class="subt" style="margin-top:10px">Colore dei capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${HC.hair===n?'on':''}" style="background:${c}" title="${n}" onclick="hcPick('hair','${n}')"></button>`).join('')}</div>
+      <div class="cr-note">${HERO_ART_READY.includes(`pr_${HC.pop}_${HC.tipo}`)?'':'🎨 Il disegno definitivo del tuo eroe sta arrivando: per ora vedi un guerriero simile.'}</div>
+      <button class="btn gold" style="margin-top:12px" onclick="HC.name=(document.getElementById('hcName').value||'').trim()||tipoOf(HC).nome; HC.step=3; sfx('pop'); heroCreateDraw()">Avanti ▶</button>`; }
+  else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.map(a=>`<button class="cr-arma" onclick="HC.arma='${a.id}'; heroCreateDone()"><span class="cr-ic">${a.ic}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
+  screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
+    ${HC.step>0?`<button class="btn small ghost" style="margin-top:12px" onclick="hcBack()">◀ Indietro</button>`:''}</div>`);
+}
+const FX_N={atk:'⚔️ Attacco',hp:'❤️ Vita',spc:'✨ Speciale'};
+const fxTxt=fx=>Object.entries(fx||{}).map(([k,v])=>`${FX_N[k]} +${Math.round(v*100)}%`).join(' · ');
+function heroCreateDone(){
+  const first=HC.first; S.hero={pop:HC.pop,tipo:HC.tipo,name:HC.name,hair:HC.hair,arma:HC.arma,items:[],eq:[],skill:0,ult:0}; HC=null;
+  if(first||!S.team.length){ S.owned=S.owned||{}; S.owned[HERO_ID]={lvl:1,xp:0,grade:1,shards:0}; S.team=[HERO_ID]; delete S.offer; }
+  else { const lv=Object.values(S.owned).map(o=>o.lvl||1), avg=Math.max(1,Math.round(lv.reduce((a,b)=>a+b,0)/lv.length));
+    S.owned[HERO_ID]={lvl:avg,xp:0,grade:1,shards:0}; S.team=[HERO_ID,...S.team.filter(x=>x!==HERO_ID).slice(0,2)]; }
+  // il primo oggetto del suo popolo, per iniziare
+  S.hero.items.push(OGGETTI[S.hero.pop][0][0]); S.hero.eq=[OGGETTI[S.hero.pop][0][0]];
+  heroSync(); save(); sfx('victory'); banner2(`${S.hero.name} è pronto a combattere!`); heroScreen();
+}
+// ---------- scheda dell'eroe: oggetti (massimo 2), mosse da imparare, aspetto ----------
+const HERO_SKILL_LV=8, HERO_ULT_LV=15;
+function heroScreen(){
+  if(!S.hero)return heroCreate(false); const h=S.hero, d=heroSync(), p=popOf(h.pop), t=tipoOf(h), o=S.owned[HERO_ID]||{lvl:1}, lv=o.lvl||1;
+  const all=OGGETTI[h.pop].map(x=>itemOf(h.pop,x[0]));
+  const slot=i=>{ const it=h.eq[i]&&itemOf(h.pop,h.eq[i]); return `<div class="he-slot ${it?'full':''}">${it?`<span>${it.ic}</span><b>${it.n}</b><small>${fxTxt(it.fx)}</small>`:'<span>＋</span><small>Slot libero</small>'}</div>`; };
+  const items=all.map(it=>{ const have=h.items.includes(it.id), on=h.eq.includes(it.id);
+    return `<button class="he-item ${have?'':'locked'} ${on?'on':''}" ${have?`onclick="heroEquip('${it.id}')"`:'disabled'}><span>${have?it.ic:'❔'}</span><b>${have?it.n:'Da trovare'}</b><small>${have?fxTxt(it.fx):''}</small>${on?'<i>✔</i>':''}</button>`; }).join('');
+  const mv=(arr,cur,unl,fn)=>arr.map((m,i)=>{ const ok=i===0||lv>=unl; return `<button class="he-move ${cur===i?'on':''} ${ok?'':'locked'}" ${ok?`onclick="${fn}(${i})"`:'disabled'}><b>${ok?m:'🔒 '+m}</b><small>${ok?(cur===i?'In uso':'Usa questa'):`Si impara al livello ${unl}`}</small></button>`; }).join('');
+  screen(`${hdr('Il tuo eroe')}<div class="wrap he-wrap">
+    <div class="he-top t-${d.type}"><div class="he-img">${warriorImg(d)}</div><div class="he-info"><h2>${d.name}</h2><div class="era">${p.ic} ${p.n} · ${t.n} · Lv ${lv}</div>
+      <div class="st-badges">${typeBadge(d.type)} ${roleBadge(d)}</div><p>${t.st}</p><div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div></div></div>
+    <h3 class="he-h">⚔️ Arma: ${(p.armi.find(a=>a.id===h.arma)||p.armi[0]).n}</h3>
+    <h3 class="he-h">🎒 Equipaggiamento <small>(massimo 2)</small></h3><div class="he-slots">${slot(0)}${slot(1)}</div>
+    <div class="he-items">${items}</div><div class="cr-note">Gli oggetti del tuo popolo si trovano vincendo le battaglie, soprattutto contro i boss, e nei forzieri dei mondi.</div>
+    <h3 class="he-h">📜 Mossa speciale</h3><div class="he-moves">${mv(t.sk.map(m=>m.n),h.skill||0,HERO_SKILL_LV,'heroSkill')}</div>
+    <h3 class="he-h">★★ Mossa suprema</h3><div class="he-moves">${mv([t.ul[0],t.ul[2]],h.ult?1:0,HERO_ULT_LV,'heroUlt')}</div>
+    <h3 class="he-h">🎨 Aspetto</h3><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${h.hair===n?'on':''}" style="background:${c}" onclick="S.hero.hair='${n}';save();heroScreen()"></button>`).join('')}</div>
+    <div class="rbtns" style="margin:12px 0 30px"><button class="btn small ghost" onclick="heroRename()">✏️ Cambia nome</button></div></div>`);
+}
+function heroEquip(id){ const h=S.hero; if(h.eq.includes(id))h.eq=h.eq.filter(x=>x!==id); else { if(h.eq.length>=2)h.eq.shift(); h.eq.push(id); } sfx('pop'); heroSync(); save(); heroScreen(); }
+function heroSkill(i){ S.hero.skill=i; sfx('pop'); heroSync(); save(); heroScreen(); }
+function heroUlt(i){ S.hero.ult=i; sfx('pop'); heroSync(); save(); heroScreen(); }
+function heroRename(){ const n=prompt('Nuovo nome del tuo eroe',S.hero.name); if(n&&n.trim()){ S.hero.name=n.trim().slice(0,14); heroSync(); save(); heroScreen(); } }
+// oggetti trovati: dopo una vittoria nella campagna (boss più spesso) e nei forzieri dei mondi
+function heroLoot(chance){ if(!S.hero||window.SIM_PROVA||Math.random()>chance)return null;
+  const miss=OGGETTI[S.hero.pop].map(x=>x[0]).filter(id=>!S.hero.items.includes(id)); if(!miss.length)return null;
+  const id=pick(miss); S.hero.items.push(id); if(S.hero.eq.length<2)S.hero.eq.push(id); heroSync(); save();
+  const it=itemOf(S.hero.pop,id); setTimeout(()=>{ banner2(`${it.ic} Hai trovato: ${it.n}!`); sfx('coin'); },1800); return it; }
+
 let S=load();
 function load(){
   try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&s.owned){for(const k in s.owned)if(!byId(k))delete s.owned[k];s.team=s.team.filter(byId);if(s.team.length)return s;}}catch(e){}
@@ -2263,7 +2568,7 @@ function chestLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const
 async function openChest(){
   if(!chestReady()){banner2('Il prossimo forziere tra '+chestLeft());return;}
   const gold=60+Math.floor(Math.random()*41), xp=40;
-  S.chestDay=today(); S.gold+=gold; S.team.forEach(id=>addXp(id,xp)); save();
+  S.chestDay=today(); S.gold+=gold; S.team.forEach(id=>addXp(id,xp)); heroLoot(.3); save();
   const ov=document.createElement('div'); ov.className='overlay';
   ov.innerHTML=`<div class="rays-bg"></div><div class="chestbox"><div class="chest shake">🧰</div></div>`; app.appendChild(ov);
   sfx('rattle'); await sleep(900); sfx('pop'); sfx('coin');
@@ -2432,7 +2737,7 @@ function chooseStarter(id){
 const hcard=(cls,on,img,ic,title,sub,dot,extra='')=>`<button class="hcard ${cls}" onclick="${on}"><span class="hc-bg" style="background-image:url(${img})"></span>
   <span class="hc-ic">${ic}</span>${extra}<span class="hc-t"><b>${title}</b><small>${sub}</small></span>${dot?`<span class="dot">${dot}</span>`:''}</button>`;
 function home(){
-  if(!S.team.length) return starterScreen();
+  if(!S.team.length||!S.hero) return heroCreate(!S.team.length);
   const t=S.team.map(byId);
   const order=t.length===3?[t[1],t[0],t[2]]:t; // con 1-2 guerrieri li mostro così come sono
   const peds=order.map(d=>{const o=S.owned[d.id];
@@ -2458,6 +2763,7 @@ function home(){
         ${hcard('c-team','teamScreen()',`assets/arenas/colosseo.webp`,'🛡️','Squadra',`${Object.keys(S.owned).length}/${ROSTER.length} guerrieri`,'',`<span class="hc-faces">${t.map(d=>`<span>${warriorImg(d)}</span>`).join('')}</span>`)}
         ${hcard('c-cap','tavern()','assets/ui/scr_capsule.webp','🎁','Capsule',`● ${RECRUIT_COST} per aprirne una`,S.gold>=RECRUIT_COST?'!':'')}
       </div>
+      ${S.hero&&HERO_D?`<div class="hsec one" style="margin:0 0 12px">${hcard('c-hero wide','heroScreen()','assets/arenas/colosseo.webp',popOf(S.hero.pop).ic,'Il tuo eroe: '+HERO_D.name,`${popOf(S.hero.pop).n} · ${S.hero.eq.length}/2 oggetti · ${S.hero.items.length}/${OGGETTI[S.hero.pop].length} trovati`,'',`<span class="hc-faces"><span>${warriorImg(HERO_D)}</span></span>`)}</div>`:''}
       <div class="hsec-t">🎁 Premi</div>
       ${(()=>{const M=ensureMissions(), dn=M.ids.filter(missDone).length; return `<div class="hsec one" style="margin:0 0 12px">${hcard('c-miss wide','missScreen()','assets/arenas/giappone.webp','📋','Missioni del giorno',`${dn}/3 completate · ${M.ids.map(id=>missDef(id).ic).join(' ')}`,missReady()||'',`<span class="hc-bar"><i style="width:${dn/3*100}%"></i></span>`)}</div>`;})()}
       <div class="hsec two">
@@ -3125,13 +3431,13 @@ setInterval(()=>{ document.querySelectorAll('.fa .flip.pose').forEach(fl=>{
   const st=(+(fl.dataset.it??Math.floor(Math.random()*IDLE_SEQ.length)))+1; fl.dataset.it=st;
   const t=fl.querySelector(`.pz[data-p="${IDLE_SEQ[st%IDLE_SEQ.length]}"]`)||fl.querySelector('.pz[data-p="idle"]');
   fl.querySelectorAll('.pz').forEach(i=>i.classList.toggle('on',i===t)); }); },360);
-function setPose(f,p){ if(!f||!POSES[f.d.id])return; const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); if(ANIMS&&ANIMS[f.d.id])sprMode(e.querySelector('.flip'),f.d.id,p); }
+function setPose(f,p){ if(!f||!POSES[f.d.id])return; const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json').then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
-function sprHtml(d){ const a=ANIMS&&ANIMS[d.id]; if(!a)return '';
-  for(const k of ['idle','attack','special','hurt'])if(a[k]&&!ANIM_PRE[d.id+k]){const i=new Image(); i.src=`assets/anim/${d.id}_${k}.webp`; ANIM_PRE[d.id+k]=i;}
+function sprHtml(d){ const aid=d.art||d.id, a=ANIMS&&ANIMS[aid]; if(!a)return '';
+  for(const k of ['idle','attack','special','hurt'])if(a[k]&&!ANIM_PRE[aid+k]){const i=new Image(); i.src=`assets/anim/${aid}_${k}.webp`; ANIM_PRE[aid+k]=i;}
   return `<div class="spr"></div>`; }
 function sprPlace(sp,fl){ const img=fl.querySelector('.pz.on')||fl.querySelector('.pz'); if(!img||!img.complete||!img.naturalWidth||!img.offsetHeight||!img.offsetWidth)return false; const m=ANIMS._m; sp._pw=img.offsetWidth; sp._ph=img.offsetHeight;
   sp.style.left=(img.offsetLeft-m.l*img.offsetWidth)+'px'; sp.style.top=(img.offsetTop-m.t*img.offsetHeight)+'px';
@@ -3765,7 +4071,7 @@ async function leaveField(actor){ const b=bodyOf(actor); if(!b)return; const s=a
 function uniqueVis(actor,target){
   const E=actor.d.type;
   return {
-    cast:async()=>{const sp=ANIMS&&ANIMS[actor.d.id]&&ANIMS[actor.d.id].special, ms=sp?900:550; setPose(actor,'cast'); elemCharge(actor,E,ms); await hop(actor,ms); setPose(actor,'attack');},
+    cast:async()=>{const sp=ANIMS&&ANIMS[actor.d.art||actor.d.id]&&ANIMS[actor.d.art||actor.d.id].special, ms=sp?900:550; setPose(actor,'cast'); elemCharge(actor,E,ms); await hop(actor,ms); setPose(actor,'attack');},
     dash:()=>dashTo(actor),
     strike:async(dx,i=0)=>{await strikeAnim(actor,dx,i); elemSparks(target,E);},
     home:dx=>returnHome(actor,dx),
@@ -4368,7 +4674,7 @@ const VOX_YOUNG=['dartagnan','cuchulainn','sigfrido','perseo','teseo','robinhood
 const VOX_GIRL=['takeko','vasilisa','giovanna','mulan','tomoe','batrieu','lakshmi'];
 const VOX_MAGIC=['sfinge','medusa','babayaga','merlino','anansi','tengu'];
 const VOXS={buf:{},loading:{}};
-function voxVoice(id){ const t=voxType(id), seed=[...id].reduce((a,ch)=>a+ch.charCodeAt(0),0), r=1+((seed%7)-3)*.025;
+function voxVoice(id){ if(id==='eroe'&&HERO_D)return [HERO_D.fem?'f':'y',1]; const t=voxType(id), seed=[...id].reduce((a,ch)=>a+ch.charCodeAt(0),0), r=1+((seed%7)-3)*.025;
   if(VOX_MAGIC.includes(id))return ['c',r];
   if(t==='kid')return ['y',1.22*r]; if(t==='f')return [VOX_GIRL.includes(id)?'g':'f',r];
   if(t==='ogre'||t==='bull')return ['o',r]; if(t==='deep'||t==='titan')return ['o',.86*r]; if(t==='wolf'||t==='cat')return ['o',1.18*r]; if(t==='bird')return ['c',1.3*r];
@@ -4906,7 +5212,7 @@ function challengeScreen(c){
     <div class="subt">Riesci a battere la sua squadra?</div><div class="chalcards">${cards}</div>
     ${S.team.length?`<div class="subt">La tua squadra</div><div class="pvpteam" style="justify-content:center;display:flex">${mine}</div>
       <div class="rbtns" style="margin-top:14px"><button class="btn gold big" onclick="friendBattle(window.__chal)">Accetta la sfida</button></div>`
-     :`<div class="subt">Prima scegli il tuo primo guerriero, poi torna qui dalla schermata iniziale!</div><div class="rbtns"><button class="btn gold" onclick="starterScreen()">Inizia</button></div>`}</div>`);
+     :`<div class="subt">Prima scegli il tuo primo guerriero, poi torna qui dalla schermata iniziale!</div><div class="rbtns"><button class="btn gold" onclick="home()">Inizia</button></div>`}</div>`);
 }
 function friendBattle(c){ if(!c||!S.team.length)return home(); S.pendingChal=null; save();
   launchMode('friend',teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A'),teamFighters(c.t,'E'),7,{chal:c}); }
@@ -5363,6 +5669,7 @@ function victory(){
   S.stats.wins++; if(B.boss)S.stats.bosses++;
   if(B.allies.length===3&&B.allies.every(f=>f.d.type===B.allies[0].d.type))S.stats.mono=1;
   const ups=S.team.filter(id=>addXp(id,xp)).map(id=>byId(id).name);
+  heroLoot(B.boss?(first?1:.35):(first?.12:.04));
   let bonus='';
   if(B.boss&&first&&B.n%5===0){
     const missing=ROSTER.filter(r=>!S.owned[r.id]);
