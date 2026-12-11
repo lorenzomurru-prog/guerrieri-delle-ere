@@ -756,6 +756,12 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 @keyframes playPulse{50%{box-shadow:inset 0 3px 0 #fff,inset 0 -6px 0 #0002,0 8px 0 #b85f00,0 0 0 9px #ffd75a40,0 18px 30px #000a}}
 .nextchip{margin-top:14px;font-size:13px;color:#e2dafc;background:#ffffff12;padding:5px 14px;border-radius:999px}
 .nextchip b{color:#ffd75a;margin:0 4px}
+/* video d'apertura */
+.intro-vid{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center}
+.intro-vid video{width:100%;height:100%;object-fit:cover}
+.intro-vid .iv-skip,.intro-vid .iv-snd{position:absolute;border:none;border-radius:999px;background:#0008;color:#fff;font:inherit;font-weight:800;cursor:pointer;backdrop-filter:blur(4px)}
+.intro-vid .iv-skip{right:14px;bottom:calc(18px + env(safe-area-inset-bottom));padding:10px 20px;font-size:16px}
+.intro-vid .iv-snd{left:14px;top:calc(14px + env(safe-area-inset-top));padding:8px 14px;font-size:18px}
 /* pagina iniziale */
 .title-scr{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow:hidden}
 .title-scr .hero-top{align-self:stretch}
@@ -6090,6 +6096,17 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}catch(e){}};
 // se cambia solo la parte dopo # nell'indirizzo, ricarica per aprire la schermata richiesta
 window.addEventListener('hashchange',()=>location.reload());
+// video d'apertura: parte da solo (senza audio finché non si tocca 🔊), si può saltare; alla fine la pagina iniziale
+const INTRO_VIDEO=null; // es. 'assets/video/intro.mp4'
+function introVideo(next){ if(!INTRO_VIDEO||window.DEMO)return next();
+  const ov=document.createElement('div'); ov.className='intro-vid';
+  ov.innerHTML=`<video src="${INTRO_VIDEO}" playsinline autoplay muted preload="auto"></video><button class="iv-snd">🔇</button><button class="iv-skip">Salta ▶</button>`;
+  document.body.appendChild(ov); const v=ov.querySelector('video'); let gone=false;
+  const end=()=>{ if(gone)return; gone=true; ov.animate([{opacity:1},{opacity:0}],{duration:350}).onfinish=()=>ov.remove(); next(); };
+  ov.querySelector('.iv-skip').onclick=e=>{e.stopPropagation(); end();};
+  ov.querySelector('.iv-snd').onclick=e=>{e.stopPropagation(); v.muted=!v.muted; e.target.textContent=v.muted?'🔇':'🔊'; v.play().catch(()=>{});};
+  v.onended=end; v.onerror=end; setTimeout(()=>{ if(v.readyState<2&&!gone)end(); },6000);
+  v.play().catch(()=>{}); }
 // pagina iniziale: logo, le leggende e il pulsante per entrare (la prima volta «Inizia la storia»)
 function titleScreen(){
   const has=!!(S.hero&&S.team.length), n=has?nextStage():1;
@@ -6116,7 +6133,7 @@ function boot(){ startTranslator(); const h=location.hash.slice(1);
   else if(h.startsWith('boss')){const n=+h.split('-')[1]||5; window.DEMO=true; startBattle(n); setTimeout(()=>{B.e=B.enemies.length-1;B.shownE=null;B.hudKey={};refresh();bossIntro(act('E'));},1200);}
   else if(h.startsWith('mini')){const k=h.split('-')[1]||'all'; S.tut=Object.assign(S.tut||{},{moves:1,switch:1,element:1,attack:1,shield:1,intent:1}); startDuel('hatshepsut','kabel'); setTimeout(()=>{S.tut=S.tut||{}; ['m_'+k].forEach(x=>S.tut[x]=1); B.phase='anim'; setMoves(''); runMini(act('A'),{k});},1400);} // prova dei minigiochi
   else if(h.startsWith('duello')||h.startsWith('demo')){const [,a,b]=h.split('-'); window.DEMO=h.startsWith('demo'); startDuel(byId(a)?a:'alessandro',byId(b)?b:'cesare');}
-  else titleScreen();}
+  else introVideo(titleScreen);}
 loadLang().then(boot);
 </script>
 </body>
