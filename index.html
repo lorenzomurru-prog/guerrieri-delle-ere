@@ -2222,8 +2222,9 @@ const OGGETTI={
 };
 // le armi leggendarie entrano nella lista delle armi del popolo (bloccate finché non le trovi)
 POPOLI.forEach(p=>(OGGETTI[p.id]||[]).filter(o=>o[4]==='arma').forEach(o=>p.armi.push({id:o[0],n:o[1],ic:o[2],fx:o[3],leg:1,base:o[5].base,eff:o[5].eff})));
+const ART_V='12b'; // cambia quando si rifanno i disegni dell'eroe: il telefono non usa più le copie vecchie
 const ELMI_POS={}; // dove disegnare ogni elmo su ogni arma: assets/eroi/elmi.json (fatto da tools/eroi_elmi.py)
-const ELMI_P=(typeof fetch==='function'?fetch('assets/eroi/elmi.json'):Promise.reject()).then(r=>r.json()).then(j=>Object.assign(ELMI_POS,j)).catch(()=>{});
+const ELMI_P=(typeof fetch==='function'?fetch('assets/eroi/elmi.json?v='+ART_V):Promise.reject()).then(r=>r.json()).then(j=>Object.assign(ELMI_POS,j)).catch(()=>{});
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
 const HERO_ID='eroe';
 // un solo guerriero per popolo: statistiche, passiva e mosse vengono dalla sua tipologia di base; l'elemento lo sceglie il giocatore
@@ -2253,7 +2254,7 @@ const HAIR_N={}, CAPE_N={}; // nomi dei colori tradotti (i salvataggi usano semp
 const CAPE=[['rosso','#aa2823'],['verde','#2a7040'],['blu','#2a46a0'],['viola','#7a3590'],['oro','#c49a2a'],['nero','#2c2c32'],['bianco','#d8d6cf'],['marrone','#7a4e2c']];
 // disegni: assets/eroi/<popolo>_<m|f>_<arma>.webp con capelli magenta e vestiti azzurro puro, ricolorati qui sotto con i colori scelti
 const heroSex=h=>h.sex||(FEM_T.includes(h.pop+'.'+h.tipo)?'f':'m');
-const heroArtSrc=h=>`assets/eroi/${h.pop}_${heroSex(h)}_${h.arma||popOf(h.pop).armi[0].id}.webp`;
+const heroArtSrc=h=>`assets/eroi/${h.pop}_${heroSex(h)}_${h.arma||popOf(h.pop).armi[0].id}.webp?v=${ART_V}`;
 const colOf=(L,n,def)=>(L.find(x=>x[0]===n)||L.find(x=>x[0]===def))[1];
 const HERO_PAINT={}, HERO_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const heroElmo=h=>h.elmo&&(OGGETTI[h.pop]||[]).some(o=>o[0]===h.elmo&&o[4]==='elmo')?h.elmo:'';
@@ -2267,7 +2268,7 @@ function heroPaint(h){ const k=heroPaintKey(h); if(HERO_PAINT[k]&&HERO_PAINT[k]!
   const body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id, ids=[heroBarbaL(h),heroElmo(h)].filter(Boolean);
   const img=src=>new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=src; });
   // strati da sovrapporre, nell'ordine: prima barba, poi elmo
-  const parts=ids.length?ELMI_P.then(()=>Promise.all(ids.map(id=>{ const bx=((ELMI_POS[body]||{})[id]||{})[arma]; return bx?Promise.all([img(`assets/eroi/elmi/${body}_${id}.webp`),img(`assets/eroi/elmi/${body}_${id}_m.webp`)]).then(r=>[...r,bx]).catch(()=>null):null; }))).then(L=>L.filter(Boolean)).catch(()=>[]):Promise.resolve([]);
+  const parts=ids.length?ELMI_P.then(()=>Promise.all(ids.map(id=>{ const bx=((ELMI_POS[body]||{})[id]||{})[arma]; return bx?Promise.all([img(`assets/eroi/elmi/${body}_${id}.webp?v=${ART_V}`),img(`assets/eroi/elmi/${body}_${id}_m.webp?v=${ART_V}`)]).then(r=>[...r,bx]).catch(()=>null):null; }))).then(L=>L.filter(Boolean)).catch(()=>[]):Promise.resolve([]);
   const im=new Image(); im.onload=()=>parts.then(P=>{ try{ const cv=document.createElement('canvas'); const x=cv.getContext('2d');
       let ox=0, oy=0, W=im.naturalWidth, H=im.naturalHeight; // gli strati possono uscire dal bordo: allarga la tela
       P.forEach(([,,[bx,by,bw]])=>{ ox=Math.max(ox,Math.ceil(-bx)); oy=Math.max(oy,Math.ceil(-by)); });
