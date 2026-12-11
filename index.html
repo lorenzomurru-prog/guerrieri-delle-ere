@@ -756,6 +756,21 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 @keyframes playPulse{50%{box-shadow:inset 0 3px 0 #fff,inset 0 -6px 0 #0002,0 8px 0 #b85f00,0 0 0 9px #ffd75a40,0 18px 30px #000a}}
 .nextchip{margin-top:14px;font-size:13px;color:#e2dafc;background:#ffffff12;padding:5px 14px;border-radius:999px}
 .nextchip b{color:#ffd75a;margin:0 4px}
+/* pagina iniziale */
+.title-scr{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.title-scr .hero-top{align-self:stretch}
+.title-scr .logo{position:relative;z-index:2;width:min(420px,82%);margin:4vh auto 0}
+.title-scr .tagline{margin:6px 18px 0;font-size:16px;color:#fff;text-shadow:0 2px 6px #000c}
+.tt-line{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;margin-top:auto;width:100%;max-width:760px;padding:0 6px}
+.tt-w{flex:1;margin:0 -3.5%;opacity:0;animation:ttIn .7s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(.25s + var(--i)*.13s)}
+.tt-w:nth-child(3){flex:1.3;z-index:2}.tt-w:nth-child(2),.tt-w:nth-child(4){z-index:1}
+.tt-w .wimg{width:100%;filter:drop-shadow(0 10px 12px #000a);animation:heroBreath 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s)}
+@keyframes ttIn{from{opacity:0;transform:translateY(40px) scale(.8)}to{opacity:1;transform:none}}
+.tt-go{margin:-10px 0 0;z-index:4;max-width:92vw;font-size:clamp(20px,6.4vw,32px)!important;padding:15px clamp(22px,8vw,60px)!important}
+.tt-go span{white-space:nowrap}
+.title-scr .nextchip{position:relative;z-index:3;margin:12px 0 6vh}
+.tt-ghost{position:relative;z-index:3;margin:12px 0 6vh;background:none;border:none;color:#e2dafc;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;opacity:.85}
+@media(orientation:landscape) and (max-height:560px){.title-scr .logo{width:min(300px,40%);margin-top:1vh}.tt-line{max-width:520px}.title-scr .nextchip,.tt-ghost{margin-bottom:2vh}}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:640px;margin-top:20px}
 .tile{position:relative;border:none;cursor:pointer;color:#fff;border-radius:24px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;
   font-family:"Lilita One",sans-serif;font-size:17px;text-shadow:0 2px 0 #0005;transition:transform .1s;
@@ -2144,7 +2159,7 @@ const POPOLI=[
     st:'Arciere ausiliario arrivato dall\'isola di Creta, dove si impara a tirare da bambini. Colpisce un elmo a cento passi.',
     sk:[M('Pioggia di Frecce',.75,'all',3),M('Freccia Precisa',1.8,'dmg',3)],ul:['Tiro del Parto','parto','La Testuggine','testuggine']}]},
  {id:'celti',n:'Celti',ic:'☘️',col:'#27ae60',d:'Coraggio selvaggio, druidi e tatuaggi di guerra.',
-  armi:[{id:'spadalunga',n:'Spada lunga',ic:'🗡️',w:'sword',m:'Fendente Celtico',fx:{atk:.05}},{id:'lancia',n:'Lancia da caccia',ic:'🔱',w:'spear',m:'Lancia del Clan',fx:{hp:.05}},{id:'fionda',n:'Fionda',ic:'🪨',w:'bow',m:'Pietra di Fionda',fx:{spc:.05}}],
+  armi:[{id:'spadalunga',n:'Spada lunga',ic:'🗡️',w:'sword',m:'Fendente Celtico',fx:{atk:.05}},{id:'lancia',n:'Lancia da caccia',ic:'🔱',w:'spear',m:'Lancia del Clan',fx:{hp:.05}},{id:'fionda',n:'Fionda',ic:'🪨',w:'sling',m:'Pietra di Fionda',fx:{spc:.05}}],
   tipi:[
    {id:'guerriero',n:'Guerriero del clan',nome:'Cathal',type:'FIRE',r:'ASS',s:[5,2,2,3,3],pas:'harald',ph:'cuchulainn',
     st:'Si dipinge il corpo di blu prima di ogni battaglia e corre verso il nemico gridando il nome dei suoi antenati.',
@@ -2436,8 +2451,7 @@ function heroCreateDraw(){
       <div class="cr-sumtx"><h2>${HC.name}</h2><div class="era">${p.ic} ${p.n}</div><div class="st-badges">${typeBadge(HC.el)}</div>
       <div class="cr-sumrow">⚔️ <b>${a.n}</b> <small>${fxTxt(a.fx)}</small></div><p>${HERO_ST[HC.pop]}</p></div></div>
       <div class="cr-note">⚠️ Pensaci bene: aspetto, elemento e arma principale non si potranno più cambiare.</div>
-      <button class="btn gold cr-go" onclick="heroCreateDone()">⚔️ Genera eroe</button>
-      <div class="cr-note">Potrai cambiare aspetto, elemento e arma quando vuoi dalla scheda dell'eroe.</div>`; }
+      <button class="btn gold cr-go" onclick="heroCreateDone()">⚔️ Genera eroe</button>`; }
   screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
     ${HC.step>0?`<button class="btn small ghost" style="margin-top:12px" onclick="hcBack()">◀ Indietro</button>`:''}</div>`);
 }
@@ -2523,7 +2537,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=1`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=2`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -2597,14 +2611,37 @@ function noise(dur,vol=.3,ftype='lowpass',f=1000,f2=null,delay=0,q=1){
   s.connect(fl); fl.connect(g); g.connect(SND.master); s.start(t); s.stop(t+dur+.05);
 }
 
+// ---- suoni d'arma: metallo (frequenze non armoniche che risuonano), legno, corde ----
+function metal(f,dur,vol,delay=0){ [1,2.76,5.4,8.93].forEach((m,i)=>tone(f*m,dur/(1+i*.6),'sine',vol/(1+i*.8),f*m*.995,delay)); noise(.03,vol*1.2,'highpass',5000,null,delay); }
+function sfxLaunch(actor){ if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword';
+  switch(w){
+    case 'bow': tone(98,.32,'triangle',.5,70); tone(196,.2,'sawtooth',.08,120); noise(.05,.35,'bandpass',1800,600,0,3); noise(.35,.22,'bandpass',2600,900,.05,4); break; // corda che vibra + freccia che sibila
+    case 'sling': for(let i=0;i<3;i++)noise(.13,.18+i*.06,'bandpass',500+i*250,1400+i*300,i*.12,3); noise(.05,.45,'bandpass',2200,800,.38,2); tone(700,.05,'square',.06,300,.38); noise(.3,.18,'bandpass',1300,500,.42,3); break; // giri della fionda + schiocco
+    case 'shuriken': [0,.08,.16].forEach(d=>{ noise(.12,.22,'bandpass',4200,2200,d,6); tone(3200,.05,'sine',.05,2600,d); }); break;
+    case 'spear': noise(.28,.3,'bandpass',500,1600,0,2); tone(160,.2,'sine',.12,90); break;
+    case 'ice': tone(2600,.25,'sine',.1,1300); noise(.25,.2,'highpass',5000,2500); break;
+    default: noise(.28,.25,'bandpass',300,2600,0,1.5);
+  } }
+function sfxSwing(actor){ if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword';
+  if(w==='heavy'){ noise(.4,.35,'bandpass',180,700,0,1.2); tone(70,.35,'sine',.18,45); }
+  else if(w==='sword'||w==='quick'){ noise(.22,.28,'bandpass',900,4200,0,2.5); tone(3400,.18,'sine',.035,4200,.05); } // la lama che fende l'aria
+  else noise(.28,.25,'bandpass',300,2600,0,1.5); }
+// parata: cosa sbatte contro lo scudo
+function sfxShield(attacker,perfect){ if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[attacker.id])||'sword';
+  if(w==='bow'||w==='shuriken'){ tone(180,.12,'triangle',.45,90); noise(.06,.4,'bandpass',900,300,0,2); tone(1200,.08,'square',.04,600,.01); }       // freccia che si pianta nel legno
+  else if(w==='sling'){ tone(140,.14,'sine',.6,70); noise(.08,.45,'lowpass',1500,300); tone(520,.06,'square',.06,260); }                         // sasso che rimbalza
+  else if(w==='heavy'){ tone(75,.35,'sine',.8,40); noise(.18,.5,'lowpass',900,120); metal(420,.5,.12,.01); }                                    // ascia sullo scudo
+  else { metal(perfect?760:640,perfect?.9:.6,.2); tone(150,.16,'triangle',.4,80); noise(.08,.35,'lowpass',2200,500); }                       // spada contro scudo: CLANG
+}
 // ---- colpi diversi per ogni arma ----
 function sfxHit(actor,crit){
   if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword', k=crit?1.4:1;
   switch(w){
-    case 'sword': case 'quick': noise(.12,.35*k,'highpass',3000,6000); tone(2200,.22,'triangle',.12*k,900); tone(150,.14,'sine',.45*k,50); break;          // lama: «shing»
+    case 'sword': case 'quick': noise(.12,.35*k,'highpass',3000,6000); metal(1100,.3,.07*k); tone(150,.14,'sine',.45*k,50); break;          // lama: «shing»
     case 'spear': noise(.09,.45*k,'bandpass',1400,500,0,2); tone(120,.16,'sine',.55*k,45); tone(900,.06,'square',.06,null,.01); break;            // affondo
     case 'heavy': tone(85,.32,'sine',.8*k,32); noise(.25,.55*k,'lowpass',900,120); tone(55,.4,'triangle',.3*k,30,.03); break;                     // ascia/mazza: tonfo
     case 'bow': tone(330,.18,'triangle',.18,180); noise(.16,.3,'highpass',2500,900); tone(160,.12,'sine',.4*k,60,.06); break;                    // freccia
+    case 'sling': tone(110,.16,'sine',.7*k,45); noise(.08,.5*k,'lowpass',1600,250); tone(900,.04,'square',.05); break;                          // sasso
     case 'palm': tone(190,.12,'sine',.6*k,60); noise(.06,.4*k,'lowpass',2400,600); tone(1200,.05,'square',.05); break;                          // pugno
     default: noise(.14,.5,'lowpass',1800,300); tone(140,.18,'sine',.6,45);
   }
@@ -2795,15 +2832,22 @@ async function bossIntro(f){
   host.appendChild(o); await sleep(2300); o.remove();
 }
 // ===================== TUTORIAL =====================
+// riquadro da evidenziare: se l'elemento copre quasi tutto lo schermo (es. la ruota delle mosse) usa solo i suoi pulsanti visibili
+function tutRect(el){ if(!el)return null; let r=el.getBoundingClientRect(); if(r.height<innerHeight*.6&&r.width<=innerWidth+20)return r;
+  const bs=[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(q=>q.width>0&&q.height>0&&q.bottom>0&&q.top<innerHeight);
+  if(!bs.length)return null; const L=Math.min(...bs.map(q=>q.left)),T=Math.min(...bs.map(q=>q.top)),R=Math.max(...bs.map(q=>q.right)),Bo=Math.max(...bs.map(q=>q.bottom));
+  return {left:L,top:T,right:R,bottom:Bo,width:R-L,height:Bo-T}; }
+// il fumetto della guida resta sempre dentro lo schermo (così il pulsante si vede e si può toccare)
+function tutFit(ov){ const b=ov.querySelector('.tut-bub'); if(!b)return; requestAnimationFrame(()=>{ const q=b.getBoundingClientRect(); if(q.bottom>innerHeight-8||q.top<8){ b.style.translate='-50% 0'; b.style.top=Math.max(8,Math.min(innerHeight-q.height-8,q.top))+'px'; } }); }
 // un passo della guida: evidenzia un elemento e mostra un fumetto con Avanti / Salta
 function tutStep(html,el,i,n){
   return new Promise(res=>{
-    const r=el?el.getBoundingClientRect():null, ov=document.createElement('div'); ov.className='tut';
+    const r=tutRect(el), ov=document.createElement('div'); ov.className='tut';
     const hole=r?`<div class="tut-hole" style="left:${r.left-8}px;top:${r.top-8}px;width:${r.width+16}px;height:${r.height+16}px"></div>`:'<div class="tut-dim"></div>';
     const below=r?r.top<window.innerHeight/2:true, by=r?(below?r.bottom+18:Math.max(10,r.top-18)):window.innerHeight/2;
     ov.innerHTML=`${hole}<div class="tut-bub ${r?(below?'down':'up'):'mid'}" style="top:${by}px"><div class="tut-head">${warriorImg(byId('leonida'))}</div>
       <div class="tut-txt">${html}</div><div class="tut-btns"><button class="btn small ghost tut-skip">Salta</button><button class="btn small gold">${i<n-1?`Avanti ▶ <small>${i+1}/${n}</small>`:'Giochiamo! ⚔️'}</button></div></div>`;
-    document.body.appendChild(ov); sfx('click');
+    document.body.appendChild(ov); tutFit(ov); sfx('click');
     ov.querySelector('.btn.gold').onclick=()=>{ov.remove();res(true);}; ov.querySelector('.tut-skip').onclick=()=>{ov.remove();res(false);};
   });
 }
@@ -2829,14 +2873,14 @@ function tutorial(key,html,sel){
   if(window.DEMO||S.tut[key]||S.cleared>0&&key!=='never'&&!/^(m_|intent|d_)/.test(key))return Promise.resolve();
   S.tut[key]=1; save();
   return new Promise(res=>{
-    const t=sel?document.querySelector(sel):null, r=t?t.getBoundingClientRect():null;
+    const t=sel?document.querySelector(sel):null, r=tutRect(t);
     const ov=document.createElement('div'); ov.className='tut';
     const hole=r?`<div class="tut-hole" style="left:${r.left-8}px;top:${r.top-8}px;width:${r.width+16}px;height:${r.height+16}px"></div>`:'<div class="tut-dim"></div>';
     const below=r?r.top<window.innerHeight/2:true;
     const by=r?(below?r.bottom+18:Math.max(10,r.top-18)):window.innerHeight/2;
     ov.innerHTML=`${hole}<div class="tut-bub ${r?(below?'down':'up'):'mid'}" style="top:${by}px"><div class="tut-head">${warriorImg(byId('leonida'))}</div>
       <div class="tut-txt">${html}</div><button class="btn small gold">Ho capito ▶</button></div>`;
-    document.body.appendChild(ov); sfx('click');
+    document.body.appendChild(ov); tutFit(ov); sfx('click');
     ov.querySelector('button').onclick=()=>{ov.remove();res();};
   });
 }
@@ -3713,7 +3757,7 @@ async function dashTo(actor){ // corsa vera: i rapidi scattano, i corazzati avan
 }
 async function strikeAnim(actor,dx,i=0){
   const b=bodyOf(actor), s=Math.sign(dx)||1, rot=(i%2?-1:1)*s*10;
-  setPose(actor,'attack'); setTimeout(()=>smear(actor,dx,i),50);
+  setPose(actor,'attack'); sfxSwing(actor); setTimeout(()=>smear(actor,dx,i),50);
   await ANIM(b,[{transform:`translateX(${dx}px) scale(1.12,.9)`},{transform:`translateX(${dx-s*22}px) rotate(${-rot}deg) scale(1.04)`,offset:.4},{transform:`translateX(${dx+s*36}px) rotate(${rot}deg) scale(1.16)`}],{duration:160});
 }
 async function slam(actor,dx){
@@ -3775,7 +3819,7 @@ async function performAction(actor,m,mult,block){
   const target=act(actor.side==='A'?'E':'A');
   const hitOne=(t,mod=1,o={})=>{
     const r=resolveHit(actor,t,m,mult,block,mod,o);
-    if(r.miss){ floatTxt(t,r.miss,'#9fe6ff',t===act(t.side)?'big':''); sfx('swoosh'); if(r.miss==='SCHIVATO!'&&t===act(t.side))dodgeRoll(t); else if(r.miss==='PARATO!')comic(t,'CLANG!','#e8f4ff'); refresh(); return 0; }
+    if(r.miss){ floatTxt(t,r.miss,'#9fe6ff',t===act(t.side)?'big':''); sfx('swoosh'); if(r.miss==='SCHIVATO!'&&t===act(t.side))dodgeRoll(t); else if(r.miss==='PARATO!'){ comic(t,'CLANG!','#e8f4ff'); sfxShield(actor,false); } refresh(); return 0; }
     if(r.reflect){ floatTxt(t,'RIFLESSO!','#cfe8ff','big'); if(actor===act(actor.side))impact(actor,1.5); else shake(actor); sfx('crit');
       floatTxt(actor,'-'+r.dmg,'#ffd84a',actor===act(actor.side)?'crit':''); refresh(); return 0; }
     const mm=r.mult*mod;
@@ -4352,7 +4396,7 @@ const WEAPON={harald:'heavy',giovanna:'heavy',arminio:'heavy',wallace:'heavy',
 const SPECIAL_STYLE={musashi:{2:'wave'},riccardo:{1:'wave'},alessandro:{1:'charge'},ramses:{1:'charge'},cavallopazzo:{1:'charge'},
   saladino:{1:'charge'},harald:{1:'heavy'},hanzo:{1:'quick'},kabel:{1:'heavy'},cesare:{2:'wave'},wallace:{2:'wave'},barbanera:{1:'quick'},
   artu:{1:'wave'},momotaro:{1:'wave'},achille:{1:'charge'},sunwukong:{1:'charge'},cuchulainn:{1:'heavy'}};
-const RANGED_ST={bow:{kind:'arrow',arc:70,dur:440},shuriken:{kind:'star',dur:340,n:3,spin:1},ice:{kind:'ice',dur:340},palm:{kind:'palm',dur:380},wave:{kind:'wave',dur:330}};
+const RANGED_ST={bow:{kind:'arrow',arc:70,dur:440},sling:{kind:'stone',arc:55,dur:400},shuriken:{kind:'star',dur:340,n:3,spin:1},ice:{kind:'ice',dur:340},palm:{kind:'palm',dur:380},wave:{kind:'wave',dur:330}};
 function attackStyle(f,mi,m){
   const sp=(SPECIAL_STYLE[f.id]||{})[mi]; if(sp)return sp;
   const w=WEAPON[f.id]||'sword';
@@ -4366,6 +4410,7 @@ const PROJ_SVG={
   wave:'<svg viewBox="0 0 60 120" width="62" height="124"><path d="M8 4 Q74 60 8 116 Q42 60 8 4Z" style="fill:var(--c)"/><path d="M14 18 Q58 60 14 102 Q36 60 14 18Z" fill="#fff" opacity=".75"/></svg>',
   axe:'<svg viewBox="-24 -24 48 48" width="52" height="52"><rect x="-3" y="-22" width="6" height="44" rx="3" fill="#8a5a2a"/><path d="M3-20 Q24-14 21 5 Q12-2 3-2Z" fill="#e2e6ee" stroke="#3c4252" stroke-width="1.6"/></svg>',
   spear:'<svg viewBox="0 0 112 12" width="116" height="13"><line x1="2" y1="6" x2="92" y2="6" stroke="#8a5a2a" stroke-width="4" stroke-linecap="round"/><polygon points="88,0 112,6 88,12" fill="#e6e9f0" stroke="#3c4252" stroke-width="1.2"/></svg>',
+  stone:'<svg viewBox="-12 -12 24 24" width="24" height="24"><ellipse rx="10" ry="8.5" fill="#8d8478" stroke="#3e3830" stroke-width="2"/><ellipse cx="-3" cy="-3" rx="3.5" ry="2.5" fill="#b9b0a2"/></svg>',
   ball:'<svg viewBox="-15 -15 30 30" width="40" height="40"><circle r="13" fill="#262932" stroke="#000" stroke-width="2"/><circle cx="-4" cy="-4" r="4" fill="#6a7080"/></svg>',
   palm:''};
 async function shoot(a,t,kind,{arc=0,dur=380,n=1,spin=0}={}){
@@ -4411,7 +4456,7 @@ async function styledAttack(actor,target,m,mi,st,hitOne,extras,mult){
   if(st==='sun'){ setPose(actor,'cast'); await sunBeam(actor,target); burst(1.1); const d=hitOne(target); await finish(d); await sleep(260); setPose(actor,'idle'); return; }
   if(RANGED_ST[st]){ const r=RANGED_ST[st]; setPose(actor,'attack');
     if(st==='wave'){ const dx=dashDist(actor)*.18; await strikeAnim(actor,dx); } else await recoil(actor);
-    sfx('swoosh'); await shoot(actor,target,r.kind,r); burst(); const d=hitOne(target); await finish(d);
+    sfxLaunch(actor); await shoot(actor,target,r.kind,r); burst(); const d=hitOne(target); await finish(d);
     await sleep(240); const b=bodyOf(actor); if(b)b.getAnimations().forEach(x=>x.cancel()); setPose(actor,'idle'); return; }
   const dx=dashDist(actor);
   if(st==='quick'){ await blinkTo(actor,dx);
@@ -4663,7 +4708,7 @@ function guardFromHit(actor,t,r,mod){ // quanto riempie la guardia un colpo anda
 function showGuardBreak(t){ setTimeout(()=>{ banner('💥 GUARDIA ROTTA!','#ffb03a'); floatTxt(t,'SBILANCIATO!','#ffb03a','big'); sfx('broken'); buzz([40,30,80]); refresh(); },380); }
 
 // --- difese: una diversa per ogni tipo di attacco nemico ---
-const DEF_RANGED=['bow','shuriken','ice','sun','palm','wave'];
+const DEF_RANGED=['bow','sling','shuriken','ice','sun','palm','wave'];
 const dangerMove=(actor,m,mi)=>m.p>=1.5||(actor.boss&&mi===1);
 async function runDefense(actor,m,mi){
   if(window.DEMO){ const r=await runShield(actor); return r; }
@@ -4786,7 +4831,7 @@ function shakeField(power=1){
 async function guardAnim(t,attacker,perfect){
   const host=el(t), b=bodyOf(t); if(!host||!b)return; const dir=t.side==='A'?-1:1;
   const sh=document.createElement('div'); sh.className='pshield'+(perfect?' perf':''); sh.innerHTML=emoHtml('🛡️'); host.appendChild(sh); setTimeout(()=>sh.remove(),520);
-  elemSparks(t,attacker.d.type); sfx(perfect?'perfect':'block'); shakeField(.4);
+  elemSparks(t,attacker.d.type); sfxShield(attacker,perfect); if(perfect)sfx('perfect'); shakeField(.4);
   if(perfect){ const keep=SPEED; SPEED=.4; banner('CLANG!','#e8f4ff'); setTimeout(()=>{SPEED=keep;},380); }
   const ab=bodyOf(attacker); if(ab&&attacker===act(attacker.side)){ const s=attacker.side==='A'?1:-1; ab.animate([{transform:'translateX(0)'},{transform:`translateX(${-s*(perfect?60:30)}px) rotate(${-s*6}deg)`,offset:.35},{transform:'translateX(0)'}],{duration:320,composite:'add',easing:'ease-out'}); }
   const an=b.animate([{transform:'none'},{transform:`translateX(${dir*(perfect?8:20)}px) scale(1.04,.96)`,offset:.3},{transform:'none'}],{duration:300,easing:'ease-out'});
@@ -6045,6 +6090,22 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigat
 const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}catch(e){}};
 // se cambia solo la parte dopo # nell'indirizzo, ricarica per aprire la schermata richiesta
 window.addEventListener('hashchange',()=>location.reload());
+// pagina iniziale: logo, le leggende e il pulsante per entrare (la prima volta «Inizia la storia»)
+function titleScreen(){
+  const has=!!(S.hero&&S.team.length), n=has?nextStage():1;
+  const ids=['musashi','giovanna','cesare','leonida','gengis'].filter(byId);
+  const motes=Array.from({length:22},()=>`<i style="left:${rnd(2,98)}%;top:${rnd(10,90)}%;animation-delay:${rnd(0,6).toFixed(1)}s;animation-duration:${rnd(5,9).toFixed(1)}s"></i>`).join('');
+  screen(`<div class="title-scr">
+    <div class="hero-bg" style="background-image:url(assets/arenas/altopiano.webp)"></div><div class="hero-shade"></div><div class="motes">${motes}</div>
+    <div class="hero-top"><span class="hl">${sndBtn()}${langBtn()}</span></div>
+    ${logoHtml()}
+    <div class="tagline">Le più grandi leggende della storia si sfidano nell'Arena del Tempo</div>
+    <div class="tt-line">${ids.map((id,i)=>`<div class="tt-w" style="--i:${i}">${warriorImg(byId(id))}</div>`).join('')}</div>
+    <button class="playbtn tt-go" onclick="sfx('click');home()"><span>${has?'▶ Continua l\'avventura':'📜 Inizia la storia'}</span></button>
+    ${has?`<div class="nextchip">⚔️ Battaglia ${n} <b>·</b> ${CHAPTERS[Math.floor((n-1)/5)]}</div>`:`<button class="tt-ghost" onclick="howTo()">Come si gioca?</button>`}
+  </div>`);
+  musicPlay('home');
+}
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
 function boot(){ startTranslator(); const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
@@ -6055,7 +6116,7 @@ function boot(){ startTranslator(); const h=location.hash.slice(1);
   else if(h.startsWith('boss')){const n=+h.split('-')[1]||5; window.DEMO=true; startBattle(n); setTimeout(()=>{B.e=B.enemies.length-1;B.shownE=null;B.hudKey={};refresh();bossIntro(act('E'));},1200);}
   else if(h.startsWith('mini')){const k=h.split('-')[1]||'all'; S.tut=Object.assign(S.tut||{},{moves:1,switch:1,element:1,attack:1,shield:1,intent:1}); startDuel('hatshepsut','kabel'); setTimeout(()=>{S.tut=S.tut||{}; ['m_'+k].forEach(x=>S.tut[x]=1); B.phase='anim'; setMoves(''); runMini(act('A'),{k});},1400);} // prova dei minigiochi
   else if(h.startsWith('duello')||h.startsWith('demo')){const [,a,b]=h.split('-'); window.DEMO=h.startsWith('demo'); startDuel(byId(a)?a:'alessandro',byId(b)?b:'cesare');}
-  else home();}
+  else titleScreen();}
 loadLang().then(boot);
 </script>
 </body>
