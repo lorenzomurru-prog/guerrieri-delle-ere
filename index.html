@@ -630,7 +630,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .rh-pad.pop .rh-target{animation:rhPop .25s}@keyframes rhPop{40%{transform:translate(-50%,-50%) scale(1.18)}}
 .ch-tube{position:relative;width:64px;height:230px;border-radius:32px;background:#0009;border:4px solid #fff9;overflow:hidden;box-shadow:0 0 20px #0008}
 .ch-good{position:absolute;left:0;right:0;bottom:60%;height:40%;background:#f0c52833}
-.ch-perf{position:absolute;left:0;right:0;bottom:80%;height:14%;background:#3fd65a66;border-top:2px solid #3fd65a;border-bottom:2px solid #3fd65a}
+.ch-perf{position:absolute;left:0;right:0;bottom:84%;height:7%;background:#3fd65a66;border-top:2px solid #3fd65a;border-bottom:2px solid #3fd65a}
 .ch-fill{position:absolute;left:6px;right:6px;bottom:6px;height:0;border-radius:24px;background:linear-gradient(0deg,var(--c),#fff);box-shadow:0 0 16px var(--c)}
 .ch-tube.hot{animation:chShake .12s infinite}@keyframes chShake{50%{transform:translateX(3px) rotate(1deg)}}
 .ch-cap{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:26px}
@@ -651,8 +651,8 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .grip{width:64px;height:18px;background:repeating-linear-gradient(90deg,#7a4a2a 0 8px,#4a2a14 8px 12px);border-radius:9px;box-shadow:0 0 0 3px #1b1238}
 .guard{width:18px;height:62px;background:linear-gradient(90deg,#ffe58a,#e09000);border-radius:9px;margin-left:-2px;box-shadow:0 0 0 3px #1b1238}
 .blade{flex:1;position:relative;height:42px;background:linear-gradient(#ffffff,#d4dbe4 55%,#a8b4c2);overflow:hidden;box-shadow:inset 0 0 0 3px #1b1238}
-.blade .good{position:absolute;top:3px;bottom:3px;left:32%;width:36%;background:#ffc23aaa}
-.blade .perfect{position:absolute;top:3px;bottom:3px;left:45%;width:10%;background:#2fd46ecc;box-shadow:0 0 14px #2fd46e}
+.blade .good{position:absolute;top:3px;bottom:3px;left:37%;width:26%;background:#ffc23aaa}
+.blade .perfect{position:absolute;top:3px;bottom:3px;left:48.6%;width:2.8%;background:#2fd46ecc;box-shadow:0 0 14px #2fd46e}
 .blade .needle{position:absolute;top:-2px;bottom:-2px;width:8px;margin-left:-4px;background:#1b1238;border-radius:4px;box-shadow:0 0 8px #fff}
 .tip{width:48px;height:48px;background:#1b1238;clip-path:polygon(0 0,100% 50%,0 100%);position:relative}
 /* spada del minigioco: semplice, disegnata in CSS (pomolo, impugnatura, elsa, lama con scanalatura e punta) */
@@ -861,6 +861,10 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .ach small{font-size:11px;color:#cfc4ff}
 .abar{height:8px;border-radius:9px;background:#0007;margin:5px 0 2px;overflow:hidden}.abar div{height:100%;background:linear-gradient(90deg,#ffd75a,#ff9a1a)}
 .adone{font-family:"Lilita One",sans-serif;color:#7fe0a0}
+.rot-tip{position:fixed;left:50%;top:12px;translate:-50% 0;z-index:70;display:flex;gap:12px;align-items:center;max-width:min(340px,92vw);padding:10px 14px;border-radius:16px;background:linear-gradient(#3a2a7a,#241a52);border:3px solid #ffc23a;box-shadow:0 6px 0 #0006;color:#fff;font:700 14px Nunito,sans-serif;animation:rotIn .4s cubic-bezier(.3,1.5,.5,1)}
+.rot-tip b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:17px;color:#ffd84a}.rot-tip.out{opacity:0;transition:opacity .4s}
+.rot-ph{font-size:34px;display:inline-block;animation:rotPh 1.6s ease-in-out infinite}
+@keyframes rotPh{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}@keyframes rotIn{from{translate:-50% -30px;opacity:0}}
 .toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:60;font-family:"Lilita One",sans-serif;font-size:26px;color:#5a2a00;background:linear-gradient(#fff0a8,#ffb020);padding:10px 24px;border-radius:18px;box-shadow:0 6px 0 #b85f00,0 12px 20px #0008;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 .chestbox{font-size:140px;filter:drop-shadow(0 14px 14px #000a)}
 .chest.shake{animation:capShake .9s ease-in-out}
@@ -1933,7 +1937,7 @@ const COLLEZIONI=[
 ];
 const SYN_TXT={atk:['+8% danni','+15% danni'],def:['−8% danni subiti','−15% danni subiti'],dodge:['+6% schivata','+12% schivata'],regen:['cura 2% a turno','cura 4% a turno']};
 const SYN_VAL={atk:[.08,.15],def:[.08,.15],dodge:[.06,.12],regen:[.02,.04]};
-const COLL_PRIZE=c=>c.ids.length*40;
+const COLL_PRIZE=c=>pay(c.ids.length*40);
 // collezioni attive in una squadra (lista di id): [{c, n, lv}] con lv 0 = 2 del gruppo, 1 = 3 del gruppo
 const teamSyn=ids=>COLLEZIONI.map(c=>{const n=ids.filter(id=>c.ids.includes(id)).length; return n>=2?{c,n,lv:n>=3?1:0}:null;}).filter(Boolean);
 // bonus totali di un lato in battaglia (calcolati una volta)
@@ -1949,11 +1953,13 @@ function makeMonster(id,lvl,hpK=1){ const f=makeFighter(id,lvl,'E',true); const 
 const MAX_GRADE=5, gradeCost=g=>g*10, gradeMult=g=>1+.08*((g||1)-1);
 const rarBadge=d=>`<span class="rarb r-${d.rar}">${RARITY[d.rar].n}</span>`;
 const gradeRow=g=>'◆'.repeat(g)+'<span class="soff">'+'◆'.repeat(MAX_GRADE-g)+'</span>';
+// monete più rare: tutti i premi valgono il 60% (arrotondati a 5), così i guerrieri si desiderano di più
+const PAY=.6, pay=n=>Math.max(5,Math.round(n*PAY/5)*5);
 // tre capsule: più costano, più è facile trovare epici e leggendari
 const CAPSULES=[
-  {id:'bronzo',n:'Capsula di Bronzo',cost:100,w:{C:72,R:25,E:3,L:0},top:'#e0a060',deep:'#8a4a1a',d:'Guerrieri comuni e rari'},
-  {id:'argento',n:"Capsula d'Argento",cost:500,w:{C:0,R:50,E:40,L:10},top:'#e6eef8',deep:'#6a7a96',d:'Niente comuni: rari, epici e a volte leggendari, già allenati (grado 2)'},
-  {id:'oro',n:"Capsula d'Oro",cost:2000,w:{C:0,R:0,E:55,L:45},top:'#ffe27a',deep:'#b07a00',d:'Solo epici e leggendari, veterani (grado 3 e livello più alto)!'}];
+  {id:'bronzo',n:'Capsula di Bronzo',cost:300,w:{C:72,R:25,E:3,L:0},top:'#e0a060',deep:'#8a4a1a',d:'Guerrieri comuni e rari'},
+  {id:'argento',n:"Capsula d'Argento",cost:600,w:{C:0,R:50,E:40,L:10},top:'#e6eef8',deep:'#6a7a96',d:'Niente comuni: rari, epici e a volte leggendari, già allenati (grado 2)'},
+  {id:'oro',n:"Capsula d'Oro",cost:2500,w:{C:0,R:0,E:55,L:45},top:'#ffe27a',deep:'#b07a00',d:'Solo epici e leggendari, veterani (grado 3 e livello più alto)!'}];
 // chi esce da una capsula migliore arriva già più forte: grado e livello di partenza (e più frammenti se lo hai già)
 const CAP_TIER=[{grade:1,lv:0,sh:1},{grade:2,lv:1,sh:1.5},{grade:3,lv:3,sh:2}];
 function pickByRarity(w){ w=w||Object.fromEntries(Object.entries(RARITY).map(([k,r])=>[k,r.w]));
@@ -2339,7 +2345,8 @@ function heroSync(){
   if(h&&!h.el){ const p=popOf(h.pop), o=p&&p.tipi.find(t=>t.id===h.tipo); h.el=(o||tipoOf(h)||{}).type; } // vecchi salvataggi: tiene l'elemento della tipologia scelta allora
   if(h&&popOf(h.pop)){ const ids=(OGGETTI[h.pop]||[]).map(o=>o[0]); h.items=(h.items||[]).filter(x=>ids.includes(x)); delete h.eq; // vecchi oggetti: non esistono più
     const a=popOf(h.pop).armi.find(x=>x.id===h.arma); if(!a||(a.leg&&!h.items.includes(a.id)))h.arma=popOf(h.pop).armi[0].id;
-    if(h.elmo&&!h.items.includes(h.elmo))h.elmo=''; }
+    if(h.elmo&&!h.items.includes(h.elmo))h.elmo='';
+    if(!h.base){ const c=popOf(h.pop).armi.find(x=>x.id===h.arma); h.base=c&&!c.leg?c.id:popOf(h.pop).armi[0].id; } } // arma scelta alla creazione: non si cambia più
   HERO_D=h?buildHeroD(h):null; if(!HERO_D)return null;
   if(heroSex(h)==='f')HERO_D.fem=1;
   try{ WEAPON[HERO_ID]=HERO_D.w; }catch(e){} try{ delete POSES[HERO_ID]; POSE.delete(HERO_ID); }catch(e){} return HERO_D; }
@@ -2383,6 +2390,7 @@ function heroCreateDraw(){
     body=`<div class="subt">Ecco il tuo eroe: è tutto giusto?</div><div class="cr-sum t-${HC.el}"><div class="cr-sumimg">${heroImg(HC)}</div>
       <div class="cr-sumtx"><h2>${HC.name}</h2><div class="era">${p.ic} ${p.n}</div><div class="st-badges">${typeBadge(HC.el)}</div>
       <div class="cr-sumrow">⚔️ <b>${a.n}</b> <small>${fxTxt(a.fx)}</small></div><p>${HERO_ST[HC.pop]}</p></div></div>
+      <div class="cr-note">⚠️ Pensaci bene: aspetto, elemento e arma principale non si potranno più cambiare.</div>
       <button class="btn gold cr-go" onclick="heroCreateDone()">⚔️ Genera eroe</button>
       <div class="cr-note">Potrai cambiare aspetto, elemento e arma quando vuoi dalla scheda dell'eroe.</div>`; }
   screen(`${HC.first?'':hdr('Il tuo eroe')}<div class="wrap cr-wrap">${HC.first?`<div class="st-lang">${langBtn()}</div><div class="title">Crea il tuo eroe</div>`:''}${bar}${body}
@@ -2391,7 +2399,7 @@ function heroCreateDraw(){
 const FX_N={atk:'⚔️ Attacco',hp:'❤️ Vita',spc:'✨ Speciale'};
 const fxTxt=fx=>Object.entries(fx||{}).map(([k,v])=>`${FX_N[k]} +${Math.round(v*100)}%`).join(' · ');
 function heroCreateDone(){
-  const first=HC.first; S.hero={pop:HC.pop,tipo:HERO_BASE[HC.pop],el:HC.el,name:HC.name,hair:HC.hair,cape:HC.cape,sex:HC.sex||'m',barba:heroBarba(HC),arma:HC.arma,items:[],elmo:'',skill:0,ult:0}; HC=null;
+  const first=HC.first; S.hero={pop:HC.pop,tipo:HERO_BASE[HC.pop],el:HC.el,name:HC.name,hair:HC.hair,cape:HC.cape,sex:HC.sex||'m',barba:heroBarba(HC),arma:HC.arma,base:HC.arma,items:[],elmo:'',skill:0,ult:0}; HC=null;
   if(first||!S.team.length){ S.owned=S.owned||{}; S.owned[HERO_ID]={lvl:1,xp:0,grade:1,shards:0}; S.team=[HERO_ID]; delete S.offer; }
   else { const lv=Object.values(S.owned).map(o=>o.lvl||1), avg=Math.max(1,Math.round(lv.reduce((a,b)=>a+b,0)/lv.length));
     S.owned[HERO_ID]={lvl:avg,xp:0,grade:1,shards:0}; S.team=[HERO_ID,...S.team.filter(x=>x!==HERO_ID).slice(0,2)]; }
@@ -2409,19 +2417,17 @@ function heroScreen(){
   screen(`${hdr('Il tuo eroe')}<div class="wrap he-wrap">
     <div class="he-top t-${d.type}"><div class="he-img">${warriorImg(d)}</div><div class="he-info"><h2>${d.name}</h2><div class="era">${p.ic} ${p.n} · Lv ${lv}</div>
       <div class="st-badges">${typeBadge(d.type)} ${roleBadge(d)}</div><p>${HERO_ST[h.pop]||t.st}</p><div class="passive"><b>✦ ${d.passive.n}</b><span>${d.passive.d}</span></div></div></div>
-    <h3 class="he-h">🌀 Elemento</h3><div class="cr-els he-els">${Object.keys(BEATS).map(e=>elCard(e,d.type===e,`heroSet('el','${e}')`)).join('')}</div>
-    <h3 class="he-h">⚔️ Arma principale</h3><div class="he-arms">${p.armi.map(arm).join('')}</div>
+    <div class="cr-note">Aspetto, elemento e arma principale si scelgono alla nascita dell'eroe e non cambiano più. Puoi cambiare solo l'equipaggiamento: le armi leggendarie e gli elmi che trovi.</div>
+    <h3 class="he-h">⚔️ Armi</h3><div class="he-arms">${p.armi.filter(a=>a.leg||a.id===h.base).map(arm).join('')}</div>
     <h3 class="he-h">⛑️ Elmo</h3><div class="he-arms">${[null,...elmi].map(elm).join('')}</div>
     <div class="cr-note">Le armi leggendarie e gli elmi del tuo popolo si trovano vincendo le battaglie, soprattutto contro i boss, e nei forzieri dei mondi.</div>
     <h3 class="he-h">📜 Mossa speciale</h3><div class="he-moves">${mv(t.sk.map(m=>m.n),h.skill||0,HERO_SKILL_LV,'heroSkill')}</div>
     <h3 class="he-h">★★ Mossa suprema</h3><div class="he-moves">${mv([t.ul[0],t.ul[2]],h.ult?1:0,HERO_ULT_LV,'heroUlt')}</div>
-    <h3 class="he-h">🎨 Aspetto</h3><div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${heroSex(h)===k?'on':''}" onclick="heroSet('sex','${k}')">${n}</button>`).join('')}</div>
-    ${heroSex(h)==='m'?`<div class="cr-note">Barba e baffi</div><div class="cr-sex">${BARBE.map(([k,n])=>`<button class="${heroBarba(h)===k?'on':''}" onclick="heroSet('barba','${k}')">${n}</button>`).join('')}</div>`:''}
-    <div class="cr-note">Capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${h.hair===n?'on':''}" style="background:${c}" onclick="heroSet('hair','${n}')"></button>`).join('')}</div>
-    <div class="cr-note">Mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${(h.cape||'rosso')===n?'on':''}" style="background:${c}" onclick="heroSet('cape','${n}')"></button>`).join('')}</div>
     <div class="rbtns" style="margin:12px 0 30px"><button class="btn small ghost" onclick="heroRename()">✏️ Cambia nome</button></div></div>`);
 }
-function heroSet(k,v){ const y=window.scrollY; S.hero[k]=v; sfx('pop'); heroSync(); save(); heroScreen(); window.scrollTo(0,y); }
+function heroSet(k,v){ const h=S.hero; if(k!=='arma'&&k!=='elmo')return; // solo l'equipaggiamento si cambia
+  if(k==='arma'){ const a=popOf(h.pop).armi.find(x=>x.id===v); if(!a||(a.leg?!h.items.includes(v):v!==h.base))return; }
+  const y=window.scrollY; S.hero[k]=v; sfx('pop'); heroSync(); save(); heroScreen(); window.scrollTo(0,y); }
 function heroSkill(i){ S.hero.skill=i; sfx('pop'); heroSync(); save(); heroScreen(); }
 function heroUlt(i){ S.hero.ult=i; sfx('pop'); heroSync(); save(); heroScreen(); }
 function heroRename(){ const n=prompt(trText('Nuovo nome del tuo eroe'),S.hero.name); if(n&&n.trim()){ S.hero.name=n.trim().slice(0,14); heroSync(); save(); heroScreen(); } }
@@ -2666,6 +2672,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('.btn,.tile,.playbtn,
 function ensureProgress(){
   S.stars=S.stars||{}; S.stats=Object.assign({wins:0,perfects:0,crits:0,bosses:0,mono:0},S.stats||{}); preloadSoon();
   S.ach=S.ach||{}; S.tut=S.tut||{};
+  if(S.inMoves===undefined)S.inMoves=1; // di base le mosse si scelgono con la ruota d'azione
   for(const o of Object.values(S.owned)){o.grade=o.grade||1;o.shards=o.shards||0;}
 }
 ensureProgress();
@@ -2690,6 +2697,7 @@ const ACH=[
   {id:'minotauro',ic:'🐂',t:'Esci dal labirinto: sconfiggi il Minotauro',p:()=>[Math.min(S.cleared,45),45],r:900},
   {id:'quiz10',ic:'❓',t:'Rispondi giusto a 10 domande del quiz',p:()=>[S.quizTot||0,10],r:200},
 ];
+ACH.forEach(x=>x.r=pay(x.r));
 const achReady=()=>ACH.filter(a=>!S.ach[a.id]&&a.p()[0]>=a.p()[1]).length;
 function achScreen(){
   screen(`${hdr('Obiettivi')}<div class="wrap"><div class="subt">Completa gli obiettivi e ritira le monete!</div><div class="achs">
@@ -2710,7 +2718,7 @@ const chestReady=()=>S.chestDay!==today();
 function chestLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.floor((m-n)/1000);return `${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`;}
 async function openChest(){
   if(!chestReady()){banner2('Il prossimo forziere tra '+chestLeft());return;}
-  const gold=60+Math.floor(Math.random()*41), xp=40;
+  const gold=pay(60+Math.floor(Math.random()*41)), xp=40;
   S.chestDay=today(); S.gold+=gold; S.team.forEach(id=>addXp(id,xp)); heroLoot(.3); save();
   const ov=document.createElement('div'); ov.className='overlay';
   ov.innerHTML=`<div class="rays-bg"></div><div class="chestbox"><div class="chest shake">🧰</div></div>`; app.appendChild(ov);
@@ -3059,7 +3067,7 @@ function showBio(id){
   app.appendChild(ov);
 }
 
-const RECRUIT_COST=100; // la capsula più economica
+const RECRUIT_COST=300; // la capsula più economica
 function tavern(sel){
   if(sel!==undefined)S.capSel=sel; const ci=S.capSel||0, c=CAPSULES[ci], free=S.freeCap>0&&ci===0, can=free||S.gold>=c.cost;
   const tabs=CAPSULES.map((k,i)=>`<button class="captab ${i===ci?'on':''}" style="--top:${k.top};--deep:${k.deep}" onclick="tavern(${i})">
@@ -3120,13 +3128,22 @@ function startDuel(a,b){ // duello di prova: a (tua squadra) contro b
   B.enemies=[b,pick(pool).id,pick(pool).id].map(id=>makeFighter(id,4,'E'));
   B.shownA=B.shownE=null; renderBattle();
 }
+// chi incontri nella campagna: all'inizio soprattutto guerrieri generici (anche due uguali), poi via via rari, epici e leggendari
+function enemyPick(n,pool,r){
+  const gen=pool.filter(d=>d.tipo&&d.rar!=='E'), pGen=n<=5?.75:n<=12?.55:n<=25?.4:.25;
+  if(gen.length&&r()<pGen)return gen[Math.floor(r()*gen.length)]; // i generici possono ripetersi
+  const w=n<=5?{C:85,R:15}:n<=12?{C:55,R:37,E:8}:n<=25?{C:35,R:40,E:20,L:5}:n<=40?{C:20,R:35,E:30,L:15}:{C:10,R:30,E:35,L:25};
+  const rars=Object.keys(w).filter(k=>pool.some(d=>!d.tipo&&d.rar===k)); if(!rars.length)return pool.splice(Math.floor(r()*pool.length),1)[0];
+  let x=r()*rars.reduce((t,k)=>t+w[k],0), k=rars[rars.length-1]; for(const q of rars){ x-=w[q]; if(x<=0){k=q;break;} } // prima la rarità, poi il guerriero
+  const cand=pool.filter(d=>!d.tipo&&d.rar===k), d=cand[Math.floor(r()*cand.length)];
+  pool.splice(pool.indexOf(d),1); return d; }
 function startBattle(n,hard){
   const r=seeded(n*7+3), lvl=hard?hardLevel(n):enemyLevel(n), boss=n%5===0;
   const pool=ROSTER.filter(d=>!(boss&&BOSSES[n]&&d.id===BOSSES[n].id)), enemies=[];
   const nE=Math.max(1,Math.min(3,S.team.length+(n>=5?1:0)));
   for(let i=0;i<nE;i++){
     if(boss&&i===nE-1&&BOSSES[n]){enemies.push(makeBoss(n,lvl));continue;} // il boss entra per ultimo
-    const d=pool.splice(Math.floor(r()*pool.length),1)[0]; enemies.push(makeFighter(d.id,boss?Math.max(1,lvl-1):lvl,'E',boss&&i===nE-1));} // nelle battaglie col boss la scorta è di un livello più bassa
+    const d=enemyPick(n,pool,r); enemies.push(makeFighter(d.id,boss?Math.max(1,lvl-1):lvl,'E',boss&&i===nE-1));} // nelle battaglie col boss la scorta è di un livello più bassa
   B={n,boss,allies:S.team.map(id=>{const f=makeFighter(id,S.owned[id].lvl,'A'),g=gradeMult(S.owned[id].grade); f.maxHp=f.hp=Math.round(f.maxHp*g); f.atk*=g; f.spc*=g; f.grade=S.owned[id].grade||1; return f;}),enemies,
      a:0,e:0,shownA:null,shownE:null,phase:'player',busy:false,hard:!!hard};
   const MS=MONSTER_STAGES[n]; // Atto III: i mostri
@@ -4359,7 +4376,7 @@ function runShield(attacker,fast=false){
       <div class="hint">Tocca o premi SPAZIO quando l'anello combacia con il bordo dorato</div>`;
     host.appendChild(ov);
     const ring=ov.querySelector('.sh-ring'), box=ov.querySelector('.shieldbox'), out=ov.querySelector('.result');
-    const speed=rnd(1.25,1.7)*(fast?1.4:1), t0=performance.now(); let sc=2.6, done=false;
+    const speed=rnd(1.4,1.85)*(fast?1.4:1), t0=performance.now(); let sc=2.6, done=false;
     const loop=()=>{ if(done)return; sc=2.6-((performance.now()-t0)/1000)*speed;
       ring.style.transform=`scale(${Math.max(.4,sc)})`; ring.style.opacity=Math.min(1,(2.7-sc)*1.5);
       if(sc<.55){finish('miss');return;} requestAnimationFrame(loop); };
@@ -4371,7 +4388,7 @@ function runShield(attacker,fast=false){
       sfx(r==='perfect'?'perfect':r==='good'?'block':'broken'); box.classList.add(r==='miss'?'sh-broken':'sh-block'); if(r==='perfect')box.classList.add('sh-perfect');
       setTimeout(()=>{ov.remove();res(r);},600);
     };
-    const stop=e=>{ if(done)return; if(e)e.preventDefault(); const d=Math.abs(sc-1); finish(d<.08?'perfect':d<.22?'good':'miss'); };
+    const stop=e=>{ if(done)return; if(e)e.preventDefault(); const d=Math.abs(sc-1); finish(d<.045?'perfect':d<.15?'good':'miss'); };
     const kd=e=>{if(e.code==='Space'||e.code==='Enter')stop(e);};
     setTimeout(()=>{if(done)return; ov.addEventListener('pointerdown',stop); window.addEventListener('keydown',kd);},150);
     const to=setTimeout(()=>finish('miss'),4000);
@@ -4388,7 +4405,7 @@ function runMeter(mode){
       <div class="hint">Clicca / tocca o premi SPAZIO quando l'indicatore è sul verde</div>`;
     host.appendChild(ov);
     const needle=ov.querySelector('.needle'), out=ov.querySelector('.result');
-    const speed=mode==='attack'?rnd(1,1.3):rnd(1.4,1.8), off=Math.random()*2, t0=performance.now();
+    const speed=mode==='attack'?rnd(1.15,1.45):rnd(1.5,1.9), off=Math.random()*2, t0=performance.now();
     let pos=0,done=false;
     const loop=t=>{if(done)return;const x=(((t-t0)/1000)*speed+off)%2;pos=x<1?x:2-x;needle.style.left=(pos*100)+'%';requestAnimationFrame(loop);};
     requestAnimationFrame(loop);
@@ -4398,7 +4415,7 @@ function runMeter(mode){
       out.textContent=txt[0];out.style.color=txt[1];out.style.textShadow='0 3px 0 #000';
       setTimeout(()=>{ov.remove();res(r);},550);
     };
-    const stop=e=>{if(done)return;if(e)e.preventDefault();const d=Math.abs(pos-.5);finish(d<.05?'perfect':d<.18?'good':'miss');};
+    const stop=e=>{if(done)return;if(e)e.preventDefault();const d=Math.abs(pos-.5);finish(d<.016?'perfect':d<.13?'good':'miss');};  // verde sottile: il perfetto va meritato
     const kd=e=>{if(e.code==='Space'||e.code==='Enter')stop(e);};
     setTimeout(()=>{if(done)return;ov.addEventListener('pointerdown',stop);window.addEventListener('keydown',kd);},150);
     const to=setTimeout(()=>{if(!done)finish('miss');},4500);
@@ -4488,7 +4505,7 @@ async function miniRhythm(actor){
       if(dt<-190)mark('miss'); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     const tap=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); if(cur>=3)return;
-      const dt=Math.abs(t0+cur*gap-performance.now()); if(dt>360)return; mark(dt<75?'perfect':dt<170?'good':'miss'); };
+      const dt=Math.abs(t0+cur*gap-performance.now()); if(dt>360)return; mark(dt<50?'perfect':dt<150?'good':'miss'); };
     g.later(()=>{g.on(g.ov,'pointerdown',tap); g.on(window,'keydown',tap);},120);
     if(window.DEMO)[0,1,2].forEach(i=>g.later(()=>{if(cur===i)mark('perfect');},650+i*gap));
   });
@@ -4507,7 +4524,7 @@ async function miniCharge(actor){
     requestAnimationFrame(loop);
     const down=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); if(holding)return; holding=true; t0=performance.now(); sfx('swoosh'); };
     const up=e=>{ if(e.type==='keyup'&&!isKey(e))return; if(!holding)return; holding=false;
-      const r=v>=.8&&v<=.94?'perfect':v>=.6&&v<=1?'good':'miss'; if(r==='perfect')S.stats.crits++; g.end(r,res); };
+      const r=v>=.84&&v<=.91?'perfect':v>=.6&&v<=1?'good':'miss'; if(r==='perfect')S.stats.crits++; g.end(r,res); };
     g.later(()=>{g.on(g.ov,'pointerdown',down); g.on(window,'pointerup',up); g.on(window,'keydown',down); g.on(window,'keyup',up);},120);
     g.later(()=>{if(!holding)g.end('miss',res);},5000);
     if(window.DEMO){g.later(()=>down({type:'x',preventDefault(){}}),300); g.later(()=>{v=.87;holding=true;up({type:'x'});},300+dur*.87);}
@@ -4526,7 +4543,7 @@ async function miniSwipe(actor){
       const loop=()=>{ if(g.isClosed())return; const t=(performance.now()-shown)/1800; bar.style.width=Math.max(0,100-t*100)+'%'; if(t>=1){g.end('miss',res,['TROPPO LENTO','#e2483d']);return;} requestAnimationFrame(loop); }; requestAnimationFrame(loop);
     },rnd(500,1200));
     const judge=(dx,dy)=>{ if(!shown)return; const ok=Math.sign(dx)===wx&&Math.sign(dy)===wy&&(wx?Math.abs(dx)>Math.abs(dy):Math.abs(dy)>Math.abs(dx));
-      if(!ok){g.end('miss',res,['DIREZIONE SBAGLIATA','#e2483d']);return;} const t=performance.now()-shown, r=t<650?'perfect':t<1200?'good':'miss'; if(r==='perfect')S.stats.crits++; g.end(r,res); };
+      if(!ok){g.end('miss',res,['DIREZIONE SBAGLIATA','#e2483d']);return;} const t=performance.now()-shown, r=t<480?'perfect':t<1100?'good':'miss'; if(r==='perfect')S.stats.crits++; g.end(r,res); };
     const down=e=>{e.preventDefault(); p0=[e.clientX,e.clientY];};
     const up=e=>{ if(!p0)return; const dx=e.clientX-p0[0], dy=e.clientY-p0[1]; p0=null; if(Math.hypot(dx,dy)<30)return; judge(Math.abs(dx)>Math.abs(dy)?dx:0,Math.abs(dy)>=Math.abs(dx)?dy:0); };
     const kd=e=>{ const k=Object.values(dirs).find(d=>d[3]===e.code); if(!k)return; e.preventDefault(); judge(k[1],k[2]); };
@@ -4608,7 +4625,7 @@ function defRhythm(actor){
     const g=defBase('def-rh','🛡️ PARA LA RAFFICA!','Tocca quando l\'anello si chiude sullo scudo',
       `<div class="rh-dots"><i></i><i></i><i></i></div><div class="rh-pad"><div class="rh-target shieldy"></div><div class="rh-ring" style="--c:${col}"></div><div class="rh-ic">${TYPES[actor.d.type].icon}</div></div>`);
     const ring=g.ov.querySelector('.rh-ring'), dots=[...g.ov.querySelectorAll('.rh-dots i')], pad=g.ov.querySelector('.rh-pad');
-    const t0=performance.now()+650, gap=rnd(520,620), hits=[]; let cur=0;
+    const t0=performance.now()+650, gap=rnd(440,560), hits=[]; let cur=0;
     const mark=r=>{ hits.push(r); dots[cur].className=r; pad.classList.remove('pop'); void pad.offsetWidth; pad.classList.add('pop'); sfx(r==='miss'?'broken':'block'); cur++;
       if(cur>=3){ const np=hits.filter(h=>h==='perfect').length, nm=hits.filter(h=>h==='miss').length;
         g.end(np===3?'perfect':nm>=2?'miss':'good',res,np===3?['3 PARATE PERFETTE!','#2fd46e']:null); } };
@@ -4616,7 +4633,7 @@ function defRhythm(actor){
       ring.style.transform=`translate(-50%,-50%) scale(${Math.max(.6,1+dt/450)})`; ring.style.opacity=dt>500?0:1; if(dt<-180)mark('miss'); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     const tap=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); if(cur>=3)return;
-      const dt=Math.abs(t0+cur*gap-performance.now()); if(dt>340)return; mark(dt<80?'perfect':dt<180?'good':'miss'); };
+      const dt=Math.abs(t0+cur*gap-performance.now()); if(dt>340)return; mark(dt<50?'perfect':dt<130?'good':'miss'); };
     g.later(()=>{g.on(g.ov,'pointerdown',tap); g.on(window,'keydown',tap);},120);
   });
 }
@@ -4629,7 +4646,7 @@ function defHold(actor){
     const wave=g.ov.querySelector('.hd-wave'), lane=g.ov.querySelector('.hd-lane'), lbl=g.ov.querySelector('.hd-hold');
     const dur=rnd(1500,2100), t0=performance.now()+300, T=t0+dur; let holdAt=0, holding=false;
     const loop=()=>{ if(g.isClosed())return; const k=Math.max(0,(performance.now()-t0)/dur); wave.style.left=(100-Math.min(1,k)*88)+'%';
-      if(performance.now()>=T){ const r=!holding?'miss':(T-holdAt)<750?'perfect':'good'; if(r!=='miss')lane.classList.add('ok'); g.end(r,res); return; }
+      if(performance.now()>=T){ const r=!holding?'miss':(T-holdAt)<420?'perfect':(T-holdAt)<1100?'good':'miss'; if(r!=='miss')lane.classList.add('ok'); g.end(r,res); return; }
       requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
     const down=e=>{ if(e.type==='keydown'){if(!isKey(e)||e.repeat)return;} e.preventDefault(); if(holding)return; holding=true; holdAt=performance.now(); lane.classList.add('held'); lbl.textContent='TIENI…'; };
@@ -4644,9 +4661,9 @@ function defDodge(actor){
     const g=defBase('def-dg','💨 SCHIVA!',high?'Arriva in ALTO: scorri GIÙ (↓) per abbassarti':'Arriva in BASSO: scorri SU (↑) per saltare',
       `<div class="dg-lane ${high?'hi':'lo'}"><div class="dg-me">🛡️</div><div class="dg-shot" style="--c:${col}">${TYPES[actor.d.type].icon}</div><div class="dg-arrow">${high?'↓':'↑'}</div></div>`);
     const shot=g.ov.querySelector('.dg-shot'), lane=g.ov.querySelector('.dg-lane');
-    const dur=rnd(1100,1600), t0=performance.now()+250, T=t0+dur; let p0=null;
+    const dur=rnd(950,1350), t0=performance.now()+250, T=t0+dur; let p0=null;
     const judge=dir=>{ if(g.isClosed())return; if(dir!==want){g.end('miss',res,['DALLA PARTE SBAGLIATA!','#ff5a5f']);return;}
-      const left=T-performance.now(); lane.classList.add(want); g.end(left<480?'perfect':'good',res,left<480?['SCHIVATA PERFETTA!','#2fd46e']:['SCHIVATO','#ffc23a']); };
+      const left=T-performance.now(); lane.classList.add(want); g.end(left<280?'perfect':'good',res,left<280?['SCHIVATA PERFETTA!','#2fd46e']:['SCHIVATO','#ffc23a']); };
     const loop=()=>{ if(g.isClosed())return; const k=(performance.now()-t0)/dur; shot.style.left=(100-Math.max(0,Math.min(1,k))*84)+'%';
       if(performance.now()>=T){g.end('miss',res);return;} requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
@@ -5183,6 +5200,14 @@ function dmgNum(t,dmg,E,crit,eff){
 }
 
 // --- schermata VS prima della battaglia ---
+// ogni tanto (al massimo 2 volte in tutto) consiglia di girare il telefono: in orizzontale la battaglia si vede meglio
+function rotTip(){
+  if(window.DEMO||(S.rotTips||0)>=2||rotTip.done||!(S.stats&&S.stats.wins>=2))return;
+  if(!matchMedia('(orientation:portrait) and (max-width:820px)').matches||!matchMedia('(pointer:coarse)').matches||Math.random()>.4)return;
+  rotTip.done=1; S.rotTips=(S.rotTips||0)+1; save();
+  const t=document.createElement('div'); t.className='rot-tip'; t.innerHTML='<span class="rot-ph">📱</span><div><b>Prova a girare il telefono!</b><br>In orizzontale la battaglia si vede più grande.</div>';
+  t.onclick=()=>t.remove(); document.body.appendChild(t); setTimeout(()=>t.classList.add('out'),5200); setTimeout(()=>t.remove(),5600);
+}
 function vsIntro(){
   return new Promise(res=>{
     if(window.DEMO||!B)return res();
@@ -5191,7 +5216,7 @@ function vsIntro(){
     const ov=document.createElement('div'); ov.className='vs-ov';
     ov.innerHTML=`${side(a,'vs-a')}${side(e,'vs-e')}<div class="vs-mid">VS</div>${boss?`<div class="vs-boss">👑 Ti aspetta il boss: <b>${boss.d.name}</b></div>`:''}<div class="vs-skip">tocca per combattere</div>`;
     document.body.appendChild(ov); setTimeout(()=>sfx('swoosh'),100); setTimeout(()=>{sfx('crit'); buzz(40);},520);
-    let gone=false; const end=()=>{ if(gone)return; gone=true; ov.classList.add('out'); setTimeout(()=>{ov.remove(); res();},320); };
+    let gone=false; const end=()=>{ if(gone)return; gone=true; ov.classList.add('out'); setTimeout(()=>{ov.remove(); res(); rotTip();},320); };
     ov.addEventListener('pointerdown',end); setTimeout(end,2300);
   });
 }
@@ -5240,19 +5265,19 @@ function modeEnd(win){
       <div class="subt">${win?'🔵':'🔴'} Che battaglia!</div>
       <div class="rbtns"><button class="btn gold" onclick="pvpRematch()">Rivincita</button><button class="btn" onclick="pvpSetup()">Nuove squadre</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
   else if(m==='friend'){ const c=B.chal; let bonus='';
-    if(win){ S.chWins=S.chWins||{}; if(!S.chWins[c.key]){S.chWins[c.key]=1; S.gold+=100; bonus='<div class="reward"><span class="coin">●</span> +100<small>prima vittoria</small></div>';} save(); }
+    if(win){ S.chWins=S.chWins||{}; if(!S.chWins[c.key]){S.chWins[c.key]=1; S.gold+=pay(100); bonus=`<div class="reward"><span class="coin">●</span> +${pay(100)}<small>prima vittoria</small></div>`;} save(); }
     html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA VINTA!':'SFIDA PERSA'}</div>
       <div class="subt">${win?`Hai battuto la squadra di <b>${c.n}</b>!`:`La squadra di <b>${c.n}</b> ha vinto questa volta.`}</div><div class="rewards">${bonus}</div>
       <div class="rbtns"><button class="btn gold" onclick="shareChallenge()">🔗 ${win?'Rispondi con la tua sfida':'Sfidalo tu'}</button><button class="btn" onclick="friendBattle(B.chal)">Riprova</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
   else if(m==='daily'){ let bonus='';
-    if(win&&!S.daily.won){ S.daily.won=1; S.gold+=200; const d=pickByRarity(CAPSULES[1].w); const isNew=grantWarrior(d.id);
-      bonus=`<div class="rewards"><div class="reward"><span class="coin">●</span> +200<small>monete</small></div></div>${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`; }
+    if(win&&!S.daily.won){ S.daily.won=1; S.gold+=pay(200); const d=pickByRarity(CAPSULES[1].w); const isNew=grantWarrior(d.id);
+      bonus=`<div class="rewards"><div class="reward"><span class="coin">●</span> +${pay(200)}<small>monete</small></div></div>${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`; }
     save(); sfx(win?'victory':'defeat');
     html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA DEL GIORNO VINTA!':'SFIDA PERSA'}</div>
       <div class="subt">${win?'Torna domani per una nuova sfida!':'Puoi riprovare quante volte vuoi.'}</div>${bonus}
       <div class="rbtns">${win?'':'<button class="btn gold" onclick="startDaily()">Riprova</button>'}<button class="btn ghost" onclick="home()">Home</button></div></div>`; }
   else if(m==='tower'){ const f=B.floor; S.tower=S.tower||{best:0};
-    if(win){ const gold=25+f*6+(f%5===0?120:0); S.gold+=gold; S.tower.best=Math.max(S.tower.best,f); S.team.forEach(id=>S.owned[id]&&addXp(id,10+f*3)); save();
+    if(win){ const gold=pay(25+f*6+(f%5===0?120:0)); S.gold+=gold; S.tower.best=Math.max(S.tower.best,f); S.team.forEach(id=>S.owned[id]&&addXp(id,10+f*3)); save();
       html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">PIANO ${f} SUPERATO!</div>
         <div class="rewards"><div class="reward"><span class="coin">●</span> +${gold}<small>monete</small></div><div class="reward">🏆 ${S.tower.best}<small>record</small></div></div>
         <div class="rbtns"><button class="btn gold" onclick="startTower(${f+1})">Piano ${f+1} ▶</button><button class="btn ghost" onclick="towerScreen()">Mi ritiro</button></div></div>`; }
@@ -5288,7 +5313,7 @@ function dailyScreen(){
     <div class="tw-trophy">${D.rule.ic}</div><div class="tw-best"><b>${D.rule.n}</b></div>
     <div class="subt">${D.rule.d}</div>
     <div class="dteam">${D.ids.map(id=>`<div class="dfoe">${warriorImg(byId(id))}<small>${byId(id).name}</small></div>`).join('')}</div>
-    <div class="subt">Livello nemici circa <b>${avg+1}</b> · Premio: <b>200 monete</b> e un guerriero da capsula d'argento</div>
+    <div class="subt">Livello nemici circa <b>${avg+1}</b> · Premio: <b>${pay(200)} monete</b> e un guerriero da capsula d'argento</div>
     <div class="rbtns"><button class="btn gold big" ${S.daily.won?'disabled':''} onclick="startDaily()">${S.daily.won?'✅ Vinta! Torna domani':'⚔️ Combatti'}</button></div></div>`);
 }
 function startDaily(){
@@ -5367,7 +5392,7 @@ function towerScreen(){
   screen(`${hdr('Torneo infinito')}<div class="wrap tower scrwrap" style="--bg:url(assets/ui/scr_torre.webp)">
     <div class="tw-trophy">🏆</div><div class="tw-best">Record: <b>piano ${S.tower.best}</b></div>
     <div class="subt">Battaglie una dopo l'altra, sempre più difficili. Ogni 5 piani un <b>boss leggendario</b>. Se perdi il torneo ricomincia, ma le monete guadagnate restano!</div>
-    <div class="tw-rules"><div>⚔️ Monete a ogni piano superato</div><div>👑 +120 monete sui piani dei boss</div><div>⭐ Esperienza per la tua squadra (livello medio ${avg})</div></div>
+    <div class="tw-rules"><div>⚔️ Monete a ogni piano superato</div><div>👑 +${pay(120)} monete sui piani dei boss</div><div>⭐ Esperienza per la tua squadra (livello medio ${avg})</div></div>
     <div class="rbtns"><button class="btn gold big" ${S.team.length?'':'disabled'} onclick="startTower(1)">Inizia dal piano 1</button></div></div>`);
 }
 function startTower(floor){
@@ -5389,6 +5414,7 @@ const REGIONS=[
   {id:'americhe',n:'Americhe e Caraibi',ic:'🦅',col:'#3ab07a',r:300,ids:['cavallopazzo','kabel','pachacutec','cuauhtemoc','geronimo','barbanera']},
   {id:'leggende',n:'Leggende e racconti',ic:'📜',col:'#a06aff',r:1000,ids:['artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore','sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero']},
 ];
+REGIONS.forEach(x=>x.r=pay(x.r));
 function atlasScreen(){
   S.atlas=S.atlas||{}; const tot=ROSTER.filter(d=>S.owned[d.id]).length;
   const regs=REGIONS.map(R=>{ const have=R.ids.filter(id=>S.owned[id]).length, done=have===R.ids.length, claimed=S.atlas[R.id];
@@ -5413,7 +5439,8 @@ const MISSIONI=[
   {id:'boss',ic:'👑',t:()=>'Sconfiggi un boss',g:1,st:'bosses',r:80},
   {id:'daily',ic:'📅',t:()=>'Vinci la sfida del giorno',g:1,ev:'daily',r:60},
 ];
-const MISS_ALL=100; // premio extra se le completi tutte e 3
+MISSIONI.forEach(x=>x.r=pay(x.r));
+const MISS_ALL=pay(100); // premio extra se le completi tutte e 3
 function ensureMissions(){
   const day=todayKey(); if(S.miss&&S.miss.day===day)return S.miss;
   let seed=[...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0; const rnd1=()=>(seed=(seed*1103515245+12345)>>>0)/4294967296;
@@ -5577,15 +5604,15 @@ function quizScreen(){
   const left=5-S.quiz.n;
   screen(`${hdr('Quiz della storia')}<div class="wrap tower scrwrap" style="--bg:url(assets/ui/scr_quiz.webp)"><div class="tw-trophy">❓</div>
     <div class="tw-best">Domande di oggi: <b>${S.quiz.n}/5</b> · giuste <b>${S.quiz.ok}</b></div>
-    <div class="subt">Domande su guerrieri, leggende e storia. Ogni risposta giusta vale <b>20 monete</b>, e se la domanda parla di un tuo guerriero ricevi anche <b>3 frammenti</b> per promuoverlo. Domani arrivano 5 domande nuove!</div>
+    <div class="subt">Domande su guerrieri, leggende e storia. Ogni risposta giusta vale <b>${pay(20)} monete</b>, e se la domanda parla di un tuo guerriero ricevi anche <b>3 frammenti</b> per promuoverlo. Domani arrivano 5 domande nuove!</div>
     <div class="rbtns"><button class="btn gold big" ${left>0?'':'disabled'} onclick="quizNext()">${left>0?'Rispondi':'Torna domani!'}</button></div></div>`);
 }
 async function quizNext(){
   if(!S.quiz||S.quiz.n>=5)return quizScreen(); S.quiz.used=S.quiz.used||[];
   let item; if(LANG!=='it'||Math.random()<.6){ item=quizFromBio(); } else { const pool=QUIZ.map((x,i)=>i).filter(i=>!S.quiz.used.includes(i)); const k=pick(pool.length?pool:QUIZ.map((x,i)=>i)); S.quiz.used.push(k); item=QUIZ[k]; }
   const ok=await quizPopup(item,`❓ DOMANDA ${S.quiz.n+1}/5`); S.quiz.n++;
-  if(ok){S.quiz.ok++; S.quizTot=(S.quizTot||0)+1; S.gold+=20; sfx('coin'); missionEv('quiz');
-    const w=item[2]&&S.owned[item[2]]; if(w){ w.shards=(w.shards||0)+3; banner2(`+20 monete · 🧩 +3 frammenti di ${byId(item[2]).name}`); } else banner2('+20 monete'); }
+  if(ok){S.quiz.ok++; S.quizTot=(S.quizTot||0)+1; S.gold+=pay(20); sfx('coin'); missionEv('quiz');
+    const w=item[2]&&S.owned[item[2]]; if(w){ w.shards=(w.shards||0)+3; banner2(`+${pay(20)} monete · 🧩 +3 frammenti di ${byId(item[2]).name}`); } else banner2(`+${pay(20)} monete`); }
   if(item[2]&&!ok)setTimeout(()=>banner2('📜 Leggi la storia di '+byId(item[2]).name+' nella sua scheda!'),200);
   save();
   if(S.quiz.n<5)quizNext(); else quizScreen();
@@ -5736,7 +5763,7 @@ function worldPrizes(w){
 }
 function claimWorld(w,kind){
   S.wchest=S.wchest||{}; S.wstar=S.wstar||{}; S.whard=S.whard||{}; const store={chest:S.wchest,star:S.wstar,hard:S.whard}[kind]; if(store[w])return;
-  const gold={chest:300+150*w,star:500+200*w,hard:700+250*w}[kind]; const d=pickByRarity(CAPSULES[kind==='chest'?1:2].w); const isNew=grantWarrior(d.id);
+  const gold=pay({chest:300+150*w,star:500+200*w,hard:700+250*w}[kind]); const d=pickByRarity(CAPSULES[kind==='chest'?1:2].w); const isNew=grantWarrior(d.id);
   store[w]=1; S.gold+=gold; save(); sfx('victory'); setTimeout(()=>sfx('coin'),500);
   resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">${{chest:'🎁 FORZIERE DEL MONDO',star:'⭐ PREMIO STELLE',hard:'🔥 FORZIERE DIFFICILE'}[kind]}</div>
     <div class="rewards"><div class="reward"><span class="coin" style="vertical-align:middle">●</span> +${gold}<small>monete</small></div></div>
@@ -5812,7 +5839,7 @@ function victory(){
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('victory'); setTimeout(()=>sfx('coin'),900);
   const first=B.n>S.cleared;
-  const gold=Math.round((40+B.n*15+(B.boss?100:0))*(B.allies.some(f=>f.id==='barbanera')?1.25:1)), xp=25+B.n*12;
+  const gold=pay((40+B.n*15+(B.boss?100:0))*(B.allies.some(f=>f.id==='barbanera')?1.25:1)), xp=25+B.n*12;
   const hpPct=B.allies.reduce((a,f)=>a+f.hp,0)/B.allies.reduce((a,f)=>a+f.maxHp,0);
   const stars=1+(alive(B.allies).length===B.allies.length?1:0)+(hpPct>=.5?1:0);
   S.gold+=gold; if(first)S.cleared=B.n;
@@ -5848,7 +5875,7 @@ function finale(){
 const hardLevel=n=>Math.round(enemyLevel(n)*1.06+4);
 function hardVictory(){
   window.__afterBattle=true; sfx('victory'); setTimeout(()=>sfx('coin'),900);
-  const n=B.n, w=worldOf(n), gold=Math.round((40+n*15+(B.boss?100:0))*2), xp=25+n*14;
+  const n=B.n, w=worldOf(n), gold=pay((40+n*15+(B.boss?100:0))*2), xp=25+n*14;
   const hpPct=B.allies.reduce((a,f)=>a+f.hp,0)/B.allies.reduce((a,f)=>a+f.maxHp,0);
   const stars=1+(alive(B.allies).length===B.allies.length?1:0)+(hpPct>=.5?1:0);
   S.hstars=S.hstars||{}; S.hstars[n]=Math.max(S.hstars[n]||0,stars); S.gold+=gold; S.stats.wins++;

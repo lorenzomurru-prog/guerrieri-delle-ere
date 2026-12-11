@@ -77,9 +77,9 @@ def crop_info(path):
     x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4); y1 = min(H, ys.max() + 5)
     return x0, y0, 560 / (y1 - y0), W
 
-RASATI = ['celti_m']  # come in eroi_testone.py
+RASATI = []  # (il vecchio celta coi baffi; il nuovo nasce già rasato)  # come in eroi_testone.py
 SOLO_F = os.environ.get('SOLO_BARBE') == '1'  # ricalcola solo barbe e baffi
-out = json.load(open(f'{O}/elmi_piccoli.json')) if SOLO_F else {}; report = []
+out = json.load(open(f'{O}/elmi_piccoli.json')) if (SOLO_F or os.environ.get('SOLO_CORPO')) else {}; report = []  # con un solo corpo tiene gli altri
 for body, dw in v['def'].items():
     pop = body.split('_')[0]
     if os.environ.get('SOLO_CORPO') and body != os.environ['SOLO_CORPO']: continue  # rifà un solo corpo (con SOLO_BARBE)

@@ -77,7 +77,7 @@ def rade(a):
     a[y0:y1, x0:x1, :3] = sub; a[y0:y1, x0:x1, 3][rr] = 255
     return a, mus
 
-RASATI = ['celti_m']  # disegnati coi baffi, ma di base l'eroe parte senza: i baffi diventano uno strato a scelta
+RASATI = []  # (il vecchio celta coi baffi; il nuovo nasce già rasato)  # disegnati coi baffi, ma di base l'eroe parte senza: i baffi diventano uno strato a scelta
 
 def bighead(a):
     cx, ny, H, hair = neck(a)
