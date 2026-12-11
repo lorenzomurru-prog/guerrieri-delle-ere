@@ -130,7 +130,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .xpbar div{height:100%;background:linear-gradient(90deg,#c9b8ff,#8a6bff)}
 
 /* ---------- scheda storia ---------- */
-.askbox{max-width:420px;text-align:center}.askic{font-size:54px;margin-top:6px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}.askbox .rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.askov{position:fixed;z-index:60}.askbox{max-width:420px;text-align:center}.askic{font-size:54px;margin-top:6px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}.askbox .rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .overlay{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;
   background:radial-gradient(circle at 50% 40%,#2a2266ee,#05061af5);animation:fadeIn .3s;overflow:auto}
 .biobox{position:relative;display:flex;gap:20px;align-items:center;max-width:760px;width:100%;border-radius:28px;padding:20px 24px;text-align:left;
@@ -861,6 +861,33 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .ach small{font-size:11px;color:#cfc4ff}
 .abar{height:8px;border-radius:9px;background:#0007;margin:5px 0 2px;overflow:hidden}.abar div{height:100%;background:linear-gradient(90deg,#ffd75a,#ff9a1a)}
 .adone{font-family:"Lilita One",sans-serif;color:#7fe0a0}
+/* giochi di tiro della sfida del giorno */
+.tg-ov{position:fixed;inset:0;z-index:40;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#120a20}
+.tg-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.tg-ov::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 30%,#0000 70%,#0008);pointer-events:none}
+.tg-hud{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 50px 0;pointer-events:none}
+.tg-ti{font-family:"Lilita One",sans-serif;font-size:clamp(20px,5vw,30px);color:#fff;text-shadow:0 3px 0 #000a}
+.tg-st{display:flex;gap:10px}.tg-st span{font:800 17px Nunito,sans-serif;color:#fff;background:#0009;border:2px solid #ffc23a;border-radius:999px;padding:4px 14px}
+.tg-st .ok{background:#1e7a3a;border-color:#7fffb0}
+.tg-field{position:absolute;left:0;right:0;top:12%;bottom:0;z-index:2}
+.tg-me{position:absolute;left:50%;bottom:8px;translate:-50% 0;z-index:3;font-size:52px;filter:drop-shadow(0 4px 4px #000a);pointer-events:none}
+.tg-x{position:absolute;right:10px;top:10px;z-index:4;width:40px;height:40px;border-radius:50%;border:2px solid #fff6;background:#0008;color:#fff;font-size:18px}
+.tg-t{position:absolute;left:0;top:0;width:68px;height:68px;display:grid;place-items:center;font-size:54px;line-height:1;filter:drop-shadow(0 6px 5px #0008);will-change:transform}
+.tg-target .tg-t{width:68px;height:68px}
+.tg-t i{display:block;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#ffe14a 0 14%,#e8312a 15% 33%,#fff 34% 52%,#e8312a 53% 72%,#fff 73% 90%,#5a2a10 91%);box-shadow:0 0 0 3px #3a1a08}
+.tg-t.gold{filter:sepia(1) saturate(4) hue-rotate(-10deg) brightness(1.2) drop-shadow(0 0 10px #ffd84a)}
+.tg-t.hit{animation:tgHit .35s ease-out forwards}
+@keyframes tgHit{to{opacity:0;scale:1.6;rotate:25deg}}
+.tg-p{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.tg-arrow{width:46px;height:4px;margin:-2px 0 0 -40px;background:linear-gradient(90deg,#e8e0c8 0 18%,#8a5a2a 18% 86%,#c8ced8 86%);border-radius:2px;transform-origin:40px 2px}
+.tg-arrow::after{content:"";position:absolute;right:-8px;top:-4px;border:6px solid transparent;border-left:9px solid #c8ced8}
+.tg-axe::before{content:"🪓";position:absolute;left:-20px;top:-20px;font-size:40px}
+.tg-star::before{content:"✴️";position:absolute;left:-16px;top:-16px;font-size:32px}
+.tg-p.miss{transition:opacity .35s;opacity:0}
+.tg-f{position:absolute;z-index:5;translate:-50% -50%;font-family:"Lilita One",sans-serif;font-size:26px;color:#ffe14a;text-shadow:0 3px 0 #000;pointer-events:none;animation:tgF .8s ease-out forwards}
+@keyframes tgF{to{translate:-50% -140%;opacity:0}}
+.tg-embers{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(circle,#ffb03a 0 2px,transparent 3px),radial-gradient(circle,#ff6a1a 0 1.5px,transparent 2.5px);background-size:120px 160px,90px 130px;animation:tgEm 6s linear infinite;opacity:.8}
+@keyframes tgEm{from{background-position:0 0,40px 0}to{background-position:30px -480px,0 -390px}}
 .rot-tip{position:fixed;left:50%;top:12px;translate:-50% 0;z-index:70;display:flex;gap:12px;align-items:center;max-width:min(340px,92vw);padding:10px 14px;border-radius:16px;background:linear-gradient(#3a2a7a,#241a52);border:3px solid #ffc23a;box-shadow:0 6px 0 #0006;color:#fff;font:700 14px Nunito,sans-serif;animation:rotIn .4s cubic-bezier(.3,1.5,.5,1)}
 .rot-tip b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:17px;color:#ffd84a}.rot-tip.out{opacity:0;transition:opacity .4s}
 .rot-ph{font-size:34px;display:inline-block;animation:rotPh 1.6s ease-in-out infinite}
@@ -2222,7 +2249,7 @@ const OGGETTI={
 };
 // le armi leggendarie entrano nella lista delle armi del popolo (bloccate finché non le trovi)
 POPOLI.forEach(p=>(OGGETTI[p.id]||[]).filter(o=>o[4]==='arma').forEach(o=>p.armi.push({id:o[0],n:o[1],ic:o[2],fx:o[3],leg:1,base:o[5].base,eff:o[5].eff})));
-const ART_V='12b'; // cambia quando si rifanno i disegni dell'eroe: il telefono non usa più le copie vecchie
+const ART_V='12c'; // cambia quando si rifanno i disegni dell'eroe: il telefono non usa più le copie vecchie
 const ELMI_POS={}; // dove disegnare ogni elmo su ogni arma: assets/eroi/elmi.json (fatto da tools/eroi_elmi.py)
 const ELMI_P=(typeof fetch==='function'?fetch('assets/eroi/elmi.json?v='+ART_V):Promise.reject()).then(r=>r.json()).then(j=>Object.assign(ELMI_POS,j)).catch(()=>{});
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
@@ -2673,7 +2700,7 @@ document.addEventListener('click',e=>{ if(e.target.closest('.btn,.tile,.playbtn,
 function ensureProgress(){
   S.stars=S.stars||{}; S.stats=Object.assign({wins:0,perfects:0,crits:0,bosses:0,mono:0},S.stats||{}); preloadSoon();
   S.ach=S.ach||{}; S.tut=S.tut||{};
-  if(S.inMoves===undefined)S.inMoves=1; // di base le mosse si scelgono con la ruota d'azione
+  S.inMoves=1; // le mosse si scelgono sempre con la ruota d'azione intorno al guerriero
   for(const o of Object.values(S.owned)){o.grade=o.grade||1;o.shards=o.shards||0;}
 }
 ensureProgress();
@@ -2775,8 +2802,7 @@ async function tourNews(force){
     ['.c-miss','<b>Missioni del giorno</b>: ogni giorno 3 piccoli compiti. Completali per avere monete.'],
     ['.c-coll','<b>Collezioni</b>: completa i gruppi di guerrieri per un premio, e scopri quali combattono meglio insieme.'],
     ['.c-daily','<b>Sfide</b>: la sfida del giorno con una regola speciale, il torneo infinito, e le sfide con gli amici.'],
-    ['.c-time','<b>Scopri</b>: la Linea del tempo con tutti i guerrieri in ordine, l\'Atlante, il Quiz (vinci monete e frammenti!) e la Guida.'],
-    ['.mvtoggle','In battaglia puoi scegliere come usare le mosse: dal pannello sotto oppure con la <b>ruota d\'azione</b> intorno al tuo guerriero. Provala!']];
+    ['.c-time','<b>Scopri</b>: la Linea del tempo con tutti i guerrieri in ordine, l\'Atlante, il Quiz (vinci monete e frammenti!) e la Guida.']];
   for(let i=0;i<steps.length;i++){ const [sel,html]=steps[i], el=sel?document.querySelector(sel):null; if(sel&&!el)continue;
     if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); await sleep(450); }
     if(!await tutStep(html,el,i,steps.length))break; }
@@ -2818,8 +2844,7 @@ function teaser(force=false,overOverlay=false){
   setTimeout(close,8000);
 }
 // prova: pulsanti delle mosse dentro l'arena invece che nel pannello sotto (si attiva dalla home o con ?mosse=campo)
-function applyMovesMode(){ if(typeof document==='undefined'||!document.body)return; document.body.classList.toggle('inmoves',!!S.inMoves||/mosse=campo/.test(location.search||'')); }
-function toggleMovesMode(){ S.inMoves=S.inMoves?0:1; save(); sfx('click'); applyMovesMode(); home(); }
+function applyMovesMode(){ if(typeof document==='undefined'||!document.body)return; document.body.classList.add('inmoves'); }
 function toggleLite(){ S.lite=!S.lite; S.liteAuto=1; save(); sfx('click'); home(); }
 // se all'inizio della battaglia il gioco va a scatti, passa da solo agli effetti leggeri (una volta sola)
 function watchFps(){
@@ -2940,7 +2965,6 @@ function home(){
       </div>
       ${S.pendingChal&&S.team.length?`<button class="chalwait" onclick="window.__chal=S.pendingChal;challengeScreen(S.pendingChal)">⚔️ ${S.pendingChal.n} ti ha sfidato! Accetta la sfida ▶</button>`:''}
       <button class="provalink" onclick="tourNews(true)">❔ Rivedi la guida del gioco</button>
-      <button class="provalink mvtoggle" onclick="toggleMovesMode()">🎮 Mosse in battaglia: <b>${S.inMoves?'ruota d\'azione':'pannello sotto'}</b> · tocca per cambiare <i class="newtag">PROVA</i></button>
       <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
@@ -3129,15 +3153,28 @@ function startDuel(a,b){ // duello di prova: a (tua squadra) contro b
   B.enemies=[b,pick(pool).id,pick(pool).id].map(id=>makeFighter(id,4,'E'));
   B.shownA=B.shownE=null; renderBattle();
 }
+// da dove viene ogni guerriero: nella campagna incontri soprattutto quelli della zona in cui si trova la tappa
+const ZONE_EXTRA={europa:['artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','vichingo','cavaliere','ussaro','legionario'],
+  medi:['achille','ercole','ettore','gilgamesh','rostam','sindbad','legionario','oplita'],africa:['mwindo','zulu'],asia:['sunwukong','mulan','sandokan','mongolo','shaolin'],
+  giappone:['momotaro','kintaro','samurai'],americhe:['corsaronero','aquila']};
+function stageZone(n){ const g=typeof STAGE_GEO!=='undefined'&&STAGE_GEO[n-1]; if(!g)return null; const [la,lo]=g;
+  if(la>70)return null; // Arena del Tempo: guerrieri da tutte le ere
+  if(lo<-35)return 'americhe'; if(lo>125&&la>28)return 'giappone'; if(lo>55)return 'asia';
+  if((la<32&&lo<55&&!(lo>34&&la>29))||(la<37.5&&lo>-6&&lo<12))return 'africa'; /* con Cartagine e il Nordafrica */ if(la<43&&lo>11)return 'medi'; return 'europa'; }
+const zoneIds=z=>{ const R=REGIONS.find(x=>x.id===z); return new Set([...(R?R.ids:[]),...(ZONE_EXTRA[z]||[])]); };
 // chi incontri nella campagna: all'inizio soprattutto guerrieri generici (anche due uguali), poi via via rari, epici e leggendari
-function enemyPick(n,pool,r){
+function enemyPick(n,pool0,r){
+  const z=stageZone(n), zs=z&&zoneIds(z), local=zs?pool0.filter(d=>zs.has(d.id)):[];
+  let pool=local.length&&r()<.85?local:pool0; // quasi tutti sono della zona
   const gen=pool.filter(d=>d.tipo&&d.rar!=='E'), pGen=n<=5?.75:n<=12?.55:n<=25?.4:.25;
   if(gen.length&&r()<pGen)return gen[Math.floor(r()*gen.length)]; // i generici possono ripetersi
   const w=n<=5?{C:85,R:15}:n<=12?{C:55,R:37,E:8}:n<=25?{C:35,R:40,E:20,L:5}:n<=40?{C:20,R:35,E:30,L:15}:{C:10,R:30,E:35,L:25};
-  const rars=Object.keys(w).filter(k=>pool.some(d=>!d.tipo&&d.rar===k)); if(!rars.length)return pool.splice(Math.floor(r()*pool.length),1)[0];
-  let x=r()*rars.reduce((t,k)=>t+w[k],0), k=rars[rars.length-1]; for(const q of rars){ x-=w[q]; if(x<=0){k=q;break;} } // prima la rarità, poi il guerriero
-  const cand=pool.filter(d=>!d.tipo&&d.rar===k), d=cand[Math.floor(r()*cand.length)];
-  pool.splice(pool.indexOf(d),1); return d; }
+  const rars=Object.keys(w).filter(k=>pool0.some(d=>!d.tipo&&d.rar===k)); // la rarità dipende solo da quanto sei avanti
+  if(!rars.length)return pool0.splice(Math.floor(r()*pool0.length),1)[0];
+  let x=r()*rars.reduce((t,k)=>t+w[k],0), k=rars[rars.length-1]; for(const q of rars){ x-=w[q]; if(x<=0){k=q;break;} }
+  let cand=pool.filter(d=>!d.tipo&&d.rar===k); if(!cand.length)cand=pool0.filter(d=>!d.tipo&&d.rar===k); // nella zona nessuno di quella rarità
+  const d=cand[Math.floor(r()*cand.length)];
+  pool0.splice(pool0.indexOf(d),1); return d; }
 function startBattle(n,hard){
   const r=seeded(n*7+3), lvl=hard?hardLevel(n):enemyLevel(n), boss=n%5===0;
   const pool=ROSTER.filter(d=>!(boss&&BOSSES[n]&&d.id===BOSSES[n].id)), enemies=[];
@@ -5201,10 +5238,11 @@ function dmgNum(t,dmg,E,crit,eff){
 }
 
 // --- schermata VS prima della battaglia ---
-// ogni tanto (al massimo 2 volte in tutto) consiglia di girare il telefono: in orizzontale la battaglia si vede meglio
+// alla prima battaglia e poi un'altra volta più avanti (2 volte in tutto) consiglia di girare il telefono: in orizzontale la battaglia si vede meglio
 function rotTip(){
-  if(window.DEMO||(S.rotTips||0)>=2||rotTip.done||!(S.stats&&S.stats.wins>=2))return;
-  if(!matchMedia('(orientation:portrait) and (max-width:820px)').matches||!matchMedia('(pointer:coarse)').matches||Math.random()>.4)return;
+  const n=S.rotTips||0; if(window.DEMO||n>=2||rotTip.done)return;
+  if(!matchMedia('(orientation:portrait) and (max-width:820px)').matches||!matchMedia('(pointer:coarse)').matches)return;
+  if(n===1&&(!(S.stats&&S.stats.wins>=3)||Math.random()>.4))return; // la prima volta subito (prima battaglia), la seconda più avanti
   rotTip.done=1; S.rotTips=(S.rotTips||0)+1; save();
   const t=document.createElement('div'); t.className='rot-tip'; t.innerHTML='<span class="rot-ph">📱</span><div><b>Prova a girare il telefono!</b><br>In orizzontale la battaglia si vede più grande.</div>';
   t.onclick=()=>t.remove(); document.body.appendChild(t); setTimeout(()=>t.classList.add('out'),5200); setTimeout(()=>t.remove(),5600);
@@ -5270,13 +5308,7 @@ function modeEnd(win){
     html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA VINTA!':'SFIDA PERSA'}</div>
       <div class="subt">${win?`Hai battuto la squadra di <b>${c.n}</b>!`:`La squadra di <b>${c.n}</b> ha vinto questa volta.`}</div><div class="rewards">${bonus}</div>
       <div class="rbtns"><button class="btn gold" onclick="shareChallenge()">🔗 ${win?'Rispondi con la tua sfida':'Sfidalo tu'}</button><button class="btn" onclick="friendBattle(B.chal)">Riprova</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
-  else if(m==='daily'){ let bonus='';
-    if(win&&!S.daily.won){ S.daily.won=1; S.gold+=pay(200); const d=pickByRarity(CAPSULES[1].w); const isNew=grantWarrior(d.id);
-      bonus=`<div class="rewards"><div class="reward"><span class="coin">●</span> +${pay(200)}<small>monete</small></div></div>${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`; }
-    save(); sfx(win?'victory':'defeat');
-    html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA DEL GIORNO VINTA!':'SFIDA PERSA'}</div>
-      <div class="subt">${win?'Torna domani per una nuova sfida!':'Puoi riprovare quante volte vuoi.'}</div>${bonus}
-      <div class="rbtns">${win?'':'<button class="btn gold" onclick="startDaily()">Riprova</button>'}<button class="btn ghost" onclick="home()">Home</button></div></div>`; }
+  else if(m==='daily'){ html=dailyResult(win,B.gaunt?`<div class="subt">Guerrieri sconfitti: <b>${B.gaunt.done+(win?B.enemies.length:B.enemies.filter(f=>f.hp<=0).length)}/${B.gaunt.tot}</b></div>`:''); }
   else if(m==='tower'){ const f=B.floor; S.tower=S.tower||{best:0};
     if(win){ const gold=pay(25+f*6+(f%5===0?120:0)); S.gold+=gold; S.tower.best=Math.max(S.tower.best,f); S.team.forEach(id=>S.owned[id]&&addXp(id,10+f*3)); save();
       html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">PIANO ${f} SUPERATO!</div>
@@ -5298,32 +5330,115 @@ const DAILY_RULES=[
   {id:'nebbia',ic:'🌫️',n:'Nebbia fitta',d:'Tutti schivano molto di più.',dodge:.12},
   {id:'tempo',ic:'⏳',n:'Tempo instabile',d:'A volte le mosse speciali si ricaricano prima.',time:1}];
 const todayKey=()=>new Date().toISOString().slice(0,10);
+// le sfide del giorno girano: battaglie con una regola speciale, ondate di guerrieri da battere di fila e giochi di tiro
+const DAILY_CYCLE=['battle','arco','gaunt','battle','ascia','shuriken','gaunt'];
+const GAUNTS=[{id:'legionario',n:20,ic:'🛡️',t:'Sconfiggi 20 legionari di fila'},{id:'vichingo',n:15,ic:'🪓',t:'Sconfiggi 15 berserker vichinghi di fila'},
+  {id:'samurai',n:12,ic:'⚔️',t:'Sconfiggi 12 samurai di fila'},{id:'zulu',n:18,ic:'🛡️',t:'Sconfiggi 18 guerrieri zulu di fila'},{id:'mongolo',n:18,ic:'🏹',t:'Sconfiggi 18 arcieri mongoli di fila'}];
+const THROWS={
+  arco:{ic:'🏹',n:"Tiro con l'arco nel vulcano",d:'Colpisci i bersagli che passano sopra la lava: il centro vale 2 punti. Hai 15 frecce, ti servono 14 punti!',bg:'vulcano',shots:15,goal:14,proj:'arrow',tgt:'target'},
+  ascia:{ic:'🪓',n:"Lancio dell'ascia",d:"Colpisci le mele in movimento: quelle d'oro valgono 3 punti. Hai 12 asce, ti servono 10 punti!",bg:'foresta',shots:12,goal:10,proj:'axe',tgt:'apple'},
+  shuriken:{ic:'🌟',n:'Shuriken nel dojo',d:'Colpisci le lanterne che volano su e giù. Hai 15 shuriken, ti servono 10 centri!',bg:'giappone',shots:15,goal:10,proj:'star',tgt:'lantern'}};
 function dailyToday(){
   const day=todayKey(), seed=[...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0, r=seeded(seed);
+  const kind=DAILY_CYCLE[Math.floor(Date.parse(day)/864e5)%DAILY_CYCLE.length];
   const rule=Object.assign({},DAILY_RULES[Math.floor(r()*DAILY_RULES.length)]);
   if(rule.myEl){ const els=['FIRE','WATER','AIR','BOLT'], e=els[Math.floor(r()*4)]; rule.myEl=e; rule.n='Giorno '+({FIRE:'del Fuoco',WATER:"dell'Acqua",AIR:"dell'Aria",BOLT:'del Fulmine'})[e];
     rule.d=`I tuoi guerrieri ${TYPES[e].icon} ${TYPES[e].name} fanno +35% danni: portali in squadra!`; }
   const pool=(rule.legend?ROSTER.filter(d=>d.rar==='L'):ROSTER).map(d=>d.id); const ids=[];
   while(ids.length<3&&pool.length)ids.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
-  return {day,rule,ids};
+  const g=GAUNTS[Math.floor(r()*GAUNTS.length)];
+  return {day,kind,rule,ids,g,t:THROWS[kind]};
 }
 function dailyScreen(){
   if(!S.team.length)return home(); const D=dailyToday(); S.daily=S.daily&&S.daily.day===D.day?S.daily:{day:D.day,won:0,tries:0}; save();
   const avg=Math.round(S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length);
-  screen(`${hdr('Sfida del giorno')}<div class="wrap tower scrwrap" style="--bg:url(assets/arenas/${pick(['colosseo','tempio','giappone','vichinghi','egitto','isola'])}.webp)">
-    <div class="tw-trophy">${D.rule.ic}</div><div class="tw-best"><b>${D.rule.n}</b></div>
+  const prize=`🎁 <b>${pay(200)} monete</b> e un guerriero da capsula d'argento`;
+  const btn=t=>`<div class="rbtns"><button class="btn gold big" ${S.daily.won?'disabled':''} onclick="startDaily()">${S.daily.won?'✅ Vinta! Torna domani':t}</button></div>`;
+  let bg, body;
+  if(D.kind==='gaunt'){ const d=byId(D.g.id); bg='colosseo';
+    body=`<div class="tw-trophy">${D.g.ic}</div><div class="tw-best"><b>${D.g.t}</b></div>
+    <div class="subt">Arrivano a ondate di tre. Tra un'ondata e l'altra la squadra recupera solo un po' di vita: risparmia le forze!</div>
+    <div class="dteam">${[0,1,2].map(()=>`<div class="dfoe">${warriorImg(d)}<small>${d.name}</small></div>`).join('')}</div>
+    <div class="subt">${prize}</div>${btn('⚔️ Combatti')}`; }
+  else if(D.t){ bg=D.t.bg;
+    body=`<div class="tw-trophy">${D.t.ic}</div><div class="tw-best"><b>${D.t.n}</b></div><div class="subt">${D.t.d}</div>
+    <div class="subt">Tocca il punto dove vuoi tirare: il colpo arriva in un attimo, quindi anticipa i bersagli!</div>
+    <div class="subt">${prize}</div>${btn('🎯 Gioca')}`; }
+  else { bg=pick(['colosseo','tempio','giappone','vichinghi','egitto','isola']);
+    body=`<div class="tw-trophy">${D.rule.ic}</div><div class="tw-best"><b>${D.rule.n}</b></div>
     <div class="subt">${D.rule.d}</div>
     <div class="dteam">${D.ids.map(id=>`<div class="dfoe">${warriorImg(byId(id))}<small>${byId(id).name}</small></div>`).join('')}</div>
-    <div class="subt">Livello nemici circa <b>${avg+1}</b> · Premio: <b>${pay(200)} monete</b> e un guerriero da capsula d'argento</div>
-    <div class="rbtns"><button class="btn gold big" ${S.daily.won?'disabled':''} onclick="startDaily()">${S.daily.won?'✅ Vinta! Torna domani':'⚔️ Combatti'}</button></div></div>`);
+    <div class="subt">Livello nemici circa <b>${avg+1}</b> · ${prize}</div>${btn('⚔️ Combatti')}`; }
+  screen(`${hdr('Sfida del giorno')}<div class="wrap tower scrwrap" style="--bg:url(assets/arenas/${bg}.webp)">${body}</div>`);
 }
 function startDaily(){
   const D=dailyToday(); const avg=S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length, lvl=Math.max(1,Math.round(avg+1));
+  S.daily.tries=(S.daily.tries||0)+1; save();
+  const mine=()=>teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A');
+  if(D.t)return throwGame(D.t,score=>resultOverlay(dailyResult(score>=D.t.goal,`<div class="subt">Punti fatti: <b>${score}/${D.t.goal}</b></div>`)));
+  if(D.kind==='gaunt'){ const g={id:D.g.id,ic:D.g.ic,tot:D.g.n,done:0,left:D.g.n-3,lvl:Math.max(1,Math.round(avg-1))};
+    launchMode('daily',mine(),teamFighters([0,1,2].map(()=>[g.id,g.lvl,1]),'E'),0,{daily:{ic:D.g.ic,n:D.g.t,d:''},gaunt:g});
+    setTimeout(()=>setMsg(`${g.ic} <b>${D.g.t}</b> · sconfitti 0/${g.tot}`),1600); return; }
   const enemies=teamFighters(D.ids.map(id=>[id,lvl,1+Math.min(3,Math.floor(avg/12))]),'E');
   if(D.rule.giant)enemies.forEach(f=>{f.maxHp=f.hp=Math.round(f.maxHp*1.6);});
-  S.daily.tries=(S.daily.tries||0)+1; save();
-  launchMode('daily',teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A'),enemies,0,{daily:D.rule,turns:0});
+  launchMode('daily',mine(),enemies,0,{daily:D.rule,turns:0});
   setTimeout(()=>setMsg(`${D.rule.ic} <b>${D.rule.n}</b>: ${D.rule.d}`),1600);
+}
+// ondate: battuti i tre in campo ne arrivano altri, la squadra resta quella (con un po' di vita in più)
+function nextWave(){
+  const g=B.gaunt; g.done+=B.enemies.length; const k=Math.min(3,g.left); g.left-=k;
+  B.allies.forEach(f=>{ if(f.hp>0)f.hp=Math.min(f.maxHp,f.hp+Math.round(f.maxHp*.15)); });
+  if(!(B.allies[B.a]&&B.allies[B.a].hp>0))B.a=B.allies.findIndex(f=>f.hp>0);
+  B.enemies=teamFighters(Array.from({length:k},()=>[g.id,g.lvl,1]),'E'); B.e=0; B.shownA=B.shownE=null; B.busy=true;
+  sfx('coin'); setTimeout(()=>{ renderBattle(); banner(`${g.ic} ${g.done}/${g.tot} SCONFITTI!`,'#ffd84a'); setMsg(`${g.ic} Arriva una nuova ondata · sconfitti ${g.done}/${g.tot}`);
+    setTimeout(()=>{ B.busy=false; playerTurn(); },1100); },1300);
+}
+function dailyResult(win,extra=''){
+  let bonus='';
+  if(win&&!S.daily.won){ S.daily.won=1; S.gold+=pay(200); missionEv('daily'); const d=pickByRarity(CAPSULES[1].w); const isNew=grantWarrior(d.id);
+    bonus=`<div class="rewards"><div class="reward"><span class="coin">●</span> +${pay(200)}<small>monete</small></div></div>${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`; }
+  save(); sfx(win?'victory':'defeat');
+  return `<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA DEL GIORNO VINTA!':'SFIDA PERSA'}</div>${extra}
+    <div class="subt">${win?'Torna domani per una nuova sfida!':'Puoi riprovare quante volte vuoi.'}</div>${bonus}
+    <div class="rbtns">${win?'':'<button class="btn gold" onclick="startDaily()">Riprova</button>'}<button class="btn ghost" onclick="home()">Home</button></div></div>`;
+}
+// ---------- giochi di tiro: tocca dove vuoi colpire, i bersagli si muovono ----------
+function throwGame(cfg,onEnd){
+  const ov=document.createElement('div'); ov.className='tg-ov tg-'+cfg.tgt;
+  ov.innerHTML=`<div class="tg-bg" style="background-image:url(assets/arenas/${cfg.bg}.webp)"></div>${cfg.bg==='vulcano'?'<div class="tg-embers"></div>':''}
+    <div class="tg-hud"><div class="tg-ti">${cfg.ic} ${cfg.n}</div><div class="tg-st"><span class="tg-sh"></span><span class="tg-sc"></span></div></div>
+    <div class="tg-field"></div><div class="tg-me">${{arrow:'🏹',axe:'🪓',star:'🌟'}[cfg.proj]}</div><button class="tg-x" aria-label="Esci">✕</button>`;
+  (document.getElementById('app')||document.body).appendChild(ov);
+  const F=ov.querySelector('.tg-field'), shE=ov.querySelector('.tg-sh'), scE=ov.querySelector('.tg-sc');
+  let shots=cfg.shots, score=0, flying=0, over=false, last=performance.now(), cool=0; const T=[];
+  const hud=()=>{ shE.textContent=`${cfg.ic} × ${shots}`; scE.textContent=`⭐ ${score}/${cfg.goal}`; scE.classList.toggle('ok',score>=cfg.goal); }; hud();
+  const W=()=>F.clientWidth, H=()=>F.clientHeight;
+  let first=4; const spawn=()=>{ const lane=Math.floor(Math.random()*3), dir=Math.random()<.5?1:-1, gold=cfg.tgt==='apple'&&Math.random()<.18;
+    const el=document.createElement('div'); el.className='tg-t'+(gold?' gold':''); el.innerHTML={target:'<i></i>',apple:'🍎',lantern:'🏮'}[cfg.tgt]; F.appendChild(el);
+    const sp=(.16+Math.random()*.16+lane*.04)*(gold?1.5:1)*W();
+    T.push({el,x:first-->0?W()*(.15+Math.random()*.7):dir>0?-40:W()+40,y:H()*(.16+lane*.2),vx:dir*sp,ph:Math.random()*6,pts:gold?3:1,gold,r:cfg.tgt==='target'?34:30}); };
+  const loop=t=>{ if(over)return; const dt=Math.min(.05,(t-last)/1000); last=t;
+    while(T.length<4)spawn();
+    for(let i=T.length-1;i>=0;i--){ const o=T[i]; o.x+=o.vx*dt; o.ph+=dt*2.2; const y=o.y+(cfg.tgt==='lantern'?Math.sin(o.ph)*H()*.07:0); o.cy=y;
+      o.el.style.transform=`translate(${o.x-o.r}px,${y-o.r}px)`; if(o.x<-60||o.x>W()+60){o.el.remove();T.splice(i,1);} }
+    requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  const finish=()=>{ if(over)return; over=true; setTimeout(()=>{ ov.remove(); onEnd(score); },700); };
+  const shoot=e=>{ if(over||shots<=0||performance.now()<cool)return; if(e.target.closest('.tg-x'))return; e.preventDefault();
+    const R=F.getBoundingClientRect(), px=e.clientX-R.left, py=e.clientY-R.top; if(py>H()*.92)return;
+    shots--; flying++; cool=performance.now()+260; hud(); sfx('swoosh');
+    const p=document.createElement('div'); p.className='tg-p tg-'+cfg.proj; const sx=W()/2, sy=H()+10, ang=Math.atan2(py-sy,px-sx)*180/Math.PI;
+    p.style.setProperty('--a',ang+'deg'); F.appendChild(p); const dur=280;
+    p.animate([{transform:`translate(${sx}px,${sy}px) rotate(${cfg.proj==='arrow'?ang:0}deg)`},{transform:`translate(${px}px,${py}px) rotate(${cfg.proj==='arrow'?ang:cfg.proj==='axe'?720:900}deg)`}],{duration:dur,easing:'linear',fill:'forwards'});
+    setTimeout(()=>{ flying--; let best=null, bd=1e9; T.forEach(o=>{ const d=Math.hypot(o.x-px,(o.cy||o.y)-py); if(d<o.r*1.05&&d<bd){best=o;bd=d;} });
+      if(best){ let pts=best.pts, txt='+'+pts; if(cfg.tgt==='target'&&bd<best.r*.38){pts=2;txt='CENTRO! +2';}
+        score+=pts; hud(); sfx(pts>1?'crit':'hit'); buzz(30); best.el.classList.add('hit'); T.splice(T.indexOf(best),1); setTimeout(()=>best.el.remove(),350);
+        const f=document.createElement('div'); f.className='tg-f'; f.textContent=txt; f.style.left=px+'px'; f.style.top=py+'px'; F.appendChild(f); setTimeout(()=>f.remove(),800); p.remove(); }
+      else { p.classList.add('miss'); setTimeout(()=>p.remove(),400); }
+      if(shots<=0&&!flying)finish(); },dur);
+  };
+  ov.addEventListener('pointerdown',shoot);
+  ov.querySelector('.tg-x').onclick=()=>askBox('Esci','Lasciare il gioco? Conterà come una sfida persa.','🏳️ Sì, esci',()=>{ shots=0; finish(); });
 }
 // ---------- 1 · sfida a due sullo stesso telefono ----------
 let PVP=null;
@@ -5457,7 +5572,7 @@ function missionCheck(){ if(window.SIM_PROVA)return; const M=ensureMissions(); M
   M.ids.forEach(id=>{ if(missDone(id)&&!M.told[id]){ M.told[id]=1; setTimeout(()=>banner2('✅ Missione completata: '+missDef(id).t(M)),1200); } }); save(); }
 function missionEv(k,n=1){ if(window.SIM_PROVA||typeof S==='undefined'||!S.stats||(B&&B.pvp))return; const M=ensureMissions(); M.ev[k]=(M.ev[k]||0)+n; missionCheck(); }
 function missionWin(){ if(window.SIM_PROVA||!B||B.pvp)return; const M=ensureMissions();
-  missionEv('win'); if(B.allies.some(f=>f.d.type===M.el))missionEv('winEl'); if(synOf('A').list.length)missionEv('coll'); if(B.mode==='daily')missionEv('daily'); }
+  missionEv('win'); if(B.allies.some(f=>f.d.type===M.el))missionEv('winEl'); if(synOf('A').list.length)missionEv('coll'); }
 function missScreen(){
   const M=ensureMissions();
   const rows=M.ids.map(id=>{ const m=missDef(id), v=missProg(id), done=v>=m.g, got=M.got[id];
@@ -5835,6 +5950,7 @@ function resultOverlay(html){
   const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);
 }
 function victory(){
+  if(B.mode==='daily'&&B.gaunt&&B.gaunt.left>0)return nextWave();
   missionWin(); celebrate('A'); if(B.mode){modeEnd(true);return;}
   if(B.hard)return hardVictory();
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);

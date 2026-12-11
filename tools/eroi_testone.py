@@ -97,11 +97,24 @@ def bighead(a):
         if (g == seed).all(): break
         seed = g
     m = dil(seed, 6) & reg
-    fade = np.clip((ny + .03 * H - Y) / (.07 * H), 0, 1)  # sfuma verso il collo
-    head = a.copy(); head[..., 3] *= m * fade
+    thick = dil(core, 7)  # le parti "spesse" (testa, corpo); fuori restano lame, aste e corde
+    fade = np.clip((ny + .03 * H - Y) / (.035 * H), 0, 1)  # attacco al collo breve: niente velature su trecce e pellicce
+    # trecce e ciocche che scendono sotto il collo: vanno con la testa, intere (niente pezzi velati che galleggiano)
+    hd = hair & m & (Y < ny)
+    for _ in range(400):
+        g = dil(hd, 2) & hair & (X >= lo) & (X <= hi)
+        if (g == hd).all(): break
+        hd = g
+    hang = hd & (Y >= ny - .02 * H) & ~ero(dil(m & (Y < ny), 2), 1)  # solo la parte che pende fuori dal viso
+    hang = hang & ~(dil(core & (Y >= ny), 1) & ~hair)
+    if hang.any() and np.where(hang)[0].max() > ny + .3 * H: hang = hang & False  # trecce lunghissime: ingrandite si staccherebbero dal corpo
+    mh = (m & (thick | hair)) | hang  # niente lame nel pezzo ingrandito
+    fh = np.where(hang, 1, fade)
+    head = a.copy(); head[..., 3] *= mh * fh
+    er = ((m & thick & (fade >= 1)) | dil(hang, 1)).astype(np.float32)  # cosa togliere dal corpo: solo la testa piccola, piena, mai le armi
     big = Image.fromarray(head.astype(np.uint8), 'RGBA').resize((round(w * S), round(h * S)), Image.LANCZOS)
-    P = int(.4 * H)
-    out = Image.new('RGBA', (w + 2 * P, h + P), (0, 0, 0, 0)); body = a.copy(); body[..., 3] *= 1 - m * fade  # via la testa piccola (e ciò che la tocca), così niente doppioni
+    P = int(max(.4 * H, (S - 1) * max(cx, w - cx), (S - 1) * ny) + 8)  # margine: la testa ingrandita non deve uscire dal foglio
+    out = Image.new('RGBA', (w + 2 * P, h + 2 * P), (0, 0, 0, 0)); body = a.copy(); body[..., 3] *= 1 - er  # via la testa piccola (e ciò che la tocca), così niente doppioni
     out.paste(Image.fromarray(body.astype(np.uint8), 'RGBA'), (P, P))
     out.alpha_composite(big, (round(P + cx - cx * S), round(P + ny - ny * S)))
     x0, y0, x1, y1 = out.getbbox()
