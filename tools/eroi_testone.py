@@ -123,7 +123,14 @@ def bighead(a):
     # punto (x,y) della testa sul disegno piccolo -> sul disegno grande
     return out, (cx, ny, P - x0, P - y0)
 
-E = json.load(open(f'{O}/elmi_piccoli.json')); T = {}
+# corpi disegnati da Higgsfield già con la testa grande: niente ingrandimento, solo ritaglio
+GIA_GRANDI = ['celti_m', 'celti_f']
+def plain(a):
+    im = Image.fromarray(a.astype(np.uint8), 'RGBA'); x0, y0, x1, y1 = im.getbbox()
+    x0, y0 = max(0, x0 - 4), max(0, y0 - 4); im = im.crop((x0, y0, min(im.width, x1 + 4), min(im.height, y1 + 4)))
+    return im, (0, 0, -x0, -y0)
+
+E = json.load(open(f'{O}/elmi_piccoli.json')); T = {}; SK = {}
 for f in sorted(glob.glob(f'{O}/piccoli/*.webp')):
     k = os.path.basename(f)[:-5]
     a = np.asarray(Image.open(f).convert('RGBA')).astype(np.float32).copy()
@@ -133,13 +140,15 @@ for f in sorted(glob.glob(f'{O}/piccoli/*.webp')):
     hh, ww = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ww]; d = np.minimum(np.minimum(yy, hh - 1 - yy), np.minimum(xx, ww - 1 - xx))
     soft = a[..., 3] < 170; a[..., 3] = np.where(soft, a[..., 3] * np.clip(d / 28, 0, 1), a[..., 3])  # bagliori tagliati dal bordo del foglio: sfumati, niente rettangoli
     if any(k.startswith(r + '_') for r in RASATI): a, _ = rade(a)
-    im, t = bighead(a); im.save(f'assets/eroi/{k}.webp', quality=88, method=4); T[k] = t
+    grande = any(k.startswith(g + '_') for g in GIA_GRANDI); SK[k] = 1 if grande else S
+    im, t = plain(a) if grande else bighead(a); im.save(f'assets/eroi/{k}.webp', quality=88, method=4); T[k] = t
 out = {}
 for body, items in E.items():
     for lid, boxes in items.items():
         for w, (x, y, bw, bh) in boxes.items():
             if f'{body}_{w}' not in T: continue
             cx, ny, ox, oy = T[f'{body}_{w}']
-            out.setdefault(body, {}).setdefault(lid, {})[w] = [round(cx + S * (x - cx) + ox, 1), round(ny + S * (y - ny) + oy, 1), round(bw * S, 1), round(bh * S, 1)]
+            s_ = SK[f'{body}_{w}']
+            out.setdefault(body, {}).setdefault(lid, {})[w] = [round(cx + s_ * (x - cx) + ox, 1), round(ny + s_ * (y - ny) + oy, 1), round(bw * s_, 1), round(bh * s_, 1)]
 json.dump(out, open('assets/eroi/elmi.json', 'w'), separators=(',', ':'))
 print(len(T), 'disegni con la testa grande')

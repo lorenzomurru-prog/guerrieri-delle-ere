@@ -110,13 +110,14 @@ for body, dw in v['def'].items():
     layers = [(it[0], f'{O}/oggetti/{body}_{it[0]}.png') for it in ogg['elmi'][pop]] + [(m[1], f'{O}/barbe/{body}_{m[1]}.png') for m in barbe['meta'] if m[0] == body]
     if body in RASATI: layers = [l for l in layers if l[0] != 'f_no'] + [('f_baffi', None)]  # di base senza baffi: i baffi sono uno strato
     al = B[..., 3] > 40; fy = np.where(al.any(1))[0]; FH = fy.max() - fy.min()
-    face = np.zeros((Z, Z), bool); face[hy0:int(hy0 + .45 * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
+    GR = body in ('celti_m', 'celti_f')  # disegnati già con la testa grande: il viso scende più in basso
+    face = np.zeros((Z, Z), bool); face[hy0:int(hy0 + (.6 if GR else .45) * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
     box0 = box
     for lid, hp in layers:
         it = [lid]; isf = lid.startswith('f_')
         if SOLO_F and not isf: continue  # barba/baffi: stanno sul viso, anche lontano dai capelli
         if isf:  # barba e baffi: solo la parte bassa del viso (niente ciocche sparse di capelli)
-            box = np.zeros((Z, Z), bool); box[int(hy0 + .2 * FH):int(hy0 + .52 * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
+            box = np.zeros((Z, Z), bool); box[int(hy0 + .2 * FH):int(hy0 + (.64 if GR else .52) * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
         else: box = box0
         if lid == 'f_baffi' and hp is None:  # i baffi del disegno originale diventano uno strato (il disegno base viene rasato)
             hb = hair > 0; con = hb & ~box

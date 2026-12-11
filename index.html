@@ -1330,6 +1330,7 @@ html{background:#0c0f2c}
 .fa .flip.p-cast .wimg{translate:0 -10px;rotate:calc(var(--fw)*-4deg)}
 .fa .flip.p-cast{animation:pCast .7s ease-in-out infinite alternate}
 @keyframes pCast{from{filter:brightness(1)}to{filter:brightness(1.35) drop-shadow(0 0 10px #fff8)}}
+.fa .flip.drawn .wimg{rotate:0deg!important}
 .fa .flip.p-jump .wimg{translate:0 -16px;rotate:calc(var(--fw)*6deg)}
 .fa .flip.p-win .wimg{animation:pWin .55s ease-in-out infinite alternate}
 @keyframes pWin{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
@@ -2262,7 +2263,7 @@ const OGGETTI={
 };
 // le armi leggendarie entrano nella lista delle armi del popolo (bloccate finché non le trovi)
 POPOLI.forEach(p=>(OGGETTI[p.id]||[]).filter(o=>o[4]==='arma').forEach(o=>p.armi.push({id:o[0],n:o[1],ic:o[2],fx:o[3],leg:1,base:o[5].base,eff:o[5].eff})));
-const ART_V='12c'; // cambia quando si rifanno i disegni dell'eroe: il telefono non usa più le copie vecchie
+const ART_V='12d'; // cambia quando si rifanno i disegni dell'eroe: il telefono non usa più le copie vecchie
 const ELMI_POS={}; // dove disegnare ogni elmo su ogni arma: assets/eroi/elmi.json (fatto da tools/eroi_elmi.py)
 const ELMI_P=(typeof fetch==='function'?fetch('assets/eroi/elmi.json?v='+ART_V):Promise.reject()).then(r=>r.json()).then(j=>Object.assign(ELMI_POS,j)).catch(()=>{});
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
@@ -2302,10 +2303,13 @@ const heroElmo=h=>h.elmo&&(OGGETTI[h.pop]||[]).some(o=>o[0]===h.elmo&&o[4]==='el
 const BARBA_ART={germani:'barba',arabi:'barba'} /* il celta è disegnato coi baffi ma il disegno viene rasato: i baffi sono uno strato */, BARBA_DEF={germani:'barba',arabi:'barba'}, BARBE=[['no','Senza'],['baffi','Baffi'],['barba','Barba']];
 const heroBarba=h=>heroSex(h)==='m'?(h.barba||BARBA_DEF[h.pop]||'no'):'no';
 const heroBarbaL=h=>{ const b=heroBarba(h); return heroSex(h)==='m'&&b!==(BARBA_ART[h.pop]||'no')?'f_'+b:''; };
-const heroPaintKey=h=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h)+'|'+heroBarbaL(h);
-function heroPaint(h){ const k=heroPaintKey(h); if(HERO_PAINT[k]&&HERO_PAINT[k]!==1)return HERO_PAINT[k]; if(HERO_PAINT[k]===1)return null; HERO_PAINT[k]=1;
+const heroPaintKey=(h,pz)=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h)+'|'+heroBarbaL(h)+(pz?'|'+pz:'');
+// pose disegnate dell'eroe (attacco, colpito, vittoria): per ora solo su alcuni corpi e armi; con elmo, barba o baffi resta la posa ferma
+const HERO_POSE_SET=new Set(['romani_m_gladio']);
+const heroPoseOk=h=>!!h&&HERO_POSE_SET.has(`${h.pop}_${heroSex(h)}_${h.arma||popOf(h.pop).armi[0].id}`)&&!heroElmo(h)&&!heroBarbaL(h);
+function heroPaint(h,pz){ const k=heroPaintKey(h,pz); if(HERO_PAINT[k]&&HERO_PAINT[k]!==1)return HERO_PAINT[k]; if(HERO_PAINT[k]===1)return null; HERO_PAINT[k]=1;
   const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), hc=hx(colOf(HAIR,h.hair,'castani')), cc=hx(colOf(CAPE,h.cape,'rosso'));
-  const body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id, ids=[heroBarbaL(h),heroElmo(h)].filter(Boolean);
+  const body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id, ids=pz?[]:[heroBarbaL(h),heroElmo(h)].filter(Boolean);
   const img=src=>new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=src; });
   // strati da sovrapporre, nell'ordine: prima barba, poi elmo
   const parts=ids.length?ELMI_P.then(()=>Promise.all(ids.map(id=>{ const bx=((ELMI_POS[body]||{})[id]||{})[arma]; return bx?Promise.all([img(`assets/eroi/elmi/${body}_${id}.webp?v=${ART_V}`),img(`assets/eroi/elmi/${body}_${id}_m.webp?v=${ART_V}`)]).then(r=>[...r,bx]).catch(()=>null):null; }))).then(L=>L.filter(Boolean)).catch(()=>[]):Promise.resolve([]);
@@ -2322,7 +2326,7 @@ function heroPaint(h){ const k=heroPaintKey(h); if(HERO_PAINT[k]&&HERO_PAINT[k]!
         q[i]=Math.min(255,c[0]*f); q[i+1]=Math.min(255,c[1]*f); q[i+2]=Math.min(255,c[2]*f); }
       x.putImageData(D,0,0); HERO_PAINT[k]=cv.toDataURL('image/png'); }catch(e){ HERO_PAINT[k]=im.src; }
     document.querySelectorAll('img.heroimg').forEach(e=>{ if(e.dataset.k===k)e.src=HERO_PAINT[k]; }); });
-  im.onerror=()=>{ delete HERO_PAINT[k]; }; im.src=heroArtSrc(h); return null; }
+  im.onerror=()=>{ delete HERO_PAINT[k]; }; im.src=pz?`assets/eroi/pose/${body}_${arma}_${pz}.webp?v=${ART_V}`:heroArtSrc(h); return null; }
 const heroEff=h=>{ const p=popOf(h.pop), a=p&&p.armi.find(x=>x.id===h.arma); return a&&a.eff?'leg-'+a.eff:''; };
 const heroImg=(h,cls='')=>{ const k=heroPaintKey(h), src=heroPaint(h); return `<img class="wimg heroimg ${heroEff(h)} ${cls}" data-k="${k}" src="${src||HERO_BLANK}" alt="" draggable="false">`; };
 const itemOf=(pop,id)=>{const o=(OGGETTI[pop]||[]).find(x=>x[0]===id); return o&&{id:o[0],n:o[1],ic:o[2],fx:o[3],k:o[4]};};
@@ -3234,7 +3238,7 @@ function grassInit(arena){
     requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 }
-function renderBattle(){
+function renderBattle(){ if(B)[...(B.allies||[]),...(B.enemies||[])].forEach(f=>f.d&&f.d.heroH&&heroPosePreload(f.d.heroH));
   try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
   screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga','Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',home)">🏳️ Fuga</button>
     <span class="disp" style="font-size:20px">${B.boss?'👑 BOSS ':'Battaglia '}${B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
@@ -3643,7 +3647,12 @@ setInterval(()=>{ document.querySelectorAll('.fa .flip.pose').forEach(fl=>{
   const st=(+(fl.dataset.it??Math.floor(Math.random()*IDLE_SEQ.length)))+1; fl.dataset.it=st;
   const t=fl.querySelector(`.pz[data-p="${IDLE_SEQ[st%IDLE_SEQ.length]}"]`)||fl.querySelector('.pz[data-p="idle"]');
   fl.querySelectorAll('.pz').forEach(i=>i.classList.toggle('on',i===t)); }); },360);
-function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).querySelector('.flip'); if(fl){ fl.classList.remove('p-attack','p-hurt','p-cast','p-jump','p-win'); clearTimeout(fl._pt); if(!p.startsWith('idle')){ void fl.offsetWidth; fl.classList.add('p-'+p); if(p!=='win')fl._pt=setTimeout(()=>fl.classList.remove('p-'+p),1600); } } return; }
+function heroPoseImg(f,p){ const h=f.d.heroH; if(!heroPoseOk(h))return false; const im=el(f)&&el(f).querySelector('.heroimg'); if(!im)return false;
+  const pz={attack:'attack',jump:'attack',hurt:'hurt',cast:'win',win:'win'}[p];
+  if(!pz){ im.src=heroPaint(h)||im.src; im.dataset.k=heroPaintKey(h); return true; }
+  const src=heroPaint(h,pz); if(!src)return false; im.src=src; im.dataset.k=heroPaintKey(h,pz); return true; }
+function heroPosePreload(h){ if(heroPoseOk(h))['attack','hurt','win'].forEach(p=>heroPaint(h,p)); }
+function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).querySelector('.flip'); if(fl){ fl.classList.toggle('drawn',f.d.heroH?heroPoseImg(f,p)&&!p.startsWith('idle'):false); fl.classList.remove('p-attack','p-hurt','p-cast','p-jump','p-win'); clearTimeout(fl._pt); if(!p.startsWith('idle')){ void fl.offsetWidth; fl.classList.add('p-'+p); if(p!=='win')fl._pt=setTimeout(()=>fl.classList.remove('p-'+p),1600); } } return; }
   const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
