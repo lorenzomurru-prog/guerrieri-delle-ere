@@ -6097,7 +6097,7 @@ const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}c
 // se cambia solo la parte dopo # nell'indirizzo, ricarica per aprire la schermata richiesta
 window.addEventListener('hashchange',()=>location.reload());
 // video d'apertura: parte da solo (senza audio finché non si tocca 🔊), si può saltare; alla fine la pagina iniziale
-const INTRO_VIDEO=null; // es. 'assets/video/intro.mp4'
+const INTRO_VIDEO='assets/video/intro.mp4?v=1';
 function introVideo(next){ if(!INTRO_VIDEO||window.DEMO)return next();
   const ov=document.createElement('div'); ov.className='intro-vid';
   ov.innerHTML=`<video src="${INTRO_VIDEO}" playsinline autoplay muted preload="auto"></video><button class="iv-snd">🔇</button><button class="iv-skip">Salta ▶</button>`;
