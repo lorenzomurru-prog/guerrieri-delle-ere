@@ -77,10 +77,12 @@ def crop_info(path):
     x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4); y1 = min(H, ys.max() + 5)
     return x0, y0, 560 / (y1 - y0), W
 
+RASATI = ['celti_m']  # come in eroi_testone.py
 SOLO_F = os.environ.get('SOLO_BARBE') == '1'  # ricalcola solo barbe e baffi
 out = json.load(open(f'{O}/elmi_piccoli.json')) if SOLO_F else {}; report = []
 for body, dw in v['def'].items():
     pop = body.split('_')[0]
+    if os.environ.get('SOLO_CORPO') and body != os.environ['SOLO_CORPO']: continue  # rifà un solo corpo (con SOLO_BARBE)
     base_p = f'{O}/{body}.png'
     if not os.path.exists(base_p): continue
     B = load(base_p); Bc = keymask(B, 160, 205)
@@ -106,13 +108,42 @@ for body, dw in v['def'].items():
         x0, y0, k, W0 = crop_info(tp); f = W0 / 1024  # i webp vengono dall'originale alla sua risoluzione
         place[wid] = [s, tx, ty, x0 / f + P, y0 / f + P, k * f, round(float(q), 3)]
     layers = [(it[0], f'{O}/oggetti/{body}_{it[0]}.png') for it in ogg['elmi'][pop]] + [(m[1], f'{O}/barbe/{body}_{m[1]}.png') for m in barbe['meta'] if m[0] == body]
+    if body in RASATI: layers = [l for l in layers if l[0] != 'f_no'] + [('f_baffi', None)]  # di base senza baffi: i baffi sono uno strato
     al = B[..., 3] > 40; fy = np.where(al.any(1))[0]; FH = fy.max() - fy.min()
     face = np.zeros((Z, Z), bool); face[hy0:int(hy0 + .45 * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
     box0 = box
     for lid, hp in layers:
         it = [lid]; isf = lid.startswith('f_')
         if SOLO_F and not isf: continue  # barba/baffi: stanno sul viso, anche lontano dai capelli
-        box = box0 | face if isf else box0
+        if isf:  # barba e baffi: solo la parte bassa del viso (niente ciocche sparse di capelli)
+            box = np.zeros((Z, Z), bool); box[int(hy0 + .2 * FH):int(hy0 + .52 * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
+        else: box = box0
+        if lid == 'f_baffi' and hp is None:  # i baffi del disegno originale diventano uno strato (il disegno base viene rasato)
+            hb = hair > 0; con = hb & ~box
+            for _ in range(600):
+                g = (dilate(con.astype(np.float32), 1) > 0) & hb
+                if (g == con).all(): break
+                con = g
+            mus0 = hb & box & ~con; mus = (1 - dilate(1 - mus0.astype(np.float32), 6)) > 0
+            lab = np.zeros(mus.shape, np.int32); best = (0, 0); k = 0
+            for (py, px) in zip(*np.where(mus)):
+                if lab[py, px]: continue
+                k += 1; st = [(py, px)]; lab[py, px] = k; n_ = 0
+                while st:
+                    cy_, cx_ = st.pop(); n_ += 1
+                    for qy, qx in ((cy_ + 1, cx_), (cy_ - 1, cx_), (cy_, cx_ + 1), (cy_, cx_ - 1)):
+                        if mus[qy, qx] and not lab[qy, qx]: lab[qy, qx] = k; st.append((qy, qx))
+                if n_ > best[1]: best = (k, n_)
+            if not best[0]: continue
+            mus = (dilate((lab == best[0]).astype(np.float32), 8) > 0) & mus0
+            dm = dilate(mus.astype(np.float32), 2); ys2, xs2 = np.where(dm > 0)
+            lx0, lx1, ly0, ly1 = xs2.min(), xs2.max() + 1, ys2.min(), ys2.max() + 1
+            lay = B.copy(); lay[..., 3] = lay[..., 3] * dm
+            Image.fromarray(lay[ly0:ly1, lx0:lx1].astype(np.uint8), 'RGBA').save(f'assets/eroi/elmi/{body}_{lid}.webp', quality=88, method=4)
+            mk = np.zeros((ly1 - ly0, lx1 - lx0, 4), np.uint8); mk[..., :3] = 255  # niente da cancellare sotto
+            Image.fromarray(mk, 'RGBA').save(f'assets/eroi/elmi/{body}_{lid}_m.webp', lossless=True)
+            out.setdefault(body, {})[lid] = {wid: [round((s2 * lx0 + tx2 - cx) * k_, 1), round((s2 * ly0 + ty2 - cy) * k_, 1), round(s2 * (lx1 - lx0) * k_, 1), round(s2 * (ly1 - ly0) * k_, 1)] for wid, (s2, tx2, ty2, cx, cy, k_, qq) in place.items()}
+            out[body].pop('f_no', None); report.append((body, lid)); continue
         if not os.path.exists(hp): continue
         Hh = load(hp)
         q, s, tx, ty = register(keymask(Hh, 160, 205), Bc)  # porta il disegno con l'elmo sul corpo base
@@ -138,8 +169,9 @@ for body, dw in v['def'].items():
         # capelli del corpo base spariti (dove ora c'è vuoto) o coperti dall'elmo
         near = dilate(hair, 8) > 0
         gone = near & box & (((B[..., 3] > 60) & (Ha[..., 3] < 90)) | ((hair > 0) & (keymask(Ha, 270, 345) == 0) & (dilate(draw.astype(np.float32), 6) > 0)))
+        gr = 5 if isf else 2  # sul viso lo strato deborda un po': niente contorno dei vecchi baffi
         m = dilate((draw | gone).astype(np.float32), 2)
-        dm = dilate(draw.astype(np.float32), 2)
+        dm = dilate(draw.astype(np.float32), gr)
         m = np.where(box, m, 0)
         ys2, xs2 = np.where(m > 0)
         if not len(ys2): continue

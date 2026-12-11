@@ -1,0 +1,726 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_atk_1",
+    "dialogue": [
+     {
+      "text": "[furious battle cry, shouting at the top of the lungs] HYAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 1,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_atk_2",
+    "dialogue": [
+     {
+      "text": "[fierce attack shout, yelling] HAAAH!",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_ult_1",
+    "dialogue": [
+     {
+      "text": "[epic roaring war cry, screaming with all strength] RAAAAAAAAAGH!",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_ult_2",
+    "dialogue": [
+     {
+      "text": "[mighty war cry, unleashing the ultimate power] YAAAAAAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_hurt_1",
+    "dialogue": [
+     {
+      "text": "[grunts in pain, hit hard] UGH!",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_hurt_2",
+    "dialogue": [
+     {
+      "text": "[short pained cry, struck] AAGH!",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_ko_1",
+    "dialogue": [
+     {
+      "text": "[defeated, long dying groan, collapsing] Nnnaaaaarrgh...",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "m_ko_2",
+    "dialogue": [
+     {
+      "text": "[falling defeated, exhausted painful cry] Aaaaahhh...",
+      "voice_type": "preset",
+      "voice_id": "d603a8cd-3fe1-55e0-9245-617a2589131e"
+     }
+    ]
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_atk_1",
+    "dialogue": [
+     {
+      "text": "[furious battle cry, shouting at the top of the lungs] HYAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_atk_2",
+    "dialogue": [
+     {
+      "text": "[fierce attack shout, yelling] HAAAH!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_ult_1",
+    "dialogue": [
+     {
+      "text": "[epic roaring war cry, screaming with all strength] RAAAAAAAAAGH!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_ult_2",
+    "dialogue": [
+     {
+      "text": "[mighty war cry, unleashing the ultimate power] YAAAAAAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_hurt_1",
+    "dialogue": [
+     {
+      "text": "[grunts in pain, hit hard] UGH!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_hurt_2",
+    "dialogue": [
+     {
+      "text": "[short pained cry, struck] AAGH!",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_ko_1",
+    "dialogue": [
+     {
+      "text": "[defeated, long dying groan, collapsing] Nnnaaaaarrgh...",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 15,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "y_ko_2",
+    "dialogue": [
+     {
+      "text": "[falling defeated, exhausted painful cry] Aaaaahhh...",
+      "voice_type": "preset",
+      "voice_id": "1ffcdbb3-078b-5491-959d-359e3021e917"
+     }
+    ]
+   }
+  },
+  {
+   "index": 16,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_atk_1",
+    "dialogue": [
+     {
+      "text": "[furious battle cry, shouting at the top of the lungs] HYAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 17,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_atk_2",
+    "dialogue": [
+     {
+      "text": "[fierce attack shout, yelling] HAAAH!",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 18,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_ult_1",
+    "dialogue": [
+     {
+      "text": "[epic roaring war cry, screaming with all strength] RAAAAAAAAAGH!",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 19,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_ult_2",
+    "dialogue": [
+     {
+      "text": "[mighty war cry, unleashing the ultimate power] YAAAAAAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 20,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_hurt_1",
+    "dialogue": [
+     {
+      "text": "[grunts in pain, hit hard] UGH!",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 21,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_hurt_2",
+    "dialogue": [
+     {
+      "text": "[short pained cry, struck] AAGH!",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 22,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_ko_1",
+    "dialogue": [
+     {
+      "text": "[defeated, long dying groan, collapsing] Nnnaaaaarrgh...",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 23,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "f_ko_2",
+    "dialogue": [
+     {
+      "text": "[falling defeated, exhausted painful cry] Aaaaahhh...",
+      "voice_type": "preset",
+      "voice_id": "0c63637d-2ecb-5bda-9bbe-38894aa9a876"
+     }
+    ]
+   }
+  },
+  {
+   "index": 24,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_atk_1",
+    "dialogue": [
+     {
+      "text": "[furious battle cry, shouting at the top of the lungs] HYAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 25,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_atk_2",
+    "dialogue": [
+     {
+      "text": "[fierce attack shout, yelling] HAAAH!",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 26,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_ult_1",
+    "dialogue": [
+     {
+      "text": "[epic roaring war cry, screaming with all strength] RAAAAAAAAAGH!",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 27,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_ult_2",
+    "dialogue": [
+     {
+      "text": "[mighty war cry, unleashing the ultimate power] YAAAAAAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 28,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_hurt_1",
+    "dialogue": [
+     {
+      "text": "[grunts in pain, hit hard] UGH!",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 29,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_hurt_2",
+    "dialogue": [
+     {
+      "text": "[short pained cry, struck] AAGH!",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 30,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_ko_1",
+    "dialogue": [
+     {
+      "text": "[defeated, long dying groan, collapsing] Nnnaaaaarrgh...",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 31,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "g_ko_2",
+    "dialogue": [
+     {
+      "text": "[falling defeated, exhausted painful cry] Aaaaahhh...",
+      "voice_type": "preset",
+      "voice_id": "0178ef57-ada4-43d9-992b-8d9221045bb4"
+     }
+    ]
+   }
+  },
+  {
+   "index": 32,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_atk_1",
+    "dialogue": [
+     {
+      "text": "[furious battle cry, shouting at the top of the lungs, monstrous growling roar] GRRRAAAH!",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 33,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_atk_2",
+    "dialogue": [
+     {
+      "text": "[fierce attack shout, yelling, monstrous growling roar] RRROOOAAR!",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 34,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_ult_1",
+    "dialogue": [
+     {
+      "text": "[epic roaring war cry, screaming with all strength, monstrous growling roar] GRRRRRAAAAAAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 35,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_ult_2",
+    "dialogue": [
+     {
+      "text": "[mighty war cry, unleashing the ultimate power, monstrous growling roar] RROOOOOOAAAAARGH!",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 36,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_hurt_1",
+    "dialogue": [
+     {
+      "text": "[grunts in pain, hit hard, monstrous growling roar] UGH!",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 37,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_hurt_2",
+    "dialogue": [
+     {
+      "text": "[short pained cry, struck, monstrous growling roar] AAGH!",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 38,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_ko_1",
+    "dialogue": [
+     {
+      "text": "[defeated, long dying groan, collapsing, monstrous growling roar] Nnnaaaaarrgh...",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 39,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "o_ko_2",
+    "dialogue": [
+     {
+      "text": "[falling defeated, exhausted painful cry, monstrous growling roar] Aaaaahhh...",
+      "voice_type": "preset",
+      "voice_id": "6f98d3dd-324f-4845-8c28-c1d1647a06cd"
+     }
+    ]
+   }
+  },
+  {
+   "index": 40,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_atk_1",
+    "dialogue": [
+     {
+      "text": "[furious battle cry, shouting at the top of the lungs, eerie magical voice] HSSSAAAH!",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 41,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_atk_2",
+    "dialogue": [
+     {
+      "text": "[fierce attack shout, yelling, eerie magical voice] HAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 42,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_ult_1",
+    "dialogue": [
+     {
+      "text": "[epic roaring war cry, screaming with all strength, eerie magical voice] AAAAHHHAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 43,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_ult_2",
+    "dialogue": [
+     {
+      "text": "[mighty war cry, unleashing the ultimate power, eerie magical voice] HYAAAAAAAH!",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 44,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_hurt_1",
+    "dialogue": [
+     {
+      "text": "[grunts in pain, hit hard, eerie magical voice] UGH!",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 45,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_hurt_2",
+    "dialogue": [
+     {
+      "text": "[short pained cry, struck, eerie magical voice] AAGH!",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 46,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_ko_1",
+    "dialogue": [
+     {
+      "text": "[defeated, long dying groan, collapsing, eerie magical voice] Nnnaaaaarrgh...",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  },
+  {
+   "index": 47,
+   "params": {
+    "model": "elevenlabs_v4",
+    "prompt": "c_ko_2",
+    "dialogue": [
+     {
+      "text": "[falling defeated, exhausted painful cry, eerie magical voice] Aaaaahhh...",
+      "voice_type": "preset",
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d"
+     }
+    ]
+   }
+  }
+ ],
+ "names": [
+  "m_atk_1",
+  "m_atk_2",
+  "m_ult_1",
+  "m_ult_2",
+  "m_hurt_1",
+  "m_hurt_2",
+  "m_ko_1",
+  "m_ko_2",
+  "y_atk_1",
+  "y_atk_2",
+  "y_ult_1",
+  "y_ult_2",
+  "y_hurt_1",
+  "y_hurt_2",
+  "y_ko_1",
+  "y_ko_2",
+  "f_atk_1",
+  "f_atk_2",
+  "f_ult_1",
+  "f_ult_2",
+  "f_hurt_1",
+  "f_hurt_2",
+  "f_ko_1",
+  "f_ko_2",
+  "g_atk_1",
+  "g_atk_2",
+  "g_ult_1",
+  "g_ult_2",
+  "g_hurt_1",
+  "g_hurt_2",
+  "g_ko_1",
+  "g_ko_2",
+  "o_atk_1",
+  "o_atk_2",
+  "o_ult_1",
+  "o_ult_2",
+  "o_hurt_1",
+  "o_hurt_2",
+  "o_ko_1",
+  "o_ko_2",
+  "c_atk_1",
+  "c_atk_2",
+  "c_ult_1",
+  "c_ult_2",
+  "c_hurt_1",
+  "c_hurt_2",
+  "c_ko_1",
+  "c_ko_2"
+ ]
+}

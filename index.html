@@ -130,6 +130,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .xpbar div{height:100%;background:linear-gradient(90deg,#c9b8ff,#8a6bff)}
 
 /* ---------- scheda storia ---------- */
+.askbox{max-width:420px;text-align:center}.askic{font-size:54px;margin-top:6px;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}.askbox .rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .overlay{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;
   background:radial-gradient(circle at 50% 40%,#2a2266ee,#05061af5);animation:fadeIn .3s;overflow:auto}
 .biobox{position:relative;display:flex;gap:20px;align-items:center;max-width:760px;width:100%;border-radius:28px;padding:20px 24px;text-align:left;
@@ -519,8 +520,8 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .vs-name{font:400 clamp(20px,6vw,40px) "Lilita One",sans-serif;color:#fff;text-shadow:0 4px 0 #0007;text-align:center;max-width:44vw}
 .vs-name small{display:block;font:800 clamp(11px,3vw,16px) Nunito,sans-serif;color:#ffe9a8}
 .vs-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(70px,22vw,170px) "Lilita One",sans-serif;color:#fff27a;-webkit-text-stroke:5px #1d1a3a;paint-order:stroke fill;text-shadow:0 8px 0 #1d1a3a,0 0 40px #ffb03a;animation:vsMid .5s .35s cubic-bezier(.3,1.8,.5,1) both}
-.vs-boss{position:absolute;left:0;right:0;bottom:15%;text-align:center;font:800 clamp(13px,3.6vw,18px) Nunito,sans-serif;color:#fff;text-shadow:0 2px 4px #000}
-.vs-skip{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:800 13px Nunito,sans-serif;color:#ffffffaa;animation:intBob 1.2s infinite}
+.vs-boss{position:absolute;z-index:2;left:0;right:0;bottom:15%;text-align:center;font:800 clamp(13px,3.6vw,18px) Nunito,sans-serif;color:#fff;text-shadow:0 2px 4px #000}
+.vs-skip{position:absolute;z-index:2;left:0;right:0;bottom:6%;text-align:center;font:800 13px Nunito,sans-serif;color:#ffffffaa;animation:intBob 1.2s infinite}
 @keyframes vsInA{from{transform:translateX(-100%)}}@keyframes vsInE{from{transform:translateX(100%)}}@keyframes vsMid{from{transform:translate(-50%,-50%) scale(4) rotate(-20deg);opacity:0}}@keyframes vsBg{from{opacity:0}}
 @media(max-width:560px){.fa .wimg{height:clamp(92px,27vw,150px)}.fa .flip.pose .wimg{height:clamp(104px,29vw,160px)}.arena{gap:clamp(56px,20vw,120px)}}
 /* ---- modalità ---- */
@@ -880,9 +881,9 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tut-dim{position:absolute;inset:0;background:#000a}
 .tut-hole{position:absolute;border-radius:22px;box-shadow:0 0 0 9999px #000b,0 0 0 4px #ffd75a,0 0 24px #ffd75a;animation:tutPulse 1.2s ease-in-out infinite}
 @keyframes tutPulse{50%{box-shadow:0 0 0 9999px #000b,0 0 0 7px #ffd75a,0 0 34px #ffd75a}}
-.tut-bub{position:absolute;left:50%;width:min(440px,90vw);transform:translateX(-50%);background:linear-gradient(180deg,#fffaf0,#ffeacc);color:#3a2410;border-radius:22px;padding:16px 16px 14px 84px;
+.tut-bub{position:absolute;left:50%;width:min(440px,90vw);translate:-50% 0;background:linear-gradient(180deg,#fffaf0,#ffeacc);color:#3a2410;border-radius:22px;padding:16px 16px 14px 84px;
   box-shadow:0 8px 0 #c9945a,0 16px 30px #000a;font-weight:800;font-size:15px;line-height:1.4;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-.tut-bub.up{transform:translate(-50%,-100%)}.tut-bub.mid{transform:translate(-50%,-50%)}
+.tut-bub.up{translate:-50% -100%}.tut-bub.mid{translate:-50% -50%}
 .tut-bub b{color:#b8420a}
 .tut-bub .btn{margin-top:10px}
 .tut-head{position:absolute;left:10px;top:12px;width:62px;height:62px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#7a6ae0,#2a2066);box-shadow:0 0 0 3px #ffd75a}
@@ -1286,6 +1287,7 @@ html{background:#0c0f2c}
 .flip .heroimg{animation:heroBreath 2.6s ease-in-out infinite;transform-origin:50% 96%}
 .fa .heroimg{scale:.8} /* i disegni dell'eroe sono ritagliati a filo, quelli degli altri hanno margine: più piccolo per stare alla pari */
 #slotA .flip:has(.heroimg){transform:none} #slotE .flip:has(.heroimg){transform:scaleX(-1)} /* l'eroe è disegnato già rivolto a destra */
+.vs-img .heroimg{height:min(29vh,230px)} .vs-a .vs-img .heroimg{transform:none} .vs-e .vs-img .heroimg{transform:scaleX(-1)} /* nel VS: rivolto verso il nemico e alla pari */
 @keyframes heroBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
 </style>
 </head>
@@ -2250,7 +2252,7 @@ const colOf=(L,n,def)=>(L.find(x=>x[0]===n)||L.find(x=>x[0]===def))[1];
 const HERO_PAINT={}, HERO_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const heroElmo=h=>h.elmo&&(OGGETTI[h.pop]||[]).some(o=>o[0]===h.elmo&&o[4]==='elmo')?h.elmo:'';
 // barba e baffi (solo uomini): il disegno di base ne ha già alcuni; gli altri sono strati come gli elmi
-const BARBA_ART={celti:'baffi',germani:'barba',arabi:'barba'}, BARBA_DEF={germani:'barba',arabi:'barba'}, BARBE=[['no','Senza'],['baffi','Baffi'],['barba','Barba']];
+const BARBA_ART={germani:'barba',arabi:'barba'} /* il celta è disegnato coi baffi ma il disegno viene rasato: i baffi sono uno strato */, BARBA_DEF={germani:'barba',arabi:'barba'}, BARBE=[['no','Senza'],['baffi','Baffi'],['barba','Barba']];
 const heroBarba=h=>heroSex(h)==='m'?(h.barba||BARBA_DEF[h.pop]||'no'):'no';
 const heroBarbaL=h=>{ const b=heroBarba(h); return heroSex(h)==='m'&&b!==(BARBA_ART[h.pop]||'no')?'f_'+b:''; };
 const heroPaintKey=h=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h)+'|'+heroBarbaL(h);
@@ -2667,7 +2669,7 @@ function ensureProgress(){
   for(const o of Object.values(S.owned)){o.grade=o.grade||1;o.shards=o.shards||0;}
 }
 ensureProgress();
-const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const totalStars=()=>Object.values(S.stars||{}).reduce((a,b)=>a+b,0);
 const maxLvl=()=>Math.max(...Object.values(S.owned).map(o=>o.lvl));
 const ACH=[
   {id:'win3',ic:'⚔️',t:'Vinci 3 battaglie',p:()=>[S.stats.wins,3],r:80},
@@ -2935,7 +2937,7 @@ function home(){
     </div></div>`);
   musicPlay('home'); if(!S.tut.news2&&!window.__afterBattle)setTimeout(()=>tourNews(),900); else setTimeout(()=>teaser(window.__afterBattle),1600); window.__afterBattle=false;
 }
-function resetGame(){if(confirm('Cancellare tutti i progressi?')){try{localStorage.removeItem(SAVE_KEY);}catch(e){}S=load();home();}}
+function resetGame(){askBox('Attenzione','Cancellare tutti i progressi?','🗑️ Sì, cancella',()=>{try{localStorage.removeItem(SAVE_KEY);}catch(e){}S=load();ensureProgress();home();},'⚠️');}
 
 // mappa illustrata: due tavole una sopra l'altra; le posizioni sono in % della mappa intera
 const MAP_POS=[[50,3.25],[28,5.5],[66,7.75],[38,10.0],[58,12.75],[30,18.0],[68,20.25],[42,22.5],[24,25.0],[56,28.0],[72,33.5],[44,35.75],[24,38.0],[58,40.25],[50,44.75],[50,53],[30,56],[62,59.5],[36,63.5],[76,70.5],[52,74.5],[28,77.5],[50,80],[70,82],[56,85.5],[34,88],[62,90.5],[30,92.5],[64,94.5],[50,97.6]];
@@ -3166,7 +3168,7 @@ function grassInit(arena){
 }
 function renderBattle(){
   try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
-  screen(`<div class="bbar"><button class="btn small ghost" onclick="if(confirm('Ritirarsi dalla battaglia?'))home()">🏳️ Fuga</button>
+  screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga','Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',home)">🏳️ Fuga</button>
     <span class="disp" style="font-size:20px">${B.boss?'👑 BOSS ':'Battaglia '}${B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
     <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
@@ -5794,6 +5796,13 @@ function checkEnd(){
   if(!alive(B.allies).length){defeat();return true;}
   return false;
 }
+// domanda sì/no nello stile del gioco (al posto della finestra del browser)
+function askBox(title,msg,yes,onYes,icon='🏳️'){
+  const o=document.createElement('div'); o.className='overlay askov';
+  o.innerHTML=`<div class="rpanel askbox"><div class="ribbon">${title}</div><div class="askic">${icon}</div><div class="subt" style="margin:6px 0 0">${msg}</div>
+    <div class="rbtns"><button class="btn ghost" data-a="no">Annulla</button><button class="btn red" data-a="si">${yes}</button></div></div>`;
+  o.onclick=e=>{ const a=e.target.closest('[data-a]')?.dataset.a; if(e.target===o||a==='no'){o.remove();} else if(a==='si'){o.remove();onYes();} };
+  (document.getElementById('app')||document.body).appendChild(o); sfx('pop'); }
 function resultOverlay(html){
   const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);
 }

@@ -2,7 +2,7 @@
 import json, sys
 from PIL import Image, ImageChops
 E = json.load(open('assets/eroi/elmi.json')); V = json.load(open('tools/protagonisti_varianti.json')); O = json.load(open('tools/eroe_oggetti.json'))
-ART = {'celti': 'baffi', 'germani': 'barba', 'arabi': 'barba'}
+ART = {'germani': 'barba', 'arabi': 'barba'}
 def comp(body, w, ids):
     im = Image.open(f'assets/eroi/{body}_{w}.webp').convert('RGBA'); c = Image.new('RGBA', (im.width + 200, im.height + 200)); c.paste(im, (100, 100))
     for i in ids:

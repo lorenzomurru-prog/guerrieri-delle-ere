@@ -35,6 +35,50 @@ def neck(a):
     ny = int(np.clip(ny, y0 + .33 * H, y0 + .48 * H))
     return cx, ny, H, hair
 
+def baffi_mask(a):
+    """baffi = capelli (magenta) nella parte bassa del viso, staccati dalla chioma; il pezzo più grande"""
+    hair = hsvmask(a, 270, 345); al = a[..., 3] > 40; ys = np.where(al.any(1))[0]; FH = ys.max() - ys.min()
+    hy, hx = np.where(hair); hy0 = hy.min(); hx0, hx1 = hx.min(), hx.max(); hw = hx1 - hx0
+    box = np.zeros(hair.shape, bool); box[int(hy0 + .2 * FH):int(hy0 + .52 * FH), max(0, int(hx0 - .1 * hw)):int(hx1 + .1 * hw)] = True
+    con = hair & ~box
+    for _ in range(600):
+        g = dil(con, 1) & hair
+        if (g == con).all(): break
+        con = g
+    mus0 = hair & box & ~con; mus = ero(mus0, 3)  # staccati dalle ciocche vicine (attaccate con un filo sottile)
+    lab = np.zeros(mus.shape, np.int32); best = (0, 0); k = 0
+    for (py, px) in zip(*np.where(mus)):
+        if lab[py, px]: continue
+        k += 1; st = [(py, px)]; lab[py, px] = k; n = 0
+        while st:
+            cy, cx = st.pop(); n += 1
+            for qy, qx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                if mus[qy, qx] and not lab[qy, qx]: lab[qy, qx] = k; st.append((qy, qx))
+        if n > best[1]: best = (k, n)
+    return (dil(lab == best[0], 4) & mus0) if best[0] else mus & False
+
+def rade(a):
+    """toglie i baffi dal disegno: riempie con la pelle intorno (anche l'ombra che facevano)"""
+    mus = baffi_mask(a)
+    if not mus.any(): return a, mus
+    a = a.copy(); mx0 = a[..., :3].max(-1); mn0 = a[..., :3].min(-1)
+    pel = (a[..., 3] > 200) & (mx0 > 150) & (a[..., 0] >= a[..., 1]) & ((mx0 - mn0) / (mx0 + 1) < .6)  # pelle (non bocca, non capelli)
+    R = dil(mus, 6) & (a[..., 3] > 200) & ((mx0 > 95) | dil(mus, 2))  # tutto intorno ai baffi tranne la bocca (molto scura)
+    ys, xs = np.where(R); y0, y1, x0, x1 = ys.min() - 3, ys.max() + 4, xs.min() - 3, xs.max() + 4
+    sub = a[y0:y1, x0:x1, :3]; rr = R[y0:y1, x0:x1]; c = a[y0:y1, x0:x1]
+    mx = c[..., :3].max(-1); mn = c[..., :3].min(-1); r_, g_, b_ = c[..., 0], c[..., 1], c[..., 2]
+    skin = ~rr & (c[..., 3] > 200) & (mx > 140) & (r_ >= g_) & (g_ >= b_ - 10) & ((mx - mn) / (mx + 1) < .6)
+    sub[rr] = np.median(sub[skin], 0); W = (skin | rr).astype(np.float32)[..., None]
+    for _ in range(1200):
+        sw = sub * W
+        num = np.roll(sw, 1, 0) + np.roll(sw, -1, 0) + np.roll(sw, 1, 1) + np.roll(sw, -1, 1)
+        den = np.roll(W, 1, 0) + np.roll(W, -1, 0) + np.roll(W, 1, 1) + np.roll(W, -1, 1)
+        sub[rr] = (num / np.maximum(den, 1e-3))[rr]
+    a[y0:y1, x0:x1, :3] = sub; a[y0:y1, x0:x1, 3][rr] = 255
+    return a, mus
+
+RASATI = ['celti_m']  # disegnati coi baffi, ma di base l'eroe parte senza: i baffi diventano uno strato a scelta
+
 def bighead(a):
     cx, ny, H, hair = neck(a)
     # corpo più corto: tutto ciò che sta sotto il collo viene schiacciato in verticale
@@ -43,8 +87,10 @@ def bighead(a):
     n = Image.new('RGBA', (w, ny + bot.height)); n.paste(im0.crop((0, 0, w, ny)), (0, 0)); n.paste(bot, (0, ny))
     a = np.asarray(n).astype(np.float32); hair = hsvmask(a, 270, 345)
     h, w = a.shape[:2]; Y = np.arange(h)[:, None]
-    reg = (a[..., 3] > 40) & (Y < ny + .03 * H)
-    core = ero(reg, 5)  # aste e lame sottili restano fuori dalla testa
+    X = np.arange(w)[None, :]; hy, hx = np.where(hair & (Y < ny))
+    lo, hi = np.percentile(hx, 1) - .06 * H, np.percentile(hx, 99) + .06 * H  # la testa sta nelle colonne dei capelli: lance e aste accanto restano al loro posto
+    reg = (a[..., 3] > 40) & (Y < ny + .03 * H) & (X >= lo) & (X <= hi)
+    core = ero(reg, 7)  # aste e lame sottili restano fuori dalla testa
     seed = core & dil(hair & (Y < ny - .1 * H), 3)
     for _ in range(300):
         g = dil(seed, 2) & core
@@ -67,7 +113,13 @@ def bighead(a):
 E = json.load(open(f'{O}/elmi_piccoli.json')); T = {}
 for f in sorted(glob.glob(f'{O}/piccoli/*.webp')):
     k = os.path.basename(f)[:-5]
-    a = np.asarray(Image.open(f).convert('RGBA')).astype(np.float32)
+    a = np.asarray(Image.open(f).convert('RGBA')).astype(np.float32).copy()
+    a[..., 3][a[..., 3] < 24] = 0  # via la velatura quasi invisibile
+    mx = a[..., :3].max(-1); mn = a[..., :3].min(-1); grey = (a[..., 3] < 120) & ((mx - mn) / (mx + 1) < .22)
+    a[..., 3][grey] = 0  # alone grigio/biancastro squadrato attorno ad alcune armi magiche
+    hh, ww = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:ww]; d = np.minimum(np.minimum(yy, hh - 1 - yy), np.minimum(xx, ww - 1 - xx))
+    soft = a[..., 3] < 170; a[..., 3] = np.where(soft, a[..., 3] * np.clip(d / 28, 0, 1), a[..., 3])  # bagliori tagliati dal bordo del foglio: sfumati, niente rettangoli
+    if any(k.startswith(r + '_') for r in RASATI): a, _ = rade(a)
     im, t = bighead(a); im.save(f'assets/eroi/{k}.webp', quality=88, method=4); T[k] = t
 out = {}
 for body, items in E.items():
