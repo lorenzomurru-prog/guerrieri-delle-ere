@@ -1298,7 +1298,7 @@ html{background:#0c0f2c}
 .he-arm.locked{opacity:.5;cursor:default}.he-arm .he-q{display:grid;place-items:center;height:100%;font-style:normal;font-size:34px}
 .he-arm.leg{border-color:#ffb43a55;background:linear-gradient(160deg,#2a2238,#1a2036)}.he-arm.leg.on{border-color:var(--gold)}
 .heroimg.leg-fire{filter:drop-shadow(0 0 6px #ff7a1acc)}.heroimg.leg-bolt{filter:drop-shadow(0 0 6px #ffe25acc)}.heroimg.leg-ice{filter:drop-shadow(0 0 6px #e8f4ffcc)}.heroimg.leg-gold{filter:drop-shadow(0 0 6px #ffc83acc)}
-.fa .heroimg[class*="leg-"]{animation:legGlow 1.6s ease-in-out infinite alternate}
+.fa .flip .heroimg[class*="leg-"]{animation:heroBreath 2.6s ease-in-out infinite,legGlow 1.6s ease-in-out infinite alternate}
 @keyframes legGlow{from{filter:drop-shadow(0 0 3px var(--lg,#ffc83a))}to{filter:drop-shadow(0 0 12px var(--lg,#ffc83a))}}
 .heroimg.leg-fire{--lg:#ff7a1a}.heroimg.leg-bolt{--lg:#ffe25a}.heroimg.leg-ice{--lg:#e8f4ff}.heroimg.leg-gold{--lg:#ffc83a}
 .he-arm span{width:78px;height:78px}.he-arm .wimg{width:100%;height:100%;object-fit:contain}.he-arm b{font-size:12px}.he-arm small{font-size:10px;color:#ffd77a}.he-arm.on{border-color:var(--gold);background:rgba(255,194,58,.12)}
@@ -1319,7 +1319,20 @@ html{background:#0c0f2c}
 .fa .heroimg{scale:.8} /* i disegni dell'eroe sono ritagliati a filo, quelli degli altri hanno margine: più piccolo per stare alla pari */
 #slotA .flip:has(.heroimg){transform:none} #slotE .flip:has(.heroimg){transform:scaleX(-1)} /* l'eroe è disegnato già rivolto a destra */
 .vs-img .heroimg{height:min(29vh,230px)} .vs-a .vs-img .heroimg{transform:none} .vs-e .vs-img .heroimg{transform:scaleX(-1)} /* nel VS: rivolto verso il nemico e alla pari */
-@keyframes heroBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
+@keyframes heroBreath{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(1.02,1.045) rotate(.8deg)}50%{transform:scale(1.03,1.02) rotate(0)}75%{transform:scale(1.015,1.04) rotate(-.8deg)}}
+/* l'eroe (e chi non ha pose disegnate) reagisce in battaglia: si sporge per colpire, arretra quando è colpito, si carica per la magia */
+.fa .flip{--fw:-1}.fa .flip:has(.heroimg){--fw:1}
+.fa .flip .wimg{transition:rotate .14s ease-out,translate .14s ease-out}
+.fa .flip.p-attack .wimg{rotate:calc(var(--fw)*11deg);translate:calc(var(--fw)*14px) 2px}
+.fa .flip.p-hurt .wimg{rotate:calc(var(--fw)*-12deg);translate:calc(var(--fw)*-12px) 0;transition-duration:.08s}
+.fa .flip.p-hurt{animation:pHurt .45s ease-out}
+@keyframes pHurt{0%,30%{filter:brightness(2.2) sepia(1) saturate(5) hue-rotate(-40deg)}100%{filter:none}}
+.fa .flip.p-cast .wimg{translate:0 -10px;rotate:calc(var(--fw)*-4deg)}
+.fa .flip.p-cast{animation:pCast .7s ease-in-out infinite alternate}
+@keyframes pCast{from{filter:brightness(1)}to{filter:brightness(1.35) drop-shadow(0 0 10px #fff8)}}
+.fa .flip.p-jump .wimg{translate:0 -16px;rotate:calc(var(--fw)*6deg)}
+.fa .flip.p-win .wimg{animation:pWin .55s ease-in-out infinite alternate}
+@keyframes pWin{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
 </style>
 </head>
 <body>
@@ -3630,7 +3643,8 @@ setInterval(()=>{ document.querySelectorAll('.fa .flip.pose').forEach(fl=>{
   const st=(+(fl.dataset.it??Math.floor(Math.random()*IDLE_SEQ.length)))+1; fl.dataset.it=st;
   const t=fl.querySelector(`.pz[data-p="${IDLE_SEQ[st%IDLE_SEQ.length]}"]`)||fl.querySelector('.pz[data-p="idle"]');
   fl.querySelectorAll('.pz').forEach(i=>i.classList.toggle('on',i===t)); }); },360);
-function setPose(f,p){ if(!f||!POSES[f.d.id])return; const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
+function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).querySelector('.flip'); if(fl){ fl.classList.remove('p-attack','p-hurt','p-cast','p-jump','p-win'); clearTimeout(fl._pt); if(!p.startsWith('idle')){ void fl.offsetWidth; fl.classList.add('p-'+p); if(p!=='win')fl._pt=setTimeout(()=>fl.classList.remove('p-'+p),1600); } } return; }
+  const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json').then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
@@ -5093,7 +5107,7 @@ function celebrate(side){
   const f=act(side)&&act(side).hp>0?act(side):alive(side==='A'?B.allies:B.enemies)[0]; if(!f)return; const b=bodyOf(f); if(!b)return;
   setPose(f,'jump'); shout(f, side==='A'?(QUOTES[f.id]||'Vittoria!'):pick(['Troppo facile!','Ritenta!','La vittoria è mia!']));
   const an=b.animate([{transform:'none'},{transform:'translateY(12px) scale(1.15,.85)',offset:.15},{transform:'translateY(-120px) rotate(-360deg) scale(1.05)',offset:.6},{transform:'translateY(0) scale(1.15,.85)',offset:.85},{transform:'none'}],{duration:1000,easing:'ease-in-out'});
-  setTimeout(()=>{an.cancel(); setPose(f,'idle');},1020);
+  setTimeout(()=>{an.cancel(); setPose(f,POSES[f.d.id]?'idle':'win');},1020);
   if(side==='A'){ const host=fieldEl(); if(host){ const W=host.clientWidth; const cols=['#ffd84a','#ff5a8a','#5ac8ff','#7fffb0','#b06aff'];
     sfx('cheer'); for(let i=0;i<70;i++)P({x:rnd(0,W),y:-10,vx:rnd(-60,60),vy:rnd(40,160),size:rnd(5,9),max:rnd(1.4,2.4),color:pick(cols),grav:120,shrink:false}); } sfx('perfect'); }
 }
