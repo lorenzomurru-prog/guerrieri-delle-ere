@@ -1,5 +1,13 @@
 [
 [
+"^Il nemico più forte è (.+) \\((.+)\\): metti in squadra (.+), che è di (.+) e gli fa quasi il doppio dei danni\\.$",
+"The strongest enemy is $1 ($2): put $3 in your team, a $4 warrior who deals almost double damage to it."
+],
+[
+"^Il nemico più forte è (.+) \\((.+)\\): cerca nelle capsule un guerriero di (.+), che gli fa quasi il doppio dei danni\\.$",
+"The strongest enemy is $1 ($2): look in the capsules for a $3 warrior, who deals almost double damage to it."
+],
+[
 "^🎁 Un regalo per iniziare: apri gratis una (.+)!$",
 "🎁 A gift to get you started: open a free $1!"
 ],
@@ -142,5 +150,9 @@
 [
 "^(.*) · 🔒 livello (\\d+)$",
 "$1 · 🔒 level $2"
+],
+[
+"^Sale di livello: (.+)$",
+"Level up: $1"
 ]
 ]

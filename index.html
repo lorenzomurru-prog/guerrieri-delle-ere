@@ -788,6 +788,10 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tile .dot{position:absolute;top:6px;right:10px;width:22px;height:22px;border-radius:50%;background:#ff4a5a;font-family:Nunito,sans-serif;font-size:14px;line-height:22px;box-shadow:0 0 0 3px #fff;animation:swapPulse 1s infinite}
 .t-map{--a:#6fb8ff;--b:#2f6ad0;--c:#1c4590}.t-team{--a:#7fe0a0;--b:#1f9a55;--c:#126236}
 .t-cap{--a:#ff9ad0;--b:#c8389a;--c:#82205f}.t-guide{--a:#ffc77a;--b:#e07b1a;--c:#8e4a08}
+.dtips{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:14px 0 0;padding:12px;border-radius:18px;background:linear-gradient(180deg,#fffaf0,#ffeacc);color:#3a2410;box-shadow:0 5px 0 #c9945a}
+.dt-head{flex:0 0 54px;width:54px;height:54px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#7a6ae0,#2a2066);box-shadow:0 0 0 3px #ffd75a}
+.dt-head .wimg{width:100%;height:100%;object-fit:cover;object-position:50% 4%;transform:scale(1.25);transform-origin:50% 0}
+.dt-body{font-size:14px;line-height:1.35;font-weight:800}.dt-body b{color:#b8420a;font-size:15px}.dt-body ul{margin:4px 0 0;padding-left:18px}.dt-body li{margin-top:4px}
 .savov{justify-content:flex-start}.savebox{max-width:440px;margin:auto;padding-top:48px}.savebox .ribbon{font-size:32px;top:-26px}.savebox .subt{margin:8px 0 0;font-size:14px}.sv-sep{margin:14px 0 2px;opacity:.6;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
 .sv-code{width:100%;margin-top:10px;border-radius:12px;border:2px solid #ffffff40;background:#0006;color:#fff;font:700 12px ui-monospace,Menlo,monospace;padding:8px;resize:none;word-break:break-all}
 .sv-msg{min-height:18px;margin-top:6px;font-size:13px;font-weight:800}
@@ -2530,10 +2534,11 @@ if(!S.lang&&!(S.team&&S.team.length))S.lang=LANG; // chi inizia ora: la lingua s
 const L10N={ui:{},rules:[],data:null,out:new Set()}; const L10N_MISS=new Set(); const trDone=new WeakSet();
 function trText(txt){
   if(LANG==='it'||!txt)return txt; const t=txt.trim().replace(/\s+/g,' '); if(!t||!/\p{L}/u.test(t))return txt; const lead=txt.match(/^\s*/)[0], trail=txt.match(/\s*$/)[0]; if(L10N.out.has(t))return txt;
-  const D=L10N.ui; let r=D[t];
-  if(r==null){ const k=t.replace(/\d+/g,'#'); if(k!==t&&D[k]!=null){ const nums=t.match(/\d+/g); let i=0; r=D[k].replace(/#/g,()=>nums[i++]); } }
-  if(r==null){ const m=t.match(/^([^\p{L}\d]+)(.*)$/u); if(m){ const u=m[2]; if(D[u]!=null)r=m[1]+D[u]; else { const k=u.replace(/\d+/g,'#'); if(D[k]!=null){ const nums=u.match(/\d+/g)||[]; let i=0; r=m[1]+D[k].replace(/#/g,()=>nums[i++]); } } } }
-  if(r==null){ for(const [re,rp] of L10N.rules){ if(re.test(t)){ r=t.replace(re,rp); break; } } }
+  const D=L10N.ui, look=x=>{ if(D[x]!=null)return D[x]; const k=x.replace(/\d+/g,'#'); if(k!==x&&D[k]!=null){ const nums=x.match(/\d+/g); let i=0; return D[k].replace(/#/g,()=>nums[i++]); }
+    for(const [re,rp] of L10N.rules){ if(re.test(x))return x.replace(re,rp); } return null; };
+  let r=look(t);
+  if(r==null){ const m=t.match(/^([^\p{L}\d]+)(.*)$/u); if(m){ const u=look(m[2]); if(u!=null)r=m[1]+u; } }               // emoji o simboli davanti
+  if(r==null){ const m=t.match(/^([^\p{L}\d]*)(.*?[\p{L}\d!?.:])([^\p{L}\d]+)$/u); if(m){ const u=look(m[2]); if(u!=null)r=m[1]+u+m[3]; } } // …e in fondo (stelle, rombi)
   if(r==null){ if(window.L10N_COLLECT)L10N_MISS.add(t); return txt; }
   L10N.out.add(r.trim().replace(/\s+/g,' ')); return lead+r+trail;
 }
@@ -2549,7 +2554,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=5`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=6`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -2593,7 +2598,9 @@ const langBtn=()=>`<button class="langbtn" onclick="langMenu(event)" title="Ling
 // versione di prova della battaglia (intenzioni, contrattacco, minigiochi, ritmo): prova.html o ?prova
 const PROVA=true; // battaglia nuova (intenzioni, contrattacco, minigiochi, ritmo): ora è quella ufficiale
 let SPEED=1; // velocità delle battaglie (solo nella versione di prova)
-const sleep=ms=>new Promise(r=>setTimeout(r,ms/SPEED));
+// EPOCA cambia quando si abbandona una battaglia: le attese nate prima non finiscono più, così la battaglia lasciata a metà si ferma davvero
+let EPOCA=0; const sleep=ms=>{ const ep=EPOCA; return new Promise(r=>setTimeout(()=>{ if(ep===EPOCA)r(); },ms/SPEED)); };
+function fuga(){ EPOCA++; if(B)B.left=true; document.querySelectorAll('.meter-ov,.shield-ov,.tut,.quiz-ov').forEach(e=>e.remove()); home(); }
 if(typeof Element!=="undefined"){const _an=Element.prototype.animate; Element.prototype.animate=function(k,o){const a=_an.call(this,k,o); if(SPEED!==1)a.playbackRate=SPEED; return a;};}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -2626,7 +2633,7 @@ function noise(dur,vol=.3,ftype='lowpass',f=1000,f2=null,delay=0,q=1){
 }
 
 // ---- effetti registrati (generati con Higgsfield); finché non sono caricati uso quelli sintetizzati ----
-const SFXF=['bow','sling','swing','swing_heavy','shield_sword','shield_arrow','shield_axe','hit_sword','hit_heavy','hit_stone','hit_punch','hit_spear','clash','cheer','fall'], SBUF={};
+const SFXF=['bow','sling','swing','swing_heavy','shield_sword','shield_arrow','shield_axe','hit_sword','hit_heavy','hit_stone','hit_punch','hit_spear','clash','cheer','fall','el_fire','el_water','el_air','el_bolt','capsule','fanfare'], SBUF={};
 function sfxLoad(){ if(sfxLoad.done||!SND.ctx)return; sfxLoad.done=1;
   SFXF.forEach(n=>fetch('assets/sfx/'+n+'.m4a?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>SND.ctx.decodeAudioData(a)).then(b=>{
     const d=b.getChannelData(0); let pk=0,e=0; for(let j=0;j<d.length;j++){ const q=Math.abs(d[j]); if(q>pk)pk=q; e+=q*q; } const rms=Math.sqrt(e/d.length)||1e-3;
@@ -2739,15 +2746,16 @@ function sfx(name){
     case 'broken': tone(220,.3,'sawtooth',.18,70); noise(.25,.35,'lowpass',900,120); break;
     case 'ko': if(samp('fall',.8,.1)){ tone(700,.4,'triangle',.15,110); break; } tone(700,.6,'triangle',.25,110); break;
     case 'charge': tone(180,.7,'triangle',.12,760); noise(.7,.08,'bandpass',400,2400,0,3); break;
-    case 'FIRE': noise(.7,.45,'lowpass',1400,180); tone(90,.5,'sawtooth',.18,40); for(let i=0;i<6;i++)noise(.05,.2,'highpass',2500,null,.05+i*.08); break;
-    case 'WATER': noise(.5,.3,'bandpass',900,300,0,2); [500,700,620,880,760].forEach((f,i)=>tone(f,.12,'sine',.2,f*1.8,i*.07)); break;
-    case 'AIR': noise(.9,.35,'bandpass',300,1800,0,2.5); noise(.6,.2,'bandpass',1600,400,.3,3); break;
-    case 'BOLT': tone(2400,.25,'sawtooth',.25,90); noise(.35,.55,'highpass',1800,400); tone(55,.7,'sine',.5,30,.05); noise(.9,.3,'lowpass',400,80,.08); break;
+    case 'FIRE': if(samp('el_fire',.8))break; noise(.7,.45,'lowpass',1400,180); tone(90,.5,'sawtooth',.18,40); for(let i=0;i<6;i++)noise(.05,.2,'highpass',2500,null,.05+i*.08); break;
+    case 'WATER': if(samp('el_water',.8))break; noise(.5,.3,'bandpass',900,300,0,2); [500,700,620,880,760].forEach((f,i)=>tone(f,.12,'sine',.2,f*1.8,i*.07)); break;
+    case 'AIR': if(samp('el_air',.8))break; noise(.9,.35,'bandpass',300,1800,0,2.5); noise(.6,.2,'bandpass',1600,400,.3,3); break;
+    case 'BOLT': if(samp('el_bolt',.8))break; tone(2400,.25,'sawtooth',.25,90); noise(.35,.55,'highpass',1800,400); tone(55,.7,'sine',.5,30,.05); noise(.9,.3,'lowpass',400,80,.08); break;
     case 'heal': [523,659,784,1046].forEach((f,i)=>tone(f,.3,'sine',.18,null,i*.08)); break;
     case 'coin': tone(988,.08,'square',.1); tone(1319,.25,'square',.1,null,.07); break;
     case 'rattle': for(let i=0;i<8;i++)tone(300+Math.random()*200,.05,'square',.06,null,i*.1); break;
+    case 'capsule': if(samp('capsule',.8))break; // altrimenti il «pop» sintetizzato
     case 'pop': noise(.12,.4,'bandpass',1500,4000,0,2); [784,988,1175,1568].forEach((f,i)=>tone(f,.3,'triangle',.18,null,.05+i*.07)); break;
-    case 'victory': [523,659,784,1046,784,1046].forEach((f,i)=>tone(f,i===5?.6:.18,'triangle',.22,null,i*.13)); break;
+    case 'victory': if(samp('fanfare',.7))break; [523,659,784,1046,784,1046].forEach((f,i)=>tone(f,i===5?.6:.18,'triangle',.22,null,i*.13)); break;
     case 'defeat': [392,349,311,262].forEach((f,i)=>tone(f,.35,'triangle',.2,null,i*.22)); break;
     case 'clash': if(samp('clash',.6))break; tone(1900,.35,'sawtooth',.14,1500); tone(2600,.25,'square',.08,2300); noise(.12,.4,'highpass',4000); break;
     case 'thud': tone(90,.35,'sine',.6,38); noise(.2,.45,'lowpass',500,80); break;
@@ -3249,7 +3257,7 @@ async function recruit(){
   if(free)S.freeCap--; else S.gold-=c.cost; missionEv('cap');
   const tier=S.capSel||0, d=pickByRarity(c.w), isNew=grantWarrior(d.id,tier), o=S.owned[d.id]; save();
   const btn=document.getElementById('capBtn'); btn.disabled=true;
-  const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); if(!document.getElementById('machine'))return; sfx('pop'); // se nel frattempo è uscito, il guerriero è già salvato
+  const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); if(!document.getElementById('machine'))return; sfx('capsule'); // se nel frattempo è uscito, il guerriero è già salvato
   cap.classList.remove('shake'); cap.classList.add('open'); await sleep(350);
   const m=document.getElementById('machine'); if(!m)return;
   m.innerHTML=`<div class="capwrap" style="height:auto;width:auto"><div class="rays"></div>
@@ -3352,7 +3360,7 @@ function grassInit(arena){
 }
 function renderBattle(){ if(B)[...(B.allies||[]),...(B.enemies||[])].forEach(f=>f.d&&f.d.heroH&&heroPosePreload(f.d.heroH));
   try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
-  screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga','Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',home)">🏳️ Fuga</button>
+  screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga','Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',fuga)">🏳️ Fuga</button>
     <span class="disp" style="font-size:20px">${B.boss?'👑 BOSS ':'Battaglia '}${B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
     <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
@@ -3716,12 +3724,13 @@ function elemSparks(f,e){const p=fxPoint(f,.5); const vf=VFX[e]; if(vf&&p.h)vfx(
 
 // ---------- coreografia della battaglia ----------
 // le animazioni vanno avanti anche se il browser le sospende (scheda nascosta)
-const done=(a,ms)=>Promise.race([a.finished.catch(()=>{}),sleep(ms+60)]);
+const done=(a,ms)=>{ const ep=EPOCA; return Promise.race([a.finished.catch(()=>{}),sleep(ms+60)]).then(()=>ep===EPOCA?undefined:new Promise(()=>{})); };
 const ANIM=(e,kf,opt)=>{if(!e)return Promise.resolve(); const o={fill:'forwards',easing:'ease-out',...opt};return done(e.animate(kf,o),(o.duration||300)+(o.delay||0));};
 const bodyOf=f=>{const e=f&&B?el(f):null; return e?e.querySelector('.body'):null;};
 const fieldEl=()=>document.querySelector('.field2');
 function dashDist(actor){
-  const a=document.getElementById('slotA').getBoundingClientRect(), e=document.getElementById('slotE').getBoundingClientRect();
+  const sa=document.getElementById('slotA'), se=document.getElementById('slotE'); if(!sa||!se)return 0;
+  const a=sa.getBoundingClientRect(), e=se.getBoundingClientRect();
   const d=Math.max(0,e.left-a.left-a.width*.55); return actor.side==='A'?d:-d;
 }
 function ghost(actor){
@@ -3742,7 +3751,8 @@ function dust(f,n=7){
 }
 function camera(target,z){
   const ar=document.querySelector('.arena'), bg=document.querySelector('.bgl'); if(!ar)return;
-  const r=el(target).getBoundingClientRect(), a=ar.getBoundingClientRect(), f=fieldEl().getBoundingClientRect();
+  const te=el(target); if(!te||!fieldEl())return;
+  const r=te.getBoundingClientRect(), a=ar.getBoundingClientRect(), f=fieldEl().getBoundingClientRect();
   const cx=r.left+r.width/2, cy=r.top+r.height/2;
   ar.style.transformOrigin=`${cx-a.left}px ${cy-a.top}px`; bg.style.transformOrigin=`${cx-f.left}px ${cy-f.top}px`;
   ar.animate([{transform:'scale(1)'},{transform:`scale(${z})`,offset:.2},{transform:'scale(1)'}],{duration:650,easing:'ease-out',composite:'add'});
@@ -6071,6 +6081,7 @@ function globeSelect(w,manual){
 
 
 function checkEnd(){
+  if(B.left)return true; // battaglia abbandonata: niente premi né schermate
   if(!alive(B.enemies).length){victory();return true;}
   if(!alive(B.allies).length){defeat();return true;}
   return false;
@@ -6096,7 +6107,7 @@ function victory(){
   const hpPct=B.allies.reduce((a,f)=>a+f.hp,0)/B.allies.reduce((a,f)=>a+f.maxHp,0);
   const stars=1+(alive(B.allies).length===B.allies.length?1:0)+(hpPct>=.5?1:0);
   S.gold+=gold; if(first)S.cleared=B.n;
-  const prevStars=S.stars[B.n]||0; S.stars[B.n]=Math.max(prevStars,stars);
+  const prevStars=S.stars[B.n]||0; S.stars[B.n]=Math.max(prevStars,stars); if(S.lost)delete S.lost[B.n];
   S.stats.wins++; if(B.boss)S.stats.bosses++;
   if(B.allies.length===3&&B.allies.every(f=>f.d.type===B.allies[0].d.type))S.stats.mono=1;
   const ups=S.team.filter(id=>addXp(id,xp)).map(id=>byId(id).name);
@@ -6141,14 +6152,27 @@ function hardVictory(){
     <div class="rbtns"><button class="btn ghost" onclick="worldScreen(${w},true)">Mappa</button>
     ${next?`<button class="btn gold" onclick="startBattle(${n+1},true)">Prossima 🔥</button>`:''}</div></div>`),1900);
 }
+// dopo 3 sconfitte nella stessa battaglia: consigli su misura (elemento giusto, livello, squadra incompleta)
+function defeatTips(){
+  const tips=[], foe=[...B.enemies].sort((a,b)=>b.maxHp-a.maxHp)[0], ft=foe.d.type, ct=Object.keys(BEATS).find(k=>BEATS[k]===ft);
+  const avg=L=>Math.round(L.reduce((a,f)=>a+f.lvl,0)/L.length), la=avg(B.allies), le=avg(B.enemies);
+  if(S.team.length<3)tips.push(Object.keys(S.owned).length>S.team.length?'In squadra hai meno di 3 guerrieri: aggiungine uno dalla schermata Squadra.':'In squadra hai meno di 3 guerrieri: apri una capsula per completarla.');
+  if(!B.allies.some(f=>f.d.type===ct)){
+    const w=Object.keys(S.owned).map(byId).filter(d=>d&&d.type===ct&&!S.team.includes(d.id)).sort((a,b)=>S.owned[b.id].lvl-S.owned[a.id].lvl)[0];
+    tips.push(w?`Il nemico più forte è ${foe.d.name} (${ELN[ft]}): metti in squadra ${w.name}, che è di ${ELN[ct]} e gli fa quasi il doppio dei danni.`
+               :`Il nemico più forte è ${foe.d.name} (${ELN[ft]}): cerca nelle capsule un guerriero di ${ELN[ct]}, che gli fa quasi il doppio dei danni.`); }
+  if(le-la>=3)tips.push(`I tuoi guerrieri sono al livello ${la}, i nemici al livello ${le}: rigioca le battaglie già vinte per farli crescere.`);
+  if(tips.length<2)tips.push('Para al momento giusto: una parata perfetta toglie quasi tutto il danno.');
+  return tips.slice(0,3); }
 function defeat(){
   celebrate('E'); if(B.mode){modeEnd(false);return;}
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
   sfx('defeat');
-  const xp=10+B.n*4; S.team.forEach(id=>addXp(id,xp)); save();
+  const xp=10+B.n*4; S.team.forEach(id=>addXp(id,xp)); S.lost=S.lost||{}; S.lost[B.n]=(S.lost[B.n]||0)+1; const tips=S.lost[B.n]>=3?defeatTips():null; save();
   setTimeout(()=>resultOverlay(`<div class="rpanel"><div class="ribbon lose">SCONFITTA</div>
     <div class="rewards"><div class="reward">✨ +${xp}<small>XP a ogni guerriero</small></div></div>
-    <div class="subt" style="margin:10px 0 0">Prova a sfruttare i vantaggi di tipo, oppure apri qualche capsula per rinforzare la squadra.</div>
+    ${tips?`<div class="dtips"><div class="dt-head">${warriorImg(byId('leonida'))}</div><div class="dt-body"><b>Il consiglio di Leonida</b><ul>${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`
+      :`<div class="subt" style="margin:10px 0 0">Prova a sfruttare i vantaggi di tipo, oppure apri qualche capsula per rinforzare la squadra.</div>`}
     <div class="rbtns"><button class="btn ghost" onclick="home()">Home</button><button class="btn gold" onclick="startBattle(${B.n}${B.hard?',true':''})">Riprova</button></div></div>`),1700);
 }
 

@@ -1,5 +1,13 @@
 [
 [
+"^Il nemico più forte è (.+) \\((.+)\\): metti in squadra (.+), che è di (.+) e gli fa quasi il doppio dei danni\\.$",
+"El enemigo más fuerte es $1 ($2): pon en el equipo a $3, que es de $4 y le hace casi el doble de daño."
+],
+[
+"^Il nemico più forte è (.+) \\((.+)\\): cerca nelle capsule un guerriero di (.+), che gli fa quasi il doppio dei danni\\.$",
+"El enemigo más fuerte es $1 ($2): busca en las cápsulas un guerrero de $3, que le hace casi el doble de daño."
+],
+[
 "^🎁 Un regalo per iniziare: apri gratis una (.+)!$",
 "🎁 Un regalo para empezar: ¡abre gratis una $1!"
 ],
@@ -130,5 +138,9 @@
 [
 "^(.*) · 🔒 livello (\\d+)$",
 "$1 · 🔒 nivel $2"
+],
+[
+"^Sale di livello: (.+)$",
+"Sube de nivel: $1"
 ]
 ]
