@@ -18,6 +18,8 @@ for L in sys.argv[1:]:
     data=json.load(open(os.path.join(H,f'{L}_misc.json'))); data['heroes']=heroes; data['uniq']=uniq; data['bios']=bool(bios)
     pf=os.path.join(H,f'{L}_popoli.json')
     if os.path.exists(pf): data['popoli']=json.load(open(pf))
+    qf=os.path.join(H,f'{L}_quiz.json')  # quiz scritto a mano e indovinelli
+    if os.path.exists(qf): data.update(json.load(open(qf)))
     ui=json.load(open(os.path.join(H,f'{L}_ui.json')))
     rules=json.load(open(os.path.join(H,f'{L}_rules.json')))
     js='window.LANG_PACK='+json.dumps({'ui':ui,'rules':rules,'data':data},ensure_ascii=False,separators=(',',':'))+';\n'

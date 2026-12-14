@@ -788,6 +788,10 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tile .dot{position:absolute;top:6px;right:10px;width:22px;height:22px;border-radius:50%;background:#ff4a5a;font-family:Nunito,sans-serif;font-size:14px;line-height:22px;box-shadow:0 0 0 3px #fff;animation:swapPulse 1s infinite}
 .t-map{--a:#6fb8ff;--b:#2f6ad0;--c:#1c4590}.t-team{--a:#7fe0a0;--b:#1f9a55;--c:#126236}
 .t-cap{--a:#ff9ad0;--b:#c8389a;--c:#82205f}.t-guide{--a:#ffc77a;--b:#e07b1a;--c:#8e4a08}
+.savov{justify-content:flex-start}.savebox{max-width:440px;margin:auto;padding-top:48px}.savebox .ribbon{font-size:32px;top:-26px}.savebox .subt{margin:8px 0 0;font-size:14px}.sv-sep{margin:14px 0 2px;opacity:.6;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.sv-code{width:100%;margin-top:10px;border-radius:12px;border:2px solid #ffffff40;background:#0006;color:#fff;font:700 12px ui-monospace,Menlo,monospace;padding:8px;resize:none;word-break:break-all}
+.sv-msg{min-height:18px;margin-top:6px;font-size:13px;font-weight:800}
+.title-scr .tt-ghost+.tt-ghost{margin-top:2px}
 .resetlink{margin-top:22px;border:none;background:none;color:#9b90c8;font-family:Nunito,sans-serif;font-weight:800;font-size:12px;text-decoration:underline;cursor:pointer}
 @media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}.playbtn{font-size:30px;padding:16px 54px}}
 /* ================= HOME: schede illustrate ================= */
@@ -2545,7 +2549,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=3`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=5`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -2568,6 +2572,7 @@ function applyLang(P){
   if(D.storia)D.storia.forEach((v,i)=>STORIA[i]=v);
   if(D.ere)D.ere.forEach((v,i)=>{ if(ERE_TL[i]){ERE_TL[i][2]=v[0]; ERE_TL[i][3]=v[1];} });
   if(D.quiz)QUIZ.splice(0,QUIZ.length,...D.quiz);
+  if(D.riddles)RIDDLES.splice(0,RIDDLES.length,...D.riddles);
   if(D.elname)Object.assign(ELN,D.elname);
   if(D.syn)Object.entries(D.syn).forEach(([k,v])=>SYN_TXT[k]=v);
   if(D.popoli){ const Q=D.popoli; // il tuo eroe: popoli, armi, tipologie, oggetti, passive
@@ -3053,10 +3058,47 @@ function home(){
       ${S.pendingChal&&S.team.length?`<button class="chalwait" onclick="window.__chal=S.pendingChal;challengeScreen(S.pendingChal)">⚔️ ${S.pendingChal.n} ti ha sfidato! Accetta la sfida ▶</button>`:''}
       <button class="provalink" onclick="tourNews(true)">❔ Rivedi la guida del gioco</button>
       <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
+      <button class="provalink" onclick="saveBox()">💾 Salva o sposta i progressi</button>
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
   musicPlay('home'); if(!S.tut.news2&&!window.__afterBattle)setTimeout(()=>tourNews(),900); else setTimeout(()=>teaser(window.__afterBattle),1600); window.__afterBattle=false;
 }
+// ---- salvataggio da portare via: un codice (o un file) con tutti i progressi, da ricaricare su un altro telefono o dopo aver svuotato il browser ----
+const b64e=u8=>{ let t=''; for(let i=0;i<u8.length;i+=8000)t+=String.fromCharCode.apply(null,u8.subarray(i,i+8000)); return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const b64d=t=>{ const b=atob(t.replace(/-/g,'+').replace(/_/g,'/')); const u=new Uint8Array(b.length); for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i); return u; };
+async function pipeAll(u8,stream){ const w=stream.writable.getWriter(); w.write(u8).catch(()=>{}); w.close().catch(()=>{}); return new Uint8Array(await new Response(stream.readable).arrayBuffer()); }
+async function saveCode(){ const raw=new TextEncoder().encode(JSON.stringify(S));
+  if(typeof CompressionStream!=='undefined'){ try{ return 'GDE2.'+b64e(await pipeAll(raw,new CompressionStream('deflate-raw'))); }catch(e){} }
+  return 'GDE1.'+b64e(raw); }
+async function saveParse(code){ const m=String(code||'').replace(/\s+/g,'').match(/GDE([12])\.([A-Za-z0-9_-]+)/); if(!m)throw 0;
+  let u=b64d(m[2]); if(m[1]==='2')u=await pipeAll(u,new DecompressionStream('deflate-raw'));
+  const d=JSON.parse(new TextDecoder().decode(u)); if(!d||typeof d!=='object'||!d.owned||!Array.isArray(d.team))throw 0;
+  for(const k in d.owned)if(!byId(k))delete d.owned[k]; d.team=d.team.filter(id=>byId(id)&&d.owned[id]); if(!d.team.length)throw 0;
+  d.gold=Math.max(0,+d.gold||0); d.cleared=Math.max(0,Math.min(MAX_STAGE,+d.cleared||0)); return d; }
+function saveBox(onlyLoad){
+  const has=!onlyLoad&&S.team.length, o=document.createElement('div'); o.className='overlay askov savov';
+  o.innerHTML=`<div class="rpanel askbox savebox"><div class="ribbon">Salvataggio</div>
+    ${has?`<div class="subt">Metti al sicuro i tuoi progressi: scarica il file o copia il codice, e conservalo. Ti serve per continuare su un altro telefono o se il gioco si cancella.</div>
+      <div class="rbtns"><button class="btn gold" data-a="file">📥 Scarica il file</button><button class="btn ghost" data-a="copy">📋 Copia il codice</button></div>
+      <div class="sv-sep">oppure</div>`:''}
+    <div class="subt">${has?'Hai già un salvataggio? Caricalo qui: prenderà il posto dei progressi su questo dispositivo.':'Carica il file che avevi scaricato, oppure incolla il codice.'}</div>
+    <textarea class="sv-code" rows="3" placeholder="${trText('Incolla qui il codice')}" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <input type="file" class="sv-file" accept=".txt,text/plain" hidden>
+    <div class="sv-msg"></div>
+    <div class="rbtns"><button class="btn ghost" data-a="pick">📂 Scegli il file</button><button class="btn gold" data-a="load">Carica</button></div>
+    <button class="tt-ghost" data-a="no" style="margin-top:8px">Chiudi</button></div>`;
+  const ta=o.querySelector('.sv-code'), fi=o.querySelector('.sv-file'), msg=o.querySelector('.sv-msg'), say=(t,ok)=>{ msg.textContent=t; msg.style.color=ok?'#7dffa8':'#ff9a9a'; };
+  fi.onchange=()=>{ const f=fi.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ ta.value=String(r.result).trim(); say('File letto: ora tocca Carica.',true); }; r.readAsText(f); };
+  o.onclick=async e=>{ const a=e.target.closest('[data-a]')?.dataset.a; if(e.target===o||a==='no')return o.remove(); if(!a)return; sfx('click');
+    if(a==='pick')return fi.click();
+    if(a==='file'||a==='copy'){ const code=await saveCode();
+      if(a==='copy'){ try{ await navigator.clipboard.writeText(code); say('Codice copiato! Incollalo in un messaggio o in una nota per conservarlo.',true); }catch(err){ ta.value=code; ta.select(); say('Tieni premuto sul codice qui sopra e scegli Copia.',true); } return; }
+      const el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([code],{type:'text/plain'})); el.download='guerrieri-salvataggio.txt'; document.body.appendChild(el); el.click(); el.remove(); setTimeout(()=>URL.revokeObjectURL(el.href),4000);
+      say('File scaricato: conservalo!',true); return; }
+    if(a==='load'){ let d; try{ d=await saveParse(ta.value); }catch(err){ return say('Questo codice non è valido. Controlla di averlo copiato tutto.'); }
+      const go=()=>{ if(!d.lang)d.lang=LANG; try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));}catch(err){} location.reload(); };
+      if(S.team.length){ o.remove(); askBox('Attenzione',`Caricare il salvataggio? Sostituirà i progressi su questo dispositivo (ora sei alla battaglia ${nextStage()}).`,'📂 Sì, carica',go,'⚠️'); } else go(); } };
+  document.body.appendChild(o); sfx('pop'); } // sul body: così resta al centro dello schermo anche se la home è scorsa in fondo
 function resetGame(){askBox('Attenzione','Cancellare tutti i progressi?','🗑️ Sì, cancella',()=>{try{localStorage.removeItem(SAVE_KEY);}catch(e){}S=load();ensureProgress();home();},'⚠️');}
 
 // mappa illustrata: due tavole una sopra l'altra; le posizioni sono in % della mappa intera
@@ -5819,7 +5861,7 @@ function quizScreen(){
 }
 async function quizNext(){
   if(!S.quiz||S.quiz.n>=5)return quizScreen(); S.quiz.used=S.quiz.used||[];
-  let item; if(LANG!=='it'||Math.random()<.6){ item=quizFromBio(); } else { const pool=QUIZ.map((x,i)=>i).filter(i=>!S.quiz.used.includes(i)); const k=pick(pool.length?pool:QUIZ.map((x,i)=>i)); S.quiz.used.push(k); item=QUIZ[k]; }
+  let item; if((LANG!=='it'&&!(L10N.data&&L10N.data.quiz))||Math.random()<.6){ item=quizFromBio(); } else { const pool=QUIZ.map((x,i)=>i).filter(i=>!S.quiz.used.includes(i)); const k=pick(pool.length?pool:QUIZ.map((x,i)=>i)); S.quiz.used.push(k); item=QUIZ[k]; }
   const ok=await quizPopup(item,`❓ DOMANDA ${S.quiz.n+1}/5`); S.quiz.n++;
   if(ok){S.quiz.ok++; S.quizTot=(S.quizTot||0)+1; S.gold+=pay(20); sfx('coin'); missionEv('quiz');
     const w=item[2]&&S.owned[item[2]]; if(w){ w.shards=(w.shards||0)+3; banner2(`+${pay(20)} monete · 🧩 +3 frammenti di ${byId(item[2]).name}`); } else banner2(`+${pay(20)} monete`); }
@@ -6117,7 +6159,9 @@ const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}c
 // se cambia solo la parte dopo # nell'indirizzo, ricarica per aprire la schermata richiesta
 window.addEventListener('hashchange',()=>location.reload());
 // video d'apertura: parte da solo (senza audio finché non si tocca 🔊), si può saltare; alla fine la pagina iniziale
-const INTRO_VIDEO='assets/video/intro.mp4?v=1';
+// video d'apertura: partono a turno, uno diverso a ogni apertura (per aggiungerne uno: mettilo in assets/video/ e qui)
+const INTRO_VIDEOS=['assets/video/intro.mp4?v=1'];
+let INTRO_VIDEO=null; try{ const k=+(localStorage.getItem('gde-intro')||0); INTRO_VIDEO=INTRO_VIDEOS[k%INTRO_VIDEOS.length]; localStorage.setItem('gde-intro',(k+1)%INTRO_VIDEOS.length); }catch(e){ INTRO_VIDEO=INTRO_VIDEOS[0]; }
 function introVideo(next){ if(!INTRO_VIDEO||window.DEMO)return next();
   const ov=document.createElement('div'); ov.className='intro-vid';
   ov.innerHTML=`<video src="${INTRO_VIDEO}" playsinline autoplay muted preload="auto"></video><button class="iv-snd">🔇</button><button class="iv-skip">Salta ▶</button>`;
@@ -6139,7 +6183,7 @@ function titleScreen(){
     <div class="tagline">Le più grandi leggende della storia si sfidano nell'Arena del Tempo</div>
     <div class="tt-line">${ids.map((id,i)=>`<div class="tt-w" style="--i:${i}">${warriorImg(byId(id))}</div>`).join('')}</div>
     <button class="playbtn tt-go" onclick="sfx('click');home()"><span>${has?'▶ Continua l\'avventura':'📜 Inizia la storia'}</span></button>
-    ${has?`<div class="nextchip">⚔️ Battaglia ${n} <b>·</b> ${CHAPTERS[Math.floor((n-1)/5)]}</div>`:`<button class="tt-ghost" onclick="howTo()">Come si gioca?</button>`}
+    ${has?`<div class="nextchip">⚔️ Battaglia ${n} <b>·</b> ${CHAPTERS[Math.floor((n-1)/5)]}</div>`:`<button class="tt-ghost" onclick="howTo()">Come si gioca?</button><button class="tt-ghost" onclick="saveBox(true)">Ho già un salvataggio</button>`}
   </div>`);
   musicPlay('home');
 }

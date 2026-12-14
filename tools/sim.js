@@ -133,7 +133,9 @@ function campagna(runs=200){
   for(let r=0;r<runs;r++){
     const out=vm.runInContext(String.raw`(()=>{
       S={gold:120,stage:1,cleared:0,owned:{},team:[]}; ensureProgress();
-      const commons=ROSTER.filter(d=>d.rar==='C'); const st=pick(commons).id; S.owned[st]={lvl:1,xp:0,grade:1,shards:0}; S.team=[st];
+      // inizio come nel gioco vero: l'eroe (popolo, elemento e arma a caso) + la capsula di bronzo in regalo
+      const P=pick(POPOLI); S.hero={pop:P.id,tipo:HERO_BASE[P.id],el:pick(['WATER','FIRE','AIR','BOLT']),name:'Eroe',sex:'m',arma:pick(P.armi).id,items:[],elmo:'',skill:0,ult:0}; S.hero.base=S.hero.arma;
+      S.owned[HERO_ID]={lvl:1,xp:0,grade:1,shards:0}; S.team=[HERO_ID]; heroSync(); grantWarrior(pickByRarity(CAPSULES[0].w).id);
       const log=[]; let battles=0;
       const shop=()=>{ // giocatore medio: bronzo finché ha pochi guerrieri, poi risparmia per argento e oro
         for(;;){ const own=Object.keys(S.owned).length, c=CAPSULES[own<8?0:own<22?1:2]; if(S.gold<c.cost)break; S.gold-=c.cost; grantWarrior(pickByRarity(c.w).id); }
