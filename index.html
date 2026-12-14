@@ -77,6 +77,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
   box-shadow:0 7px 0 #1a1244,0 0 34px #8b7cf088,inset 0 3px 0 #ffffff55}
 .ped .pname{margin-top:10px;font-family:"Lilita One",sans-serif;font-size:16px;text-shadow:0 2px 0 #0009;text-align:center;line-height:1.1}
 .ped .plv{font-size:12px;color:#cfc4ff}
+.hero-top .chip{white-space:nowrap}
 .play{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 0 8px}
 .play .next{font-size:13px;color:#cfc4ff}
 .navrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 16px 24px;max-width:620px;margin:0 auto}
@@ -2450,7 +2451,7 @@ function heroCreateDraw(){
       <div class="subt" style="margin-top:10px">Colore del mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${HC.cape===n?'on':''}" style="background:${c}" title="${CAPE_N[n]||n}" onclick="hcPick('cape','${n}')"></button>`).join('')}</div>
       <button class="btn gold" style="margin-top:12px" onclick="hcNext()">Avanti ▶</button>`; }
   else if(HC.step===2) body=`<div class="subt">Quale elemento scorre nelle vene di ${HC.name}?</div><div class="cr-els">${Object.keys(BEATS).map(e=>elCard(e,HC.el===e,`hcPick('el','${e}')`)).join('')}</div>
-      <div class="cr-note">Colpire l'elemento giusto fa quasi il doppio dei danni. Potrai cambiarlo quando vuoi dalla scheda dell'eroe.</div>`;
+      <div class="cr-note">Colpire l'elemento giusto fa quasi il doppio dei danni.</div>`;
   else if(HC.step===3) body=`<div class="subt">Scegli l'arma principale di ${HC.name}</div><div class="cr-list">${p.armi.filter(a=>!a.leg).map(a=>`<button class="cr-arma" onclick="hcPick('arma','${a.id}')"><span class="cr-wp">${heroImg({...HC,arma:a.id})}</span><span class="cr-tt"><b>${a.n}</b><small>${fxTxt(a.fx)}</small></span></button>`).join('')}</div>`;
   else if(HC.step===4){ const a=p.armi.find(x=>x.id===HC.arma)||p.armi[0], T=TYPES[HC.el];
     body=`<div class="subt">Ecco il tuo eroe: è tutto giusto?</div><div class="cr-sum t-${HC.el}"><div class="cr-sumimg">${heroImg(HC)}</div>
@@ -2520,6 +2521,7 @@ const LANGS={it:['🇮🇹','Italiano'],en:['🇬🇧','English'],es:['🇪🇸'
 let LANG=S.lang||(()=>{const l=((typeof navigator!=='undefined'&&navigator.language)||'it').slice(0,2); return S.team&&S.team.length?'it':(LANGS[l]?l:'en');})();
 { const q=((typeof location!=='undefined'&&location.search)||'').match(/[?&]lang=(it|en|es)/); if(q)LANG=q[1]; }
 if(!LANGS[LANG])LANG='it';
+if(!S.lang&&!(S.team&&S.team.length))S.lang=LANG; // chi inizia ora: la lingua scelta in automatico resta anche alle aperture successive
 // L10N.out: testi già tradotti, da non ritradurre mai
 const L10N={ui:{},rules:[],data:null,out:new Set()}; const L10N_MISS=new Set(); const trDone=new WeakSet();
 function trText(txt){
@@ -2543,7 +2545,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=2`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=3`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -2601,6 +2603,7 @@ function sndInit(){
   try{ SND.ctx=new (window.AudioContext||window.webkitAudioContext)(); SND.master=SND.ctx.createGain(); SND.master.gain.value=.55; SND.master.connect(SND.ctx.destination);
     const len=SND.ctx.sampleRate; const b=SND.ctx.createBuffer(1,len,SND.ctx.sampleRate); const d=b.getChannelData(0); for(let i=0;i<len;i++)d[i]=Math.random()*2-1; SND.noise=b;
   }catch(e){SND.ctx=null;}
+  sfxLoad();
 }
 // il browser permette l'audio solo dopo un tocco: lo attivo al primo tocco/tasto
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{sndInit(); if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume(); if(SND.want&&!SND.cur)musicPlay(SND.want);},{passive:true}));
@@ -2617,9 +2620,19 @@ function noise(dur,vol=.3,ftype='lowpass',f=1000,f2=null,delay=0,q=1){
   s.connect(fl); fl.connect(g); g.connect(SND.master); s.start(t); s.stop(t+dur+.05);
 }
 
+// ---- effetti registrati (generati con Higgsfield); finché non sono caricati uso quelli sintetizzati ----
+const SFXF=['bow','sling','swing','swing_heavy','shield_sword','shield_arrow','shield_axe','hit_sword','hit_heavy','hit_stone','hit_punch','hit_spear','clash','cheer','fall'], SBUF={};
+function sfxLoad(){ if(sfxLoad.done||!SND.ctx)return; sfxLoad.done=1;
+  SFXF.forEach(n=>fetch('assets/sfx/'+n+'.m4a?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>SND.ctx.decodeAudioData(a)).then(b=>{
+    const d=b.getChannelData(0); let pk=0,e=0; for(let j=0;j<d.length;j++){ const q=Math.abs(d[j]); if(q>pk)pk=q; e+=q*q; } const rms=Math.sqrt(e/d.length)||1e-3;
+    let i=0; while(i<d.length&&Math.abs(d[i])<pk*.05)i++; SBUF[n]={b,off:Math.max(0,i/b.sampleRate-.005),norm:Math.min(.9/(pk||1),.12/rms)}; }).catch(()=>{})); }
+function samp(n,vol=.8,delay=0){ const x=SBUF[n], c=SND.ctx; if(!x||!c)return false;
+  const src=c.createBufferSource(), g=c.createGain(); src.buffer=x.b; src.playbackRate.value=.93+Math.random()*.14; g.gain.value=vol*x.norm;
+  src.connect(g); g.connect(SND.master); src.start(c.currentTime+delay,x.off); return true; }
 // ---- suoni d'arma: metallo (frequenze non armoniche che risuonano), legno, corde ----
 function metal(f,dur,vol,delay=0){ [1,2.76,5.4,8.93].forEach((m,i)=>tone(f*m,dur/(1+i*.6),'sine',vol/(1+i*.8),f*m*.995,delay)); noise(.03,vol*1.2,'highpass',5000,null,delay); }
 function sfxLaunch(actor){ if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword';
+  if((w==='bow'||w==='sling')&&samp(w,.75))return;
   switch(w){
     case 'bow': tone(98,.32,'triangle',.5,70); tone(196,.2,'sawtooth',.08,120); noise(.05,.35,'bandpass',1800,600,0,3); noise(.35,.22,'bandpass',2600,900,.05,4); break; // corda che vibra + freccia che sibila
     case 'sling': for(let i=0;i<3;i++)noise(.13,.18+i*.06,'bandpass',500+i*250,1400+i*300,i*.12,3); noise(.05,.45,'bandpass',2200,800,.38,2); tone(700,.05,'square',.06,300,.38); noise(.3,.18,'bandpass',1300,500,.42,3); break; // giri della fionda + schiocco
@@ -2629,11 +2642,13 @@ function sfxLaunch(actor){ if(!audioOn())return; sndInit(); if(!SND.ctx)return; 
     default: noise(.28,.25,'bandpass',300,2600,0,1.5);
   } }
 function sfxSwing(actor){ if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword';
+  if(samp(w==='heavy'?'swing_heavy':w==='sword'||w==='quick'?'swing':'',.6))return;
   if(w==='heavy'){ noise(.4,.35,'bandpass',180,700,0,1.2); tone(70,.35,'sine',.18,45); }
   else if(w==='sword'||w==='quick'){ noise(.22,.28,'bandpass',900,4200,0,2.5); tone(3400,.18,'sine',.035,4200,.05); } // la lama che fende l'aria
   else noise(.28,.25,'bandpass',300,2600,0,1.5); }
 // parata: cosa sbatte contro lo scudo
 function sfxShield(attacker,perfect){ if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[attacker.id])||'sword';
+  if(samp(w==='bow'||w==='shuriken'?'shield_arrow':w==='heavy'?'shield_axe':w==='sling'?'hit_stone':'shield_sword',.85))return;
   if(w==='bow'||w==='shuriken'){ tone(180,.12,'triangle',.45,90); noise(.06,.4,'bandpass',900,300,0,2); tone(1200,.08,'square',.04,600,.01); }       // freccia che si pianta nel legno
   else if(w==='sling'){ tone(140,.14,'sine',.6,70); noise(.08,.45,'lowpass',1500,300); tone(520,.06,'square',.06,260); }                         // sasso che rimbalza
   else if(w==='heavy'){ tone(75,.35,'sine',.8,40); noise(.18,.5,'lowpass',900,120); metal(420,.5,.12,.01); }                                    // ascia sullo scudo
@@ -2642,6 +2657,8 @@ function sfxShield(attacker,perfect){ if(!audioOn())return; sndInit(); if(!SND.c
 // ---- colpi diversi per ogni arma ----
 function sfxHit(actor,crit){
   if(!audioOn())return; sndInit(); if(!SND.ctx)return; const w=(typeof WEAPON!=='undefined'&&WEAPON[actor.id])||'sword', k=crit?1.4:1;
+  const HS={sword:'hit_sword',quick:'hit_sword',spear:'hit_spear',heavy:'hit_heavy',sling:'hit_stone',palm:'hit_punch'}[w];
+  if(HS&&samp(HS,crit?1:.8)){ if(crit){ tone(1400,.25,'triangle',.22,2100,.04); noise(.3,.2,'highpass',5000,null,.02); } return; }
   switch(w){
     case 'sword': case 'quick': noise(.12,.35*k,'highpass',3000,6000); metal(1100,.3,.07*k); tone(150,.14,'sine',.45*k,50); break;          // lama: «shing»
     case 'spear': noise(.09,.45*k,'bandpass',1400,500,0,2); tone(120,.16,'sine',.55*k,45); tone(900,.06,'square',.06,null,.01); break;            // affondo
@@ -2715,7 +2732,7 @@ function sfx(name){
     case 'block': tone(880,.09,'square',.12); tone(1320,.35,'triangle',.22,1250); noise(.08,.25,'highpass',3500); break;
     case 'perfect': tone(880,.09,'square',.12); tone(1320,.35,'triangle',.22); [1046,1318,1568,2093].forEach((f,i)=>tone(f,.25,'sine',.18,null,.06+i*.06)); break;
     case 'broken': tone(220,.3,'sawtooth',.18,70); noise(.25,.35,'lowpass',900,120); break;
-    case 'ko': tone(700,.6,'triangle',.25,110); break;
+    case 'ko': if(samp('fall',.8,.1)){ tone(700,.4,'triangle',.15,110); break; } tone(700,.6,'triangle',.25,110); break;
     case 'charge': tone(180,.7,'triangle',.12,760); noise(.7,.08,'bandpass',400,2400,0,3); break;
     case 'FIRE': noise(.7,.45,'lowpass',1400,180); tone(90,.5,'sawtooth',.18,40); for(let i=0;i<6;i++)noise(.05,.2,'highpass',2500,null,.05+i*.08); break;
     case 'WATER': noise(.5,.3,'bandpass',900,300,0,2); [500,700,620,880,760].forEach((f,i)=>tone(f,.12,'sine',.2,f*1.8,i*.07)); break;
@@ -2727,11 +2744,11 @@ function sfx(name){
     case 'pop': noise(.12,.4,'bandpass',1500,4000,0,2); [784,988,1175,1568].forEach((f,i)=>tone(f,.3,'triangle',.18,null,.05+i*.07)); break;
     case 'victory': [523,659,784,1046,784,1046].forEach((f,i)=>tone(f,i===5?.6:.18,'triangle',.22,null,i*.13)); break;
     case 'defeat': [392,349,311,262].forEach((f,i)=>tone(f,.35,'triangle',.2,null,i*.22)); break;
-    case 'clash': tone(1900,.35,'sawtooth',.14,1500); tone(2600,.25,'square',.08,2300); noise(.12,.4,'highpass',4000); break;
+    case 'clash': if(samp('clash',.6))break; tone(1900,.35,'sawtooth',.14,1500); tone(2600,.25,'square',.08,2300); noise(.12,.4,'highpass',4000); break;
     case 'thud': tone(90,.35,'sine',.6,38); noise(.2,.45,'lowpass',500,80); break;
     case 'kofly': tone(420,.6,'sine',.22,1900); tone(840,.6,'triangle',.08,3600,.05); break;
     case 'combo': [660,880,1175].forEach((f,i)=>tone(f,.14,'square',.12,null,i*.05)); break;
-    case 'cheer': noise(.9,.18,'bandpass',1200,2400,0,1.2); [784,988,1175,1568,1976].forEach((f,i)=>tone(f,.2,'triangle',.14,null,i*.08)); break;
+    case 'cheer': if(samp('cheer',.7)){ [784,988,1175,1568,1976].forEach((f,i)=>tone(f,.2,'triangle',.1,null,i*.08)); break; } noise(.9,.18,'bandpass',1200,2400,0,1.2); [784,988,1175,1568,1976].forEach((f,i)=>tone(f,.2,'triangle',.14,null,i*.08)); break;
     case 'boss': tone(65,1.2,'sawtooth',.25,55); noise(1.2,.2,'lowpass',300,60); [196,233,262].forEach((f,i)=>tone(f,.5,'square',.08,null,.3+i*.25)); break;
   }
 }
@@ -2844,7 +2861,9 @@ function tutRect(el){ if(!el)return null; let r=el.getBoundingClientRect(); if(r
   if(!bs.length)return null; const L=Math.min(...bs.map(q=>q.left)),T=Math.min(...bs.map(q=>q.top)),R=Math.max(...bs.map(q=>q.right)),Bo=Math.max(...bs.map(q=>q.bottom));
   return {left:L,top:T,right:R,bottom:Bo,width:R-L,height:Bo-T}; }
 // il fumetto della guida resta sempre dentro lo schermo (così il pulsante si vede e si può toccare)
-function tutFit(ov){ const b=ov.querySelector('.tut-bub'); if(!b)return; requestAnimationFrame(()=>{ const q=b.getBoundingClientRect(); if(q.bottom>innerHeight-8||q.top<8){ b.style.translate='-50% 0'; b.style.top=Math.max(8,Math.min(innerHeight-q.height-8,q.top))+'px'; } }); }
+function tutFit(ov){ const b=ov.querySelector('.tut-bub'); if(!b)return; // misuro senza l'animazione d'entrata (che rimpicciolisce il fumetto)
+  const h=b.offsetHeight, t=parseFloat(b.style.top)||0, t0=t-(b.classList.contains('up')?h:b.classList.contains('mid')?h/2:0);
+  if(t0+h>innerHeight-8||t0<8){ b.style.translate='-50% 0'; b.style.top=Math.max(8,Math.min(innerHeight-h-8,t0))+'px'; } }
 // un passo della guida: evidenzia un elemento e mostra un fumetto con Avanti / Salta
 function tutStep(html,el,i,n){
   return new Promise(res=>{
@@ -2871,7 +2890,7 @@ async function tourNews(force){
     ['.c-daily','<b>Sfide</b>: la sfida del giorno con una regola speciale, il torneo infinito, e le sfide con gli amici.'],
     ['.c-time','<b>Scopri</b>: la Linea del tempo con tutti i guerrieri in ordine, l\'Atlante, il Quiz (vinci monete e frammenti!) e la Guida.']];
   for(let i=0;i<steps.length;i++){ const [sel,html]=steps[i], el=sel?document.querySelector(sel):null; if(sel&&!el)continue;
-    if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); await sleep(450); }
+    if(el){ el.scrollIntoView({block:'center'}); await sleep(120); } // scorrimento immediato: con quello lento il riquadro restava fuori schermo
     if(!await tutStep(html,el,i,steps.length))break; }
   window.scrollTo({top:0,behavior:'smooth'}); document.querySelector('.home-panel')?.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2879,7 +2898,8 @@ function tutorial(key,html,sel){
   if(window.DEMO||S.tut[key]||S.cleared>0&&key!=='never'&&!/^(m_|intent|d_)/.test(key))return Promise.resolve();
   S.tut[key]=1; save();
   return new Promise(res=>{
-    const t=sel?document.querySelector(sel):null, r=tutRect(t);
+    const t=sel?document.querySelector(sel):null; if(t){ const q=t.getBoundingClientRect(); if(q.height<innerHeight*.6&&(q.bottom>innerHeight||q.top<0))t.scrollIntoView({block:'center'}); }
+    const r=tutRect(t);
     const ov=document.createElement('div'); ov.className='tut';
     const hole=r?`<div class="tut-hole" style="left:${r.left-8}px;top:${r.top-8}px;width:${r.width+16}px;height:${r.height+16}px"></div>`:'<div class="tut-dim"></div>';
     const below=r?r.top<window.innerHeight/2:true;
@@ -3187,9 +3207,9 @@ async function recruit(){
   if(free)S.freeCap--; else S.gold-=c.cost; missionEv('cap');
   const tier=S.capSel||0, d=pickByRarity(c.w), isNew=grantWarrior(d.id,tier), o=S.owned[d.id]; save();
   const btn=document.getElementById('capBtn'); btn.disabled=true;
-  const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); sfx('pop');
+  const cap=document.getElementById('cap'); cap.classList.add('shake'); sfx('rattle'); await sleep(900); if(!document.getElementById('machine'))return; sfx('pop'); // se nel frattempo è uscito, il guerriero è già salvato
   cap.classList.remove('shake'); cap.classList.add('open'); await sleep(350);
-  const m=document.getElementById('machine');
+  const m=document.getElementById('machine'); if(!m)return;
   m.innerHTML=`<div class="capwrap" style="height:auto;width:auto"><div class="rays"></div>
       <div class="reveal">${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}
       <div class="stamp ${isNew?'new':'dup'}">${isNew?'NUOVO!':'+'+Math.round(RARITY[d.rar].sh*CAP_TIER[tier].sh)+' frammenti'}</div>${isNew&&tier?`<div class="captier">${tier===2?'🏅 Veterano':'⭐ Già allenato'}<span>Grado ${o.grade} · Lv ${o.lvl}</span></div>`:''}${rarBadge(d)}</div></div>
