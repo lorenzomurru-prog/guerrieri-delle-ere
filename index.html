@@ -2146,7 +2146,8 @@ const ARENAS=['altopiano2','fiume','neve','autunno']; // arene nella natura, a r
 const KIND_TXT={dmg:'Colpo',all:'Colpisce anche la panchina',heal:'Cura la squadra',stun:'Stordisce',drain:'Ruba vita',combo:'3 colpi rapidi',burn:'Brucia per 3 turni',shield:'Scudo sul prossimo colpo',rage:'Furia: +40% attacco'};
 // precarica le immagini
 // caricamento furbo: subito solo quello che serve, il resto con calma quando il telefono è libero
-const whenIdle=(fn,ms=2500)=>setTimeout(()=>{ (typeof requestIdleCallback!=='undefined'?requestIdleCallback:f=>setTimeout(f,1))(fn); },ms);
+// i download di scorta aspettano che il video d'apertura sia finito, per non rubargli la rete
+const whenIdle=(fn,ms=2500)=>setTimeout(function go(){ if(document.querySelector('.intro-vid'))return setTimeout(go,800); (typeof requestIdleCallback!=='undefined'?requestIdleCallback:f=>setTimeout(f,1))(fn); },ms);
 const preImg=src=>{const i=new Image(); i.decoding='async'; i.src=src; return i;};
 function preloadSoon(){ if(typeof S==='undefined'||!S.owned)return; Object.keys(S.owned).forEach(id=>{const d=byId(id); if(d&&!d.emo&&!d.heroH)preImg(`assets/warriors/${d.art||id}.webp`);}); }
 whenIdle(()=>{ const ids=ROSTER.filter(d=>!d.emo).map(d=>d.id); let k=0; const step=()=>{ ids.slice(k,k+8).forEach(id=>preImg(`assets/warriors/${id}.webp`)); k+=8; if(k<ids.length)whenIdle(step,400); }; step(); },6000);
@@ -2554,7 +2555,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=6`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=7`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -3361,7 +3362,7 @@ function grassInit(arena){
 function renderBattle(){ if(B)[...(B.allies||[]),...(B.enemies||[])].forEach(f=>f.d&&f.d.heroH&&heroPosePreload(f.d.heroH));
   try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
   screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga','Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',fuga)">🏳️ Fuga</button>
-    <span class="disp" style="font-size:20px">${B.boss?'👑 BOSS ':'Battaglia '}${B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
+    <span class="disp" style="font-size:20px">${B.mode==='pvp'?'Sfida a due':B.mode==='friend'?'Sfida amico':B.mode==='daily'?'Sfida del giorno':B.mode==='tower'?'Piano '+B.floor:(B.boss?'👑 BOSS ':'Battaglia ')+B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
     <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
       <div class="arena"><div class="fa" id="slotA"></div><div class="fa enemy" id="slotE"></div></div><canvas id="grass"></canvas><canvas id="fx"></canvas>
@@ -6184,7 +6185,7 @@ const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}c
 window.addEventListener('hashchange',()=>location.reload());
 // video d'apertura: parte da solo (senza audio finché non si tocca 🔊), si può saltare; alla fine la pagina iniziale
 // video d'apertura: partono a turno, uno diverso a ogni apertura (per aggiungerne uno: mettilo in assets/video/ e qui)
-const INTRO_VIDEOS=['assets/video/intro.mp4?v=1'];
+const INTRO_VIDEOS=['assets/video/intro.mp4?v=2'];
 let INTRO_VIDEO=null; try{ const k=+(localStorage.getItem('gde-intro')||0); INTRO_VIDEO=INTRO_VIDEOS[k%INTRO_VIDEOS.length]; localStorage.setItem('gde-intro',(k+1)%INTRO_VIDEOS.length); }catch(e){ INTRO_VIDEO=INTRO_VIDEOS[0]; }
 function introVideo(next){ if(!INTRO_VIDEO||window.DEMO)return next();
   const ov=document.createElement('div'); ov.className='intro-vid';
