@@ -1976,7 +1976,7 @@ const NUOVI=[
    moves:[M('Mjöllnir',1,'dmg'),M('Lancio del Martello',1.7,'dmg',3),U('Ira del Tuono',.95,'all',4,'tuono')]},
   {id:'loki',name:'Loki',emo:'🦊',era:'Mito norreno',type:'FIRE',r:'RAP',s:[3,4,2,2,4],rar:'L',w:'quick',
    bio:"Il dio dell'inganno dei miti del Nord: furbo e dispettoso, sapeva cambiare aspetto e diventare qualunque animale.",
-   p:["Dio dell'inganno",'Schiva il 18% dei colpi.'],quote:"Era solo uno scherzo… forse.",fx:{t:'rain',p:'fire',n:22},
+   p:["Dio dell'inganno",'Schiva il 15% dei colpi.'],quote:"Era solo uno scherzo… forse.",fx:{t:'rain',p:'fire',n:22},
    moves:[M('Pugnali Gemelli',1,'dmg'),M('Fiamma Ingannatrice',.85,'burn',3),U('Mille Volti',1.2,'dmg',4,'millevolti')]},
   {id:'serse',name:'Serse',emo:'👑',era:'Persia · 519–465 a.C.',type:'FIRE',r:'STR',s:[2,4,3,4,2],rar:'E',w:'spear',
    bio:"Il Gran Re di Persia che guidò un esercito immenso contro la Grecia e fece costruire un ponte di barche sul mare.",
@@ -1993,15 +1993,15 @@ const NUOVI=[
   {id:'napoleone',name:'Napoleone',emo:'🎩',era:'Francia · 1769–1821',type:'FIRE',r:'STR',s:[3,5,2,3,2],rar:'L',w:'sword',
    bio:"Generale e poi imperatore dei francesi: vinse battaglie in tutta Europa grazie alla sua abilità di stratega.",
    p:['Artiglieria','Le sue mosse che colpiscono tutti i nemici fanno +30% danni.'],quote:"Impossibile non è una parola francese!",fx:{t:'rain',p:'fire',n:26},
-   moves:[M("Sciabola dell'Imperatore",1,'dmg'),M('Grande Batteria',.85,'all',3),U('Il Sole di Austerlitz',1.5,'dmg',4,'austerlitz')]},
+   moves:[M("Sciabola dell'Imperatore",1,'dmg'),M('Grande Batteria',.95,'all',3),U('Il Sole di Austerlitz',1.75,'dmg',4,'austerlitz')]},
   {id:'vercingetorige',name:'Vercingetorige',emo:'🐗',era:'Gallia · 82–46 a.C.',type:'AIR',r:'ASS',s:[4,2,3,4,2],rar:'E',w:'sword',
    bio:"Il giovane capo che riunì le tribù dei Galli contro Giulio Cesare e lo sconfisse a Gergovia.",
-   p:['Unì le tribù','+10% danni per ogni compagno vivo di un elemento diverso dal suo.'],quote:"Uniti, nessuno ci può fermare!",fx:{t:'stampede',e:'🐎',n:4,ride:true},
-   moves:[M('Spada Lunga',1,'dmg'),M('Carica dei Galli',.8,'all',3),U('La Rivolta di Gergovia',1.4,'dmg',4,'gergovia')]},
+   p:['Unì le tribù','+10% danni, più un altro 10% per ogni compagno vivo di un elemento diverso dal suo.'],quote:"Uniti, nessuno ci può fermare!",fx:{t:'stampede',e:'🐎',n:4,ride:true},
+   moves:[M('Spada Lunga',1,'dmg'),M('Carica dei Galli',.8,'all',3),U('La Rivolta di Gergovia',1.65,'dmg',4,'gergovia')]},
   {id:'brianboru',name:'Brian Boru',emo:'☘️',era:'Irlanda · 941–1014',type:'WATER',r:'SOS',s:[3,3,3,4,2],rar:'E',w:'sword',
    bio:"Il re che riunì tutta l'Irlanda sotto una sola corona e fermò i vichinghi nella battaglia di Clontarf.",
-   p:["L'arpa del re","All'inizio di ogni suo turno in campo recupera il 4% della vita."],quote:"Un'isola sola, un re solo!",fx:{t:'wave'},
-   moves:[M('Spada del Re',1,'dmg'),M("L'Arpa d'Irlanda",0,'heal',4),U('La Battaglia di Clontarf',1.15,'all',4,'clontarf')]},
+   p:["L'arpa del re","All'inizio di ogni suo turno in campo recupera il 2% della vita."],quote:"Un'isola sola, un re solo!",fx:{t:'wave'},
+   moves:[M('Spada del Re',1,'dmg'),M("L'Arpa d'Irlanda",0,'heal',4),U('La Battaglia di Clontarf',1.05,'all',4,'clontarf')]},
   {id:'shango',name:'Shango',emo:'⚡',era:'Dio del tuono · mito yoruba (Nigeria)',type:'BOLT',r:'ASS',s:[4,4,2,3,2],rar:'E',w:'heavy',
    bio:"Il dio del tuono e del fulmine del popolo yoruba: secondo il mito fu un potente re della città di Oyo.",
    p:['Signore del tuono','I suoi colpi critici fanno più male (×1,75 invece di ×1,5).'],quote:"Il mio tamburo è il tuono!",fx:{t:'bolt'},
@@ -2246,7 +2246,7 @@ const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class=
 const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}</span>`;
 // --- formule ---
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
-const DODGE_P={loki:.18,hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
+const DODGE_P={loki:.15,hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
 const wxDodge=()=>{const W=weatherNow(); return W&&W.dodge||0;};
 const dodgeChance=t=>synOf(t.side).dodge+wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||(t.d.hero&&DODGE_P[t.d.pas])||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
@@ -2258,7 +2258,7 @@ function passiveOut(a,t,m,mi){
   if(hasP(a,'serse')&&t.d.type==='WATER')k*=1.3;
   if(hasP(a,'bolivar')&&(t.d.rar==='L'||t.d.monster))k*=1.25;
   if(hasP(a,'napoleone')&&m&&m.k==='all')k*=1.3;
-  if(hasP(a,'vercingetorige'))k*=1+.1*team.filter(f=>f!==a&&f.hp>0&&f.d.type!==a.d.type).length;
+  if(hasP(a,'vercingetorige'))k*=1.1+.1*team.filter(f=>f!==a&&f.hp>0&&f.d.type!==a.d.type).length;
   if(hasP(a,'spartaco'))k*=1+.2*team.filter(f=>f.hp<=0).length;
   if(hasP(a,'boudicca')&&a.vendetta)k*=1.3;
   if(hasP(a,'shaka')&&a.hp/a.maxHp>t.hp/t.maxHp)k*=1.25;
@@ -2759,7 +2759,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=12`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=13`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -4209,11 +4209,11 @@ const UNIQ={
   liberta:{s:'Furia a tutta la squadra',d:"Il grido del Libertador: tutta la squadra entra in furia per 3 turni e Bolívar recupera il 10% della vita.",
     *run(A){ yield A.v.aura('#7fd0ff'); A.alive(A.friends).forEach(f=>{f.rage=Math.max(f.rage||0,4);}); A.heal(A.actor,A.actor.maxHp*.1); A.v.float(A.actor,'💢 LIBERTÀ!','#7fd0ff'); }},
   austerlitz:{s:'Cannonata che incendia',d:"I cannoni sparano tutti insieme mentre il sole buca la nebbia: un colpo fortissimo che lascia il nemico in fiamme.",
-    *run(A){ yield A.v.cast(); A.v.banner('IL SOLE DI AUSTERLITZ!','#ffb03a'); yield A.v.icon(A.actor,'☀️',800); A.v.boom(A.t); A.hit(A.t,1.5); A.burn(A.t,.25); }},
+    *run(A){ yield A.v.cast(); A.v.banner('IL SOLE DI AUSTERLITZ!','#ffb03a'); yield A.v.icon(A.actor,'☀️',800); A.v.boom(A.t); A.hit(A.t,1.75); A.burn(A.t,.25); }},
   gergovia:{s:'Colpo forte e scudi spezzati',d:"Il grido di guerra dei Galli: spezza lo scudo del nemico e lo colpisce con tutta la sua forza.",
-    *run(A){ yield A.v.roar(); const dx=yield A.v.dash(); A.t.shield=0; yield A.v.strike(dx); A.hit(A.t,1.4); A.v.quake(); yield A.v.home(dx); }},
-  clontarf:{s:'Colpisce tutti e cura la squadra',d:"A Clontarf il mare respinse gli invasori: un'onda colpisce tutti i nemici e la squadra recupera l'8% della vita.",
-    *run(A){ yield A.v.cast(); yield A.v.run('🌊'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.15:.6); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.08)); }},
+    *run(A){ yield A.v.roar(); const dx=yield A.v.dash(); A.t.shield=0; yield A.v.strike(dx); A.hit(A.t,1.65); A.v.quake(); yield A.v.home(dx); }},
+  clontarf:{s:'Colpisce tutti e cura la squadra',d:"A Clontarf il mare respinse gli invasori: un'onda colpisce tutti i nemici e la squadra recupera il 5% della vita.",
+    *run(A){ yield A.v.cast(); yield A.v.run('🌊'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.05:.55); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.05)); }},
   tamburi:{s:'Colpisce e stordisce',d:"I tamburi sacri di Oyo rimbombano come tuoni: colpisce il nemico e lo stordisce.",
     *run(A){ yield A.v.cast(); A.v.banner('I TAMBURI DI OYO!','#ffe14a'); yield A.v.icon(A.actor,'🥁',900); A.v.quake(); A.v.burst(A.t,1.3); A.hit(A.t,1.1);
       if(A.t.hp>0&&A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){A.t.stun=1; A.v.float(A.t,'⚡ STORDITO!','#ffe14a');} }},
@@ -4573,7 +4573,7 @@ function statusTick(side){
     if(hasP(cur,'crono')&&cur.hp>0&&cur.onField>0&&cur.onField%5===0){ const foe=act(side==='A'?'E':'A'); if(foe&&foe.hp>0&&!hasP(foe,'fenrir')&&!hasP(foe,'bodhidharma')){foe.stun=1; foe.stone=0;} }
     { const rg=synOf(side).regen; if(rg&&cur&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.max(1,Math.round(cur.maxHp*rg)); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);} }
     if(hasP(cur,'shaolin')&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.round(cur.maxHp*.02); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
-    if(hasP(cur,'brianboru')&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.round(cur.maxHp*.04); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
+    if(hasP(cur,'brianboru')&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.round(cur.maxHp*.02); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
     if(hasP(cur,'uccello')&&cur.hp>0){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){const h=Math.round(w.maxHp*.02); w.hp=Math.min(w.maxHp,w.hp+h); out.push([w,h]);}}
     if(hasP(cur,'merlino')&&cur.hp>0&&cur.onField>0&&cur.onField%3===0){ const q=Math.floor(Math.random()*3);
       if(q===0){const h=Math.round(cur.maxHp*.1); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
