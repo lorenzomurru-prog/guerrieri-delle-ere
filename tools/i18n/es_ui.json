@@ -742,5 +742,14 @@
 "Comincia": "Empieza",
 "Ora tocca a": "Ahora le toca a",
 "Quale elemento lo batte?": "¿Qué elemento lo vence?",
-"Caricamento…": "Cargando…"
+"Caricamento…": "Cargando…",
+"Tre arcieri ti tirano da sinistra, da destra e dall'alto. Hai 3 vite e 28 frecce da parare: quelle infuocate sono più veloci e valgono doppio. Ti servono 20 punti!": "Tres arqueros te disparan por la izquierda, por la derecha y desde arriba. Tienes 3 vidas y 28 flechas que parar: las de fuego son más rápidas y valen el doble. ¡Necesitas 20 puntos!",
+"Metti in fila tre figure del tuo guerriero prima dell'avversario. Si giocano 3 partite, ogni volta con personaggi diversi: vincere vale 2 punti, pareggiare 1. Ti servono 4 punti!": "Pon en fila tres figuras de tu guerrero antes que el rival. Se juegan 3 partidas, cada vez con personajes distintos: ganar vale 2 puntos, empatar 1. ¡Necesitas 4 puntos!",
+"Tocca una casella vuota per metterci il tuo guerriero.": "Toca una casilla vacía para poner a tu guerrero.",
+"Duello degli elementi": "Duelo de los elementos",
+"Gli avversari ti corrono incontro: lancia l'elemento che li batte prima che ti raggiungano! Hai 3 vite, fermane 10 su 14.": "Los rivales corren hacia ti: ¡lanza el elemento que los vence antes de que te alcancen! Tienes 3 vidas, detén a 10 de 14.",
+"Acqua batte Fuoco, Fuoco batte Aria, Aria batte Fulmine, Fulmine batte Acqua.": "Agua vence a Fuego, Fuego vence a Aire, Aire vence a Rayo, Rayo vence a Agua.",
+"Non funziona!": "¡No funciona!",
+"COLPITO!": "¡TOCADO!",
+"PARATA! +2": "¡PARADA! +2"
 }
