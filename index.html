@@ -5627,7 +5627,7 @@ const DAILY_RULES=[
   {id:'tempo',ic:'⏳',n:'Tempo instabile',d:'A volte le mosse speciali si ricaricano prima.',time:1}];
 const todayKey=()=>new Date().toISOString().slice(0,10);
 // le sfide del giorno girano: battaglie con una regola speciale, ondate di guerrieri da battere di fila e giochi di tiro
-const DAILY_CYCLE=['battle','arco','intruso','gaunt','memoria','battle','ascia','scudi','elmi','gaunt','shuriken','imboscata','puzzle','battle','sagoma','tris','prima','gaunt','elementi','sequenza','forza4'];
+const DAILY_CYCLE=['battle','arco','intruso','memoria','battle','ascia','scudi','elmi','shuriken','imboscata','puzzle','battle','sagoma','tris','prima','elementi','sequenza','forza4'];
 const GAUNTS=[{id:'legionario',n:20,ic:'🛡️',t:'Sconfiggi 20 legionari di fila'},{id:'vichingo',n:15,ic:'🪓',t:'Sconfiggi 15 berserker vichinghi di fila'},
   {id:'samurai',n:12,ic:'⚔️',t:'Sconfiggi 12 samurai di fila'},{id:'zulu',n:18,ic:'🛡️',t:'Sconfiggi 18 guerrieri zulu di fila'},{id:'mongolo',n:18,ic:'🏹',t:'Sconfiggi 18 arcieri mongoli di fila'}];
 let PROVA_DAILY=null;
@@ -6056,13 +6056,12 @@ const MINI={
   forza4:{ic:'🔴',n:"Forza quattro dei guerrieri",d:"Fai cadere le tue figure nelle colonne e mettine quattro in fila prima dell'avversario. Vincere vale 2 punti, 3 se vinci in 10 mosse o meno.",how:"Tocca una colonna per farci cadere il tuo guerriero.",bg:'labirinto',smart:.75,fast:10,goal:2,top:3,play:fourGame}};
 let PROVA_GIOCHI=false; // si accende aprendo il gioco con #giochi in fondo all'indirizzo
 const miniStars=(m,score)=>score>=m.top?3:score>=m.goal?2:score>=m.goal*.5?1:0;
-function provaPercorso(i){ if(!S.team||!S.team.length)return askBox('Percorso a ostacoli','Per provarlo serve una squadra: apri prima il gioco normale e crea il tuo eroe.','Ok',()=>{}); PROVA_DAILY={kind:'gaunt',g:GAUNTS[i]}; dailyScreen(); }
 function miniScreen(){ S.mini=S.mini||{}; PROVA_DAILY=null;
   const cards=Object.keys(MINI).map(id=>{ const m=MINI[id], b=S.mini[id]||0, st=b?miniStars(m,b):0;
     return `<button class="mn-card" style="--bg:url(assets/arenas/${m.bg}.webp)" onclick="miniPlay('${id}')"><span class="mn-ic">${m.ic}</span><b>${m.n}</b>
       <span class="mn-st">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">⭐</i>`).join('')}</span><small>${b?`🏅 Record: ${b}`:'Mai giocato'}</small>${PROVA_GIOCHI?`<small class="mn-pr">⭐⭐ ${m.goal} punti · ⭐⭐⭐ ${m.top} punti</small>`:''}</button>`; }).join('');
   screen(`${hdr('Minigiochi')}<div class="wrap"><div class="subt">Gioca quante volte vuoi e batti il tuo record! Ogni tanto uno di questi giochi capita come Sfida del giorno.</div><div class="mn-grid">${cards}</div>
-    ${PROVA_GIOCHI?`<div class="subt" style="margin-top:14px"><b>Percorso a ostacoli</b> (in prova non dà premi)</div><div class="rbtns" style="flex-wrap:wrap">${GAUNTS.map((g,i)=>`<button class="btn small" onclick="provaPercorso(${i})">${g.ic} ${g.n} × ${byId(g.id).name}</button>`).join('')}</div><div class="subt" style="margin-top:14px">🧪 Pagina di prova: qui vedi anche quanti punti servono per 2 e 3 stelle.</div><div class="rbtns"><button class="btn small ghost" onclick="S.mini={};save();miniScreen()">Azzera i record</button></div>`:''}</div>`); }
+    ${PROVA_GIOCHI?`<div class="subt" style="margin-top:14px">🧪 Pagina di prova: qui vedi anche quanti punti servono per 2 e 3 stelle.</div><div class="rbtns"><button class="btn small ghost" onclick="S.mini={};save();miniScreen()">Azzera i record</button></div>`:''}</div>`); }
 function miniPlay(id){ const m=MINI[id]; if(!m)return; document.querySelectorAll('.overlay').forEach(e=>e.remove()); sfx('click');
   m.play(m,score=>{ S.mini=S.mini||{}; const old=S.mini[id]||0, rec=score>old; if(rec)S.mini[id]=score; save(); const st=miniStars(m,score); sfx(st>=2?'victory':st?'coin':'defeat'); miniScreen();
     resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${st?'':'lose'}">${rec&&old?'NUOVO RECORD!':st>=3?'FANTASTICO!':st===2?'BRAVO!':st?'CI SEI QUASI!':'RIPROVA!'}</div>
