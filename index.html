@@ -1002,7 +1002,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .mn-ic{font-size:44px;line-height:1;filter:drop-shadow(0 4px 3px #000a)}
 .mn-card b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:17px;line-height:1.05;text-shadow:0 2px 0 #000a}
 .mn-card small{font:800 12px Nunito,sans-serif;opacity:.95}
-.mn-st i{font-style:normal;font-size:15px}.mn-st i.off{filter:grayscale(1) brightness(.5)}
+.mn-pr{color:#ffe9a8;font-size:11px!important}.mn-st i{font-style:normal;font-size:15px}.mn-st i.off{filter:grayscale(1) brightness(.5)}
 .iv-wait{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;color:#fff;font:800 18px Nunito,sans-serif;text-shadow:0 2px 6px #000;animation:ivW 1s ease-in-out infinite alternate;pointer-events:none}@keyframes ivW{from{opacity:.45}to{opacity:1}}
 .rot-tip{position:fixed;left:50%;top:12px;translate:-50% 0;z-index:70;display:flex;gap:12px;align-items:center;max-width:min(340px,92vw);padding:10px 14px;border-radius:16px;background:linear-gradient(#3a2a7a,#241a52);border:3px solid #ffc23a;box-shadow:0 6px 0 #0006;color:#fff;font:700 14px Nunito,sans-serif;animation:rotIn .4s cubic-bezier(.3,1.5,.5,1)}
 .rot-tip b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:17px;color:#ffd84a}.rot-tip.out{opacity:0;transition:opacity .4s}
@@ -5635,6 +5635,7 @@ function dailyResult(win,extra=''){
 // ---------- minigiochi: pezzi in comune ----------
 // le figure dei minigiochi si caricano subito (non «quando servono»), così non restano vuote dietro le carte o i barili
 const mgImg=d=>warriorImg(d).replace('loading="lazy"','loading="eager"');
+const mgHero=()=>HERO_D||byId((S.team||[])[0])||byId('leonida');
 const mgFloat=(F,x,y,txt,col)=>{ const f=document.createElement('div'); f.className='tg-f'; f.textContent=txt; f.style.left=x+'px'; f.style.top=y+'px'; if(col)f.style.color=col; F.appendChild(f); setTimeout(()=>f.remove(),800); };
 // schegge che schizzano via dal punto colpito: emoji oppure colori (#...)
 const mgBurst=(F,x,y,bits,n=8)=>{ for(let i=0;i<n;i++){ const p=document.createElement('i'), b=bits[i%bits.length]; p.className='mg-bit'; if(b[0]==='#'){p.classList.add('dot'); p.style.background=b;} else p.textContent=b;
@@ -5665,7 +5666,7 @@ function mgCount(G,fn){ const c=document.createElement('div'); c.className='mg-c
 function throwGame(cfg,onEnd){
   const G=mgFrame(cfg,'tg-'+cfg.tgt), ov=G.ov, F=G.F;
   if(cfg.bg==='vulcano'){ const e=document.createElement('div'); e.className='tg-embers'; ov.insertBefore(e,ov.querySelector('.tg-hud')); }
-  const me=document.createElement('div'); me.className='tg-me'; me.innerHTML=HERO_D?mgImg(HERO_D):({arrow:'🏹',axe:'🪓',star:'🌟'})[cfg.proj]; ov.appendChild(me);
+  const me=document.createElement('div'); me.className='tg-me'; me.innerHTML=mgImg(mgHero()); ov.appendChild(me);
   let shots=cfg.shots, flying=0, last=performance.now(), cool=0, streak=0; const T=[];
   const BITS={target:['#e8312a','#fff','#8a5a2a','#ffe14a'],apple:['🍃','#e8312a','#ffe9a8','#e8312a'],lantern:['✨','#ffb03a','#ff6a1a','#ffe14a']}[cfg.tgt];
   const hud=()=>G.hud(`${cfg.ic} × ${shots}`,shots<=3&&shots>0); hud();
@@ -5723,8 +5724,8 @@ function memoryGame(cfg,onEnd){
 // ---------- imboscata: i nemici spuntano dai barili ----------
 function ambushGame(cfg,onEnd){
   const G=mgFrame(cfg,'mg-amb'), F=G.F; let left=cfg.secs, last=0, nextAt=0, run=false;
-  let foes=['legionario','vichingo','samurai','mongolo','zulu'].map(byId).filter(d=>d&&!d.emo); if(!foes.length)foes=ROSTER.filter(d=>!d.emo&&!d.heroH&&!S.team.includes(d.id)).slice(0,5);
-  const pals=S.team.map(id=>id==='eroe'?HERO_D:byId(id)).filter(Boolean);
+  let foes=['legionario','vichingo','samurai','mongolo','zulu'].map(byId).filter(d=>d&&!d.emo); if(!foes.length)foes=ROSTER.filter(d=>!d.emo&&!d.heroH&&!(S.team||[]).includes(d.id)).slice(0,5);
+  let pals=(S.team||[]).map(id=>id==='eroe'?HERO_D:byId(id)).filter(Boolean); if(!pals.length)pals=[mgHero()];
   const grid=document.createElement('div'); grid.className='am-grid'; F.appendChild(grid);
   const hud=()=>G.hud(`⏱️ ${Math.max(0,Math.ceil(left))}`,left<=5); hud();
   const HS=Array.from({length:9},()=>{ const el=document.createElement('div'); el.className='am-h'; el.innerHTML='<div class="am-pop"></div><div class="am-barrel"></div>'; grid.appendChild(el); return {el,pop:el.querySelector('.am-pop'),kind:null,until:0}; });
@@ -5745,7 +5746,7 @@ function ambushGame(cfg,onEnd){
 // ---------- muro di scudi: gira lo scudo verso le frecce ----------
 function shieldWallGame(cfg,onEnd){
   const G=mgFrame(cfg,'mg-shd'), F=G.F; let lives=3, dir='U', sent=0, last=0, nextAt=0, lastArr=0, run=false; const A=[];
-  F.innerHTML=`<div class="sh-hint L">◀</div><div class="sh-hint R">▶</div><div class="sh-hint U">▲</div><div class="sh-me d-U">${mgImg(HERO_D||byId(S.team[0]))}<div class="sh-shield">🛡️</div></div>`;
+  F.innerHTML=`<div class="sh-hint L">◀</div><div class="sh-hint R">▶</div><div class="sh-hint U">▲</div><div class="sh-me d-U">${mgImg(mgHero())}<div class="sh-shield">🛡️</div></div>`;
   const me=F.querySelector('.sh-me'); const hud=()=>G.hud(`${'❤️'.repeat(lives)}${'🖤'.repeat(3-lives)} · 🏹 ${cfg.total-sent+A.length}`,lives===1); hud();
   const W=()=>F.clientWidth, H=()=>F.clientHeight, cx=()=>W()/2, cy=()=>H()*.56;
   const turn=d=>{ if(!run||G.over||d===dir)return; dir=d; me.className='sh-me d-'+d; sfx('click'); F.querySelectorAll('.sh-hint').forEach(h=>h.classList.toggle('on',h.classList.contains(d))); };
@@ -5786,7 +5787,7 @@ function shadowGame(cfg,onEnd){
 // ---------- tris: tre facce del tuo eroe in fila ----------
 function trisGame(cfg,onEnd){
   const G=mgFrame(cfg,'mg-tris'), F=G.F; let round=0, board=[], lock=true, foe=null;
-  const me=HERO_D||byId(S.team[0]), foes=ROSTER.filter(d=>!d.emo&&!d.heroH&&!S.team.includes(d.id)).sort(()=>Math.random()-.5);
+  const me=mgHero(), foes=ROSTER.filter(d=>!d.emo&&!d.heroH&&d!==me&&!(S.team||[]).includes(d.id)).sort(()=>Math.random()-.5);
   const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const win=b=>LN.find(l=>b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])||null;
   const hud=()=>G.hud(`🎲 ${Math.min(round,cfg.rounds)}/${cfg.rounds}`), cells=()=>[...F.querySelectorAll('.tr-c')];
@@ -5839,12 +5840,14 @@ const MINI={
   tris:{ic:'⭕',n:'Tris dei guerrieri',d:"Metti in fila tre figure del tuo eroe prima dell'avversario. Si giocano 3 partite: vincere vale 2 punti, pareggiare 1. Ti servono 4 punti!",how:'Tocca una casella vuota per metterci il tuo eroe.',bg:'camelot',rounds:3,smart:.7,goal:4,top:6,play:trisGame},
   elementi:{ic:'🔥',n:'Sfida degli elementi',d:"Acqua batte Fuoco, Fuoco batte Aria, Aria batte Fulmine, Fulmine batte Acqua. 12 avversari, 4 secondi l'uno: ti servono 9 risposte giuste!",how:"Guarda l'elemento dell'avversario e tocca quello che lo batte.",bg:'isola',rounds:12,secs:4,goal:9,top:12,play:elementGame},
   sagoma:{ic:'👤',n:'Chi si nasconde?',d:'Riconosci il guerriero dalla sagoma. 10 domande: ti servono 7 risposte giuste!',how:'Sotto la sagoma leggi da dove viene: poi tocca il nome giusto.',bg:'tempo',rounds:10,goal:7,top:10,play:shadowGame}};
+let PROVA_GIOCHI=false; // si accende aprendo il gioco con #giochi in fondo all'indirizzo
 const miniStars=(m,score)=>score>=m.top?3:score>=m.goal?2:score>=m.goal*.5?1:0;
 function miniScreen(){ S.mini=S.mini||{};
   const cards=Object.keys(MINI).map(id=>{ const m=MINI[id], b=S.mini[id]||0, st=b?miniStars(m,b):0;
     return `<button class="mn-card" style="--bg:url(assets/arenas/${m.bg}.webp)" onclick="miniPlay('${id}')"><span class="mn-ic">${m.ic}</span><b>${m.n}</b>
-      <span class="mn-st">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">⭐</i>`).join('')}</span><small>${b?`🏅 Record: ${b}`:'Mai giocato'}</small></button>`; }).join('');
-  screen(`${hdr('Minigiochi')}<div class="wrap"><div class="subt">Gioca quante volte vuoi e batti il tuo record! Ogni tanto uno di questi giochi capita come Sfida del giorno.</div><div class="mn-grid">${cards}</div></div>`); }
+      <span class="mn-st">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">⭐</i>`).join('')}</span><small>${b?`🏅 Record: ${b}`:'Mai giocato'}</small>${PROVA_GIOCHI?`<small class="mn-pr">⭐⭐ ${m.goal} punti · ⭐⭐⭐ ${m.top} punti</small>`:''}</button>`; }).join('');
+  screen(`${hdr('Minigiochi')}<div class="wrap"><div class="subt">Gioca quante volte vuoi e batti il tuo record! Ogni tanto uno di questi giochi capita come Sfida del giorno.</div><div class="mn-grid">${cards}</div>
+    ${PROVA_GIOCHI?`<div class="subt" style="margin-top:14px">🧪 Pagina di prova: qui vedi anche quanti punti servono per 2 e 3 stelle.</div><div class="rbtns"><button class="btn small ghost" onclick="S.mini={};save();miniScreen()">Azzera i record</button></div>`:''}</div>`); }
 function miniPlay(id){ const m=MINI[id]; if(!m)return; document.querySelectorAll('.overlay').forEach(e=>e.remove()); sfx('click');
   m.play(m,score=>{ S.mini=S.mini||{}; const old=S.mini[id]||0, rec=score>old; if(rec)S.mini[id]=score; save(); const st=miniStars(m,score); sfx(st>=2?'victory':st?'coin':'defeat'); miniScreen();
     resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${st?'':'lose'}">${rec&&old?'NUOVO RECORD!':st>=3?'FANTASTICO!':st===2?'BRAVO!':st?'CI SEI QUASI!':'RIPROVA!'}</div>
@@ -6482,6 +6485,7 @@ function titleScreen(){
 // avvio: si può aprire direttamente una schermata con #mappa, #squadra, #capsule, #guida, #battaglia-N
 function boot(){ startTranslator(); const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
+  if(h==='giochi'||h.startsWith('giochi-')){ PROVA_GIOCHI=true; miniScreen(); const k=h.split('-')[1]; if(MINI[k])miniPlay(k); return; }
   if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='collezioni'){collScreen();return;} if(h==='missioni'){missScreen();return;} if(h==='duesfida'){pvpSetup();return;}
   if(h==='mappa')worldScreen(); else if(h==='mondi')globeScreen(); else if(h.startsWith('mondo-'))worldScreen(+h.split('-')[1]-1); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
