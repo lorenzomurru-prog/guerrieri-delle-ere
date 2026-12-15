@@ -914,10 +914,96 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tg-axe::before{content:"🪓";position:absolute;left:-20px;top:-20px;font-size:40px}
 .tg-star::before{content:"✴️";position:absolute;left:-16px;top:-16px;font-size:32px}
 .tg-p.miss{transition:opacity .35s;opacity:0}
-.tg-f{position:absolute;z-index:5;translate:-50% -50%;font-family:"Lilita One",sans-serif;font-size:26px;color:#ffe14a;text-shadow:0 3px 0 #000;pointer-events:none;animation:tgF .8s ease-out forwards}
+.tg-f{position:absolute;z-index:5;translate:-50% -50%;font-family:"Lilita One",sans-serif;font-size:26px;color:#ffe14a;text-shadow:0 3px 0 #000;pointer-events:none;white-space:nowrap;animation:tgF .8s ease-out forwards}
 @keyframes tgF{to{translate:-50% -140%;opacity:0}}
 .tg-embers{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(circle,#ffb03a 0 2px,transparent 3px),radial-gradient(circle,#ff6a1a 0 1.5px,transparent 2.5px);background-size:120px 160px,90px 130px;animation:tgEm 6s linear infinite;opacity:.8}
 @keyframes tgEm{from{background-position:0 0,40px 0}to{background-position:30px -480px,0 -390px}}
+/* minigiochi: effetti in comune e giochi nuovi */
+.tg-me .wimg,.tg-me img{width:96px;height:96px;object-fit:contain}.tg-me{transform-origin:50% 100%}
+.tg-t b{display:grid;place-items:center;font-weight:400;animation:mgIn .3s ease-out both}
+.tg-apple .tg-t b{animation:mgIn .3s ease-out both,mgWob 1.6s ease-in-out .3s infinite alternate}
+.tg-lantern .tg-t b{filter:drop-shadow(0 0 10px #ffb03a)}
+@keyframes mgIn{from{scale:.2;opacity:0}60%{scale:1.15}to{scale:1;opacity:1}}
+@keyframes mgWob{from{rotate:-12deg}to{rotate:12deg}}
+.tg-sc.pop{animation:mgPop .3s ease-out}@keyframes mgPop{40%{scale:1.3}}
+.tg-st .low{border-color:#ff6a5a;color:#ffd0c8;animation:mgLow .45s ease-in-out infinite alternate}@keyframes mgLow{to{background:#a02018}}
+.mg-bit{position:absolute;left:0;top:0;z-index:5;margin:-10px 0 0 -10px;pointer-events:none;font-size:20px;line-height:1;font-style:normal;will-change:transform}
+.mg-bit.dot{width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:3px}
+.mg-ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;pointer-events:none;z-index:4;animation:mgRing .4s ease-out forwards}
+@keyframes mgRing{from{scale:.3;opacity:1}to{scale:1.5;opacity:0}}
+.mg-count{position:absolute;inset:0;z-index:6;display:grid;place-items:center;font-family:"Lilita One",sans-serif;font-size:110px;color:#ffe14a;text-shadow:0 6px 0 #000a;pointer-events:none}
+.mg-count.go{animation:mgCnt .55s ease-out both}@keyframes mgCnt{from{scale:2.2;opacity:0}40%{scale:1;opacity:1}to{scale:.9;opacity:.9}}
+.mg-mem::after,.mg-amb::after,.mg-shd::after,.mg-sil::after{background:linear-gradient(#000a,#0006 30%,#0006 70%,#000a)}
+/* memoria */
+.mm-grid{position:absolute;left:50%;top:48%;translate:-50% -50%;width:min(92vw,58vh,500px);display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mm-c{aspect-ratio:1/1.18;padding:0;border:none;background:none;perspective:600px;cursor:pointer}
+.mm-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .32s}
+.mm-c.open .mm-in{transform:rotateY(180deg)}
+.mm-b,.mm-f{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
+.mm-b{background:repeating-linear-gradient(45deg,#4a2f9a 0 10px,#3b2580 10px 20px);border:3px solid #ffc23a;font-size:30px;box-shadow:0 5px 0 #0006}
+.mm-f{transform:rotateY(180deg);background:linear-gradient(#fff6dc,#f1d9a0);border:3px solid #fff;box-shadow:0 5px 0 #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.mm-f .wimg{width:84%;height:74%;object-fit:contain}
+.mm-f small{font:800 10px Nunito,sans-serif;color:#3a2410;line-height:1.15;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-c.ok .mm-f{border-color:#7fffb0;background:linear-gradient(#e9ffe9,#b9f0c0);animation:mgPop .35s}
+.mm-c.no .mm-in{animation:mmNo .3s}@keyframes mmNo{25%{translate:-5px 0}75%{translate:5px 0}}
+/* imboscata */
+.am-grid{position:absolute;left:50%;top:52%;translate:-50% -50%;width:min(92vw,62vh,520px);display:grid;grid-template-columns:repeat(3,1fr);gap:44px 14px}
+.am-h{position:relative;aspect-ratio:1/1;cursor:pointer;touch-action:none}
+.am-barrel{position:absolute;left:8%;right:8%;bottom:0;height:56%;z-index:2;border-radius:16% 16% 22% 22%/20% 20% 26% 26%;background:linear-gradient(90deg,#4a2a0e,#9a6226 28%,#c08638 50%,#9a6226 72%,#4a2a0e);box-shadow:0 6px 0 #0006,inset 0 0 0 3px #3a1e08}
+.am-barrel::before,.am-barrel::after{content:"";position:absolute;left:-2%;right:-2%;height:11%;background:linear-gradient(#6a6f78,#3a3e46);border-radius:4px}
+.am-barrel::before{top:16%}.am-barrel::after{bottom:16%}
+.am-pop{position:absolute;left:4%;right:4%;bottom:40%;height:88%;z-index:1;display:grid;place-items:center;translate:0 55%;scale:.7;opacity:0;transition:translate .13s ease-out,scale .13s,opacity .1s;pointer-events:none}
+.am-pop .wimg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #000a)}
+.am-h.up .am-pop{translate:0 0;scale:1;opacity:1}
+.am-h.pal .am-pop::after{content:"💙";position:absolute;right:-2%;top:-8%;font-size:24px;animation:mgWob .5s ease-in-out infinite alternate}
+.am-h.bonk{animation:mgPop .2s}
+/* muro di scudi */
+.sh-me{position:absolute;left:50%;top:56%;width:130px;height:130px;margin:-65px 0 0 -65px;z-index:3}
+.sh-me>.wimg,.sh-me>img,.sh-me>:first-child{width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 6px 5px #000a)}
+.sh-me.hurt{animation:shHurt .3s}@keyframes shHurt{50%{filter:brightness(2.2) saturate(0) sepia(1) hue-rotate(-40deg)}}
+.sh-shield{position:absolute!important;left:50%;top:50%;width:auto!important;height:auto!important;font-size:54px;line-height:1;translate:-50% -50%;transition:transform .12s ease-out;filter:drop-shadow(0 3px 3px #000a)}
+.sh-me.d-U .sh-shield{transform:translate(0,-84px)}.sh-me.d-L .sh-shield{transform:translate(-78px,0)}.sh-me.d-R .sh-shield{transform:translate(78px,0)}
+.sh-arrow{position:absolute;left:0;top:0;z-index:2;width:54px;height:5px;margin:-2px 0 0 -46px;background:linear-gradient(90deg,#e8e0c8 0 18%,#8a5a2a 18% 86%,#c8ced8 86%);border-radius:2px;transform-origin:46px 2px;pointer-events:none;filter:drop-shadow(0 0 5px #fff8)}
+.sh-arrow::after{content:"";position:absolute;right:-9px;top:-5px;border:7px solid transparent;border-left:11px solid #dfe4ec}
+.sh-hint{position:absolute;z-index:1;display:grid;place-items:center;color:#fff;font-size:34px;opacity:.28;pointer-events:none;transition:opacity .15s,scale .15s}
+.sh-hint.on{opacity:.95;scale:1.25;color:#ffe14a}
+.sh-hint.L{left:6%;top:56%;translate:0 -50%}.sh-hint.R{right:6%;top:56%;translate:0 -50%}.sh-hint.U{left:50%;top:6%;translate:-50% 0}
+/* chi si nasconde? */
+.si-box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 14px 18px}
+.si-img{width:min(56vw,34vh,260px);aspect-ratio:1/1;display:grid;place-items:center;border-radius:26px;background:radial-gradient(circle,#fff6 0,#fff0 68%)}
+.si-img .wimg{width:100%;height:100%;object-fit:contain;transition:filter .45s;filter:drop-shadow(0 6px 6px #000a)}
+.si-img.dark .wimg{filter:brightness(0) drop-shadow(0 0 10px #fff9)}
+.si-era{font:800 15px Nunito,sans-serif;color:#fff;background:#0009;border-radius:999px;padding:4px 14px;text-align:center;min-height:14px}
+.si-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(94vw,460px)}
+.si-o{font-size:15px;padding:12px 6px;min-height:54px;line-height:1.1}
+.si-o.ok{background:linear-gradient(#5fd07a,#2a9a4a)!important;color:#fff!important}.si-o.no{background:linear-gradient(#f0705a,#b8301e)!important;color:#fff!important}
+/* tris */
+.tr-box{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 12px 16px}
+.tr-vs{display:flex;align-items:center;gap:16px;color:#fff}.tr-vs b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:26px;color:#ffe14a;text-shadow:0 3px 0 #000a}
+.tr-p{display:flex;flex-direction:column;align-items:center;gap:2px;width:92px}.tr-p .wimg,.tr-p img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 3px #000a)}
+.tr-p small{font:800 12px Nunito,sans-serif;text-align:center;line-height:1.1;text-shadow:0 2px 3px #000}
+.tr-grid{width:min(86vw,46vh,380px);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;border-radius:24px;background:#1a1040cc;border:3px solid #ffc23a;box-shadow:0 8px 0 #0006}
+.tr-c{aspect-ratio:1/1;border:none;border-radius:16px;background:linear-gradient(#3b2a80,#2a1c5e);box-shadow:inset 0 -4px 0 #0005;padding:4px;cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.tr-c .wimg,.tr-c img{width:100%;height:100%;object-fit:contain;animation:mgIn .28s ease-out both}
+.tr-c.me{background:linear-gradient(#4f9cff,#2a62c8)}.tr-c.foe{background:linear-gradient(#f0705a,#a8301e)}
+.tr-c.win{outline:4px solid #ffe14a;animation:mgPop .4s 2}
+.tr-msg{font-family:"Lilita One",sans-serif;font-size:22px;color:#fff;text-shadow:0 3px 0 #000a;min-height:28px;text-align:center}.tr-msg.ok{color:#8dffa8}.tr-msg.no{color:#ff9a8a}
+/* sfida degli elementi */
+.el-foe{position:relative;background:radial-gradient(circle,var(--c) 0,#fff0 68%)}
+.el-badge{position:absolute;right:4%;top:4%;font-size:44px;line-height:1;filter:drop-shadow(0 3px 3px #000a)}
+.el-bar{width:min(80vw,360px);height:12px;border-radius:999px;background:#0009;border:2px solid #fff6;overflow:hidden}
+.el-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#ff6a5a,#ffe14a,#7fffb0);animation:elBar linear forwards}@keyframes elBar{to{transform:scaleX(0)}}
+.el-q{font-family:"Lilita One",sans-serif;font-size:20px;color:#fff;text-shadow:0 3px 0 #000a}
+/* pagina «Minigiochi» */
+.mn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.mn-card{position:relative;overflow:hidden;border:3px solid #ffc23a;border-radius:20px;min-height:150px;padding:10px 8px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;text-align:center;
+  background:linear-gradient(#0000 0,#000c 78%),var(--bg) center/cover;box-shadow:0 6px 0 #0006;transition:translate .1s}
+.mn-card:active{translate:0 4px;box-shadow:0 2px 0 #0006}
+.mn-ic{font-size:44px;line-height:1;filter:drop-shadow(0 4px 3px #000a)}
+.mn-card b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:17px;line-height:1.05;text-shadow:0 2px 0 #000a}
+.mn-card small{font:800 12px Nunito,sans-serif;opacity:.95}
+.mn-st i{font-style:normal;font-size:15px}.mn-st i.off{filter:grayscale(1) brightness(.5)}
+.iv-wait{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;color:#fff;font:800 18px Nunito,sans-serif;text-shadow:0 2px 6px #000;animation:ivW 1s ease-in-out infinite alternate;pointer-events:none}@keyframes ivW{from{opacity:.45}to{opacity:1}}
 .rot-tip{position:fixed;left:50%;top:12px;translate:-50% 0;z-index:70;display:flex;gap:12px;align-items:center;max-width:min(340px,92vw);padding:10px 14px;border-radius:16px;background:linear-gradient(#3a2a7a,#241a52);border:3px solid #ffc23a;box-shadow:0 6px 0 #0006;color:#fff;font:700 14px Nunito,sans-serif;animation:rotIn .4s cubic-bezier(.3,1.5,.5,1)}
 .rot-tip b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:17px;color:#ffd84a}.rot-tip.out{opacity:0;transition:opacity .4s}
 .rot-ph{font-size:34px;display:inline-block;animation:rotPh 1.6s ease-in-out infinite}
@@ -2555,7 +2641,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=7`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=8`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -2931,7 +3017,7 @@ let lastTeaser=0;
 function teaser(force=false,overOverlay=false){
   if(window.DEMO)return; const now=Date.now();
   if(!force&&(now-lastTeaser<45000||Math.random()<.45))return;
-  if(document.querySelector('.teaser,.tut')||(!overOverlay&&document.querySelector('.overlay')))return;
+  if(document.querySelector('.teaser,.tut,.tg-ov')||(!overOverlay&&document.querySelector('.overlay')))return;
   lastTeaser=now;
   const missing=ROSTER.filter(d=>!S.owned[d.id]), d=pick(missing.length?missing:ROSTER), own=!!S.owned[d.id];
   const frasi=d.bio.split(/(?<=[.!?»])\s/).filter(x=>x.length>25); let line=pick(frasi.length?frasi:[d.bio]); if(line.length>130)line=line.slice(0,127).replace(/\s\S*$/,'')+'…';
@@ -3057,6 +3143,7 @@ function home(){
         ${hcard('c-pvp','pvpSetup()','assets/arenas/vichinghi.webp','👥','Sfida a 2','stesso telefono','')}
         ${hcard('c-link','shareChallenge()','assets/arenas/deserto.webp','🔗','Sfida amico','manda un link','')}
       </div>
+      <div class="hsec one" style="margin:10px 0 12px">${hcard('c-mini wide','miniScreen()','assets/arenas/foresta.webp','🎯','Minigiochi',`${Object.keys(MINI).length} giochi · batti il tuo record`,'')}</div>
       <div class="hsec-t">📚 Scopri</div>
       <div class="hsec four">
         ${hcard('c-atlas','atlasScreen()','assets/map/world.webp','🌍','Atlante',`${ROSTER.filter(d=>S.owned[d.id]).length}/${ROSTER.length} trovati`,'')}
@@ -5478,13 +5565,9 @@ const DAILY_RULES=[
   {id:'tempo',ic:'⏳',n:'Tempo instabile',d:'A volte le mosse speciali si ricaricano prima.',time:1}];
 const todayKey=()=>new Date().toISOString().slice(0,10);
 // le sfide del giorno girano: battaglie con una regola speciale, ondate di guerrieri da battere di fila e giochi di tiro
-const DAILY_CYCLE=['battle','arco','gaunt','battle','ascia','shuriken','gaunt'];
+const DAILY_CYCLE=['battle','arco','gaunt','memoria','battle','ascia','scudi','gaunt','shuriken','imboscata','battle','sagoma','tris','gaunt','elementi'];
 const GAUNTS=[{id:'legionario',n:20,ic:'🛡️',t:'Sconfiggi 20 legionari di fila'},{id:'vichingo',n:15,ic:'🪓',t:'Sconfiggi 15 berserker vichinghi di fila'},
   {id:'samurai',n:12,ic:'⚔️',t:'Sconfiggi 12 samurai di fila'},{id:'zulu',n:18,ic:'🛡️',t:'Sconfiggi 18 guerrieri zulu di fila'},{id:'mongolo',n:18,ic:'🏹',t:'Sconfiggi 18 arcieri mongoli di fila'}];
-const THROWS={
-  arco:{ic:'🏹',n:"Tiro con l'arco nel vulcano",d:'Colpisci i bersagli che passano sopra la lava: il centro vale 2 punti. Hai 15 frecce, ti servono 14 punti!',bg:'vulcano',shots:15,goal:14,proj:'arrow',tgt:'target'},
-  ascia:{ic:'🪓',n:"Lancio dell'ascia",d:"Colpisci le mele in movimento: quelle d'oro valgono 3 punti. Hai 12 asce, ti servono 10 punti!",bg:'foresta',shots:12,goal:10,proj:'axe',tgt:'apple'},
-  shuriken:{ic:'🌟',n:'Shuriken nel dojo',d:'Colpisci le lanterne che volano su e giù. Hai 15 shuriken, ti servono 10 centri!',bg:'giappone',shots:15,goal:10,proj:'star',tgt:'lantern'}};
 function dailyToday(){
   const day=todayKey(), seed=[...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0, r=seeded(seed);
   const kind=DAILY_CYCLE[Math.floor(Date.parse(day)/864e5)%DAILY_CYCLE.length];
@@ -5494,7 +5577,7 @@ function dailyToday(){
   const pool=(rule.legend?ROSTER.filter(d=>d.rar==='L'):ROSTER).map(d=>d.id); const ids=[];
   while(ids.length<3&&pool.length)ids.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
   const g=GAUNTS[Math.floor(r()*GAUNTS.length)];
-  return {day,kind,rule,ids,g,t:THROWS[kind]};
+  return {day,kind,rule,ids,g,t:MINI[kind]};
 }
 function dailyScreen(){
   if(!S.team.length)return home(); const D=dailyToday(); S.daily=S.daily&&S.daily.day===D.day?S.daily:{day:D.day,won:0,tries:0}; save();
@@ -5509,7 +5592,7 @@ function dailyScreen(){
     <div class="subt">${prize}</div>${btn('⚔️ Combatti')}`; }
   else if(D.t){ bg=D.t.bg;
     body=`<div class="tw-trophy">${D.t.ic}</div><div class="tw-best"><b>${D.t.n}</b></div><div class="subt">${D.t.d}</div>
-    <div class="subt">Tocca il punto dove vuoi tirare: il colpo arriva in un attimo, quindi anticipa i bersagli!</div>
+    <div class="subt">${D.t.how}</div>
     <div class="subt">${prize}</div>${btn('🎯 Gioca')}`; }
   else { bg=pick(['colosseo','tempio','giappone','vichinghi','egitto','isola']);
     body=`<div class="tw-trophy">${D.rule.ic}</div><div class="tw-best"><b>${D.rule.n}</b></div>
@@ -5522,7 +5605,7 @@ function startDaily(){
   const D=dailyToday(); const avg=S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length, lvl=Math.max(1,Math.round(avg+1));
   S.daily.tries=(S.daily.tries||0)+1; save();
   const mine=()=>teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A');
-  if(D.t)return throwGame(D.t,score=>resultOverlay(dailyResult(score>=D.t.goal,`<div class="subt">Punti fatti: <b>${score}/${D.t.goal}</b></div>`)));
+  if(D.t)return D.t.play(D.t,score=>resultOverlay(dailyResult(score>=D.t.goal,`<div class="subt">Punti fatti: <b>${score}/${D.t.goal}</b></div>`)));
   if(D.kind==='gaunt'){ const g={id:D.g.id,ic:D.g.ic,tot:D.g.n,done:0,left:D.g.n-3,lvl:Math.max(1,Math.round(avg-1))};
     launchMode('daily',mine(),teamFighters([0,1,2].map(()=>[g.id,g.lvl,1]),'E'),0,{daily:{ic:D.g.ic,n:D.g.t,d:''},gaunt:g});
     setTimeout(()=>setMsg(`${g.ic} <b>${D.g.t}</b> · sconfitti 0/${g.tot}`),1600); return; }
@@ -5549,44 +5632,225 @@ function dailyResult(win,extra=''){
     <div class="subt">${win?'Torna domani per una nuova sfida!':'Puoi riprovare quante volte vuoi.'}</div>${bonus}
     <div class="rbtns">${win?'':'<button class="btn gold" onclick="startDaily()">Riprova</button>'}<button class="btn ghost" onclick="home()">Home</button></div></div>`;
 }
+// ---------- minigiochi: pezzi in comune ----------
+// le figure dei minigiochi si caricano subito (non «quando servono»), così non restano vuote dietro le carte o i barili
+const mgImg=d=>warriorImg(d).replace('loading="lazy"','loading="eager"');
+const mgFloat=(F,x,y,txt,col)=>{ const f=document.createElement('div'); f.className='tg-f'; f.textContent=txt; f.style.left=x+'px'; f.style.top=y+'px'; if(col)f.style.color=col; F.appendChild(f); setTimeout(()=>f.remove(),800); };
+// schegge che schizzano via dal punto colpito: emoji oppure colori (#...)
+const mgBurst=(F,x,y,bits,n=8)=>{ for(let i=0;i<n;i++){ const p=document.createElement('i'), b=bits[i%bits.length]; p.className='mg-bit'; if(b[0]==='#'){p.classList.add('dot'); p.style.background=b;} else p.textContent=b;
+    F.appendChild(p); const a=Math.random()*6.283, r=40+Math.random()*60, dx=Math.cos(a)*r, dy=Math.sin(a)*r-30;
+    p.animate([{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},{transform:`translate(${x+dx*.8}px,${y+dy*.8}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${x+dx}px,${y+dy+50}px) scale(.4) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:520+Math.random()*220,easing:'ease-out',fill:'forwards'});
+    setTimeout(()=>p.remove(),800); } };
+const mgShake=(el,k=6)=>{ try{ el.animate([{translate:'0 0'},{translate:`${k}px ${-k/2}px`},{translate:`${-k}px ${k/2}px`},{translate:`${k/2}px 0`},{translate:'0 0'}],{duration:220}); }catch(e){} };
+const mgPos=(F,el)=>{ const r=el.getBoundingClientRect(), R=F.getBoundingClientRect(); return [r.left-R.left+r.width/2,r.top-R.top+r.height/2]; };
+function mgFrame(cfg,cls=''){
+  document.querySelectorAll('.teaser').forEach(e=>e.remove());
+  const ov=document.createElement('div'); ov.className='tg-ov '+cls;
+  ov.innerHTML=`<div class="tg-bg" style="background-image:url(assets/arenas/${cfg.bg}.webp)"></div>
+    <div class="tg-hud"><div class="tg-ti">${cfg.ic} ${cfg.n}</div><div class="tg-st"><span class="tg-sh"></span><span class="tg-sc"></span></div></div>
+    <div class="tg-field"></div><button class="tg-x" aria-label="Esci">✕</button>`;
+  (document.getElementById('app')||document.body).appendChild(ov);
+  const a=ov.querySelector('.tg-sh'), b=ov.querySelector('.tg-sc'), G={ov,F:ov.querySelector('.tg-field'),over:false,score:0};
+  G.hud=(left,low)=>{ if(a.textContent!==left)a.textContent=left; a.classList.toggle('low',!!low); const t=`⭐ ${G.score}/${cfg.goal}`;
+    if(b.textContent!==t){ const first=!b.textContent; b.textContent=t; if(!first){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } } b.classList.toggle('ok',G.score>=cfg.goal); };
+  G.paused=()=>!!document.querySelector('.askov');
+  G.end=(onEnd,ms=900)=>{ if(G.over)return; G.over=true; setTimeout(()=>{ ov.remove(); onEnd(G.score); },ms); };
+  G.quit=fn=>{ ov.querySelector('.tg-x').onclick=()=>askBox('Esci','Lasciare il gioco? Conterà come una sfida persa.','🏳️ Sì, esci',fn); };
+  return G;
+}
+// «3, 2, 1, VIA!» prima dei giochi a tempo
+function mgCount(G,fn){ const c=document.createElement('div'); c.className='mg-count'; G.ov.appendChild(c); const seq=['3','2','1','VIA!']; let i=0;
+  const step=()=>{ if(G.over)return c.remove(); if(i>=seq.length){ c.remove(); return fn(); } c.textContent=seq[i]; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); sfx(i<3?'click':'pop'); i++; setTimeout(step,i>3?480:620); }; step(); }
 // ---------- giochi di tiro: tocca dove vuoi colpire, i bersagli si muovono ----------
 function throwGame(cfg,onEnd){
-  const ov=document.createElement('div'); ov.className='tg-ov tg-'+cfg.tgt;
-  ov.innerHTML=`<div class="tg-bg" style="background-image:url(assets/arenas/${cfg.bg}.webp)"></div>${cfg.bg==='vulcano'?'<div class="tg-embers"></div>':''}
-    <div class="tg-hud"><div class="tg-ti">${cfg.ic} ${cfg.n}</div><div class="tg-st"><span class="tg-sh"></span><span class="tg-sc"></span></div></div>
-    <div class="tg-field"></div><div class="tg-me">${{arrow:'🏹',axe:'🪓',star:'🌟'}[cfg.proj]}</div><button class="tg-x" aria-label="Esci">✕</button>`;
-  (document.getElementById('app')||document.body).appendChild(ov);
-  const F=ov.querySelector('.tg-field'), shE=ov.querySelector('.tg-sh'), scE=ov.querySelector('.tg-sc');
-  let shots=cfg.shots, score=0, flying=0, over=false, last=performance.now(), cool=0; const T=[];
-  const hud=()=>{ shE.textContent=`${cfg.ic} × ${shots}`; scE.textContent=`⭐ ${score}/${cfg.goal}`; scE.classList.toggle('ok',score>=cfg.goal); }; hud();
+  const G=mgFrame(cfg,'tg-'+cfg.tgt), ov=G.ov, F=G.F;
+  if(cfg.bg==='vulcano'){ const e=document.createElement('div'); e.className='tg-embers'; ov.insertBefore(e,ov.querySelector('.tg-hud')); }
+  const me=document.createElement('div'); me.className='tg-me'; me.innerHTML=HERO_D?mgImg(HERO_D):({arrow:'🏹',axe:'🪓',star:'🌟'})[cfg.proj]; ov.appendChild(me);
+  let shots=cfg.shots, flying=0, last=performance.now(), cool=0, streak=0; const T=[];
+  const BITS={target:['#e8312a','#fff','#8a5a2a','#ffe14a'],apple:['🍃','#e8312a','#ffe9a8','#e8312a'],lantern:['✨','#ffb03a','#ff6a1a','#ffe14a']}[cfg.tgt];
+  const hud=()=>G.hud(`${cfg.ic} × ${shots}`,shots<=3&&shots>0); hud();
   const W=()=>F.clientWidth, H=()=>F.clientHeight;
   let first=4; const spawn=()=>{ const lane=Math.floor(Math.random()*3), dir=Math.random()<.5?1:-1, gold=cfg.tgt==='apple'&&Math.random()<.18;
-    const el=document.createElement('div'); el.className='tg-t'+(gold?' gold':''); el.innerHTML={target:'<i></i>',apple:'🍎',lantern:'🏮'}[cfg.tgt]; F.appendChild(el);
+    const el=document.createElement('div'); el.className='tg-t'+(gold?' gold':''); el.innerHTML=`<b>${{target:'<i></i>',apple:'🍎',lantern:'🏮'}[cfg.tgt]}</b>`; F.appendChild(el);
     const sp=(.16+Math.random()*.16+lane*.04)*(gold?1.5:1)*W();
     T.push({el,x:first-->0?W()*(.15+Math.random()*.7):dir>0?-40:W()+40,y:H()*(.16+lane*.2),vx:dir*sp,ph:Math.random()*6,pts:gold?3:1,gold,r:cfg.tgt==='target'?34:30}); };
-  const loop=t=>{ if(over)return; const dt=Math.min(.05,(t-last)/1000); last=t;
+  const loop=t=>{ if(G.over)return; const dt=Math.min(.05,(t-last)/1000); last=t;
     while(T.length<4)spawn();
     for(let i=T.length-1;i>=0;i--){ const o=T[i]; o.x+=o.vx*dt; o.ph+=dt*2.2; const y=o.y+(cfg.tgt==='lantern'?Math.sin(o.ph)*H()*.07:0); o.cy=y;
       o.el.style.transform=`translate(${o.x-o.r}px,${y-o.r}px)`; if(o.x<-60||o.x>W()+60){o.el.remove();T.splice(i,1);} }
     requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  const finish=()=>{ if(over)return; over=true; setTimeout(()=>{ ov.remove(); onEnd(score); },700); };
-  const shoot=e=>{ if(over||shots<=0||performance.now()<cool)return; if(e.target.closest('.tg-x'))return; e.preventDefault();
+  const finish=()=>G.end(onEnd,700);
+  const shoot=e=>{ if(G.over||shots<=0||performance.now()<cool)return; if(e.target.closest('.tg-x')||G.paused())return; e.preventDefault();
     const R=F.getBoundingClientRect(), px=e.clientX-R.left, py=e.clientY-R.top; if(py>H()*.92)return;
     shots--; flying++; cool=performance.now()+260; hud(); sfx('swoosh');
-    const p=document.createElement('div'); p.className='tg-p tg-'+cfg.proj; const sx=W()/2, sy=H()+10, ang=Math.atan2(py-sy,px-sx)*180/Math.PI;
+    const ring=document.createElement('div'); ring.className='mg-ring'; ring.style.left=px+'px'; ring.style.top=py+'px'; F.appendChild(ring); setTimeout(()=>ring.remove(),420);
+    try{ me.animate([{scale:'1',rotate:'0deg'},{scale:'1.12',rotate:(px<W()/2?-10:10)+'deg'},{scale:'1',rotate:'0deg'}],{duration:240}); }catch(_){}
+    const p=document.createElement('div'); p.className='tg-p tg-'+cfg.proj; const sx=W()/2, sy=H()-40, ang=Math.atan2(py-sy,px-sx)*180/Math.PI;
     p.style.setProperty('--a',ang+'deg'); F.appendChild(p); const dur=280;
     p.animate([{transform:`translate(${sx}px,${sy}px) rotate(${cfg.proj==='arrow'?ang:0}deg)`},{transform:`translate(${px}px,${py}px) rotate(${cfg.proj==='arrow'?ang:cfg.proj==='axe'?720:900}deg)`}],{duration:dur,easing:'linear',fill:'forwards'});
     setTimeout(()=>{ flying--; let best=null, bd=1e9; T.forEach(o=>{ const d=Math.hypot(o.x-px,(o.cy||o.y)-py); if(d<o.r*1.05&&d<bd){best=o;bd=d;} });
       if(best){ let pts=best.pts, txt='+'+pts; if(cfg.tgt==='target'&&bd<best.r*.38){pts=2;txt='CENTRO! +2';}
-        score+=pts; hud(); sfx(pts>1?'crit':'hit'); buzz(30); best.el.classList.add('hit'); T.splice(T.indexOf(best),1); setTimeout(()=>best.el.remove(),350);
-        const f=document.createElement('div'); f.className='tg-f'; f.textContent=txt; f.style.left=px+'px'; f.style.top=py+'px'; F.appendChild(f); setTimeout(()=>f.remove(),800); p.remove(); }
-      else { p.classList.add('miss'); setTimeout(()=>p.remove(),400); }
+        G.score+=pts; streak++; hud(); sfx(pts>1?'crit':'hit'); buzz(30); best.el.classList.add('hit'); T.splice(T.indexOf(best),1); setTimeout(()=>best.el.remove(),350);
+        mgBurst(F,px,py,best.gold?['✨','#ffd84a','#fff3b0']:BITS,pts>1?14:9); if(pts>1)mgShake(F,5);
+        mgFloat(F,px,py,txt); if(streak>=2)setTimeout(()=>{ if(!G.over)mgFloat(F,px,py-34,`${streak} di fila!`,'#fff'); },120); if(streak>=3)sfx('combo'); p.remove(); }
+      else { streak=0; p.classList.add('miss'); setTimeout(()=>p.remove(),400); }
       if(shots<=0&&!flying)finish(); },dur);
   };
   ov.addEventListener('pointerdown',shoot);
-  ov.querySelector('.tg-x').onclick=()=>askBox('Esci','Lasciare il gioco? Conterà come una sfida persa.','🏳️ Sì, esci',()=>{ shots=0; finish(); });
+  G.quit(()=>{ shots=0; finish(); });
 }
+// ---------- memoria: trova le coppie di guerrieri ----------
+function memoryGame(cfg,onEnd){
+  const G=mgFrame(cfg,'mg-mem'), F=G.F; let tries=cfg.tries, open=[], lock=true, pairs=0;
+  const pool=ROSTER.filter(d=>!d.emo&&!d.heroH).sort(()=>Math.random()-.5).slice(0,cfg.pairs), cards=[...pool,...pool].sort(()=>Math.random()-.5);
+  const grid=document.createElement('div'); grid.className='mm-grid'; F.appendChild(grid);
+  const hud=()=>G.hud(`🃏 × ${tries}`,tries<=4); hud();
+  const done=()=>{ if(pairs>=cfg.pairs){ G.score+=tries; hud(); } G.end(onEnd,1200); };
+  const els=cards.map((d,i)=>{ const b=document.createElement('button'); b.className='mm-c open';
+    b.innerHTML=`<span class="mm-in"><span class="mm-b">⚔️</span><span class="mm-f">${mgImg(d)}<small>${d.name}</small></span></span>`; b.onclick=()=>flip(i); grid.appendChild(b); return b; });
+  setTimeout(()=>{ if(G.over)return; els.forEach(e=>e.classList.remove('open')); lock=false; sfx('swoosh'); },2000);
+  function flip(i){ if(lock||G.over||els[i].classList.contains('open'))return; els[i].classList.add('open'); sfx('click'); open.push(i);
+    if(open.length<2)return; lock=true; tries--; hud(); const [a,b]=open; open=[];
+    if(cards[a]===cards[b]) setTimeout(()=>{ [a,b].forEach(k=>els[k].classList.add('ok')); pairs++; G.score++; hud(); sfx('coin'); buzz(30);
+        [a,b].forEach(k=>{ const [x,y]=mgPos(F,els[k]); mgBurst(F,x,y,['✨','#ffd84a','#fff'],7); }); const [x,y]=mgPos(F,els[b]); mgFloat(F,x,y,cards[a].name,'#fff');
+        lock=false; if(pairs>=cfg.pairs||tries<=0)done(); },380);
+    else setTimeout(()=>{ [a,b].forEach(k=>{ els[k].classList.add('no'); setTimeout(()=>els[k].classList.remove('open','no'),360); }); sfx('broken');
+        setTimeout(()=>{ lock=false; if(tries<=0)done(); },400); },800);
+  }
+  G.quit(()=>G.end(onEnd,200));
+}
+// ---------- imboscata: i nemici spuntano dai barili ----------
+function ambushGame(cfg,onEnd){
+  const G=mgFrame(cfg,'mg-amb'), F=G.F; let left=cfg.secs, last=0, nextAt=0, run=false;
+  let foes=['legionario','vichingo','samurai','mongolo','zulu'].map(byId).filter(d=>d&&!d.emo); if(!foes.length)foes=ROSTER.filter(d=>!d.emo&&!d.heroH&&!S.team.includes(d.id)).slice(0,5);
+  const pals=S.team.map(id=>id==='eroe'?HERO_D:byId(id)).filter(Boolean);
+  const grid=document.createElement('div'); grid.className='am-grid'; F.appendChild(grid);
+  const hud=()=>G.hud(`⏱️ ${Math.max(0,Math.ceil(left))}`,left<=5); hud();
+  const HS=Array.from({length:9},()=>{ const el=document.createElement('div'); el.className='am-h'; el.innerHTML='<div class="am-pop"></div><div class="am-barrel"></div>'; grid.appendChild(el); return {el,pop:el.querySelector('.am-pop'),kind:null,until:0}; });
+  const hide=h=>{ h.kind=null; h.el.classList.remove('up','pal'); };
+  const show=(h,now)=>{ const pal=pals.length&&Math.random()<.22, d=pick(pal?pals:foes), prog=1-left/cfg.secs; h.kind=pal?'pal':'foe'; h.pop.innerHTML=mgImg(d);
+    h.el.classList.toggle('pal',!!pal); h.el.classList.add('up'); h.until=now+1300-prog*520; sfx('swoosh'); };
+  HS.forEach(h=>h.el.addEventListener('pointerdown',e=>{ e.preventDefault(); if(!run||G.over||!h.kind||G.paused())return; const [x,y]=mgPos(F,h.el);
+    if(h.kind==='foe'){ G.score++; sfx('hit'); buzz(25); mgBurst(F,x,y-20,['💥','⭐','#ffe14a'],7); mgFloat(F,x,y-30,'+1'); }
+    else { G.score=Math.max(0,G.score-2); sfx('broken'); buzz([60,40,60]); mgShake(F,7); mgFloat(F,x,y-30,'Era un amico! -2','#ff8a7a'); }
+    h.el.classList.add('bonk'); setTimeout(()=>h.el.classList.remove('bonk'),200); hide(h); hud(); }));
+  const loop=now=>{ if(G.over)return; if(G.paused()){ last=now; return requestAnimationFrame(loop); } const dt=Math.min(.1,(now-last)/1000); last=now; left-=dt; hud();
+    const prog=1-left/cfg.secs; HS.forEach(h=>{ if(h.kind&&now>h.until)hide(h); });
+    if(now>=nextAt){ const free=HS.filter(h=>!h.kind); if(free.length)show(pick(free),now); if(prog>.5&&free.length>1&&Math.random()<.35)show(pick(free.filter(h=>!h.kind)),now); nextAt=now+(800-prog*340)*(.8+Math.random()*.4); }
+    if(left<=0){ HS.forEach(hide); sfx('pop'); return G.end(onEnd,700); } requestAnimationFrame(loop); };
+  mgCount(G,()=>{ run=true; last=performance.now(); nextAt=last+200; requestAnimationFrame(loop); });
+  G.quit(()=>G.end(onEnd,200));
+}
+// ---------- muro di scudi: gira lo scudo verso le frecce ----------
+function shieldWallGame(cfg,onEnd){
+  const G=mgFrame(cfg,'mg-shd'), F=G.F; let lives=3, dir='U', sent=0, last=0, nextAt=0, lastArr=0, run=false; const A=[];
+  F.innerHTML=`<div class="sh-hint L">◀</div><div class="sh-hint R">▶</div><div class="sh-hint U">▲</div><div class="sh-me d-U">${mgImg(HERO_D||byId(S.team[0]))}<div class="sh-shield">🛡️</div></div>`;
+  const me=F.querySelector('.sh-me'); const hud=()=>G.hud(`${'❤️'.repeat(lives)}${'🖤'.repeat(3-lives)} · 🏹 ${cfg.total-sent+A.length}`,lives===1); hud();
+  const W=()=>F.clientWidth, H=()=>F.clientHeight, cx=()=>W()/2, cy=()=>H()*.56;
+  const turn=d=>{ if(!run||G.over||d===dir)return; dir=d; me.className='sh-me d-'+d; sfx('click'); F.querySelectorAll('.sh-hint').forEach(h=>h.classList.toggle('on',h.classList.contains(d))); };
+  const down=e=>{ if(e.target.closest('.tg-x')||G.paused())return; e.preventDefault(); const R=F.getBoundingClientRect(), dx=e.clientX-R.left-cx(), dy=e.clientY-R.top-cy(); turn(dy<0&&-dy>Math.abs(dx)*.9?'U':dx<0?'L':'R'); };
+  const key=e=>{ const d={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U'}[e.key]; if(d){ e.preventDefault(); turn(d); } };
+  G.ov.addEventListener('pointerdown',down); window.addEventListener('keydown',key);
+  const stop=ms=>{ window.removeEventListener('keydown',key); G.end(onEnd,ms); };
+  const loop=now=>{ if(G.over)return; if(G.paused()){ last=now; return requestAnimationFrame(loop); } const dt=now-last; last=now; const prog=sent/cfg.total;
+    if(sent<cfg.total&&now>=nextAt){ const dur=1500-prog*650, arr=now+dur; if(arr>=lastArr+360){ const d=pick(['L','R','U']), el=document.createElement('div'); el.className='sh-arrow a-'+d; F.appendChild(el);
+        A.push({d,el,t:0,dur}); sent++; lastArr=arr; nextAt=now+(1000-prog*480)*(.75+Math.random()*.5); hud(); } }
+    for(let i=A.length-1;i>=0;i--){ const o=A[i]; o.t+=dt/o.dur; const k=Math.min(1,o.t), g=62;
+      const sx=o.d==='L'?-30:o.d==='R'?W()+30:cx(), sy=o.d==='U'?-30:cy(), ex=o.d==='L'?cx()-g:o.d==='R'?cx()+g:cx(), ey=o.d==='U'?cy()-g-10:cy();
+      const x=sx+(ex-sx)*k, y=sy+(ey-sy)*k; o.el.style.transform=`translate(${x}px,${y}px) rotate(${o.d==='L'?0:o.d==='R'?180:90}deg)`;
+      if(k>=1){ A.splice(i,1); if(o.d===dir){ G.score++; sfx('block'); buzz(20); mgBurst(F,x,y,['✨','#fff','#ffe14a'],6); mgFloat(F,x,y-24,'PARATA!'); o.el.remove();
+          try{ me.querySelector('.sh-shield').animate([{scale:'1.35'},{scale:'1'}],{duration:180}); }catch(_){} }
+        else { lives--; sfx('hit'); buzz([50,30,50]); mgShake(F,8); me.classList.add('hurt'); setTimeout(()=>me.classList.remove('hurt'),300); mgFloat(F,cx(),cy()-70,'AHI!','#ff8a7a'); o.el.remove(); }
+        hud(); } }
+    if(lives<=0)return stop(800); if(sent>=cfg.total&&!A.length)return stop(600);
+    requestAnimationFrame(loop); };
+  mgCount(G,()=>{ run=true; last=performance.now(); nextAt=last+300; F.querySelector('.sh-hint.U').classList.add('on'); requestAnimationFrame(loop); });
+  G.quit(()=>stop(200));
+}
+// ---------- chi si nasconde? riconosci il guerriero dalla sagoma ----------
+function shadowGame(cfg,onEnd){
+  const G=mgFrame(cfg,'mg-sil'), F=G.F; let q=0, lock=false;
+  const all=ROSTER.filter(d=>!d.emo&&!d.heroH), mine=all.filter(d=>S.owned[d.id]);
+  const src=[...mine.sort(()=>Math.random()-.5),...all.filter(d=>!S.owned[d.id]).sort(()=>Math.random()-.5)].slice(0,cfg.rounds).sort(()=>Math.random()-.5);
+  const hud=()=>G.hud(`👤 ${Math.min(q,cfg.rounds)}/${cfg.rounds}`);
+  const next=()=>{ if(G.over)return; if(q>=src.length)return G.end(onEnd,300); const d=src[q++]; lock=false; hud();
+    const opts=[d,...all.filter(x=>x!==d).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+    F.innerHTML=`<div class="si-box"><div class="si-img dark">${mgImg(d)}</div><div class="si-era">${d.era||''}</div><div class="si-opts">${opts.map(o=>`<button class="btn si-o">${o.name}</button>`).join('')}</div></div>`;
+    const bs=[...F.querySelectorAll('.si-o')]; bs.forEach((b,i)=>b.onclick=()=>{ if(lock||G.over)return; lock=true; const ok=opts[i]===d; F.querySelector('.si-img').classList.remove('dark');
+      b.classList.add(ok?'ok':'no'); bs[opts.indexOf(d)].classList.add('ok'); const [x,y]=mgPos(F,F.querySelector('.si-img'));
+      if(ok){ G.score++; sfx('coin'); buzz(30); mgBurst(F,x,y,['✨','⭐','#ffd84a'],10); mgFloat(F,x,y-80,'GIUSTO!'); } else { sfx('broken'); mgShake(F,5); }
+      hud(); setTimeout(next,ok?1300:1900); }); };
+  next(); G.quit(()=>G.end(onEnd,200));
+}
+// ---------- tris: tre facce del tuo eroe in fila ----------
+function trisGame(cfg,onEnd){
+  const G=mgFrame(cfg,'mg-tris'), F=G.F; let round=0, board=[], lock=true, foe=null;
+  const me=HERO_D||byId(S.team[0]), foes=ROSTER.filter(d=>!d.emo&&!d.heroH&&!S.team.includes(d.id)).sort(()=>Math.random()-.5);
+  const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const win=b=>LN.find(l=>b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[1]]===b[l[2]])||null;
+  const hud=()=>G.hud(`🎲 ${Math.min(round,cfg.rounds)}/${cfg.rounds}`), cells=()=>[...F.querySelectorAll('.tr-c')];
+  const msg=(t,c)=>{ const m=F.querySelector('.tr-msg'); if(m){ m.innerHTML=t; m.className='tr-msg '+(c||''); } };
+  const start=()=>{ if(G.over)return; if(round>=cfg.rounds)return G.end(onEnd,300); foe=foes[round%foes.length]; round++; board=Array(9).fill(0); hud();
+    F.innerHTML=`<div class="tr-box"><div class="tr-vs"><span class="tr-p me">${mgImg(me)}<small>Tu</small></span><b>VS</b><span class="tr-p foe">${mgImg(foe)}<small>${foe.name}</small></span></div>
+      <div class="tr-grid">${board.map(()=>'<button class="tr-c"></button>').join('')}</div><div class="tr-msg">Tocca a te!</div></div>`;
+    cells().forEach((b,i)=>b.onclick=()=>play(i));
+    if(round%2===0){ lock=true; msg(`Comincia <b>${foe.name}</b>`); setTimeout(ai,800); } else lock=false; };
+  const put=(i,who)=>{ board[i]=who; const c=cells()[i]; c.innerHTML=mgImg(who===1?me:foe); c.classList.add(who===1?'me':'foe'); sfx('pop'); };
+  const check=()=>{ const l=win(board); if(l){ const w=board[l[0]]; l.forEach(i=>cells()[i].classList.add('win')); lock=true;
+      if(w===1){ G.score+=2; sfx('coin'); buzz(30); msg('Hai vinto! +2','ok'); l.forEach(i=>{ const [x,y]=mgPos(F,cells()[i]); mgBurst(F,x,y,['✨','⭐','#ffd84a'],6); }); }
+      else { sfx('broken'); mgShake(F,5); msg(`Ha vinto <b>${foe.name}</b>`,'no'); }
+      hud(); setTimeout(start,1800); return true; }
+    if(board.every(x=>x)){ G.score++; hud(); sfx('click'); msg('Pareggio! +1'); lock=true; setTimeout(start,1600); return true; } return false; };
+  const play=i=>{ if(lock||G.over||board[i])return; put(i,1); if(check())return; lock=true; msg(`Ora tocca a <b>${foe.name}</b>`); setTimeout(ai,650); };
+  const ai=()=>{ if(G.over)return; const free=board.map((v,i)=>v?-1:i).filter(i=>i>=0); let m=-1;
+    const tryW=who=>{ for(const i of free){ board[i]=who; const w=win(board); board[i]=0; if(w)return i; } return -1; };
+    if(Math.random()<cfg.smart){ m=tryW(2); if(m<0)m=tryW(1); if(m<0&&!board[4])m=4; } if(m<0)m=pick(free);
+    put(m,2); if(check())return; lock=false; msg('Tocca a te!'); };
+  start(); G.quit(()=>G.end(onEnd,200));
+}
+// ---------- sfida degli elementi: quale elemento batte l'avversario? ----------
+function elementGame(cfg,onEnd){
+  const G=mgFrame(cfg,'mg-el'), F=G.F; let q=0, lock=true, tmr=null;
+  const all=ROSTER.filter(d=>!d.emo&&!d.heroH&&TYPES[d.type]).sort(()=>Math.random()-.5);
+  const hud=()=>G.hud(`⚔️ ${Math.min(q,cfg.rounds)}/${cfg.rounds}`); hud();
+  const next=()=>{ clearTimeout(tmr); if(G.over)return; if(q>=cfg.rounds)return G.end(onEnd,300); const d=all[q%all.length], T=TYPES[d.type], good=Object.keys(BEATS).find(k=>BEATS[k]===d.type); q++; hud(); lock=false;
+    F.innerHTML=`<div class="si-box"><div class="si-img el-foe" style="--c:${T.color}">${mgImg(d)}<span class="el-badge">${T.icon}</span></div><div class="si-era"><span>${d.name}</span> · ${T.icon} <span>${T.name}</span></div>
+      <div class="el-bar"><i style="animation-duration:${cfg.secs}s"></i></div><div class="el-q">Quale elemento lo batte?</div>
+      <div class="si-opts">${Object.keys(TYPES).map(k=>`<button class="btn si-o" data-k="${k}">${TYPES[k].icon} ${TYPES[k].name}</button>`).join('')}</div></div>`;
+    const bs=[...F.querySelectorAll('.si-o')];
+    const answer=k=>{ if(lock||G.over)return; lock=true; clearTimeout(tmr); const ok=k===good; bs.forEach(b=>{ if(b.dataset.k===good)b.classList.add('ok'); else if(b.dataset.k===k)b.classList.add('no'); });
+      const bar=F.querySelector('.el-bar i'); if(bar)bar.style.animationPlayState='paused'; const [x,y]=mgPos(F,F.querySelector('.el-foe'));
+      if(ok){ G.score++; sfx(good); buzz(30); mgBurst(F,x,y,[TYPES[good].icon,'#fff',TYPES[good].color],10); mgFloat(F,x,y-80,'GIUSTO!'); }
+      else { sfx('broken'); mgShake(F,5); mgFloat(F,x,y-80,k?'SBAGLIATO!':'TEMPO SCADUTO!','#ff8a7a'); }
+      hud(); setTimeout(next,ok?1100:1800); };
+    bs.forEach(b=>b.onclick=()=>answer(b.dataset.k)); tmr=setTimeout(()=>answer(null),cfg.secs*1000); };
+  mgCount(G,next); G.quit(()=>{ clearTimeout(tmr); G.end(onEnd,200); });
+}
+// ---------- elenco dei minigiochi: capitano nella sfida del giorno e si giocano quando si vuole da «Minigiochi» ----------
+const TIRA='Tocca il punto dove vuoi tirare: il colpo arriva in un attimo, quindi anticipa i bersagli!';
+const MINI={
+  arco:{ic:'🏹',n:"Tiro con l'arco nel vulcano",d:'Colpisci i bersagli che passano sopra la lava: il centro vale 2 punti. Hai 15 frecce, ti servono 14 punti!',how:TIRA,bg:'vulcano',shots:15,goal:14,top:20,proj:'arrow',tgt:'target',play:throwGame},
+  ascia:{ic:'🪓',n:"Lancio dell'ascia",d:"Colpisci le mele in movimento: quelle d'oro valgono 3 punti. Hai 12 asce, ti servono 10 punti!",how:TIRA,bg:'foresta',shots:12,goal:10,top:14,proj:'axe',tgt:'apple',play:throwGame},
+  shuriken:{ic:'🌟',n:'Shuriken nel dojo',d:'Colpisci le lanterne che volano su e giù. Hai 15 shuriken, ti servono 10 centri!',how:TIRA,bg:'giappone',shots:15,goal:10,top:13,proj:'star',tgt:'lantern',play:throwGame},
+  memoria:{ic:'🃏',n:'Memoria dei guerrieri',d:'Trova le 8 coppie di guerrieri uguali. Hai 22 tentativi: ogni tentativo che avanzi vale un punto in più!',how:"Guarda bene le carte all'inizio, poi toccane due per girarle.",bg:'tempio',pairs:8,tries:22,goal:8,top:14,play:memoryGame},
+  imboscata:{ic:'💥',n:'Imboscata!',d:'I nemici spuntano dai barili: toccali prima che spariscano! Hai 35 secondi, ti servono 20 punti.',how:'Non colpire i tuoi compagni (hanno il cuore 💙): ti costa 2 punti!',bg:'vichinghi',secs:35,goal:20,top:28,play:ambushGame},
+  scudi:{ic:'🛡️',n:'Muro di scudi',d:"Le frecce arrivano da sinistra, da destra e dall'alto. Hai 3 vite: para 20 frecce su 28!",how:'Tocca a sinistra, a destra o in alto per girare lo scudo da quella parte.',bg:'colosseo',total:28,goal:20,top:27,play:shieldWallGame},
+  tris:{ic:'⭕',n:'Tris dei guerrieri',d:"Metti in fila tre figure del tuo eroe prima dell'avversario. Si giocano 3 partite: vincere vale 2 punti, pareggiare 1. Ti servono 4 punti!",how:'Tocca una casella vuota per metterci il tuo eroe.',bg:'camelot',rounds:3,smart:.7,goal:4,top:6,play:trisGame},
+  elementi:{ic:'🔥',n:'Sfida degli elementi',d:"Acqua batte Fuoco, Fuoco batte Aria, Aria batte Fulmine, Fulmine batte Acqua. 12 avversari, 4 secondi l'uno: ti servono 9 risposte giuste!",how:"Guarda l'elemento dell'avversario e tocca quello che lo batte.",bg:'isola',rounds:12,secs:4,goal:9,top:12,play:elementGame},
+  sagoma:{ic:'👤',n:'Chi si nasconde?',d:'Riconosci il guerriero dalla sagoma. 10 domande: ti servono 7 risposte giuste!',how:'Sotto la sagoma leggi da dove viene: poi tocca il nome giusto.',bg:'tempo',rounds:10,goal:7,top:10,play:shadowGame}};
+const miniStars=(m,score)=>score>=m.top?3:score>=m.goal?2:score>=m.goal*.5?1:0;
+function miniScreen(){ S.mini=S.mini||{};
+  const cards=Object.keys(MINI).map(id=>{ const m=MINI[id], b=S.mini[id]||0, st=b?miniStars(m,b):0;
+    return `<button class="mn-card" style="--bg:url(assets/arenas/${m.bg}.webp)" onclick="miniPlay('${id}')"><span class="mn-ic">${m.ic}</span><b>${m.n}</b>
+      <span class="mn-st">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">⭐</i>`).join('')}</span><small>${b?`🏅 Record: ${b}`:'Mai giocato'}</small></button>`; }).join('');
+  screen(`${hdr('Minigiochi')}<div class="wrap"><div class="subt">Gioca quante volte vuoi e batti il tuo record! Ogni tanto uno di questi giochi capita come Sfida del giorno.</div><div class="mn-grid">${cards}</div></div>`); }
+function miniPlay(id){ const m=MINI[id]; if(!m)return; document.querySelectorAll('.overlay').forEach(e=>e.remove()); sfx('click');
+  m.play(m,score=>{ S.mini=S.mini||{}; const old=S.mini[id]||0, rec=score>old; if(rec)S.mini[id]=score; save(); const st=miniStars(m,score); sfx(st>=2?'victory':st?'coin':'defeat'); miniScreen();
+    resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${st?'':'lose'}">${rec&&old?'NUOVO RECORD!':st>=3?'FANTASTICO!':st===2?'BRAVO!':st?'CI SEI QUASI!':'RIPROVA!'}</div>
+      <div class="stars">${[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.25+i*.18}s">⭐</span>`).join('')}</div>
+      <div class="subt">${m.ic} <b>${m.n}</b></div><div class="subt">Punti fatti: <b>${score}</b> · per vincere ne servono ${m.goal}</div><div class="subt">🏅 Record: <b>${Math.max(old,score)}</b></div>
+      <div class="rbtns"><button class="btn gold" onclick="miniPlay('${id}')">Ancora</button><button class="btn ghost" onclick="document.querySelectorAll('.overlay').forEach(e=>e.remove())">Altri giochi</button></div></div>`); }); }
 // ---------- 1 · sfida a due sullo stesso telefono ----------
 let PVP=null;
 function pvpSetup(){
@@ -6194,7 +6458,10 @@ function introVideo(next){ if(!INTRO_VIDEO||window.DEMO)return next();
   const end=()=>{ if(gone)return; gone=true; ov.animate([{opacity:1},{opacity:0}],{duration:350}).onfinish=()=>ov.remove(); next(); };
   ov.querySelector('.iv-skip').onclick=e=>{e.stopPropagation(); end();};
   ov.querySelector('.iv-snd').onclick=e=>{e.stopPropagation(); v.muted=!v.muted; e.target.textContent=v.muted?'🔇':'🔊'; v.play().catch(()=>{});};
-  v.onended=end; v.onerror=end; setTimeout(()=>{ if(v.readyState<2&&!gone)end(); },6000);
+  v.onended=end; v.onerror=end;
+  // rete lenta: invece di saltare il video dopo pochi secondi, si aspetta con la scritta «Caricamento…» (c'è sempre «Salta»)
+  const wait=document.createElement('div'); wait.className='iv-wait'; wait.textContent='Caricamento…'; v.addEventListener('playing',()=>wait.remove());
+  setTimeout(()=>{ if(!gone&&v.readyState<3&&v.currentTime<.2)ov.appendChild(wait); },1500); setTimeout(()=>{ if(v.readyState<2&&!gone)end(); },15000);
   v.play().catch(()=>{}); }
 // pagina iniziale: logo, le leggende e il pulsante per entrare (la prima volta «Inizia la storia»)
 function titleScreen(){
