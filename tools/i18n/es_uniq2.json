@@ -52,5 +52,14 @@
 "giuramento":["Escudos para el equipo y +20% de daño","El juramento del caballero: todo el equipo alza el escudo y durante 3 turnos hace un 20% más de daño."],
 "macuahuitl":["Golpe que rompe la defensa","El macuahuitl: un golpe con hojas de obsidiana que rompe la defensa del enemigo: durante 3 turnos recibe un 35% más de daño."],
 "cinque":["5 golpes y cura al equipo","Los cinco animales: tigre, grulla, serpiente, leopardo y dragón golpean uno tras otro; luego el equipo recupera un 8% de vida."],
-"kopia":["Golpe seguro fortísimo","La kopia: la lanza de cinco metros de los húsares golpea antes de que el enemigo pueda esquivar."]
+"kopia":["Golpe seguro fortísimo","La kopia: la lanza de cinco metros de los húsares golpea antes de que el enemigo pueda esquivar."],
+"tuono":["Rayos sobre todos, puede aturdir","Los ojos de Thor se vuelven blancos de rayo: el trueno golpea a todos los enemigos y puede aturdir al que está en el campo."],
+"millevolti":["Golpe seguro, luego desaparece","Loki se multiplica en muchas copias: su golpe no se puede esquivar y el próximo ataque contra él falla."],
+"immortali":["Golpea a todos y se cura","Los diez mil Inmortales de la guardia del rey cruzan el campo: golpean a todos los enemigos y Jerjes recupera el 12% de la vida."],
+"incoronazione":["Cura a todos y +20% de daño","La noche de Navidad del año 800 Carlos es coronado emperador: todo el equipo recupera el 15% de la vida y durante 3 turnos hace +20% de daño."],
+"liberta":["Furia para todo el equipo","El grito del Libertador: todo el equipo entra en furia durante 3 turnos y Bolívar recupera el 10% de la vida."],
+"austerlitz":["Cañonazo que incendia","Los cañones disparan todos a la vez mientras el sol atraviesa la niebla: un golpe fortísimo que deja al enemigo en llamas."],
+"gergovia":["Golpe fuerte y escudos rotos","El grito de guerra de los galos: rompe el escudo del enemigo y lo golpea con toda su fuerza."],
+"clontarf":["Golpea a todos y cura al equipo","En Clontarf el mar rechazó a los invasores: una ola golpea a todos los enemigos y el equipo recupera el 8% de la vida."],
+"tamburi":["Golpea y aturde","Los tambores sagrados de Oyo retumban como truenos: golpea al enemigo y lo aturde."]
 }

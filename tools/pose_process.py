@@ -30,6 +30,7 @@ EROI={'legionario','oplita','vichingo','mongolo','zulu','samurai','cavaliere','a
       'amina','alboino','khutulun','batrieu','benkei','viriato','elcid','zenobia','gajahmada','pachacutec','cuauhtemoc','geronimo','amanirenas','idia',
       'ragnar','perseo','ulisse','ippolita','chirone','anansi','nahual','lamassu','maui','merlino','quetzal','fenrir',
       'teseo','edipo','vasilisa','bellerofonte','brunilde','sundiata','guanyu','tengu','enkidu','issunboshi','uccello',
+      'thor','loki','serse','carlomagno','bolivar','napoleone','vercingetorige','brianboru','shango',
       'babayaga','oni_rosso','oni_blu','oni_verde','kraken','medusa','idra','sfinge','minotauro','crono'}
 def squash_factor(wid):
     if wid in ('alessandro','cesare') or wid in EROI: return 1.0

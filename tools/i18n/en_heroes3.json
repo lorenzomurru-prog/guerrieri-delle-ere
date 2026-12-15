@@ -34,5 +34,14 @@
 "idra":["Lernaean Hydra","Greek myth","Regrowing Heads","Every head makes it stronger: cut them with Fire and they don't grow back, otherwise one more grows.",["Bite","Venom of Lerna","All the Heads"],"","The Many-Headed Serpent"],
 "sfinge":["Sphinx","Egypt and Greek myth","Keeper of the Riddle","Before the battle she asks a riddle: answer correctly and she starts already wounded.",["Paw Swipe","Sand in the Eyes","The Great Riddle"],"","The Guardian of the Riddle"],
 "minotauro":["Minotaur","Greek myth","Blind Charge","His charge must be dodged: with a perfect dodge he slams into the wall and is stunned.",["Double Axe","Horn Strike","Labyrinth Charge"],"","The Lord of the Labyrinth"],
-"crono":["Cronus","Greek myth · the Titan of Time","Lord of Time","Every 5 turns on the field he stops time: the enemy skips a turn.",["Titan's Scythe","Sands of the Ages","Rewind Time"],"","The Titan of Time"]
+"crono":["Cronus","Greek myth · the Titan of Time","Lord of Time","Every 5 turns on the field he stops time: the enemy skips a turn.",["Titan's Scythe","Sands of the Ages","Rewind Time"],"","The Titan of Time"],
+"thor":["Thor","Norse myth","Belt of Strength","+20% damage while above half health.",["Mjölnir","Hammer Throw","Wrath of Thunder"],"Hear the thunder? That's me!"],
+"loki":["Loki","Norse myth","God of Mischief","Dodges 18% of hits.",["Twin Daggers","Trickster's Flame","A Thousand Faces"],"It was only a joke… maybe."],
+"serse":["Xerxes","Persia · 519–465 BC","Whips the Sea","+30% damage against Water enemies.",["Royal Spear","Rain of Arrows","The Ten Thousand Immortals"],"I am the King of Kings!"],
+"carlomagno":["Charlemagne","Kingdom of the Franks · 742–814","Iron Crown","Takes 20% less damage from special moves.",["Joyeuse","Charge of the Paladins","The Coronation"],"An empire stands on the sword and on books!"],
+"bolivar":["Simón Bolívar","Venezuela · 1783–1830","El Libertador","+25% damage against legendary warriors and monsters.",["Sabre","Crossing the Andes","Cry of Freedom"],"Freedom is not asked for: it is won!"],
+"napoleone":["Napoleon","France · 1769–1821","Artillery","His moves that hit all enemies deal +30% damage.",["Emperor's Sabre","Grand Battery","The Sun of Austerlitz"],"Impossible is not a French word!"],
+"vercingetorige":["Vercingetorix","Gaul · 82–46 BC","United the Tribes","+10% damage for each living teammate of a different element.",["Long Sword","Charge of the Gauls","The Revolt of Gergovia"],"United, no one can stop us!"],
+"brianboru":["Brian Boru","Ireland · 941–1014","The King's Harp","At the start of each of his turns on the field he recovers 4% health.",["King's Sword","The Harp of Ireland","The Battle of Clontarf"],"One island, one king!"],
+"shango":["Shango","God of thunder · Yoruba myth (Nigeria)","Lord of Thunder","His critical hits hurt more (×1.75 instead of ×1.5).",["Oshe, the Double Axe","Thunder Stones","The Drums of Oyo"],"My drum is the thunder!"]
 }

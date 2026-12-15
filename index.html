@@ -1875,6 +1875,7 @@ const MONSTER_STAGES={50:{last:'crono',hp:.92},33:{last:'babayaga',hp:.8},35:{te
 // Per provarli tutti subito con un segnaposto: apri il gioco con ?nuovi nell'indirizzo (es. index.html?nuovi#scheda-ragnar).
 const NUOVI_PRONTI=['ragnar','perseo','ulisse','ippolita','chirone','anansi','nahual','lamassu','maui','merlino','quetzal','fenrir',
   'teseo','edipo','vasilisa','bellerofonte','brunilde','sundiata','guanyu','tengu','enkidu','issunboshi','uccello'];
+NUOVI_PRONTI.push('thor','loki','serse','carlomagno','bolivar','napoleone','vercingetorige','brianboru','shango'); // aggiunti il 15/12/2026
 const NUOVI=[
   {id:'ragnar',name:'Ragnar Lodbrok',emo:'🪓',era:'Scandinavia · IX secolo',type:'WATER',r:'ASS',s:[5,2,3,3,2],rar:'L',w:'heavy',
    bio:"Re vichingo, tra storia e leggenda, che guidò le sue navi fino a Parigi. Il soprannome Lodbrok vuol dire «calzoni pelosi»: si diceva che lo proteggessero persino dal morso dei serpenti.",
@@ -1968,6 +1969,43 @@ const NUOVI=[
    bio:"L'uccello magico dalle piume luminose come fiamme: una sola piuma illumina una stanza intera.",
    p:['La piuma luminosa','All\'inizio di ogni suo turno in campo cura del 2% il compagno più ferito.'],quote:"La mia luce non si spegne!",fx:{t:'rain',p:'fire',n:24},
    moves:[M('Becco Ardente',1,'dmg'),M('Pioggia di Piume',.85,'burn',3),U("Il Canto dell'Alba",0,'heal',5,'alba')]},
+  // ---- 9 eroi aggiunti il 15/12/2026 ----
+  {id:'thor',name:'Thor',emo:'🔨',era:'Mito norreno',type:'BOLT',r:'ASS',s:[5,3,2,3,2],rar:'L',w:'heavy',
+   bio:"Il dio del tuono dei miti del Nord: con il suo martello Mjöllnir difendeva dèi e uomini dai giganti.",
+   p:['Cintura della forza','+20% danni finché ha più di metà della vita.'],quote:"Sentite il tuono? Sono io!",fx:{t:'bolt'},
+   moves:[M('Mjöllnir',1,'dmg'),M('Lancio del Martello',1.7,'dmg',3),U('Ira del Tuono',.95,'all',4,'tuono')]},
+  {id:'loki',name:'Loki',emo:'🦊',era:'Mito norreno',type:'FIRE',r:'RAP',s:[3,4,2,2,4],rar:'L',w:'quick',
+   bio:"Il dio dell'inganno dei miti del Nord: furbo e dispettoso, sapeva cambiare aspetto e diventare qualunque animale.",
+   p:["Dio dell'inganno",'Schiva il 18% dei colpi.'],quote:"Era solo uno scherzo… forse.",fx:{t:'rain',p:'fire',n:22},
+   moves:[M('Pugnali Gemelli',1,'dmg'),M('Fiamma Ingannatrice',.85,'burn',3),U('Mille Volti',1.2,'dmg',4,'millevolti')]},
+  {id:'serse',name:'Serse',emo:'👑',era:'Persia · 519–465 a.C.',type:'FIRE',r:'STR',s:[2,4,3,4,2],rar:'E',w:'spear',
+   bio:"Il Gran Re di Persia che guidò un esercito immenso contro la Grecia e fece costruire un ponte di barche sul mare.",
+   p:['Frusta il mare',"+30% danni contro i nemici d'Acqua."],quote:"Io sono il Re dei Re!",fx:{t:'rain',p:'arrow',n:30},
+   moves:[M('Lancia Reale',1,'dmg'),M('Pioggia di Frecce',.8,'all',3),U('I Diecimila Immortali',1.2,'all',4,'immortali')]},
+  {id:'carlomagno',name:'Carlo Magno',emo:'👑',era:'Regno dei Franchi · 742–814',type:'WATER',r:'COR',s:[3,3,4,3,2],rar:'L',w:'sword',
+   bio:"Re dei Franchi e imperatore: riunì gran parte dell'Europa e fece aprire scuole in tutto il suo impero.",
+   p:['Corona di ferro','Subisce il 20% di danni in meno dalle mosse speciali.'],quote:"Un impero si regge con la spada e con i libri!",fx:{t:'stampede',e:'🐎',n:4,ride:true},
+   moves:[M('Gioiosa',1,'dmg'),M('Carica dei Paladini',.8,'all',3),U("L'Incoronazione",0,'heal',4,'incoronazione')]},
+  {id:'bolivar',name:'Simón Bolívar',emo:'🗡️',era:'Venezuela · 1783–1830',type:'AIR',r:'RAP',s:[4,3,2,3,3],rar:'E',w:'sword',
+   bio:"Il «Libertador»: guidò alla libertà sei paesi del Sud America, attraversando le Ande con il suo esercito.",
+   p:['El Libertador','+25% danni contro i guerrieri leggendari e contro i mostri.'],quote:"La libertà non si chiede: si conquista!",fx:{t:'leap'},
+   moves:[M('Sciabola',1,'dmg'),M('Passaggio delle Ande',1.7,'dmg',3),U('Grido di Libertà',0,'rage',4,'liberta')]},
+  {id:'napoleone',name:'Napoleone',emo:'🎩',era:'Francia · 1769–1821',type:'FIRE',r:'STR',s:[3,5,2,3,2],rar:'L',w:'sword',
+   bio:"Generale e poi imperatore dei francesi: vinse battaglie in tutta Europa grazie alla sua abilità di stratega.",
+   p:['Artiglieria','Le sue mosse che colpiscono tutti i nemici fanno +30% danni.'],quote:"Impossibile non è una parola francese!",fx:{t:'rain',p:'fire',n:26},
+   moves:[M("Sciabola dell'Imperatore",1,'dmg'),M('Grande Batteria',.85,'all',3),U('Il Sole di Austerlitz',1.5,'dmg',4,'austerlitz')]},
+  {id:'vercingetorige',name:'Vercingetorige',emo:'🐗',era:'Gallia · 82–46 a.C.',type:'AIR',r:'ASS',s:[4,2,3,4,2],rar:'E',w:'sword',
+   bio:"Il giovane capo che riunì le tribù dei Galli contro Giulio Cesare e lo sconfisse a Gergovia.",
+   p:['Unì le tribù','+10% danni per ogni compagno vivo di un elemento diverso dal suo.'],quote:"Uniti, nessuno ci può fermare!",fx:{t:'stampede',e:'🐎',n:4,ride:true},
+   moves:[M('Spada Lunga',1,'dmg'),M('Carica dei Galli',.8,'all',3),U('La Rivolta di Gergovia',1.4,'dmg',4,'gergovia')]},
+  {id:'brianboru',name:'Brian Boru',emo:'☘️',era:'Irlanda · 941–1014',type:'WATER',r:'SOS',s:[3,3,3,4,2],rar:'E',w:'sword',
+   bio:"Il re che riunì tutta l'Irlanda sotto una sola corona e fermò i vichinghi nella battaglia di Clontarf.",
+   p:["L'arpa del re","All'inizio di ogni suo turno in campo recupera il 4% della vita."],quote:"Un'isola sola, un re solo!",fx:{t:'wave'},
+   moves:[M('Spada del Re',1,'dmg'),M("L'Arpa d'Irlanda",0,'heal',4),U('La Battaglia di Clontarf',1.15,'all',4,'clontarf')]},
+  {id:'shango',name:'Shango',emo:'⚡',era:'Dio del tuono · mito yoruba (Nigeria)',type:'BOLT',r:'ASS',s:[4,4,2,3,2],rar:'E',w:'heavy',
+   bio:"Il dio del tuono e del fulmine del popolo yoruba: secondo il mito fu un potente re della città di Oyo.",
+   p:['Signore del tuono','I suoi colpi critici fanno più male (×1,75 invece di ×1,5).'],quote:"Il mio tamburo è il tuono!",fx:{t:'bolt'},
+   moves:[M('Oshe, Ascia Doppia',1,'dmg'),M('Pietre del Tuono',.85,'all',3),U('I Tamburi di Oyo',1.1,'stun',4,'tamburi')]},
 ];
 NUOVI.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.nuovo=1;});
@@ -2082,6 +2120,15 @@ cuauhtemoc:[1521,0,"Cuauhtémoc fu l'ultimo imperatore degli Aztechi. Il suo nom
 geronimo:[1880,0,"Geronimo, in lingua apache Goyaałé, era un capo guerriero del popolo Apache, nel sud-ovest degli Stati Uniti e nel nord del Messico. Per anni difese il suo popolo e sfuggì a migliaia di soldati, conoscendo ogni sentiero delle montagne del deserto. Era considerato anche un uomo di medicina, con poteri spirituali. Ancora oggi i paracadutisti gridano «Geronimo!» quando si lanciano."],
 amanirenas:[-25,0,"Amanirenas fu una kandake, cioè una regina, del regno di Kush, in Nubia, nell'attuale Sudan. Intorno al 25 a.C. guidò il suo esercito contro i Romani, che avevano conquistato il vicino Egitto, e perse un occhio in battaglia. I suoi soldati portarono via la testa di bronzo di una statua dell'imperatore Augusto e la seppellirono sotto un tempio. Dopo anni di guerra ottenne una pace vantaggiosa da Roma."],
 idia:[1515,0,"Idia fu la prima regina madre del regno del Benin, nell'attuale Nigeria. Era una consigliera saggia e una stratega militare: aiutò il figlio, l'oba Esigie, a vincere guerre decisive. Si dice che usasse anche medicine e conoscenze segrete per proteggere l'esercito. Le maschere d'avorio con il suo volto, scolpite dagli artisti del Benin, sono tra le opere d'arte africane più famose del mondo."],
+thor:[900, 1, "Thor è il dio del tuono nei miti dei popoli del Nord, raccontati in Scandinavia e in Islanda. Figlio di Odino, viaggiava su un carro tirato da due capre e combatteva i giganti con Mjöllnir, un martello che tornava sempre nella sua mano. Portava una cintura che raddoppiava la sua forza e dei guanti di ferro. I vichinghi portavano al collo piccoli martelli come portafortuna, e il giovedì in inglese si chiama ancora Thursday, «giorno di Thor»."],
+loki:[900, 1, "Loki è il dio dell'inganno nei miti del Nord. Non era né del tutto buono né del tutto cattivo: con i suoi scherzi metteva gli dèi nei guai, ma spesso era proprio lui a tirarli fuori con la sua astuzia. Sapeva cambiare forma e diventare un salmone, una mosca o una cavalla. Secondo i racconti fu lui a far avere agli dèi i loro tesori più preziosi, compreso il martello di Thor. È il padre del lupo Fenrir."],
+serse:[-480, 0, "Serse I fu Gran Re dell'impero persiano, il più grande del suo tempo. Nel 480 a.C. guidò contro la Grecia un esercito enorme e fece costruire un ponte di barche sull'Ellesponto per farlo passare. Lo storico Erodoto racconta che, quando una tempesta distrusse il primo ponte, ordinò di frustare il mare. Alle Termopili fu fermato per giorni da Leonida, poi la sua flotta fu sconfitta a Salamina. Fece costruire grandi palazzi a Persepoli."],
+carlomagno:[800, 0, "Carlo Magno fu re dei Franchi e riunì sotto di sé gran parte dell'Europa occidentale. La notte di Natale dell'anno 800, a Roma, il papa lo incoronò imperatore. Non imparò mai a scrivere bene, ma amava lo studio: fece aprire scuole, chiamò a corte i sapienti e fece copiare i libri antichi. Dai racconti sui suoi cavalieri, i paladini, sono nati poemi famosi come la «Chanson de Roland». La sua spada leggendaria si chiamava Gioiosa."],
+bolivar:[1819, 0, "Simón Bolívar nacque a Caracas, in Venezuela, quando il Sud America era governato dalla Spagna. Guidò le guerre d'indipendenza e liberò i territori che oggi sono Venezuela, Colombia, Ecuador, Perù, Bolivia e Panama: per questo lo chiamano «El Libertador». Nel 1819 attraversò con il suo esercito le montagne delle Ande, tra neve e sentieri altissimi, per sorprendere il nemico. La Bolivia porta il suo nome."],
+napoleone:[1805, 0, "Napoleone Bonaparte nacque in Corsica e diventò generale a soli ventiquattro anni. Nel 1804 si fece incoronare imperatore dei francesi. Era un grande stratega: ad Austerlitz, nel 1805, sconfisse due imperi in un solo giorno. Fece scrivere un codice di leggi che molti paesi usano ancora come modello. Dopo la sconfitta di Waterloo, nel 1815, fu mandato in esilio sull'isola di Sant'Elena. Non era basso come si dice: era alto nella media del suo tempo."],
+vercingetorige:[-52, 0, "Vercingetorige era un giovane nobile del popolo degli Arverni, in Gallia, la Francia di oggi. Nel 52 a.C. riuscì a unire molte tribù galliche, di solito rivali, contro le legioni di Giulio Cesare. Lo sconfisse a Gergovia, ma poi fu assediato nella città di Alesia. Per salvare la sua gente dalla fame si arrese, deponendo le armi ai piedi di Cesare. In Francia è ricordato come un eroe."],
+brianboru:[1014, 0, "Brian Boru nacque in una piccola famiglia reale dell'Irlanda del sud, in un'epoca in cui l'isola era divisa in tanti regni e i vichinghi controllavano città come Dublino. Regno dopo regno riuscì a farsi riconoscere Re Supremo di tutta l'Irlanda. Nel 1014, a Clontarf, il suo esercito sconfisse i vichinghi e i loro alleati, ma Brian, ormai anziano, morì quel giorno stesso. L'arpa, simbolo dell'Irlanda, è legata al suo nome."],
+shango:[1400, 1, "Shango è il dio del tuono e del fulmine del popolo yoruba, che vive in Nigeria e nei paesi vicini. Secondo il mito fu il quarto re della città di Oyo, forte e temuto, e dopo la morte diventò un dio. Il suo simbolo è un'ascia a due lame e i suoi colori sono il rosso e il bianco. Quando tuona si dice che Shango stia suonando i suoi tamburi. È venerato ancora oggi, anche in Brasile e a Cuba."],
 ragnar:[845,1,"Ragnar Lodbrok è un leggendario re vichingo, a metà tra storia e leggenda. Le saghe raccontano che guidò incursioni in Inghilterra e in Francia, risalendo con le navi il fiume Senna fino a Parigi nell'845. Il soprannome Lodbrok significa «calzoni pelosi»: secondo la storia li indossava per proteggersi dai serpenti di un drago. Molti re di Scandinavia dicevano di discendere da lui e dai suoi figli."],
 perseo:[-1300,1,"Perseo è un eroe della mitologia greca, figlio del dio Zeus. Il re Polidette lo mandò a uccidere Medusa, la gorgone il cui sguardo trasformava in pietra. Gli dei lo aiutarono: Atena gli diede uno scudo lucido come uno specchio, Ermes dei sandali alati. Guardando Medusa solo nel riflesso dello scudo, Perseo riuscì a sconfiggerla. Al ritorno salvò anche la principessa Andromeda da un mostro marino."],
 ulisse:[-1180,1,"Ulisse, chiamato Odisseo dai Greci, era il re dell'isola di Itaca e il più astuto degli eroi. Fu lui a inventare il cavallo di legno con cui i Greci entrarono a Troia. Il viaggio di ritorno a casa durò dieci anni ed è raccontato nell'«Odissea» di Omero: affrontò il ciclope Polifemo, la maga Circe e le sirene. A casa lo aspettavano la moglie Penelope e il figlio Telemaco."],
@@ -2154,6 +2201,8 @@ const COLLEZIONI=[
   {id:'oriente',ic:'🕌',n:"Grandi d'Oriente",k:'dodge',ids:['saladino','zenobia','rostam','lakshmi','gajahmada','batrieu']},
   {id:'fiabe',ic:'📖',n:'Fiabe e leggende del mondo',k:'regen',ids:['vasilisa','uccello','maui','anansi','giovanna']},
   {id:'regine',ic:'👑',n:'Regine guerriere',k:'atk',ids:['giovanna','boudicca','zenobia','hatshepsut','lakshmi','tomoe','amina','khutulun','artemisia','amanirenas']},
+  {id:'tuono',ic:'⚡',n:"Dèi del tuono e dell'inganno",k:'atk',ids:['thor','loki','shango']},
+  {id:'imperi',ic:'🏰',n:'Re, imperatori e condottieri',k:'def',ids:['napoleone','carlomagno','serse','bolivar','vercingetorige','brianboru']},
 ];
 const SYN_TXT={atk:['+8% danni','+15% danni'],def:['−8% danni subiti','−15% danni subiti'],dodge:['+6% schivata','+12% schivata'],regen:['cura 2% a turno','cura 4% a turno']};
 const SYN_VAL={atk:[.08,.15],def:[.08,.15],dodge:[.06,.12],regen:[.02,.04]};
@@ -2189,7 +2238,7 @@ function pickByRarity(w){ w=w||Object.fromEntries(Object.entries(RARITY).map(([k
   if(typeof S!=='undefined'&&S.cleared!=null&&typeof curWorld==='function'){ const h=byId(WORLD_HERO[curWorld()]); if(h&&h.rar===k&&ROSTER.includes(h)&&Math.random()<.3)return h; }
   return pick(ROSTER.filter(d=>d.rar===k)); }
 function promote(id){ const o=S.owned[id]; if(!o||o.grade>=MAX_GRADE||o.shards<gradeCost(o.grade))return;
-  o.shards-=gradeCost(o.grade); o.grade++; save(); sfx('pop'); banner2(`${byId(id).name}: grado ${o.grade}!`);
+  o.shards-=gradeCost(o.grade); o.grade++; save(); sfx('levelup'); banner2(`${byId(id).name}: grado ${o.grade}!`);
   document.querySelector('.overlay')?.remove(); showBio(id); }
 const hasP=(f,id)=>f&&(f.id===id||(f.d&&f.d.hero&&f.d.pas===id));
 const starRow=v=>'★'.repeat(v)+'<span class="soff">'+'★'.repeat(5-v)+'</span>';
@@ -2197,14 +2246,19 @@ const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class=
 const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}</span>`;
 // --- formule ---
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
-const DODGE_P={hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
+const DODGE_P={loki:.18,hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
 const wxDodge=()=>{const W=weatherNow(); return W&&W.dodge||0;};
 const dodgeChance=t=>synOf(t.side).dodge+wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||(t.d.hero&&DODGE_P[t.d.pas])||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
-const critMult=f=>(hasP(f,'wallace')?2:hasP(f,'guanyu')?1.875:1.5)+((weatherNow()||{}).crit?.25:0);
+const critMult=f=>(hasP(f,'wallace')?2:hasP(f,'guanyu')?1.875:hasP(f,'shango')?1.75:1.5)+((weatherNow()||{}).crit?.25:0);
 function passiveOut(a,t,m,mi){
   const team=a.side==='A'?B.allies:B.enemies; let k=1;
   if(hasP(a,'harald')&&a.hp<a.maxHp*.5)k*=1.25;
+  if(hasP(a,'thor')&&a.hp>a.maxHp*.5)k*=1.2;
+  if(hasP(a,'serse')&&t.d.type==='WATER')k*=1.3;
+  if(hasP(a,'bolivar')&&(t.d.rar==='L'||t.d.monster))k*=1.25;
+  if(hasP(a,'napoleone')&&m&&m.k==='all')k*=1.3;
+  if(hasP(a,'vercingetorige'))k*=1+.1*team.filter(f=>f!==a&&f.hp>0&&f.d.type!==a.d.type).length;
   if(hasP(a,'spartaco'))k*=1+.2*team.filter(f=>f.hp<=0).length;
   if(hasP(a,'boudicca')&&a.vendetta)k*=1.3;
   if(hasP(a,'shaka')&&a.hp/a.maxHp>t.hp/t.maxHp)k*=1.25;
@@ -2246,6 +2300,7 @@ function passiveIn(t,mi){
   if(team.some(f=>f.id==='artu'&&f.hp>0))k*=.9;
   if(hasP(t,'bradamante')&&!t.armorUsed){t.armorUsed=1;k*=.5;}
   if(hasP(t,'sigfrido')&&Math.random()<.2)k*=.5;
+  if(hasP(t,'carlomagno')&&mi>0)k*=.8;
   if(hasP(t,'kintaro')&&t.hp>t.maxHp*.5)k*=.85;
   if(t!==act(t.side)&&team.some(f=>f.id==='lamassu'&&f.hp>0))k*=.5;
   if(B.porta&&B.porta[t.side]>0)k*=.6;
@@ -2704,7 +2759,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=11`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=12`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -2782,8 +2837,8 @@ function noise(dur,vol=.3,ftype='lowpass',f=1000,f2=null,delay=0,q=1){
   s.connect(fl); fl.connect(g); g.connect(SND.master); s.start(t); s.stop(t+dur+.05);
 }
 
-// ---- effetti registrati (generati con Higgsfield); finché non sono caricati uso quelli sintetizzati ----
-const SFXF=['bow','sling','swing','swing_heavy','shield_sword','shield_arrow','shield_axe','hit_sword','hit_heavy','hit_stone','hit_punch','hit_spear','clash','cheer','fall','el_fire','el_water','el_air','el_bolt','capsule','fanfare'], SBUF={};
+// ---- effetti registrati (21 generati con Higgsfield, 10 creati con tools/sfx_synth.py); finché non sono caricati uso quelli sintetizzati ----
+const SFXF=['bow','sling','swing','swing_heavy','shield_sword','shield_arrow','shield_axe','hit_sword','hit_heavy','hit_stone','hit_punch','hit_spear','clash','cheer','fall','el_fire','el_water','el_air','el_bolt','capsule','fanfare','click','coin','heal','levelup','quiz_ok','quiz_no','perfect','defeat','charge','roar'], SBUF={};
 function sfxLoad(){ if(sfxLoad.done||!SND.ctx)return; sfxLoad.done=1;
   SFXF.forEach(n=>fetch('assets/sfx/'+n+'.m4a?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>SND.ctx.decodeAudioData(a)).then(b=>{
     const d=b.getChannelData(0); let pk=0,e=0; for(let j=0;j<d.length;j++){ const q=Math.abs(d[j]); if(q>pk)pk=q; e+=q*q; } const rms=Math.sqrt(e/d.length)||1e-3;
@@ -2887,32 +2942,35 @@ function musicStopWorld(){ if(!MUS.on)return; MUS.on=false; clearInterval(MUS.ti
 function sfx(name){
   if(!audioOn())return; sndInit(); if(!SND.ctx)return;
   switch(name){
-    case 'click': tone(520,.08,'square',.08,820); break;
+    case 'click': if(samp('click',.45))break; tone(520,.08,'square',.08,820); break;
     case 'swoosh': noise(.28,.25,'bandpass',300,2600,0,1.5); break;
     case 'hit': noise(.14,.5,'lowpass',1800,300); tone(140,.18,'sine',.6,45); break;
     case 'crit': noise(.18,.6,'lowpass',2600,300); tone(150,.22,'sine',.7,40); tone(1400,.25,'triangle',.25,2100,.04); break;
     case 'block': tone(880,.09,'square',.12); tone(1320,.35,'triangle',.22,1250); noise(.08,.25,'highpass',3500); break;
-    case 'perfect': tone(880,.09,'square',.12); tone(1320,.35,'triangle',.22); [1046,1318,1568,2093].forEach((f,i)=>tone(f,.25,'sine',.18,null,.06+i*.06)); break;
+    case 'quizok': if(samp('quiz_ok',.7))break; [1318,1760].forEach((f,i)=>tone(f,.3,'sine',.2,null,i*.12)); break;
+    case 'quizno': if(samp('quiz_no',.7))break; tone(196,.16,'square',.12); tone(147,.35,'square',.12,null,.19); break;
+    case 'levelup': if(samp('levelup',.75))break; [392,523,659,784,1046].forEach((f,i)=>tone(f,i===4?.5:.14,'triangle',.2,null,i*.11)); break;
+    case 'perfect': if(samp('perfect',.7))break; tone(880,.09,'square',.12); tone(1320,.35,'triangle',.22); [1046,1318,1568,2093].forEach((f,i)=>tone(f,.25,'sine',.18,null,.06+i*.06)); break;
     case 'broken': tone(220,.3,'sawtooth',.18,70); noise(.25,.35,'lowpass',900,120); break;
     case 'ko': if(samp('fall',.8,.1)){ tone(700,.4,'triangle',.15,110); break; } tone(700,.6,'triangle',.25,110); break;
-    case 'charge': tone(180,.7,'triangle',.12,760); noise(.7,.08,'bandpass',400,2400,0,3); break;
+    case 'charge': if(samp('charge',.6))break; tone(180,.7,'triangle',.12,760); noise(.7,.08,'bandpass',400,2400,0,3); break;
     case 'FIRE': if(samp('el_fire',.8))break; noise(.7,.45,'lowpass',1400,180); tone(90,.5,'sawtooth',.18,40); for(let i=0;i<6;i++)noise(.05,.2,'highpass',2500,null,.05+i*.08); break;
     case 'WATER': if(samp('el_water',.8))break; noise(.5,.3,'bandpass',900,300,0,2); [500,700,620,880,760].forEach((f,i)=>tone(f,.12,'sine',.2,f*1.8,i*.07)); break;
     case 'AIR': if(samp('el_air',.8))break; noise(.9,.35,'bandpass',300,1800,0,2.5); noise(.6,.2,'bandpass',1600,400,.3,3); break;
     case 'BOLT': if(samp('el_bolt',.8))break; tone(2400,.25,'sawtooth',.25,90); noise(.35,.55,'highpass',1800,400); tone(55,.7,'sine',.5,30,.05); noise(.9,.3,'lowpass',400,80,.08); break;
-    case 'heal': [523,659,784,1046].forEach((f,i)=>tone(f,.3,'sine',.18,null,i*.08)); break;
-    case 'coin': tone(988,.08,'square',.1); tone(1319,.25,'square',.1,null,.07); break;
+    case 'heal': if(samp('heal',.7))break; [523,659,784,1046].forEach((f,i)=>tone(f,.3,'sine',.18,null,i*.08)); break;
+    case 'coin': if(samp('coin',.55))break; tone(988,.08,'square',.1); tone(1319,.25,'square',.1,null,.07); break;
     case 'rattle': for(let i=0;i<8;i++)tone(300+Math.random()*200,.05,'square',.06,null,i*.1); break;
     case 'capsule': if(samp('capsule',.8))break; // altrimenti il «pop» sintetizzato
     case 'pop': noise(.12,.4,'bandpass',1500,4000,0,2); [784,988,1175,1568].forEach((f,i)=>tone(f,.3,'triangle',.18,null,.05+i*.07)); break;
     case 'victory': if(samp('fanfare',.7))break; [523,659,784,1046,784,1046].forEach((f,i)=>tone(f,i===5?.6:.18,'triangle',.22,null,i*.13)); break;
-    case 'defeat': [392,349,311,262].forEach((f,i)=>tone(f,.35,'triangle',.2,null,i*.22)); break;
+    case 'defeat': if(samp('defeat',.75))break; [392,349,311,262].forEach((f,i)=>tone(f,.35,'triangle',.2,null,i*.22)); break;
     case 'clash': if(samp('clash',.6))break; tone(1900,.35,'sawtooth',.14,1500); tone(2600,.25,'square',.08,2300); noise(.12,.4,'highpass',4000); break;
     case 'thud': tone(90,.35,'sine',.6,38); noise(.2,.45,'lowpass',500,80); break;
     case 'kofly': tone(420,.6,'sine',.22,1900); tone(840,.6,'triangle',.08,3600,.05); break;
     case 'combo': [660,880,1175].forEach((f,i)=>tone(f,.14,'square',.12,null,i*.05)); break;
     case 'cheer': if(samp('cheer',.7)){ [784,988,1175,1568,1976].forEach((f,i)=>tone(f,.2,'triangle',.1,null,i*.08)); break; } noise(.9,.18,'bandpass',1200,2400,0,1.2); [784,988,1175,1568,1976].forEach((f,i)=>tone(f,.2,'triangle',.14,null,i*.08)); break;
-    case 'boss': tone(65,1.2,'sawtooth',.25,55); noise(1.2,.2,'lowpass',300,60); [196,233,262].forEach((f,i)=>tone(f,.5,'square',.08,null,.3+i*.25)); break;
+    case 'boss': if(samp('roar',.9)){ tone(65,1.2,'sawtooth',.12,55); break; } tone(65,1.2,'sawtooth',.25,55); noise(1.2,.2,'lowpass',300,60); [196,233,262].forEach((f,i)=>tone(f,.5,'square',.08,null,.3+i*.25)); break;
   }
 }
 function musicPlay(which){
@@ -4139,6 +4197,26 @@ async function performAction(actor,m,mult,block){
 // Ogni mossa è un generatore: esegue la logica e fa "yield" delle animazioni.
 // Nel gioco le animazioni vengono attese; nel simulatore (tools/sim.js) non fanno nulla, così le regole sono le stesse.
 const UNIQ={
+  tuono:{s:'Fulmini su tutti, può stordire',d:"Gli occhi di Thor diventano bianchi di fulmine: il tuono colpisce tutti i nemici e può stordire quello in campo.",
+    *run(A){ yield A.v.cast(); A.v.banner('IRA DEL TUONO!','#ffe14a'); yield A.v.storm('rain',900); for(const f of A.alive(A.foes)){ A.v.burst(f,1.2); A.hit(f,f===A.t?1.25:.6); } A.v.quake();
+      if(A.t.hp>0&&A.canStun()&&Math.random()<.5&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){A.t.stun=1; A.v.float(A.t,'⚡ STORDITO!','#ffe14a');} }},
+  millevolti:{s:'Colpo sicuro, poi svanisce',d:"Loki si moltiplica in tante copie: il suo colpo non si può schivare e il prossimo attacco contro di lui va a vuoto.",
+    *run(A){ yield A.v.cast(); yield A.v.clones(4); const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.2,{sure:1}); yield A.v.home(dx); A.actor.veil=1; A.v.float(A.actor,'MILLE VOLTI','#ffb03a'); }},
+  immortali:{s:'Colpisce tutti e si cura',d:"I diecimila Immortali della guardia del re attraversano il campo: colpiscono tutti i nemici e Serse recupera il 12% della vita.",
+    *run(A){ yield A.v.cast(); yield A.v.run('🛡️'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.2:.65); A.v.quake(); A.heal(A.actor,A.actor.maxHp*.12); }},
+  incoronazione:{s:'Cura tutti e +20% danni',d:"La notte di Natale dell'anno 800 Carlo viene incoronato imperatore: tutta la squadra recupera il 15% della vita e per 3 turni fa +20% danni.",
+    *run(A){ yield A.v.aura('#ffd84a'); yield A.v.icon(A.actor,'👑',900); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.15)); B.buff=B.buff||{}; B.buff[A.actor.side]={n:3,k:1.2}; A.v.float(A.actor,"L'INCORONAZIONE",'#ffd84a'); }},
+  liberta:{s:'Furia a tutta la squadra',d:"Il grido del Libertador: tutta la squadra entra in furia per 3 turni e Bolívar recupera il 10% della vita.",
+    *run(A){ yield A.v.aura('#7fd0ff'); A.alive(A.friends).forEach(f=>{f.rage=Math.max(f.rage||0,4);}); A.heal(A.actor,A.actor.maxHp*.1); A.v.float(A.actor,'💢 LIBERTÀ!','#7fd0ff'); }},
+  austerlitz:{s:'Cannonata che incendia',d:"I cannoni sparano tutti insieme mentre il sole buca la nebbia: un colpo fortissimo che lascia il nemico in fiamme.",
+    *run(A){ yield A.v.cast(); A.v.banner('IL SOLE DI AUSTERLITZ!','#ffb03a'); yield A.v.icon(A.actor,'☀️',800); A.v.boom(A.t); A.hit(A.t,1.5); A.burn(A.t,.25); }},
+  gergovia:{s:'Colpo forte e scudi spezzati',d:"Il grido di guerra dei Galli: spezza lo scudo del nemico e lo colpisce con tutta la sua forza.",
+    *run(A){ yield A.v.roar(); const dx=yield A.v.dash(); A.t.shield=0; yield A.v.strike(dx); A.hit(A.t,1.4); A.v.quake(); yield A.v.home(dx); }},
+  clontarf:{s:'Colpisce tutti e cura la squadra',d:"A Clontarf il mare respinse gli invasori: un'onda colpisce tutti i nemici e la squadra recupera l'8% della vita.",
+    *run(A){ yield A.v.cast(); yield A.v.run('🌊'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.15:.6); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.08)); }},
+  tamburi:{s:'Colpisce e stordisce',d:"I tamburi sacri di Oyo rimbombano come tuoni: colpisce il nemico e lo stordisce.",
+    *run(A){ yield A.v.cast(); A.v.banner('I TAMBURI DI OYO!','#ffe14a'); yield A.v.icon(A.actor,'🥁',900); A.v.quake(); A.v.burst(A.t,1.3); A.hit(A.t,1.1);
+      if(A.t.hp>0&&A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){A.t.stun=1; A.v.float(A.t,'⚡ STORDITO!','#ffe14a');} }},
   clessidra:{s:'Si cura e rallenta le tue mosse',d:'Gira la grande clessidra: colpisce, recupera il 15% della vita e le mosse speciali dei nemici tornano indietro di 2 turni.',
     *run(A){ yield A.v.cast(); A.v.banner('IL TEMPO TORNA INDIETRO!','#bfe0ff'); yield A.v.icon(A.actor,'⏳',1000); A.hit(A.t,1.1); A.heal(A.actor,A.actor.maxHp*.15);
       A.alive(A.foes).forEach(f=>{ f.cd=f.cd.map((c,i)=>i?c+2:c); }); }},
@@ -4495,6 +4573,7 @@ function statusTick(side){
     if(hasP(cur,'crono')&&cur.hp>0&&cur.onField>0&&cur.onField%5===0){ const foe=act(side==='A'?'E':'A'); if(foe&&foe.hp>0&&!hasP(foe,'fenrir')&&!hasP(foe,'bodhidharma')){foe.stun=1; foe.stone=0;} }
     { const rg=synOf(side).regen; if(rg&&cur&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.max(1,Math.round(cur.maxHp*rg)); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);} }
     if(hasP(cur,'shaolin')&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.round(cur.maxHp*.02); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
+    if(hasP(cur,'brianboru')&&cur.hp>0&&cur.hp<cur.maxHp){const h=Math.round(cur.maxHp*.04); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
     if(hasP(cur,'uccello')&&cur.hp>0){const w=team.filter(x=>x.hp>0&&x.hp<x.maxHp).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0]; if(w){const h=Math.round(w.maxHp*.02); w.hp=Math.min(w.maxHp,w.hp+h); out.push([w,h]);}}
     if(hasP(cur,'merlino')&&cur.hp>0&&cur.onField>0&&cur.onField%3===0){ const q=Math.floor(Math.random()*3);
       if(q===0){const h=Math.round(cur.maxHp*.1); cur.hp=Math.min(cur.maxHp,cur.hp+h); out.push([cur,h]);}
@@ -6319,7 +6398,7 @@ function quizPopup(item,title='❓ INDOVINA!'){
     document.body.appendChild(o); sfx('pop');
     o.querySelectorAll('.quiz-a button').forEach(b=>b.onclick=()=>{ const x=opts[+b.dataset.i];
       o.querySelectorAll('.quiz-a button').forEach((bb,i)=>{bb.disabled=true; if(opts[i].ok)bb.classList.add('right');});
-      if(!x.ok)b.classList.add('wrong'); sfx(x.ok?'perfect':'broken'); setTimeout(()=>{o.remove(); res(x.ok);},1100); });
+      if(!x.ok)b.classList.add('wrong'); sfx(x.ok?'quizok':'quizno'); setTimeout(()=>{o.remove(); res(x.ok);},1100); });
   });
 }
 // ---- domande create dalle descrizioni dei guerrieri (sempre diverse) ----
