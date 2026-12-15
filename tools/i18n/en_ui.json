@@ -790,5 +790,8 @@
 "Chi è vissuto prima?": "Who lived first?",
 "Guarda bene…": "Watch closely…",
 "BOOM!": "BOOM!",
-"Hai vinto! +#": "You won! +#"
+"Hai vinto! +#": "You won! +#",
+"Rimetti in ordine le 9 tessere di 4 guerrieri: a ogni figura hai meno tempo. Ogni puzzle finito vale 2 punti, 3 se ti avanza metà del tempo. Ti servono 6 punti!": "Put the 9 tiles of 4 warriors back in order: you get less time with each one. Each finished puzzle is worth 2 points, 3 if half the time is left. You need 6 points!",
+"Tocca due tessere per scambiarle di posto. Il tempo parte da 35 secondi e cala fino a 14.": "Tap two tiles to swap them. Time starts at 35 seconds and drops to 14.",
+"Nove guerrieri si accendono in ordine: ripeti la sequenza, che ogni volta si allunga di uno. Hai 2 vite: arriva a 5!": "Nine warriors light up in order: repeat the sequence, which gets one longer each time. You have 2 lives: reach 5!"
 }
