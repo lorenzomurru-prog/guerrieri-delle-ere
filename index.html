@@ -286,6 +286,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .wc-n{font-size:30px}.wc-t{flex:1}.wc-t small{display:block;opacity:.8;font-size:11px}.wc-t b{display:block;font-size:17px}.wc-t em{font-size:12px;opacity:.85}.wc-p{font-weight:800;color:#ffd75a}
 .emoimg{width:1.25em;height:1.25em;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 3px 3px #0005)}
 .spr{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;z-index:1}.flip.anim .spr{display:block}.flip.anim .pz,.flip.anim .heroimg{visibility:hidden}.spr.leg-fire{filter:drop-shadow(0 0 6px #ff7a1acc)}.spr.leg-bolt{filter:drop-shadow(0 0 6px #ffe25acc)}.spr.leg-ice{filter:drop-shadow(0 0 6px #e8f4ffcc)}.spr.leg-gold{filter:drop-shadow(0 0 6px #ffc83acc)}.trail .spr{display:none}
+.hlive{position:absolute;pointer-events:none;background-repeat:no-repeat}.hlive.leg-fire,.mg-spr.leg-fire{filter:drop-shadow(0 0 6px #ff7a1acc)}.hlive.leg-bolt,.mg-spr.leg-bolt{filter:drop-shadow(0 0 6px #ffe25acc)}.hlive.leg-ice,.mg-spr.leg-ice{filter:drop-shadow(0 0 6px #e8f4ffcc)}.hlive.leg-gold,.mg-spr.leg-gold{filter:drop-shadow(0 0 6px #ffc83acc)}
 #slotA .flip{transform:scaleX(-1)}
 #slotA .flip.pose{transform:none}
 #slotE .flip.pose{transform:scaleX(-1)}
@@ -573,6 +574,8 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .dl-time{position:absolute;left:0;right:0;top:13%;text-align:center;pointer-events:none;color:#fff;text-shadow:0 3px 0 #000a,0 0 10px #000}
 .dl-time b{display:block;font:400 min(13vw,72px) 'Lilita One',sans-serif}.dl-time span,.dl-time i{font:800 18px Nunito,sans-serif;font-style:normal}
 .dl-panel{position:absolute;inset:0;background:#060a24e0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;cursor:default;z-index:5;text-align:center}
+.dl-steps{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:6px 0 10px;text-align:left}.dl-steps div{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.3}.dl-steps i{font-style:normal;font-size:26px}.dl-steps b{color:#ffe58a}
+.tw-top{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:2px 0 8px}.tw-top span{background:#0006;border:1px solid #ffffff2e;border-radius:999px;padding:4px 10px;font-size:13px}.tw-top span b{color:#ffe58a}
 .dl-panel .rpanel{position:relative}.dl-h1{font-size:34px;color:#ffe58a}
 .dl-helps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .dl-help{width:150px;padding:12px 8px;border-radius:16px;border:3px solid #ffd23a;background:linear-gradient(180deg,#2a3a8a,#151d52);color:#fff;display:flex;flex-direction:column;gap:4px;align-items:center;cursor:pointer}
@@ -2576,7 +2579,7 @@ const colOf=(L,n,def)=>(L.find(x=>x[0]===n)||L.find(x=>x[0]===def))[1];
 const HERO_PAINT={}, HERO_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const heroElmo=h=>h.elmo&&(OGGETTI[h.pop]||[]).some(o=>o[0]===h.elmo&&o[4]==='elmo')?h.elmo:'';
 // barba e baffi (solo uomini): il disegno di base ne ha già alcuni; gli altri sono strati come gli elmi
-const BARBA_ART={germani:'barba',arabi:'barba'} /* il celta è disegnato coi baffi ma il disegno viene rasato: i baffi sono uno strato */, BARBA_DEF={germani:'barba',arabi:'barba'}, BARBE=[['no','Senza'],['baffi','Baffi'],['barba','Barba']];
+const BARBA_ART={germani:'barba',arabi:'barba'} /* il celta è disegnato coi baffi ma il disegno viene rasato: i baffi sono uno strato */, BARBA_DEF={germani:'barba',arabi:'barba'};
 // la barba non si sceglie più: ogni popolo ha quella del suo disegno (così le animazioni combaciano sempre); la scelta salvata nei vecchi eroi non conta
 const heroBarba=h=>heroSex(h)==='m'?(BARBA_DEF[h.pop]||'no'):'no';
 const heroBarbaL=h=>{ const b=heroBarba(h); return heroSex(h)==='m'&&b!==(BARBA_ART[h.pop]||'no')?'f_'+b:''; };
@@ -2824,7 +2827,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=18`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=19`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -4108,6 +4111,19 @@ setInterval(()=>{ if(!ANIMS)return; document.querySelectorAll('.fa .flip.pose').
   if(d&&ANIMS[d.id])fl.insertAdjacentHTML('beforeend',sprHtml(d).replace('<div class="spr">',`<div class="spr" data-id="${d.id}">`)); });
   if(typeof B!=='undefined'&&B&&document.querySelector('.fa .heroimg'))[...(B.allies||[]),...(B.enemies||[])].forEach(f=>{ const h=f&&f.d&&f.d.heroH, id=h&&heroAnimId(h), fl=id&&el(f)&&el(f).querySelector('.flip'); if(fl&&!fl.querySelector('.spr'))heroSprEnsure(fl,h,id); });
   if(document.querySelector('.fa .flip .spr'))sprKick(); },500);
+// L'EROE VIVO FUORI DALLA BATTAGLIA: dove il suo disegno compare in grande (schermata principale, VS, scheda) gli si mette sopra l'animazione di attesa
+function heroLiveScan(){ if(!ANIMS||typeof S==='undefined'||!S||!S.hero)return; const h=S.hero, id=heroAnimId(h); if(!id)return; const k=heroPaintKey(h), a=ANIMS[id], m=a.idle; let hs=null;
+  document.querySelectorAll('img.heroimg').forEach(img=>{ if(img.dataset.k!==k||img.closest('.fa,.mg-spr,.dl-ov,.cr-arma,.he-arm'))return; let sp=img._lv;
+    const off=()=>{ if(sp){ sp.remove(); img._lv=null; } img.style.visibility=''; };
+    if(!img.complete||img.naturalWidth<2||img.offsetHeight<96||!HERO_PAINT[k]||HERO_PAINT[k]===1)return off();
+    const tf=getComputedStyle(img).transform; if(tf&&/^matrix\(-/.test(tf))return off(); // rivolto dall'altra parte: resta il disegno
+    hs=hs||heroSheet(h,'idle'); if(!hs)return off();
+    if(!sp||!sp.isConnected||sp.parentElement!==img.parentElement){ sp=document.createElement('div'); sp.className='hlive '+heroEff(h); sp.style.backgroundImage=`url(${hs.url})`; sp.style.backgroundSize=`${m.c*100}% ${Math.ceil(m.n/m.c)*100}%`; sp._t0=performance.now(); img.after(sp); img._lv=sp; }
+    const po=HERO_PAINT_OFF[k]||[0,0], [ox,oy,sc]=a.dm, u=img.offsetWidth/img.naturalWidth, q=u/sc;
+    sp.style.left=(img.offsetLeft+po[0]*u-ox*q)+'px'; sp.style.top=(img.offsetTop+po[1]*u-oy*q)+'px'; sp.style.width=m.w*q+'px'; sp.style.height=m.h*q+'px'; img.style.visibility='hidden'; });
+  if(document.querySelector('.hlive')&&!heroLiveScan.iv)heroLiveScan.iv=setInterval(()=>{ const all=document.querySelectorAll('.hlive'); if(!all.length){ clearInterval(heroLiveScan.iv); heroLiveScan.iv=0; return; }
+    const rows=Math.ceil(m.n/m.c), now=performance.now(); all.forEach(sp=>{ const n=Math.floor((now-sp._t0)/1000*m.fps), L=Math.max(1,2*m.n-2); let i=n%L; if(i>=m.n)i=L-i; if(i===sp._f)return; sp._f=i; sp.style.backgroundPosition=`${m.c>1?(i%m.c)/(m.c-1)*100:0}% ${rows>1?Math.floor(i/m.c)/(rows-1)*100:0}%`; }); },50); }
+setInterval(()=>{ try{ heroLiveScan(); }catch(e){} },450);
 async function dashTo(actor){ // corsa vera: i rapidi scattano, i corazzati avanzano a passi pesanti
   const b=bodyOf(actor), dx=dashDist(actor), s=Math.sign(dx)||1, role=actor.d.role, heavy=role==='COR', fast=role==='RAP';
   await ANIM(b,[{transform:'none'},{transform:`translateX(${-s*16}px) scale(1.1,.86)`}],{duration:120,easing:'ease-in'});
@@ -5840,15 +5856,22 @@ const mgBurst=(F,x,y,bits,n=8)=>{ for(let i=0;i<n;i++){ const p=document.createE
 const mgShake=(el,k=6)=>{ try{ el.animate([{translate:'0 0'},{translate:`${k}px ${-k/2}px`},{translate:`${-k}px ${k/2}px`},{translate:`${k/2}px 0`},{translate:'0 0'}],{duration:220}); }catch(e){} };
 const mgPos=(F,el)=>{ const r=el.getBoundingClientRect(), R=F.getBoundingClientRect(); return [r.left-R.left+r.width/2,r.top-R.top+r.height/2]; };
 // figurina animata per i minigiochi: usa le animazioni delle battaglie (attesa in ciclo, attacco a comando); se mancano, la figura ferma
-function mgSprite(id,h){ const a=ANIMS&&ANIMS[id], el=document.createElement('div'); el.className='mg-spr'; el.play=()=>{};
+function mgSprite(id,h){ const hh=id===HERO_ID&&S.hero&&heroAnimId(S.hero)?S.hero:null, sid=hh?heroAnimId(hh):id, a=ANIMS&&ANIMS[sid], el=document.createElement('div'); el.className='mg-spr'; el.play=()=>{};
   if(!a||!a.idle||!a.attack){ el.innerHTML=mgImg(byId(id)||mgHero()); el.classList.add('still'); el.style.height=h+'px'; el.style.width=h+'px'; el.style.marginLeft=(-h/2)+'px'; return el; }
-  const M=ANIMS._m||{l:0,r:0,t:0,b:0}, fh=h*(1+M.t+M.b), fw=fh*a.idle.w/a.idle.h; el.style.height=fh+'px'; el.style.width=fw+'px'; el.style.marginLeft=(-fw*(M.l+.5)/(1+M.l+M.r))+'px';
-  const ok={}; ['idle','attack'].forEach(k=>{ const i=new Image(); i.onload=()=>{ ok[k]=1; if(k==='idle')set('idle'); }; i.src=`assets/anim/${id}_${k}.webp${AV}`; });
+  const M=ANIMS._m||{l:0,r:0,t:0,b:0}, ok={}, url={}; let wait=null;
+  if(hh){ // l'eroe: fotogrammi colorati al momento (capelli, mantello, elmo); finché non sono pronti resta il disegno fermo
+    const [ox,oy,sc]=a.dm, m=a.idle, q=h*.86/(a.dw[1]*sc), feet=m.h-(oy+a.dw[1]*sc); el.style.height=m.h*q+'px'; el.style.width=m.w*q+'px'; el.style.marginLeft=(-(ox+a.dw[0]*sc/2)*q)+'px'; el.style.marginBottom=((h*M.b-feet*q))+'px';
+    const e=heroEff(hh); if(e)el.classList.add(e);
+    wait=document.createElement('div'); wait.style.cssText=`position:absolute;left:${ox*q}px;top:${oy*q}px;width:${a.dw[0]*sc*q}px;height:${a.dw[1]*sc*q}px`; wait.innerHTML=mgImg(HERO_D||mgHero()); const wi=wait.firstElementChild; if(wi)wi.style.cssText='width:100%;height:100%;object-fit:contain;max-width:none';
+    el.appendChild(wait); heroPosePreload(hh);
+  } else { const fh=h*(1+M.t+M.b), fw=fh*a.idle.w/a.idle.h; el.style.height=fh+'px'; el.style.width=fw+'px'; el.style.marginLeft=(-fw*(M.l+.5)/(1+M.l+M.r))+'px';
+    ['idle','attack'].forEach(k=>{ const i=new Image(); i.onload=()=>{ ok[k]=1; if(k==='idle')set('idle'); }; i.src=url[k]=`assets/anim/${id}_${k}.webp${AV}`; }); }
+  const ready=k=>{ if(ok[k])return true; if(!hh||!a[k])return false; const hs=heroSheet(hh,k); if(!hs)return false; url[k]=hs.url; return ok[k]=1; };
   let kind=null, t0=0, f=-1, seen=false;
-  const set=k=>{ if(!ok[k])return; const m=a[k]; kind=k; t0=performance.now(); f=-1; el.style.backgroundImage=`url(assets/anim/${id}_${k}.webp${AV})`; el.style.backgroundSize=`${m.c*100}% ${Math.ceil(m.n/m.c)*100}%`; };
+  const set=k=>{ if(!ready(k))return; const m=a[k]; kind=k; t0=performance.now(); f=-1; if(wait){ wait.remove(); wait=null; } el.style.backgroundImage=`url(${url[k]})`; el.style.backgroundSize=`${m.c*100}% ${Math.ceil(m.n/m.c)*100}%`; };
   el.play=k=>set(k);
-  const iv=setInterval(()=>{ if(el.isConnected)seen=true; else if(seen)return clearInterval(iv); if(!kind)return; const m=a[kind], rows=Math.ceil(m.n/m.c), t=performance.now()-t0; let i;
-    if(kind==='attack'){ i=Math.floor(t/560*m.n); if(i>=m.n)return set('idle'); } else { const k=Math.floor(t/1000*m.fps), L=Math.max(1,2*m.n-2); i=k%L; if(i>=m.n)i=L-i; }
+  const iv=setInterval(()=>{ if(el.isConnected)seen=true; else if(seen)return clearInterval(iv); if(!kind){ if(hh&&ready('idle'))set('idle'); return; } const m=a[kind], rows=Math.ceil(m.n/m.c), t=performance.now()-t0; let i;
+    if(kind==='win'){ i=Math.min(m.n-1,Math.floor(t/900*m.n)); } else if(kind!=='idle'){ i=Math.floor(t/(kind==='hurt'?480:560)*m.n); if(i>=m.n)return set('idle'); } else { const k=Math.floor(t/1000*m.fps), L=Math.max(1,2*m.n-2); i=k%L; if(i>=m.n)i=L-i; }
     if(i===f)return; f=i; el.style.backgroundPosition=`${m.c>1?(i%m.c)/(m.c-1)*100:0}% ${rows>1?Math.floor(i/m.c)/(rows-1)*100:0}%`; },40);
   return el; }
 function mgFrame(cfg,cls=''){
@@ -6309,7 +6332,7 @@ function towerScreen(){
   const sel=S.team.map(id=>{ const d=byId(id); return `<button class="dl-pick ${id===TWSEL?'on':''}" onclick="TWSEL='${id}';towerScreen()">${warriorImg(d)}<span>${d.name.split(' ')[0]}</span><small>💨 ${d.st?d.st.spd:1}</small></button>`; }).join('');
   screen(`${hdr('Torneo infinito')}<div class="wrap tower scrwrap" style="--bg:url(assets/ui/scr_torre.webp)">
     <div class="tw-trophy">🏆</div><div class="tw-best">Record: <b>piano ${S.tower.d||0}</b></div>
-    ${S.tower.ms?`<div class="subt">Il tuo colpo più veloce: <b>${secs(S.tower.ms)}</b></div>`:''}
+    ${(S.tower.top||[]).length>1?`<div class="subt">I tuoi colpi più veloci</div><div class="tw-top">${S.tower.top.map((x,i)=>`<span>${['🥇','🥈','🥉','4°','5°'][i]} <b>${secs(x[0])}</b> · <em>piano</em> ${x[1]}</span>`).join('')}</div>`:S.tower.ms?`<div class="subt">Il tuo colpo più veloce: <b>${secs(S.tower.ms)}</b></div>`:''}
     <div class="subt">Duelli di riflessi, uno dopo l'altro. Aspetta il segnale <b>ORA!</b> e tocca lo schermo prima dell'avversario. Se tocchi troppo presto perdi un cuore!</div>
     <div class="tw-rules"><div>❤️ Tre cuori per tutto il torneo</div><div>⚡ A ogni piano l'avversario è più veloce</div><div>👑 Ogni 5 piani un boss da battere due volte, poi scegli un aiuto</div><div>💨 Un guerriero veloce parte con un piccolo vantaggio</div></div>
     ${S.team.length>1?`<div class="subt">Chi mandi a duellare?</div><div class="dl-picks">${sel}</div>`:''}
@@ -6328,7 +6351,13 @@ function startTower(){
   ov.addEventListener('pointerdown',e=>{ if(e.target.closest('button,.dl-panel'))return; e.preventDefault(); duelTap(); });
   TW.key=e=>{ if(e.code==='Space'&&!e.repeat&&TW&&!TW.ov.querySelector('.dl-panel')){ e.preventDefault(); duelTap(); } }; document.addEventListener('keydown',TW.key);
   ov.querySelector('.tg-x').onclick=()=>duelClose(true);
-  duelFloor();
+  if(S.tower.tut)return duelFloor();
+  // la prima volta: tre righe che spiegano il duello, poi si parte
+  const p=document.createElement('div'); p.className='dl-panel dl-tut';
+  p.innerHTML=`<div class="disp dl-h1">Come si duella</div>
+    <div class="dl-steps"><div><i>⏳</i><span>Aspetta fermo: compare <b>Pronti…</b> e a volte un finto <b>FERMO!</b></span></div><div><i>⚡</i><span>Appena vedi <b>ORA!</b> tocca lo schermo più in fretta che puoi</span></div><div><i>💔</i><span>Se tocchi prima del segnale, o dopo l'avversario, perdi un cuore</span></div></div>
+    <div class="rbtns"><button class="btn gold big">Ho capito</button></div>`;
+  p.querySelector('button').onclick=()=>{ S.tower.tut=1; save(); p.remove(); duelFloor(); }; ov.appendChild(p);
 }
 function duelClose(back){ if(!TW)return; TW.timers.forEach(clearTimeout); document.removeEventListener('keydown',TW.key); TW.ov.remove(); TW=null; if(back)towerScreen(); }
 // le cose programmate valgono solo per il turno in corso: se nel frattempo il duello è finito o è stato chiuso non succede niente
@@ -6362,11 +6391,11 @@ function duelTap(){ const T=TW; if(!T)return;
 function duelEnd(res,ms){ const T=TW, o=T.ov; if(T.state!=='go'&&T.state!=='wait')return; T.state='done'; T.timers.forEach(clearTimeout); T.timers=[];
   const sig=o.querySelector('.dl-sig'), tm=o.querySelector('.dl-time'), meB=o.querySelector('.dl-me'), foB=o.querySelector('.dl-foe'), dist=Math.max(30,foB.offsetLeft-meB.offsetLeft-T.h*.55);
   const lunge=(box,dx)=>{ try{ box.animate([{translate:'0 0'},{translate:dx+'px 0',offset:.3},{translate:dx+'px 0',offset:.7},{translate:'0 0'}],{duration:640,easing:'ease-out'}); }catch(e){} };
-  const hurt=el=>{ mgShake(el,10); try{ el.animate([{filter:'brightness(3) drop-shadow(0 5px 4px #000a)'},{filter:'brightness(1) drop-shadow(0 5px 4px #000a)'}],{duration:340}); }catch(e){} };
+  const hurt=el=>{ el.play('hurt'); mgShake(el,10); try{ el.animate([{filter:'brightness(3) drop-shadow(0 5px 4px #000a)'},{filter:'brightness(1) drop-shadow(0 5px 4px #000a)'}],{duration:340}); }catch(e){} };
   sig.textContent=''; sig.className='dl-sig';
   if(res==='win'){ T.me.play('attack'); lunge(meB,dist); sfx('swoosh'); const last=T.foeHp<=1; duelLater(()=>{ hurt(T.fo); duelFx(T,foB,ms,last); sfx(ms<300?'crit':'hit'); },230);
     tm.innerHTML=`<b>${secs(ms)}</b><span>${ms<250?'Fulmineo!':ms<350?'Velocissimo!':ms<450?'Bel colpo!':'Colpito!'}</span>`;
-    S.tower.ms=Math.min(S.tower.ms||9999,ms); T.best=Math.min(T.best||9999,ms); T.foeHp--; duelHud();
+    S.tower.ms=Math.min(S.tower.ms||9999,ms); S.tower.top=[...(S.tower.top||[]),[ms,T.floor]].sort((a,b)=>a[0]-b[0]).slice(0,5); T.rec=T.rec||ms===S.tower.ms; T.best=Math.min(T.best||9999,ms); T.foeHp--; duelHud();
     if(T.foeHp>0){ duelLater(()=>duelMsg('Il boss è ancora in piedi: battilo di nuovo!'),700); return duelLater(()=>duelRound(),2100); }
     duelLater(()=>duelFly(T,foB,1),520);
     return duelLater(duelWon,1750); }
@@ -6375,16 +6404,16 @@ function duelEnd(res,ms){ const T=TW, o=T.ov; if(T.state!=='go'&&T.state!=='wait
   tm.innerHTML=res==='early'?`<b>Troppo presto!</b><span>Aspetta il segnale ORA!</span>`:`<b>Troppo lento!</b><span>L'avversario ha colpito in</span> <i>${secs(T.foeMs)}</i>`;
   T.hearts--; duelHud(); if(T.hearts<=0){ duelLater(()=>duelFly(T,meB,-1),520); return duelLater(duelOver,1800); } duelLater(()=>duelRound(),2000);
 }
-function duelWon(){ const T=TW, f=T.floor, g=duelGold(f); S.gold+=g; T.gold+=g; S.tower.d=Math.max(S.tower.d||0,f); if(S.owned[T.hero])addXp(T.hero,4+f); if(T.slow)T.slow--; save(); sfx('coin');
+function duelWon(){ const T=TW, f=T.floor, g=duelGold(f); S.gold+=g; T.gold+=g; S.tower.d=Math.max(S.tower.d||0,f); if(S.owned[T.hero])addXp(T.hero,4+f); if(T.slow)T.slow--; missionEv('duel'); save(); sfx('coin');
   T.floor++; if(f%5===0)return duelHelp(g); duelFloor(); duelMsg(`+${g} monete!`); }
 function duelHelp(g){ const T=TW; T.state='help'; const p=document.createElement('div'); p.className='dl-panel';
   p.innerHTML=`<div class="disp dl-h1">Boss sconfitto!</div><div class="subt">+${g} monete!</div><div class="subt">Scegli un aiuto per i prossimi piani</div>
     <div class="dl-helps">${DUEL_HELPS.map(h=>`<button class="dl-help" onclick="duelPick('${h.id}')"><i>${h.ic}</i><b>${h.n}</b><span>${h.d}</span></button>`).join('')}</div>`;
   T.ov.appendChild(p); sfx('levelup'); }
 function duelPick(id){ const T=TW; if(!T)return; T.ov.querySelector('.dl-panel')?.remove(); if(id==='cuore')T.hearts=Math.min(5,T.hearts+1); else if(id==='scudo')T.shield=1; else T.slow=5; sfx('heal'); duelFloor(); }
-function duelOver(){ const T=TW, f=T.floor-1; T.state='over'; sfx('defeat'); save(); const p=document.createElement('div'); p.className='dl-panel';
+function duelOver(){ const T=TW, f=T.floor-1; T.state='over'; sfx('defeat'); save(); if(f>0)T.me.play('win'); const p=document.createElement('div'); p.className='dl-panel';
   p.innerHTML=`<div class="rpanel"><div class="ribbon lose">TORNEO FINITO</div><div class="subt">Piani superati: <b>${f}</b> · record <b>${S.tower.d||0}</b></div>
-    <div class="rewards"><div class="reward"><span class="coin">●</span> +${T.gold}<small>monete</small></div>${T.best?`<div class="reward">⚡ ${secs(T.best)}<small>colpo più veloce</small></div>`:''}</div>
+    <div class="rewards"><div class="reward"><span class="coin">●</span> +${T.gold}<small>monete</small></div>${T.best?`<div class="reward">⚡ ${secs(T.best)}<small>${T.rec&&T.best===S.tower.ms?'nuovo record!':'colpo più veloce'}</small></div>`:''}</div>
     <div class="rbtns"><button class="btn gold" onclick="duelClose();startTower()">Riprova</button><button class="btn ghost" onclick="duelClose();home()">Home</button></div></div>`;
   T.ov.appendChild(p); }
 
@@ -6424,6 +6453,7 @@ const MISSIONI=[
   {id:'cap',ic:'🎁',t:()=>'Apri una capsula',g:1,ev:'cap',r:40},
   {id:'boss',ic:'👑',t:()=>'Sconfiggi un boss',g:1,st:'bosses',r:80},
   {id:'daily',ic:'📅',t:()=>'Vinci la sfida del giorno',g:1,ev:'daily',r:60},
+  {id:'duel',ic:'⚡',t:()=>'Supera 3 piani del Torneo infinito',g:3,ev:'duel',r:60},
 ];
 MISSIONI.forEach(x=>x.r=pay(x.r));
 const MISS_ALL=pay(100); // premio extra se le completi tutte e 3
