@@ -548,11 +548,11 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .dl-void{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#fff0 46%,#eef4ffb0 68%,#f4f8ff 92%)}
 .dl-void:before,.dl-void:after{content:'';position:absolute;left:-60%;width:220%;height:26%;bottom:4%;background:radial-gradient(ellipse 16% 60% at 12% 60%,#fffc,#fff0 70%),radial-gradient(ellipse 20% 70% at 38% 40%,#fffb,#fff0 70%),radial-gradient(ellipse 17% 60% at 63% 65%,#fffc,#fff0 70%),radial-gradient(ellipse 21% 70% at 88% 45%,#fffb,#fff0 70%);animation:dlDrift 38s linear infinite alternate}
 .dl-void:after{bottom:20%;height:20%;opacity:.6;animation-duration:55s;animation-direction:alternate-reverse}@keyframes dlDrift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
-.dl-plat{position:absolute;top:66%;bottom:-2%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 45%,#0000 92%);mask-image:linear-gradient(#000 45%,#0000 92%)}.dl-plat svg{width:100%;height:100%;display:block}.dl-pa{left:33%}.dl-pb{left:67%}
+.dl-plat{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 12px #0003)}.dl-plat img{width:100%;display:block}.dl-pa{left:30%}.dl-pb{left:70%}
 .dl-hud{position:absolute;top:12px;left:14px;right:64px;display:flex;justify-content:space-between;align-items:center;font:400 24px 'Lilita One',sans-serif;color:#fff;text-shadow:0 2px 0 #000a,0 0 8px #000}
 .dl-hearts{font-size:22px;letter-spacing:2px}
 .dl-names{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:space-around;align-items:center;font:800 15px Nunito,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}
-.dl-p{position:absolute;bottom:32.6%;width:0;height:0}.dl-me{left:33%}.dl-foe{left:67%;transform:scaleX(-1)}
+.dl-p{position:absolute;bottom:32.6%;width:0;height:0}.dl-me{left:30%}.dl-foe{left:70%;transform:scaleX(-1)}
 .dl-sig{position:absolute;left:0;right:0;top:15%;text-align:center;font:400 0px 'Lilita One',sans-serif;pointer-events:none;white-space:nowrap}
 .dl-sig.go{font-size:min(19vw,120px);color:#ffd23a;-webkit-text-stroke:3px #7a1a00;text-shadow:0 6px 0 #7a1a00,0 0 40px #ff6a00;animation:dlPop .14s ease-out}
 .dl-sig.feint{font-size:min(14vw,88px);color:#8fd0ff;-webkit-text-stroke:3px #123a6a;text-shadow:0 6px 0 #123a6a;animation:dlPop .14s ease-out}
@@ -6215,10 +6215,8 @@ const DUEL_HELPS=[
   {id:'scudo',ic:'🛡️',n:'Falsa partenza perdonata',d:'La prossima volta che tocchi troppo presto non perdi il cuore.'},
   {id:'lento',ic:'🐢',n:'Avversari più lenti',d:'Per i prossimi 5 piani gli avversari reagiscono più piano.'}];
 const DUEL_BG=['tempio','neve','deserto','giappone','altopiano','vichinghi','egitto','camelot','autunno','isola','vulcano','colosseo','foresta','mare','altopiano2','fiume'];
-// il piedistallo: una lastra di pietra su uno sperone di roccia che sparisce nella nebbia
-// chi perde viene buttato giù dal piedistallo e cade nel vuoto
-const duelFall=(box,dir,h)=>{ try{ box.animate([{translate:'0 0',rotate:'0deg'},{translate:`${dir*h*.7}px ${-h*.35}px`,rotate:dir*50+'deg',offset:.3},{translate:`${dir*h*1.5}px ${innerHeight}px`,rotate:dir*170+'deg'}],{duration:820,easing:'ease-in',fill:'forwards'}); }catch(e){} };
-const DUEL_PLAT=`<svg viewBox="0 0 100 150" preserveAspectRatio="none"><defs><linearGradient id="dlr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8878"/><stop offset="1" stop-color="#575246"/></linearGradient></defs><polygon points="13,14 87,14 82,30 74,36 70,58 61,70 57,104 50,150 44,112 38,96 32,62 23,48 19,30" fill="url(#dlr)"/><polygon points="50,14 87,14 82,30 74,36 70,58 61,70 57,104 50,150" fill="#0002"/><path d="M30 22l6 14-4 12M66 20l-5 16 4 10M48 60l4 22" stroke="#3d392f" stroke-width="1.2" fill="none" opacity=".6"/><path d="M3 5Q3 0 9 0H91Q97 0 97 5V12Q97 17 91 17H9Q3 17 3 12Z" fill="#d9d2c0" stroke="#5d574a" stroke-width="1.5"/><path d="M6 4Q6 2 10 2H90Q94 2 94 4V6H6Z" fill="#f3eee0"/><path d="M22 6l5 6M70 5l-4 8M50 9l3 6" stroke="#8a8372" stroke-width="1" fill="none"/></svg>`;
+// il piedistallo: un'isola di roccia sospesa nel vuoto (disegno in assets/ui/piedistallo.webp)
+const DUEL_PLAT='<img src="assets/ui/piedistallo.webp" alt="" draggable="false">';
 let TW=null, TWSEL=null;
 const duelFoeMs=f=>Math.max(270,620-14*(f-1));   // riflessi dell'avversario: da 0,62 s al piano 1 fino a 0,27 s (sotto sarebbe impossibile)
 const duelSpd=id=>{ const d=byId(id); return d&&d.st?Math.round((Math.min(5,Math.max(1,d.st.spd))-1)*7.5):0; }; // velocità dell'eroe: fino a 30 millesimi di vantaggio
@@ -6242,7 +6240,7 @@ function startTower(){
     <div class="dl-names"><b class="dl-na"></b><span class="dl-foehp"></span><b class="dl-nb"></b></div>
     <div class="dl-void"></div><div class="dl-plat dl-pa">${DUEL_PLAT}</div><div class="dl-plat dl-pb">${DUEL_PLAT}</div><div class="dl-p dl-me"></div><div class="dl-p dl-foe"></div><div class="dl-sig"></div><div class="dl-time"></div><div class="dl-msg"></div><button class="tg-x" aria-label="Esci">✕</button>`;
   app.appendChild(ov);
-  const h=Math.round(Math.min(innerHeight*.28,innerWidth*.3)); ov.querySelectorAll('.dl-plat').forEach(e=>{ e.style.width=h+'px'; e.style.marginLeft=Math.round(-h/2)+'px'; });
+  const h=Math.round(Math.min(innerHeight*.28,innerWidth*.3)); ov.querySelectorAll('.dl-plat').forEach(e=>{ const w=Math.round(h*1.25); e.style.width=w+'px'; e.style.marginLeft=Math.round(-w/2)+'px'; e.style.top=`calc(67.4% - ${Math.round(w*.2)}px)`; });
   TW={ov,k:0,floor:1,hearts:3,shield:0,slow:0,gold:0,best:0,hero:S.team.includes(TWSEL)?TWSEL:S.team[0],h,state:'idle',timers:[]};
   TW.me=mgSprite(TW.hero,h); ov.querySelector('.dl-me').appendChild(TW.me); ov.querySelector('.dl-na').textContent=byId(TW.hero).name;
   ov.addEventListener('pointerdown',e=>{ if(e.target.closest('button,.dl-panel'))return; e.preventDefault(); duelTap(); });
