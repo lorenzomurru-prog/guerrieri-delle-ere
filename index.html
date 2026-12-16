@@ -1977,7 +1977,7 @@ const NUOVI=[
   {id:'loki',name:'Loki',emo:'🦊',era:'Mito norreno',type:'FIRE',r:'RAP',s:[3,4,2,2,4],rar:'L',w:'quick',
    bio:"Il dio dell'inganno dei miti del Nord: furbo e dispettoso, sapeva cambiare aspetto e diventare qualunque animale.",
    p:["Dio dell'inganno",'Schiva il 15% dei colpi.'],quote:"Era solo uno scherzo… forse.",fx:{t:'rain',p:'fire',n:22},
-   moves:[M('Pugnali Gemelli',1,'dmg'),M('Fiamma Ingannatrice',.85,'burn',3),U('Mille Volti',1.2,'dmg',4,'millevolti')]},
+   moves:[M('Pugnali Gemelli',1,'dmg'),M('Fiamma Ingannatrice',.75,'burn',3),U('Mille Volti',1,'dmg',4,'millevolti')]},
   {id:'serse',name:'Serse',emo:'👑',era:'Persia · 519–465 a.C.',type:'FIRE',r:'STR',s:[2,4,3,4,2],rar:'E',w:'spear',
    bio:"Il Gran Re di Persia che guidò un esercito immenso contro la Grecia e fece costruire un ponte di barche sul mare.",
    p:['Frusta il mare',"+30% danni contro i nemici d'Acqua."],quote:"Io sono il Re dei Re!",fx:{t:'rain',p:'arrow',n:30},
@@ -2005,7 +2005,7 @@ const NUOVI=[
   {id:'shango',name:'Shango',emo:'⚡',era:'Dio del tuono · mito yoruba (Nigeria)',type:'BOLT',r:'ASS',s:[4,4,2,3,2],rar:'E',w:'heavy',
    bio:"Il dio del tuono e del fulmine del popolo yoruba: secondo il mito fu un potente re della città di Oyo.",
    p:['Signore del tuono','I suoi colpi critici fanno più male (×1,75 invece di ×1,5).'],quote:"Il mio tamburo è il tuono!",fx:{t:'bolt'},
-   moves:[M('Oshe, Ascia Doppia',1,'dmg'),M('Pietre del Tuono',.85,'all',3),U('I Tamburi di Oyo',1.1,'stun',4,'tamburi')]},
+   moves:[M('Oshe, Ascia Doppia',1,'dmg'),M('Pietre del Tuono',.95,'all',3),U('I Tamburi di Oyo',1.35,'stun',4,'tamburi')]},
 ];
 NUOVI.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.nuovo=1;});
@@ -2759,7 +2759,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=13`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=14`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -4201,7 +4201,7 @@ const UNIQ={
     *run(A){ yield A.v.cast(); A.v.banner('IRA DEL TUONO!','#ffe14a'); yield A.v.storm('rain',900); for(const f of A.alive(A.foes)){ A.v.burst(f,1.2); A.hit(f,f===A.t?1.25:.6); } A.v.quake();
       if(A.t.hp>0&&A.canStun()&&Math.random()<.5&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){A.t.stun=1; A.v.float(A.t,'⚡ STORDITO!','#ffe14a');} }},
   millevolti:{s:'Colpo sicuro, poi svanisce',d:"Loki si moltiplica in tante copie: il suo colpo non si può schivare e il prossimo attacco contro di lui va a vuoto.",
-    *run(A){ yield A.v.cast(); yield A.v.clones(4); const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1.2,{sure:1}); yield A.v.home(dx); A.actor.veil=1; A.v.float(A.actor,'MILLE VOLTI','#ffb03a'); }},
+    *run(A){ yield A.v.cast(); yield A.v.clones(4); const dx=yield A.v.dash(); yield A.v.strike(dx); A.hit(A.t,1,{sure:1}); yield A.v.home(dx); A.actor.veil=1; A.v.float(A.actor,'MILLE VOLTI','#ffb03a'); }},
   immortali:{s:'Colpisce tutti e si cura',d:"I diecimila Immortali della guardia del re attraversano il campo: colpiscono tutti i nemici e Serse recupera il 12% della vita.",
     *run(A){ yield A.v.cast(); yield A.v.run('🛡️'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.2:.65); A.v.quake(); A.heal(A.actor,A.actor.maxHp*.12); }},
   incoronazione:{s:'Cura tutti e +20% danni',d:"La notte di Natale dell'anno 800 Carlo viene incoronato imperatore: tutta la squadra recupera il 15% della vita e per 3 turni fa +20% danni.",
@@ -4215,7 +4215,7 @@ const UNIQ={
   clontarf:{s:'Colpisce tutti e cura la squadra',d:"A Clontarf il mare respinse gli invasori: un'onda colpisce tutti i nemici e la squadra recupera il 5% della vita.",
     *run(A){ yield A.v.cast(); yield A.v.run('🌊'); for(const f of A.alive(A.foes))A.hit(f,f===A.t?1.05:.55); A.alive(A.friends).forEach(f=>A.heal(f,f.maxHp*.05)); }},
   tamburi:{s:'Colpisce e stordisce',d:"I tamburi sacri di Oyo rimbombano come tuoni: colpisce il nemico e lo stordisce.",
-    *run(A){ yield A.v.cast(); A.v.banner('I TAMBURI DI OYO!','#ffe14a'); yield A.v.icon(A.actor,'🥁',900); A.v.quake(); A.v.burst(A.t,1.3); A.hit(A.t,1.1);
+    *run(A){ yield A.v.cast(); A.v.banner('I TAMBURI DI OYO!','#ffe14a'); yield A.v.icon(A.actor,'🥁',900); A.v.quake(); A.v.burst(A.t,1.3); A.hit(A.t,1.35);
       if(A.t.hp>0&&A.canStun()&&!hasP(A.t,'bodhidharma')&&!hasP(A.t,'fenrir')){A.t.stun=1; A.v.float(A.t,'⚡ STORDITO!','#ffe14a');} }},
   clessidra:{s:'Si cura e rallenta le tue mosse',d:'Gira la grande clessidra: colpisce, recupera il 15% della vita e le mosse speciali dei nemici tornano indietro di 2 turni.',
     *run(A){ yield A.v.cast(); A.v.banner('IL TEMPO TORNA INDIETRO!','#bfe0ff'); yield A.v.icon(A.actor,'⏳',1000); A.hit(A.t,1.1); A.heal(A.actor,A.actor.maxHp*.15);
@@ -5683,7 +5683,7 @@ function modeEnd(win){
     html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA VINTA!':'SFIDA PERSA'}</div>
       <div class="subt">${win?`Hai battuto la squadra di <b>${c.n}</b>!`:`La squadra di <b>${c.n}</b> ha vinto questa volta.`}</div><div class="rewards">${bonus}</div>
       <div class="rbtns"><button class="btn gold" onclick="shareChallenge()">🔗 ${win?'Rispondi con la tua sfida':'Sfidalo tu'}</button><button class="btn" onclick="friendBattle(B.chal)">Riprova</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
-  else if(m==='daily'){ html=dailyResult(win,B.gaunt?`<div class="subt">Guerrieri sconfitti: <b>${B.gaunt.done+(win?B.enemies.length:B.enemies.filter(f=>f.hp<=0).length)}/${B.gaunt.tot}</b></div>`:''); }
+  else if(m==='daily'){ html=dailyResult(win); }
   else if(m==='tower'){ const f=B.floor; S.tower=S.tower||{best:0};
     if(win){ const gold=pay(25+f*6+(f%5===0?120:0)); S.gold+=gold; S.tower.best=Math.max(S.tower.best,f); S.team.forEach(id=>S.owned[id]&&addXp(id,10+f*3)); save();
       html=`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">PIANO ${f} SUPERATO!</div>
@@ -5705,11 +5705,8 @@ const DAILY_RULES=[
   {id:'nebbia',ic:'🌫️',n:'Nebbia fitta',d:'Tutti schivano molto di più.',dodge:.12},
   {id:'tempo',ic:'⏳',n:'Tempo instabile',d:'A volte le mosse speciali si ricaricano prima.',time:1}];
 const todayKey=()=>new Date().toISOString().slice(0,10);
-// le sfide del giorno girano: battaglie con una regola speciale, ondate di guerrieri da battere di fila e giochi di tiro
+// le sfide del giorno girano: battaglie con una regola speciale e minigiochi
 const DAILY_CYCLE=['battle','arco','intruso','memoria','battle','ascia','scudi','elmi','shuriken','imboscata','puzzle','battle','sagoma','tris','prima','elementi','sequenza','forza4'];
-const GAUNTS=[{id:'legionario',n:20,ic:'🛡️',t:'Sconfiggi 20 legionari di fila'},{id:'vichingo',n:15,ic:'🪓',t:'Sconfiggi 15 berserker vichinghi di fila'},
-  {id:'samurai',n:12,ic:'⚔️',t:'Sconfiggi 12 samurai di fila'},{id:'zulu',n:18,ic:'🛡️',t:'Sconfiggi 18 guerrieri zulu di fila'},{id:'mongolo',n:18,ic:'🏹',t:'Sconfiggi 18 arcieri mongoli di fila'}];
-let PROVA_DAILY=null;
 function dailyToday(){
   const day=todayKey(), seed=[...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0, r=seeded(seed);
   const kind=DAILY_CYCLE[Math.floor(Date.parse(day)/864e5)%DAILY_CYCLE.length];
@@ -5718,21 +5715,15 @@ function dailyToday(){
     rule.d=`I tuoi guerrieri ${TYPES[e].icon} ${TYPES[e].name} fanno +35% danni: portali in squadra!`; }
   const pool=(rule.legend?ROSTER.filter(d=>d.rar==='L'):ROSTER).map(d=>d.id); const ids=[];
   while(ids.length<3&&pool.length)ids.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
-  const g=GAUNTS[Math.floor(r()*GAUNTS.length)];
-  const o=PROVA_DAILY||{}, k2=o.kind||kind; return {day,kind:k2,rule,ids,g:o.g||g,t:MINI[k2]}; // PROVA_DAILY: solo dalla pagina di prova
+  return {day,kind,rule,ids,t:MINI[kind]};
 }
 function dailyScreen(){
   if(!S.team.length)return home(); const D=dailyToday(); S.daily=S.daily&&S.daily.day===D.day?S.daily:{day:D.day,won:0,tries:0}; save();
   const avg=Math.round(S.team.reduce((a,id)=>a+S.owned[id].lvl,0)/S.team.length);
   const prize=`🎁 <b>${pay(200)} monete</b> e un guerriero da capsula d'argento`;
-  const btn=t=>`<div class="rbtns"><button class="btn gold big" ${S.daily.won&&!PROVA_DAILY?'disabled':''} onclick="startDaily()">${S.daily.won&&!PROVA_DAILY?'✅ Vinta! Torna domani':t}</button></div>`;
+  const btn=t=>`<div class="rbtns"><button class="btn gold big" ${S.daily.won?'disabled':''} onclick="startDaily()">${S.daily.won?'✅ Vinta! Torna domani':t}</button></div>`;
   let bg, body;
-  if(D.kind==='gaunt'){ const d=byId(D.g.id); bg='colosseo';
-    body=`<div class="tw-trophy">${D.g.ic}</div><div class="tw-best"><b>${D.g.t}</b></div>
-    <div class="subt">Arrivano a ondate di tre. Tra un'ondata e l'altra la squadra recupera solo un po' di vita: risparmia le forze!</div>
-    <div class="dteam">${[0,1,2].map(()=>`<div class="dfoe">${warriorImg(d)}<small>${d.name}</small></div>`).join('')}</div>
-    <div class="subt">${prize}</div>${btn('⚔️ Combatti')}`; }
-  else if(D.t){ bg=D.t.bg;
+  if(D.t){ bg=D.t.bg;
     body=`<div class="tw-trophy">${D.t.ic}</div><div class="tw-best"><b>${D.t.n}</b></div><div class="subt">${D.t.d}</div>
     <div class="subt">${D.t.how}</div>
     <div class="subt">${prize}</div>${btn('🎯 Gioca')}`; }
@@ -5748,26 +5739,14 @@ function startDaily(){
   S.daily.tries=(S.daily.tries||0)+1; save();
   const mine=()=>teamFighters(S.team.map(id=>[id,S.owned[id].lvl,S.owned[id].grade||1]),'A');
   if(D.t)return D.t.play(D.t,score=>resultOverlay(dailyResult(score>=D.t.goal,`<div class="subt">Punti fatti: <b>${score}/${D.t.goal}</b></div>`)));
-  if(D.kind==='gaunt'){ const g={id:D.g.id,ic:D.g.ic,tot:D.g.n,done:0,left:D.g.n-3,lvl:Math.max(1,Math.round(avg-1))};
-    launchMode('daily',mine(),teamFighters([0,1,2].map(()=>[g.id,g.lvl,1]),'E'),0,{daily:{ic:D.g.ic,n:D.g.t,d:''},gaunt:g});
-    setTimeout(()=>setMsg(`${g.ic} <b>${D.g.t}</b> · sconfitti 0/${g.tot}`),1600); return; }
   const enemies=teamFighters(D.ids.map(id=>[id,lvl,1+Math.min(3,Math.floor(avg/12))]),'E');
   if(D.rule.giant)enemies.forEach(f=>{f.maxHp=f.hp=Math.round(f.maxHp*1.6);});
   launchMode('daily',mine(),enemies,0,{daily:D.rule,turns:0});
   setTimeout(()=>setMsg(`${D.rule.ic} <b>${D.rule.n}</b>: ${D.rule.d}`),1600);
 }
-// ondate: battuti i tre in campo ne arrivano altri, la squadra resta quella (con un po' di vita in più)
-function nextWave(){
-  const g=B.gaunt; g.done+=B.enemies.length; const k=Math.min(3,g.left); g.left-=k;
-  B.allies.forEach(f=>{ if(f.hp>0)f.hp=Math.min(f.maxHp,f.hp+Math.round(f.maxHp*.15)); });
-  if(!(B.allies[B.a]&&B.allies[B.a].hp>0))B.a=B.allies.findIndex(f=>f.hp>0);
-  B.enemies=teamFighters(Array.from({length:k},()=>[g.id,g.lvl,1]),'E'); B.e=0; B.shownA=B.shownE=null; B.busy=true;
-  sfx('coin'); setTimeout(()=>{ renderBattle(); banner(`${g.ic} ${g.done}/${g.tot} SCONFITTI!`,'#ffd84a'); setMsg(`${g.ic} Arriva una nuova ondata · sconfitti ${g.done}/${g.tot}`);
-    setTimeout(()=>{ B.busy=false; playerTurn(); },1100); },1300);
-}
 function dailyResult(win,extra=''){
   let bonus='';
-  if(win&&!S.daily.won&&!PROVA_DAILY){ S.daily.won=1; S.gold+=pay(200); missionEv('daily'); const d=pickByRarity(CAPSULES[1].w); const isNew=grantWarrior(d.id);
+  if(win&&!S.daily.won){ S.daily.won=1; S.gold+=pay(200); missionEv('daily'); const d=pickByRarity(CAPSULES[1].w); const isNew=grantWarrior(d.id);
     bonus=`<div class="rewards"><div class="reward"><span class="coin">●</span> +${pay(200)}<small>monete</small></div></div>${cardHtml(d,'',`<div class="sub">${d.era}</div>`)}<div class="stamp ${isNew?'new':'dup'}" style="display:inline-block">${isNew?'NUOVO GUERRIERO!':'+'+RARITY[d.rar].sh+' frammenti'}</div>`; }
   save(); sfx(win?'victory':'defeat');
   return `<div class="rays-bg"></div><div class="rpanel"><div class="ribbon ${win?'':'lose'}">${win?'SFIDA DEL GIORNO VINTA!':'SFIDA PERSA'}</div>${extra}
@@ -6135,7 +6114,7 @@ const MINI={
   forza4:{ic:'🔴',n:"Forza quattro dei guerrieri",d:"Fai cadere le tue figure nelle colonne e mettine quattro in fila prima dell'avversario. Vincere vale 2 punti, 3 se vinci in 10 mosse o meno.",how:"Tocca una colonna per farci cadere il tuo guerriero.",bg:'labirinto',smart:.75,fast:10,goal:2,top:3,play:fourGame}};
 let PROVA_GIOCHI=false; // si accende aprendo il gioco con #giochi in fondo all'indirizzo
 const miniStars=(m,score)=>score>=m.top?3:score>=m.goal?2:score>=m.goal*.5?1:0;
-function miniScreen(){ S.mini=S.mini||{}; PROVA_DAILY=null;
+function miniScreen(){ S.mini=S.mini||{};
   const cards=Object.keys(MINI).map(id=>{ const m=MINI[id], b=S.mini[id]||0, st=b?miniStars(m,b):0;
     return `<button class="mn-card" style="--bg:url(assets/arenas/${m.bg}.webp)" onclick="miniPlay('${id}')"><span class="mn-ic">${m.ic}</span><b>${m.n}</b>
       <span class="mn-st">${[0,1,2].map(i=>`<i class="${i<st?'':'off'}">⭐</i>`).join('')}</span><small>${b?`🏅 Record: ${b}`:'Mai giocato'}</small>${PROVA_GIOCHI?`<small class="mn-pr">⭐⭐ ${m.goal} punti · ⭐⭐⭐ ${m.top} punti</small>`:''}</button>`; }).join('');
@@ -6229,13 +6208,13 @@ function startTower(floor){
 
 // ---------- 3 · atlante dei guerrieri ----------
 const REGIONS=[
-  {id:'europa',n:'Europa',ic:'🏰',col:'#4a7aff',r:300,ids:['harald','spartaco','giovanna','arminio','riccardo','wallace','boudicca','freydis','dartagnan','alboino','viriato','elcid']},
-  {id:'medi',n:'Mediterraneo e Medio Oriente',ic:'🏛️',col:'#e0a040',r:300,ids:['alessandro','cesare','leonida','annibale','artemisia','saladino','zenobia']},
-  {id:'africa',n:'Africa',ic:'🌍',col:'#e06a3a',r:300,ids:['ramses','hatshepsut','shaka','amina','amanirenas','idia']},
-  {id:'asia',n:'Asia',ic:'🐉',col:'#d04a6a',r:300,ids:['gengis','attila','khutulun','lakshmi','bodhidharma','gajahmada','batrieu']},
+  {id:'europa',n:'Europa',ic:'🏰',col:'#4a7aff',r:300,ids:['harald','spartaco','giovanna','arminio','riccardo','wallace','boudicca','freydis','dartagnan','alboino','viriato','elcid','ragnar','carlomagno','napoleone','vercingetorige','brianboru']},
+  {id:'medi',n:'Mediterraneo e Medio Oriente',ic:'🏛️',col:'#e0a040',r:300,ids:['alessandro','cesare','leonida','annibale','artemisia','saladino','zenobia','serse']},
+  {id:'africa',n:'Africa',ic:'🌍',col:'#e06a3a',r:300,ids:['ramses','hatshepsut','shaka','amina','amanirenas','idia','sundiata']},
+  {id:'asia',n:'Asia',ic:'🐉',col:'#d04a6a',r:300,ids:['gengis','attila','khutulun','lakshmi','bodhidharma','gajahmada','batrieu','guanyu']},
   {id:'giappone',n:'Giappone',ic:'🗾',col:'#ff6a9a',r:300,ids:['takeko','hanzo','tomoe','musashi','benkei']},
-  {id:'americhe',n:'Americhe e Caraibi',ic:'🦅',col:'#3ab07a',r:300,ids:['cavallopazzo','kabel','pachacutec','cuauhtemoc','geronimo','barbanera']},
-  {id:'leggende',n:'Leggende e racconti',ic:'📜',col:'#a06aff',r:1000,ids:['artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore','sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero']},
+  {id:'americhe',n:'Americhe e Caraibi',ic:'🦅',col:'#3ab07a',r:300,ids:['cavallopazzo','kabel','pachacutec','cuauhtemoc','geronimo','barbanera','bolivar']},
+  {id:'leggende',n:'Leggende e racconti',ic:'📜',col:'#a06aff',r:1000,ids:['artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore','sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero','perseo','ulisse','ippolita','chirone','teseo','edipo','bellerofonte','merlino','fenrir','brunilde','thor','loki','vasilisa','uccello','anansi','shango','lamassu','enkidu','tengu','issunboshi','maui','nahual','quetzal']},
 ];
 REGIONS.forEach(x=>x.r=pay(x.r));
 function atlasScreen(){
@@ -6244,7 +6223,7 @@ function atlasScreen(){
     const ports=R.ids.map(id=>{const d=byId(id), own=!!S.owned[id]; return `<button class="atl-p ${own?'':'miss'}" onclick="${own?`showBio('${id}')`:`banner('Non l\\'hai ancora: cercalo nelle capsule!','#ffd84a')`}" title="${own?d.name:'???'}">${warriorImg(d)}<span>${own?d.name.split(' ')[0]:'?'}</span></button>`;}).join('');
     return `<div class="atl-reg" style="--rc:${R.col}"><div class="atl-head"><span class="atl-ic">${R.ic}</span><b>${R.n}</b><span class="atl-n">${have}/${R.ids.length}</span></div>
       <div class="atl-bar"><i style="width:${have/R.ids.length*100}%"></i></div><div class="atl-grid">${ports}</div>
-      ${done?(claimed?'<div class="atl-done">✅ Regione completata</div>':`<button class="btn gold small" onclick="claimRegion('${R.id}')">Ritira premio · ● ${R.r}</button>`):`<div class="atl-tip">Completa la regione per ricevere <b>${R.r}</b> monete</div>`}</div>`; }).join('');
+      ${claimed?(done?'<div class="atl-done">✅ Regione completata</div>':'<div class="atl-done">✅ Premio già ritirato · sono arrivati guerrieri nuovi!</div>'):done?(`<button class="btn gold small" onclick="claimRegion('${R.id}')">Ritira premio · ● ${R.r}</button>`):`<div class="atl-tip">Completa la regione per ricevere <b>${R.r}</b> monete</div>`}</div>`; }).join('');
   screen(`${hdr('Atlante dei guerrieri')}<div class="wrap"><div class="subt">Hai trovato <b>${tot}</b> guerrieri su <b>${ROSTER.length}</b>. Completa ogni regione del mondo per un premio!</div><div class="atl">${regs}</div></div>`);
 }
 // ===================== MISSIONI DEL GIORNO: 3 piccoli compiti al giorno, uguali per tutto il giorno =====================
@@ -6658,7 +6637,6 @@ function resultOverlay(html){
   const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);
 }
 function victory(){
-  if(B.mode==='daily'&&B.gaunt&&B.gaunt.left>0)return nextWave();
   missionWin(); celebrate('A'); if(B.mode){modeEnd(true);return;}
   if(B.hard)return hardVictory();
   window.__afterBattle=true; setTimeout(()=>teaser(true,true),2600);
