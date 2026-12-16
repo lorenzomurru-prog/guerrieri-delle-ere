@@ -6249,6 +6249,12 @@ function duelFx(T,box,ms,last){ const o=T.ov, x=box.offsetLeft, y=box.offsetTop-
   mgShake(o,last?11:6); }
 function duelDust(T,box){ const o=T.ov, x=box.offsetLeft, y=box.offsetTop; [-1,1].forEach(d=>{ try{ const e=document.createElement('i'); e.className='dl-hit puff'; e.style.cssText=`left:${x}px;top:${y}px`; o.appendChild(e);
   e.animate([{translate:'0 0',scale:.4,opacity:.9},{translate:`${d*T.h*.38}px -8px`,scale:1.3,opacity:0}],{duration:420,easing:'ease-out'}); setTimeout(()=>e.remove(),420); }catch(e){} }); }
+// chi perde vola via girando e diventa una stellina, come nei KO delle battaglie
+function duelFly(T,box,dir){ const o=T.ov, h=T.h, x=box.offsetLeft, y=box.offsetTop; sfx('kofly');
+  try{ const c=document.createElement('div'); c.className='comic'; c.textContent=pick(['BYE BYE!','K.O.!','VOLA!']); c.style.setProperty('--c','#fff27a'); c.style.setProperty('--r',(dir*-8)+'deg');
+    c.style.left=Math.max(8,Math.min(o.clientWidth-170,x-70))+'px'; c.style.top=Math.max(70,y-h*1.45)+'px'; o.appendChild(c); setTimeout(()=>c.remove(),900);
+    box.animate([{translate:'0 0',rotate:'0deg',scale:1,opacity:1},{translate:`${Math.round(dir*h*.95)}px ${Math.round(-h*1.5)}px`,rotate:dir*400+'deg',scale:.6,opacity:1,offset:.6},{translate:`${Math.round(dir*h*1.5)}px ${Math.round(-h*2.7)}px`,rotate:dir*720+'deg',scale:.15,opacity:0}],{duration:950,easing:'ease-out',fill:'forwards'}); }catch(e){}
+  setTimeout(()=>{ if(TW!==T)return; const st=document.createElement('div'); st.className='kostar'; st.innerHTML=emoHtml('✨'); st.style.left=Math.max(10,Math.min(o.clientWidth-50,x+dir*h*1.1))+'px'; st.style.top=Math.max(60,y-h*2.3)+'px'; o.appendChild(st); sfx('pop'); setTimeout(()=>st.remove(),900); },820); }
 const DUEL_PLAT='<img alt="" draggable="false">'; // l'isola di roccia sospesa: il disegno cambia con l'ambientazione (assets/duello/pd_*.webp)
 let TW=null, TWSEL=null;
 const duelFoeMs=f=>Math.max(270,620-14*(f-1));   // riflessi dell'avversario: da 0,62 s al piano 1 fino a 0,27 s (sotto sarebbe impossibile)
@@ -6319,12 +6325,12 @@ function duelEnd(res,ms){ const T=TW, o=T.ov; if(T.state!=='go'&&T.state!=='wait
     tm.innerHTML=`<b>${secs(ms)}</b><span>${ms<250?'Fulmineo!':ms<350?'Velocissimo!':ms<450?'Bel colpo!':'Colpito!'}</span>`;
     S.tower.ms=Math.min(S.tower.ms||9999,ms); T.best=Math.min(T.best||9999,ms); T.foeHp--; duelHud();
     if(T.foeHp>0){ duelLater(()=>duelMsg('Il boss è ancora in piedi: battilo di nuovo!'),700); return duelLater(()=>duelRound(),2100); }
-    duelLater(()=>{ sfx('kofly'); duelFall(foB,1,T.h); },520);
-    return duelLater(duelWon,1450); }
+    duelLater(()=>duelFly(T,foB,1),520);
+    return duelLater(duelWon,1750); }
   if(res==='early'&&T.shield){ T.shield=0; duelHud(); sfx('block'); tm.innerHTML=`<b>Troppo presto!</b><span>Falsa partenza perdonata</span>`; return duelLater(()=>duelRound(),1700); }
   T.fo.play('attack'); lunge(foB,-dist); sfx('swoosh'); const out=T.hearts<=1; duelLater(()=>{ hurt(T.me); duelFx(T,meB,0,out); sfx('hit'); },230);
   tm.innerHTML=res==='early'?`<b>Troppo presto!</b><span>Aspetta il segnale ORA!</span>`:`<b>Troppo lento!</b><span>L'avversario ha colpito in</span> <i>${secs(T.foeMs)}</i>`;
-  T.hearts--; duelHud(); if(T.hearts<=0){ duelLater(()=>{ sfx('kofly'); duelFall(meB,-1,T.h); },520); return duelLater(duelOver,1600); } duelLater(()=>duelRound(),2000);
+  T.hearts--; duelHud(); if(T.hearts<=0){ duelLater(()=>duelFly(T,meB,-1),520); return duelLater(duelOver,1800); } duelLater(()=>duelRound(),2000);
 }
 function duelWon(){ const T=TW, f=T.floor, g=duelGold(f); S.gold+=g; T.gold+=g; S.tower.d=Math.max(S.tower.d||0,f); if(S.owned[T.hero])addXp(T.hero,4+f); if(T.slow)T.slow--; save(); sfx('coin');
   T.floor++; if(f%5===0)return duelHelp(g); duelFloor(); duelMsg(`+${g} monete!`); }
