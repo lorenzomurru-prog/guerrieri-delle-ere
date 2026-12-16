@@ -1479,6 +1479,7 @@ html{background:#0c0f2c}
 @media(min-width:620px){.cr-grid{grid-template-columns:repeat(4,1fr)}}
 .cr-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:20px;border:2px solid var(--c);cursor:pointer;color:#fff;
   background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,#1a1f33),#151a2c);text-align:center;font:inherit}
+.cr-card{position:relative}.cr-card.soon{border-style:dashed}.cr-card.soon .cr-pi,.cr-card.soon b,.cr-card.soon small{opacity:.55;filter:saturate(.4)}.cr-soon{position:absolute;top:7px;right:7px;font:800 11px Nunito,sans-serif;font-style:normal;background:#000b;color:#ffd84a;border-radius:10px;padding:2px 8px;z-index:1}
 .cr-card .cr-ic{font-size:38px}.cr-card b{font-size:17px}.cr-card small{font-size:11.5px;color:#c9d4e6;line-height:1.25}
 .cr-card:active,.cr-tipo:active,.cr-arma:active{transform:scale(.97)}
 .cr-list{display:flex;flex-direction:column;gap:10px}
@@ -2542,6 +2543,9 @@ const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['ross
 const HERO_ID='eroe';
 // un solo guerriero per popolo: statistiche, passiva e mosse vengono dalla sua tipologia di base; l'elemento lo sceglie il giocatore
 const HERO_BASE={romani:'legionario',celti:'guerriero',germani:'berserker',arabi:'faris',greci:'oplita',giapponesi:'samurai',mongoli:'arciere',africani:'impi'};
+// popoli che si vedono già nella scelta ma non si possono ancora scegliere (arriveranno con le loro animazioni);
+// chi ha già un eroe di questi popoli lo tiene e continua a funzionare
+const POPOLI_PRESTO=['mongoli','germani','africani','celti'];
 const popOf=id=>POPOLI.find(p=>p.id===id), tipoOf=h=>{const p=popOf(h.pop); return p&&(p.tipi.find(t=>t.id===HERO_BASE[p.id])||p.tipi[0]);};
 const HERO_ST={
  romani:"Viene da un villaggio del Lazio e ha giurato fedeltà alla Legione. Ha marciato dalle nebbie della Britannia ai deserti d'Egitto: ora l'Arena del Tempo aspetta il suo nome.",
@@ -2688,7 +2692,7 @@ function heroCreateDraw(){
   const steps=['Popolo','Aspetto','Elemento','Arma','Riepilogo'], p=HC.pop&&popOf(HC.pop);
   const bar=`<div class="cr-steps">${steps.map((n,i)=>`<span class="${i===HC.step?'on':i<HC.step?'ok':''}">${i+1}. ${n}</span>`).join('')}</div>`;
   let body='';
-  if(HC.step===0) body=`<div class="subt">Da quale popolo viene il tuo eroe?</div><div class="cr-grid">${POPOLI.map(q=>`<button class="cr-card" style="--c:${q.col}" onclick="hcPick('pop','${q.id}')"><span class="cr-pi">${heroImg({pop:q.id,sex:'m',hair:'castani',cape:'rosso'})}</span><b>${q.ic} ${q.n}</b><small>${q.d}</small></button>`).join('')}</div>`;
+  if(HC.step===0) body=`<div class="subt">Da quale popolo viene il tuo eroe?</div><div class="cr-grid">${[...POPOLI].sort((a,b)=>POPOLI_PRESTO.includes(a.id)-POPOLI_PRESTO.includes(b.id)).map(q=>{ const soon=POPOLI_PRESTO.includes(q.id); return `<button class="cr-card ${soon?'soon':''}" style="--c:${q.col}" onclick="${soon?`sfx('click');banner2('In arrivo presto!')`:`hcPick('pop','${q.id}')`}">${soon?'<i class="cr-soon">🔒 Presto</i>':''}<span class="cr-pi">${heroImg({pop:q.id,sex:'m',hair:'castani',cape:'rosso'})}</span><b>${q.ic} ${q.n}</b><small>${q.d}</small></button>`; }).join('')}</div>`;
   else if(HC.step===1){
     body=`<div class="cr-look"><div class="cr-prev">${heroImg(HC)}</div><p class="cr-story">${HERO_ST[HC.pop]}</p></div>
       <div class="cr-sex">${[['m','Uomo'],['f','Donna']].map(([k,n])=>`<button class="${HC.sex===k?'on':''}" onclick="hcPick('sex','${k}')">${n}</button>`).join('')}</div>
@@ -2796,7 +2800,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=16`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=17`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
