@@ -2759,7 +2759,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=14`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=15`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -3986,10 +3986,11 @@ function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).q
   const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
-let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json').then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
+const AV='?v=2'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
+let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json'+AV).then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const aid=d.art||d.id, a=ANIMS&&ANIMS[aid]; if(!a)return '';
-  for(const k of ['idle','attack','special','hurt'])if(a[k]&&!ANIM_PRE[aid+k]){const i=new Image(); i.src=`assets/anim/${aid}_${k}.webp`; ANIM_PRE[aid+k]=i;}
+  for(const k of ['idle','attack','special','hurt'])if(a[k]&&!ANIM_PRE[aid+k]){const i=new Image(); i.src=`assets/anim/${aid}_${k}.webp${AV}`; ANIM_PRE[aid+k]=i;}
   return `<div class="spr"></div>`; }
 function sprPlace(sp,fl){ const img=fl.querySelector('.pz.on')||fl.querySelector('.pz'); if(!img||!img.complete||!img.naturalWidth||!img.offsetHeight||!img.offsetWidth)return false; const m=ANIMS._m; sp._pw=img.offsetWidth; sp._ph=img.offsetHeight;
   sp.style.left=(img.offsetLeft-m.l*img.offsetWidth)+'px'; sp.style.top=(img.offsetTop-m.t*img.offsetHeight)+'px';
@@ -3999,11 +4000,11 @@ function sprMode(fl,id,p){ const sp=fl&&fl.querySelector('.spr'); if(!sp)return;
   if(!kind||!a[kind]){ fl.classList.remove('anim'); sp._k=null; return; }
   if(sp._k===kind&&kind==='idle')return;
   // finché l'immagine dell'animazione non è scaricata resta la posa ferma (prima il guerriero spariva per qualche secondo)
-  let im=ANIM_PRE[id+kind]; if(!im){ im=new Image(); im.src=`assets/anim/${id}_${kind}.webp`; ANIM_PRE[id+kind]=im; }
+  let im=ANIM_PRE[id+kind]; if(!im){ im=new Image(); im.src=`assets/anim/${id}_${kind}.webp${AV}`; ANIM_PRE[id+kind]=im; }
   if(!im.complete||!im.naturalWidth){ fl.classList.remove('anim'); sp._k=null; return; }
   const m=a[kind], rows=Math.ceil(m.n/m.c);
   sp._k=kind; sp._m=m; sp._r=rows; sp._t0=performance.now(); sp._f=-1;
-  sp.style.backgroundImage=`url(assets/anim/${id}_${kind}.webp)`; sp.style.backgroundSize=`${m.c*100}% ${rows*100}%`;
+  sp.style.backgroundImage=`url(assets/anim/${id}_${kind}.webp${AV})`; sp.style.backgroundSize=`${m.c*100}% ${rows*100}%`;
   if(!sprPlace(sp,fl)){ sp._k=null; fl.classList.remove('anim'); return; }
   fl.classList.add('anim'); sprDraw(sp,performance.now()); sprKick(); }
 function sprDraw(sp,now){ const m=sp._m; if(!m)return; const el=now-sp._t0; let i;
@@ -5769,9 +5770,9 @@ const mgPos=(F,el)=>{ const r=el.getBoundingClientRect(), R=F.getBoundingClientR
 function mgSprite(id,h){ const a=ANIMS&&ANIMS[id], el=document.createElement('div'); el.className='mg-spr'; el.play=()=>{};
   if(!a||!a.idle||!a.attack){ el.innerHTML=mgImg(byId(id)||mgHero()); el.classList.add('still'); el.style.height=h+'px'; el.style.width=h+'px'; el.style.marginLeft=(-h/2)+'px'; return el; }
   const M=ANIMS._m||{l:0,r:0,t:0,b:0}, fh=h*(1+M.t+M.b), fw=fh*a.idle.w/a.idle.h; el.style.height=fh+'px'; el.style.width=fw+'px'; el.style.marginLeft=(-fw*(M.l+.5)/(1+M.l+M.r))+'px';
-  const ok={}; ['idle','attack'].forEach(k=>{ const i=new Image(); i.onload=()=>{ ok[k]=1; if(k==='idle')set('idle'); }; i.src=`assets/anim/${id}_${k}.webp`; });
+  const ok={}; ['idle','attack'].forEach(k=>{ const i=new Image(); i.onload=()=>{ ok[k]=1; if(k==='idle')set('idle'); }; i.src=`assets/anim/${id}_${k}.webp${AV}`; });
   let kind=null, t0=0, f=-1, seen=false;
-  const set=k=>{ if(!ok[k])return; const m=a[k]; kind=k; t0=performance.now(); f=-1; el.style.backgroundImage=`url(assets/anim/${id}_${k}.webp)`; el.style.backgroundSize=`${m.c*100}% ${Math.ceil(m.n/m.c)*100}%`; };
+  const set=k=>{ if(!ok[k])return; const m=a[k]; kind=k; t0=performance.now(); f=-1; el.style.backgroundImage=`url(assets/anim/${id}_${k}.webp${AV})`; el.style.backgroundSize=`${m.c*100}% ${Math.ceil(m.n/m.c)*100}%`; };
   el.play=k=>set(k);
   const iv=setInterval(()=>{ if(el.isConnected)seen=true; else if(seen)return clearInterval(iv); if(!kind)return; const m=a[kind], rows=Math.ceil(m.n/m.c), t=performance.now()-t0; let i;
     if(kind==='attack'){ i=Math.floor(t/560*m.n); if(i>=m.n)return set('idle'); } else { const k=Math.floor(t/1000*m.fps), L=Math.max(1,2*m.n-2); i=k%L; if(i>=m.n)i=L-i; }
@@ -6214,7 +6215,9 @@ const REGIONS=[
   {id:'asia',n:'Asia',ic:'🐉',col:'#d04a6a',r:300,ids:['gengis','attila','khutulun','lakshmi','bodhidharma','gajahmada','batrieu','guanyu']},
   {id:'giappone',n:'Giappone',ic:'🗾',col:'#ff6a9a',r:300,ids:['takeko','hanzo','tomoe','musashi','benkei']},
   {id:'americhe',n:'Americhe e Caraibi',ic:'🦅',col:'#3ab07a',r:300,ids:['cavallopazzo','kabel','pachacutec','cuauhtemoc','geronimo','barbanera','bolivar']},
-  {id:'leggende',n:'Leggende e racconti',ic:'📜',col:'#a06aff',r:1000,ids:['artu','orlando','bradamante','robinhood','tell','sigfrido','beowulf','cuchulainn','ilya','achille','ercole','ettore','sunwukong','mulan','momotaro','kintaro','gilgamesh','rostam','mwindo','sindbad','sandokan','corsaronero','perseo','ulisse','ippolita','chirone','teseo','edipo','bellerofonte','merlino','fenrir','brunilde','thor','loki','vasilisa','uccello','anansi','shango','lamassu','enkidu','tengu','issunboshi','maui','nahual','quetzal']},
+  {id:'leggende',n:"Leggende d'Europa",ic:'📜',col:'#a06aff',r:400,ids:['artu','merlino','orlando','bradamante','robinhood','tell','sigfrido','brunilde','beowulf','cuchulainn','ilya','vasilisa','uccello','thor','loki','fenrir']},
+  {id:'miti',n:'Miti greci',ic:'🏺',col:'#5ab0e0',r:300,ids:['achille','ettore','ulisse','ercole','perseo','teseo','bellerofonte','edipo','ippolita','chirone']},
+  {id:'racconti',n:'Leggende e racconti del mondo',ic:'🌏',col:'#e07ad0',r:400,ids:['gilgamesh','enkidu','lamassu','rostam','sindbad','sunwukong','mulan','sandokan','momotaro','kintaro','tengu','issunboshi','mwindo','anansi','shango','maui','nahual','quetzal','corsaronero']},
 ];
 REGIONS.forEach(x=>x.r=pay(x.r));
 function atlasScreen(){
