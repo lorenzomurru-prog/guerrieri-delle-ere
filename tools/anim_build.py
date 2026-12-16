@@ -68,14 +68,37 @@ def dezoom(files):
                             resample=Image.BICUBIC, fillcolor=(0, 255, 0))
     return fix
 
+LUNGE_MAX = 200   # di quanti punti del video può avanzare al massimo la testa dell'eroe (oltre uscirebbe dal riquadro)
+def lunge_fix(files, unzoom):
+    # l'eroe del giocatore si riconosce dai capelli magenta: se nello slancio la testa avanza più di LUNGE_MAX,
+    # tutto il movimento in avanti viene accorciato in proporzione
+    xs = []
+    for i, f in enumerate(files):
+        a = np.asarray(unzoom(Image.open(f).convert('RGB'), i)).astype(np.int16)
+        m = (a[..., 0] > 150) & (a[..., 2] > 110) & (a[..., 1] < 90)
+        c = np.nonzero(m)[1]; xs.append(float(c.mean()) if len(c) > 200 else None)
+    x0 = next((x for x in xs if x is not None), None)
+    if x0 is None: return None
+    dx, last = [], 0
+    for x in xs:
+        if x is not None: last = x - x0
+        dx.append(last)
+    mx = max(dx)
+    if mx <= LUNGE_MAX: return None
+    k = 1 - LUNGE_MAX / mx
+    return [int(round(max(0, d) * k)) for d in dx]
+
 def frames_for(folder, wid):
     L, T, R, B = region(wid)
     fw, fh = round(760 * (1 + MARG['l'] + MARG['r']) * SCALE), round(640 * (1 + MARG['t'] + MARG['b']) * SCALE)
     res = []
     files = sorted(glob.glob(os.path.join(folder, 'f*.png')))
     unzoom = dezoom(files)
+    back = lunge_fix(files, unzoom) if wid.startswith('eroe_') and folder.endswith('_attack') else None
     for i, f in enumerate(files):
         im = unzoom(Image.open(f).convert('RGB'), i)
+        if back and back[i]:   # riporta indietro l'eroe che si è slanciato troppo avanti
+            sh = Image.new('RGB', im.size, (0, 255, 0)); sh.paste(im, (-back[i], 0)); im = sh
         # ritaglio (anche fuori dal video: il fuori resta verde = trasparente)
         cr = Image.new('RGB', (int(R - L), int(B - T)), (0, 255, 0))
         cr.paste(im, (int(-L), int(-T)))

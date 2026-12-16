@@ -11,7 +11,8 @@ ramp = np.linspace(1, 0, FADE) ** 1.5
 for wid, v in meta.items():
     if wid == '_m' or (only and wid not in only): continue
     for k, m in v.items():
-        p = f'{OUT}/{wid}_{k}.webp'; a = np.asarray(Image.open(p).convert('RGBA')).astype(np.float32); ch = False
+        if not isinstance(m, dict) or 'n' not in m: continue   # dm, dw, hd: misure dell'eroe, non animazioni
+        p =f'{OUT}/{wid}_{k}.webp'; a = np.asarray(Image.open(p).convert('RGBA')).astype(np.float32); ch = False
         r, g, b = a[..., 0], a[..., 1], a[..., 2]; mx = np.maximum(r, b)
         sp = (g - mx > 45) & (g > 150) & (a[..., 3] > 0)          # verde acceso = resto dello sfondo
         if only and sp.sum() > 20: a[..., 1] = np.where(sp, mx + (g - mx) * .15, g); a[..., 3] = np.where(sp & (g - mx > 110), a[..., 3] * .4, a[..., 3]); ch = True
