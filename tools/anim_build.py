@@ -129,10 +129,10 @@ meta = json.load(open(mf)) if os.path.exists(mf) else {}
 for folder in sorted(glob.glob(os.path.join(SRC, '*_*'))):
     name = os.path.basename(folder); wid, kind = name.rsplit('_', 1)
     if ONLY and wid not in ONLY: continue
-    if kind not in ('attack', 'idle', 'special', 'hurt') or not os.path.exists(f'assets/pose/{wid}_idle.webp'): continue
+    if kind not in ('attack', 'idle', 'special', 'hurt', 'win') or not os.path.exists(f'assets/pose/{wid}_idle.webp'): continue
     fr, fw, fh = frames_for(folder, wid)
     fps = 12
-    if kind in ('attack', 'special', 'hurt'):
+    if kind in ('attack', 'special', 'hurt', 'win'):
         fr = trim_attack(fr)
         if len(fr) > 24: fr = fr[::2]   # nel gioco l'attacco dura ~0,6 s: metà fotogrammi bastano
     else: fr = fr[::2]; fps = 6          # l'attesa a 6 fotogrammi al secondo basta e pesa la metà

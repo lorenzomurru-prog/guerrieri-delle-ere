@@ -2603,10 +2603,11 @@ function heroSheet(h,kind){ const id=heroAnimId(h), a=id&&ANIMS[id], m=a&&a[kind
   const body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id;
   Promise.all([heroImgLoad(`assets/anim/${id}_${kind}.webp${AV}`),heroLayers(body,arma,[heroBarbaL(h),heroElmo(h)].filter(Boolean))]).then(([sh,P])=>{
     const cv=document.createElement('canvas'), x=cv.getContext('2d'); cv.width=sh.naturalWidth; cv.height=sh.naturalHeight; x.drawImage(sh,0,0);
-    const [ox,oy,sc]=a.dm, hd=(a.hd||{})[kind]||[];
+    const [ox,oy,sc]=a.dm, hd=(a.hd||{})[kind]||[], hr=(a.hr||{})[kind]||[], [px,py]=a.hc||[ox,oy];
     if(P.length)for(let i=0;i<m.n;i++){ const cx=(i%m.c)*m.w, cy=Math.floor(i/m.c)*m.h, dx=hd[2*i]||0, dy=hd[2*i+1]||0;
       x.save(); x.beginPath(); x.rect(cx,cy,m.w,m.h); x.clip();
-      P.forEach(([L,Mk,[bx,by,bw,bh]])=>{ const X=cx+ox+bx*sc+dx, Y=cy+oy+by*sc+dy; x.globalCompositeOperation='destination-out'; x.drawImage(Mk,X,Y,bw*sc,bh*sc); x.globalCompositeOperation='source-over'; x.drawImage(L,X,Y,bw*sc,bh*sc); });
+      x.translate(cx+px+dx,cy+py+dy); x.rotate((hr[i]||0)*Math.PI/180); // l'elmo si sposta e si inclina insieme alla testa
+      P.forEach(([L,Mk,[bx,by,bw,bh]])=>{ const X=ox+bx*sc-px, Y=oy+by*sc-py; x.globalCompositeOperation='destination-out'; x.drawImage(Mk,X,Y,bw*sc,bh*sc); x.globalCompositeOperation='source-over'; x.drawImage(L,X,Y,bw*sc,bh*sc); });
       x.restore(); }
     const D=x.getImageData(0,0,cv.width,cv.height); heroTint(D.data,hc,cc); x.putImageData(D,0,0);
     cv.toBlob(b=>{ if(!b)return; const url=URL.createObjectURL(b), im=new Image(); im.onload=()=>{ HERO_SHEET[k]={url,img:im}; }; im.src=url; },'image/png');
@@ -4045,7 +4046,7 @@ function heroPoseImg(f,p){ const h=f.d.heroH; if(!heroPoseOk(h))return false; co
   const pz={attack:'attack',jump:'attack',hurt:'hurt',cast:'win',win:'win'}[p];
   if(!pz){ im.src=heroPaint(h)||im.src; im.dataset.k=heroPaintKey(h); return true; }
   const src=heroPaint(h,pz); if(!src)return false; im.src=src; im.dataset.k=heroPaintKey(h,pz); return true; }
-function heroPosePreload(h){ if(heroPoseOk(h))['attack','hurt','win'].forEach(p=>heroPaint(h,p)); if(heroAnimId(h)){ heroSheet(h,'idle'); heroSheet(h,'attack'); } }
+function heroPosePreload(h){ if(heroPoseOk(h))['attack','hurt','win'].forEach(p=>heroPaint(h,p)); if(heroAnimId(h))['idle','attack','hurt','win'].forEach(k=>heroSheet(h,k)); }
 function heroSprEnsure(fl,h,id){ let sp=fl.querySelector('.spr'); if(!sp){ fl.insertAdjacentHTML('beforeend','<div class="spr"></div>'); sp=fl.querySelector('.spr'); const e=heroEff(h); if(e)sp.classList.add(e); }
   sp._h=h; sp.dataset.id=id; sprKick(); }
 // l'animazione va messa esattamente sopra il disegno fermo dell'eroe (che è ritagliato a filo e rimpicciolito a 0,8)
@@ -4061,7 +4062,7 @@ function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).q
   const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
-const AV='?v=3'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
+const AV='?v=4'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json'+AV).then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const aid=d.art||d.id, a=ANIMS&&ANIMS[aid]; if(!a)return '';
@@ -4071,7 +4072,7 @@ function sprPlace(sp,fl){ if(sp._h)return heroSprPlace(sp,fl); const img=fl.quer
   sp.style.left=(img.offsetLeft-m.l*img.offsetWidth)+'px'; sp.style.top=(img.offsetTop-m.t*img.offsetHeight)+'px';
   sp.style.width=(img.offsetWidth*(1+m.l+m.r))+'px'; sp.style.height=(img.offsetHeight*(1+m.t+m.b))+'px'; return true; }
 function sprMode(fl,id,p){ const sp=fl&&fl.querySelector('.spr'); if(!sp)return; const a=ANIMS[id];
-  const kind=p.startsWith('idle')?'idle':p==='attack'?'attack':p==='cast'?'special':p==='hurt'?'hurt':null;
+  const kind=p.startsWith('idle')?'idle':p==='attack'?'attack':p==='cast'?'special':p==='hurt'?'hurt':p==='win'&&sp._h?'win':null;
   if(!kind||!a[kind]){ fl.classList.remove('anim'); sp._k=null; return; }
   if(sp._k===kind&&kind==='idle')return;
   // finché l'immagine dell'animazione non è scaricata resta la posa ferma (prima il guerriero spariva per qualche secondo)
@@ -4085,7 +4086,7 @@ function sprMode(fl,id,p){ const sp=fl&&fl.querySelector('.spr'); if(!sp)return;
   if(!sprPlace(sp,fl)){ sp._k=null; fl.classList.remove('anim'); return; }
   fl.classList.add('anim'); sprDraw(sp,performance.now()); sprKick(); }
 function sprDraw(sp,now){ const m=sp._m; if(!m)return; const el=now-sp._t0; let i;
-  if(sp._k!=='idle'){ const dur={attack:620,special:880,hurt:520}[sp._k]||620; i=Math.min(m.n-1,Math.floor(el/(dur/SPEED)*m.n)); }
+  if(sp._k!=='idle'){ const dur={attack:620,special:880,hurt:520,win:900}[sp._k]||620; i=Math.min(m.n-1,Math.floor(el/(dur/SPEED)*m.n)); }
   else { const k=Math.floor(el/1000*m.fps), L=Math.max(1,2*m.n-2); i=k%L; if(i>=m.n)i=L-i; }
   if(i===sp._f)return; sp._f=i; const c=i%m.c, r=Math.floor(i/m.c);
   sp.style.backgroundPosition=`${m.c>1?c/(m.c-1)*100:0}% ${sp._r>1?r/(sp._r-1)*100:0}%`; }
