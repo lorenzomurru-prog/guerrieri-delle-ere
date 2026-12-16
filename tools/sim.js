@@ -115,6 +115,11 @@ function torneo(N=80,lvl=5){
   console.log('per ruolo:',Object.entries(byRole).map(([k,v])=>k+' '+(v.reduce((a,b)=>a+b,0)/v.length*100).toFixed(1)+'%').join(' · '));
   return rows;
 }
+// --- UNO SOLO: un guerriero contro tutti gli altri (molto più veloce del torneo intero). Uso: node tools/sim.js solo <id> [N]
+function solo(id,N=300,lvl=5){ let w=0,g=0;
+  for(const b of ctx.ROSTER.map(d=>d.id)){ if(b===id)continue;
+    for(let k=0;k<N;k++){ let r=vm.runInContext(`duel('${id}','${b}',${lvl})`,ctx); g++; w+=r==='A'?1:r==='E'?0:.5; r=vm.runInContext(`duel('${b}','${id}',${lvl})`,ctx); g++; w+=r==='E'?1:r==='A'?0:.5; } }
+  console.log(`${id}: ${(w/g*100).toFixed(1)}% su ${g} duelli`); }
 // --- TORNEO A SQUADRE: squadre di 3 a caso ---
 function squadre(N=20000,lvl=5){
   const ids=ctx.ROSTER.map(d=>d.id), res={}; ids.forEach(i=>res[i]={w:0,g:0});
@@ -185,4 +190,5 @@ const mode=process.argv[2]||'tutto';
 if(mode==='torneo'||mode==='tutto')torneo(+process.argv[3]||60);
 if(mode==='squadre'||mode==='tutto')squadre(+process.argv[3]||20000);
 if(mode==='campagna'||mode==='tutto')campagna(+process.argv[3]||200);
+if(mode==='solo')solo(process.argv[3],+process.argv[4]||300);
 if(mode==='eroe')eroe(+process.argv[3]||1500);
