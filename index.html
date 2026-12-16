@@ -544,11 +544,23 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .chalcards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}.chalcards .card{width:150px}
 .tower{text-align:center}.tw-trophy{font-size:84px;filter:drop-shadow(0 0 20px #ffd23a);animation:trophyBob 2s ease-in-out infinite}@keyframes trophyBob{50%{transform:translateY(-8px)}}.tw-best{font:400 26px 'Lilita One',sans-serif;color:#ffe58a;margin:4px 0 8px}
 .dl-ov{position:fixed;inset:0;z-index:40;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:#0b1030}
-.dl-bg{position:absolute;inset:0;background-size:auto 185%;background-position:center top;filter:saturate(.9) brightness(1.05)}
-.dl-void{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#fff0 46%,#eef4ffb0 68%,#f4f8ff 92%)}
-.dl-void:before,.dl-void:after{content:'';position:absolute;left:-60%;width:220%;height:26%;bottom:4%;background:radial-gradient(ellipse 16% 60% at 12% 60%,#fffc,#fff0 70%),radial-gradient(ellipse 20% 70% at 38% 40%,#fffb,#fff0 70%),radial-gradient(ellipse 17% 60% at 63% 65%,#fffc,#fff0 70%),radial-gradient(ellipse 21% 70% at 88% 45%,#fffb,#fff0 70%);animation:dlDrift 38s linear infinite alternate}
-.dl-void:after{bottom:20%;height:20%;opacity:.6;animation-duration:55s;animation-direction:alternate-reverse}@keyframes dlDrift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
-.dl-plat{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 12px #0003)}.dl-plat img{width:100%;display:block}.dl-pa{left:30%}.dl-pb{left:70%}
+.dl-bg{position:absolute;inset:0;background-size:cover;background-position:center 60%}
+.dl-void{position:absolute;inset:0;pointer-events:none;overflow:hidden;--mist:255 255 255}
+.dl-void:before,.dl-void:after{content:'';position:absolute;left:-60%;width:220%;height:22%;bottom:-2%;background:radial-gradient(ellipse 16% 60% at 12% 60%,rgb(var(--mist)/.8),rgb(var(--mist)/0) 70%),radial-gradient(ellipse 20% 70% at 38% 40%,rgb(var(--mist)/.7),rgb(var(--mist)/0) 70%),radial-gradient(ellipse 17% 60% at 63% 65%,rgb(var(--mist)/.8),rgb(var(--mist)/0) 70%),radial-gradient(ellipse 21% 70% at 88% 45%,rgb(var(--mist)/.7),rgb(var(--mist)/0) 70%);animation:dlDrift 38s linear infinite alternate}
+.dl-void:after{bottom:14%;height:16%;opacity:.55;animation-duration:55s;animation-direction:alternate-reverse}@keyframes dlDrift{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+.dl-plat{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 12px #0003);animation:dlBobI 4.2s ease-in-out infinite}.dl-p{animation:dlBobP 4.2s ease-in-out infinite}.dl-pb,.dl-foe{animation-delay:-1.7s}@keyframes dlBobI{50%{margin-top:-6px}}@keyframes dlBobP{50%{margin-bottom:6px}}
+.dl-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.dl-fx i{position:absolute;top:-6%;display:block;animation:dxFall linear infinite;scale:var(--s,1)}
+@keyframes dxFall{from{translate:0 0;rotate:0deg}to{translate:var(--w,0px) 112vh;rotate:var(--r,360deg)}}@keyframes dxRise{from{translate:0 0;opacity:1}to{translate:var(--w,0px) -112vh;opacity:0}}
+@keyframes dxTwinkle{0%,100%{opacity:.1}50%{opacity:1}}@keyframes dxDrift{from{translate:0 0}to{translate:135vw 24px}}@keyframes dxFlap{from{transform:scaleY(1)}to{transform:scaleY(.3)}}
+.dx-snow{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85}.dx-petals{width:10px;height:7px;border-radius:80% 0 80% 0;background:#ffb7d5}.dx-leaves{width:12px;height:7px;border-radius:80% 0 80% 0;background:#7fc24a}
+.dx-rain{width:2px;height:16px;background:#cfe6ff99;--r:0deg}.dl-fx .dx-embers{top:auto;bottom:-4%;width:5px;height:5px;border-radius:50%;background:#ffb040;box-shadow:0 0 6px #ff6a00;animation-name:dxRise}
+.dl-fx .dx-stars{width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 6px #9fe6ff;animation-name:dxTwinkle;animation-timing-function:ease-in-out}
+.dl-fx .dx-sand{left:-15%;width:46px;height:2px;border-radius:2px;background:#fff0c8aa;animation-name:dxDrift}
+.dl-fx .dx-birds{left:-15%;width:22px;height:10px;animation-name:dxDrift,dxFlap;animation-timing-function:linear,ease-in-out;animation-direction:normal,alternate;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M1 8Q6 0 11 6Q16 0 21 8' fill='none' stroke='%232a3350' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.7}
+.dx-flash{position:absolute;inset:0;background:#dfeaff;opacity:0;animation:dxFlash 9s linear infinite}@keyframes dxFlash{0%,91%,100%{opacity:0}92%{opacity:.26}93%{opacity:.05}94%{opacity:.18}96%{opacity:0}}
+.dl-hit{position:absolute;pointer-events:none;z-index:2}.dl-hit.ring{width:90px;height:90px;margin:-45px;border-radius:50%;border:6px solid #fff;box-shadow:0 0 18px #fff}.dl-hit.slash{width:230px;height:14px;margin:-7px -115px;border-radius:50%;background:linear-gradient(90deg,#fff0,#fff,#fff0)}
+.dl-hit.spark{width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff}.dl-hit.puff{width:34px;height:20px;margin:-10px -17px;border-radius:50%;background:#fffc}.dl-white{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0;z-index:2}
+@media (prefers-reduced-motion:reduce){.dl-fx,.dl-void{display:none}.dl-plat,.dl-p{animation:none}}.dl-plat img{width:100%;display:block}.dl-pa{left:30%}.dl-pb{left:70%}
 .dl-hud{position:absolute;top:12px;left:14px;right:64px;display:flex;justify-content:space-between;align-items:center;font:400 24px 'Lilita One',sans-serif;color:#fff;text-shadow:0 2px 0 #000a,0 0 8px #000}
 .dl-hearts{font-size:22px;letter-spacing:2px}
 .dl-names{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:space-around;align-items:center;font:800 15px Nunito,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}
@@ -557,7 +569,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .dl-sig.go{font-size:min(19vw,120px);color:#ffd23a;-webkit-text-stroke:3px #7a1a00;text-shadow:0 6px 0 #7a1a00,0 0 40px #ff6a00;animation:dlPop .14s ease-out}
 .dl-sig.feint{font-size:min(14vw,88px);color:#8fd0ff;-webkit-text-stroke:3px #123a6a;text-shadow:0 6px 0 #123a6a;animation:dlPop .14s ease-out}
 @keyframes dlPop{from{transform:scale(.3)}to{transform:scale(1)}}
-.dl-msg{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;font:800 18px Nunito,sans-serif;color:#1a2450;text-shadow:0 1px 0 #fff,0 0 8px #fff;transition:opacity .2s;pointer-events:none}
+.dl-msg{position:absolute;left:8%;right:8%;bottom:7%;text-align:center;font:800 18px Nunito,sans-serif;color:#fff;text-shadow:0 2px 3px #000,0 0 8px #000a;transition:opacity .2s;pointer-events:none}
 .dl-time{position:absolute;left:0;right:0;top:13%;text-align:center;pointer-events:none;color:#fff;text-shadow:0 3px 0 #000a,0 0 10px #000}
 .dl-time b{display:block;font:400 min(13vw,72px) 'Lilita One',sans-serif}.dl-time span,.dl-time i{font:800 18px Nunito,sans-serif;font-style:normal}
 .dl-panel{position:absolute;inset:0;background:#060a24e0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;cursor:default;z-index:5;text-align:center}
@@ -6214,9 +6226,30 @@ const DUEL_HELPS=[
   {id:'cuore',ic:'❤️',n:'Un cuore in più',d:'Recuperi un cuore (al massimo 5).'},
   {id:'scudo',ic:'🛡️',n:'Falsa partenza perdonata',d:'La prossima volta che tocchi troppo presto non perdi il cuore.'},
   {id:'lento',ic:'🐢',n:'Avversari più lenti',d:'Per i prossimi 5 piani gli avversari reagiscono più piano.'}];
-const DUEL_BG=['tempio','neve','deserto','giappone','altopiano','vichinghi','egitto','camelot','autunno','isola','vulcano','colosseo','foresta','mare','altopiano2','fiume'];
-// il piedistallo: un'isola di roccia sospesa nel vuoto (disegno in assets/ui/piedistallo.webp)
-const DUEL_PLAT='<img src="assets/ui/piedistallo.webp" alt="" draggable="false">';
+// le ambientazioni cambiano a ogni piano: sfondo, piedistallo, colore della nebbia e cosa vola nell'aria
+const DUEL_SETS=[{bg:'olimpo',pd:'pietra',fx:'birds',mist:'255 255 255'},{bg:'giappone',pd:'giappone',fx:'petals',mist:'255 225 240'},{bg:'giungla',pd:'giungla',fx:'leaves',mist:'235 250 240'},
+  {bg:'deserto',pd:'deserto',fx:'sand',mist:'255 205 140'},{bg:'ghiaccio',pd:'ghiaccio',fx:'snow',mist:'225 238 255'},{bg:'tempesta',pd:'pietra',fx:'rain',mist:'150 165 185'},
+  {bg:'vulcano',pd:'vulcano',fx:'embers',mist:'150 50 20'},{bg:'stelle',pd:'stelle',fx:'stars',mist:'70 60 160'}];
+function duelScene(T,f){ const o=T.ov, set=DUEL_SETS[(f-1)%DUEL_SETS.length], nx=DUEL_SETS[f%DUEL_SETS.length], R=Math.random;
+  o.querySelector('.dl-bg').style.backgroundImage=`url(assets/duello/bg_${set.bg}.webp)`; o.querySelectorAll('.dl-plat img').forEach(e=>e.src=`assets/duello/pd_${set.pd}.webp`);
+  o.querySelector('.dl-void').style.setProperty('--mist',set.mist);
+  [`bg_${nx.bg}`,`pd_${nx.pd}`].forEach(n=>{ const i=new Image(); i.src=`assets/duello/${n}.webp`; }); // il piano dopo è già pronto
+  const k=set.fx, n={birds:4,petals:14,leaves:10,sand:12,snow:22,rain:26,embers:16,stars:16}[k]; let h=k==='rain'?'<b class="dx-flash"></b>':'';
+  for(let i=0;i<n;i++){ const d=k==='rain'?.7+R()*.4:k==='stars'?1.5+R()*2.5:k==='birds'?18+R()*14:k==='sand'?2.5+R()*2.5:5+R()*6, across=k==='birds'||k==='sand';
+    h+=`<i class="dx-${k}" style="${across?'':`left:${(R()*100).toFixed(1)}%;`}${k==='stars'?`top:${(R()*50).toFixed(1)}%;`:k==='birds'?`top:${(6+R()*26).toFixed(1)}%;`:k==='sand'?`top:${(30+R()*65).toFixed(1)}%;`:''}animation-duration:${d.toFixed(2)}s${k==='birds'?',.4s':''};animation-delay:${(-R()*d).toFixed(2)}s;--s:${(.6+R()*.8).toFixed(2)};--w:${Math.round(k==='rain'?-30:R()*120-60)}px"></i>`; }
+  o.querySelector('.dl-fx').innerHTML=h; }
+// effetti del colpo: anello, fendente, scintille, lampo e scossone; dorati e più grandi se il colpo è stato fulmineo
+function duelFx(T,box,ms,last){ const o=T.ov, x=box.offsetLeft, y=box.offsetTop-T.h*.42, fast=ms&&ms<250;
+  const add=(cls,css,kf,opt)=>{ try{ const e=document.createElement('i'); e.className='dl-hit '+cls; e.style.cssText=`left:${x}px;top:${y}px;`+css; o.appendChild(e); e.animate(kf,opt); setTimeout(()=>e.remove(),opt.duration); }catch(e){} };
+  add('ring',fast?'border-color:#ffe45a;box-shadow:0 0 22px #ffb000;':'',[{scale:.2,opacity:1},{scale:fast?3:2.2,opacity:0}],{duration:380,easing:'ease-out'});
+  add('slash',`rotate:${Math.round(-30+Math.random()*60)}deg;`+(fast?'background:linear-gradient(90deg,#fff0,#ffe45a,#fff,#ffe45a,#fff0);':''),[{scale:'.1 1',opacity:1},{scale:'1 1',opacity:1,offset:.4},{scale:'1.25 .1',opacity:0}],{duration:300,easing:'ease-out'});
+  for(let i=0;i<(fast?14:8);i++){ const an=Math.random()*6.28, d=T.h*(.35+Math.random()*.5); add('spark',fast?'background:#ffe45a;box-shadow:0 0 8px #ffb000;':'',[{translate:'0 0',opacity:1},{translate:`${Math.round(Math.cos(an)*d)}px ${Math.round(Math.sin(an)*d)}px`,opacity:0}],{duration:380+Math.round(Math.random()*220),easing:'ease-out'}); }
+  try{ const fl=document.createElement('i'); fl.className='dl-white'; if(fast)fl.style.background='#fff6c0'; o.appendChild(fl); fl.animate([{opacity:fast?.55:.35},{opacity:0}],{duration:fast?320:200}); setTimeout(()=>fl.remove(),fast?320:200);
+    if(last){ o.style.transformOrigin=`${x}px ${y}px`; o.animate([{scale:1},{scale:1.07,offset:.25},{scale:1}],{duration:440,easing:'ease-out'}); } }catch(e){}
+  mgShake(o,last?11:6); }
+function duelDust(T,box){ const o=T.ov, x=box.offsetLeft, y=box.offsetTop; [-1,1].forEach(d=>{ try{ const e=document.createElement('i'); e.className='dl-hit puff'; e.style.cssText=`left:${x}px;top:${y}px`; o.appendChild(e);
+  e.animate([{translate:'0 0',scale:.4,opacity:.9},{translate:`${d*T.h*.38}px -8px`,scale:1.3,opacity:0}],{duration:420,easing:'ease-out'}); setTimeout(()=>e.remove(),420); }catch(e){} }); }
+const DUEL_PLAT='<img alt="" draggable="false">'; // l'isola di roccia sospesa: il disegno cambia con l'ambientazione (assets/duello/pd_*.webp)
 let TW=null, TWSEL=null;
 const duelFoeMs=f=>Math.max(270,620-14*(f-1));   // riflessi dell'avversario: da 0,62 s al piano 1 fino a 0,27 s (sotto sarebbe impossibile)
 const duelSpd=id=>{ const d=byId(id); return d&&d.st?Math.round((Math.min(5,Math.max(1,d.st.spd))-1)*7.5):0; }; // velocità dell'eroe: fino a 30 millesimi di vantaggio
@@ -6238,9 +6271,9 @@ function startTower(){
   const ov=document.createElement('div'); ov.className='dl-ov';
   ov.innerHTML=`<div class="dl-bg"></div><div class="dl-hud"><span class="dl-floor"></span><span class="dl-hearts"></span></div>
     <div class="dl-names"><b class="dl-na"></b><span class="dl-foehp"></span><b class="dl-nb"></b></div>
-    <div class="dl-void"></div><div class="dl-plat dl-pa">${DUEL_PLAT}</div><div class="dl-plat dl-pb">${DUEL_PLAT}</div><div class="dl-p dl-me"></div><div class="dl-p dl-foe"></div><div class="dl-sig"></div><div class="dl-time"></div><div class="dl-msg"></div><button class="tg-x" aria-label="Esci">✕</button>`;
+    <div class="dl-void"></div><div class="dl-plat dl-pa">${DUEL_PLAT}</div><div class="dl-plat dl-pb">${DUEL_PLAT}</div><div class="dl-p dl-me"></div><div class="dl-p dl-foe"></div><div class="dl-fx"></div><div class="dl-sig"></div><div class="dl-time"></div><div class="dl-msg"></div><button class="tg-x" aria-label="Esci">✕</button>`;
   app.appendChild(ov);
-  const h=Math.round(Math.min(innerHeight*.28,innerWidth*.3)); ov.querySelectorAll('.dl-plat').forEach(e=>{ const w=Math.round(h*1.25); e.style.width=w+'px'; e.style.marginLeft=Math.round(-w/2)+'px'; e.style.top=`calc(67.4% - ${Math.round(w*.2)}px)`; });
+  const h=Math.round(Math.min(innerHeight*.28,innerWidth*.3)); ov.querySelectorAll('.dl-plat').forEach(e=>{ const w=Math.round(h*1.25); e.style.width=w+'px'; e.style.marginLeft=Math.round(-w/2)+'px'; e.style.top=`calc(67.4% - ${Math.round(w*.215)}px)`; });
   TW={ov,k:0,floor:1,hearts:3,shield:0,slow:0,gold:0,best:0,hero:S.team.includes(TWSEL)?TWSEL:S.team[0],h,state:'idle',timers:[]};
   TW.me=mgSprite(TW.hero,h); ov.querySelector('.dl-me').appendChild(TW.me); ov.querySelector('.dl-na').textContent=byId(TW.hero).name;
   ov.addEventListener('pointerdown',e=>{ if(e.target.closest('button,.dl-panel'))return; e.preventDefault(); duelTap(); });
@@ -6257,9 +6290,9 @@ function duelHud(){ const o=TW.ov; o.querySelector('.dl-floor').textContent=(TW.
   o.querySelector('.dl-foehp').textContent=TW.boss?'👑'.repeat(Math.max(0,TW.foeHp)):'⚔️'; }
 function duelFloor(){ const T=TW, f=T.floor, o=T.ov; T.boss=f%5===0; T.foeHp=T.boss?2:1;
   let pool=ROSTER.filter(d=>d.id!==T.hero&&(!T.boss||d.rar==='L')); if(!pool.length)pool=ROSTER; const d=pick(pool); T.foe=d.id;
-  o.querySelector('.dl-bg').style.backgroundImage=`url(assets/arenas/${DUEL_BG[(f-1)%DUEL_BG.length]}.webp)`;
+  duelScene(T,f);
   const box=o.querySelector('.dl-foe'); box.innerHTML=''; T.fo=mgSprite(d.id,Math.round(T.h*(T.boss?1.18:1))); box.appendChild(T.fo); o.querySelector('.dl-nb').textContent=d.name;
-  try{ box.getAnimations().forEach(a=>a.cancel()); box.animate([{translate:`0 ${-Math.round(innerHeight*.7)}px`},{translate:'0 0'}],{duration:360,easing:'ease-in'}); }catch(e){} setTimeout(()=>{ if(TW===T){ sfx('thud'); mgShake(o.querySelector('.dl-pb'),4); } },360);
+  try{ box.getAnimations().forEach(a=>a.cancel()); box.animate([{translate:`0 ${-Math.round(innerHeight*.7)}px`},{translate:'0 0'}],{duration:360,easing:'ease-in'}); }catch(e){} setTimeout(()=>{ if(TW===T){ sfx('thud'); mgShake(o.querySelector('.dl-pb'),4); duelDust(T,box); } },360);
   duelRound(true); }
 function duelRound(first){ const T=TW, o=T.ov, f=T.floor; T.timers.forEach(clearTimeout); T.timers=[]; T.k++; T.state='ready'; T.t0=0; duelHud();
   const sig=o.querySelector('.dl-sig'), show=(txt,cls)=>{ sig.textContent=txt; sig.className='dl-sig '+cls; };
@@ -6282,14 +6315,14 @@ function duelEnd(res,ms){ const T=TW, o=T.ov; if(T.state!=='go'&&T.state!=='wait
   const lunge=(box,dx)=>{ try{ box.animate([{translate:'0 0'},{translate:dx+'px 0',offset:.3},{translate:dx+'px 0',offset:.7},{translate:'0 0'}],{duration:640,easing:'ease-out'}); }catch(e){} };
   const hurt=el=>{ mgShake(el,10); try{ el.animate([{filter:'brightness(3) drop-shadow(0 5px 4px #000a)'},{filter:'brightness(1) drop-shadow(0 5px 4px #000a)'}],{duration:340}); }catch(e){} };
   sig.textContent=''; sig.className='dl-sig';
-  if(res==='win'){ T.me.play('attack'); lunge(meB,dist); sfx('swoosh'); duelLater(()=>{ hurt(T.fo); sfx(ms<300?'crit':'hit'); },230);
+  if(res==='win'){ T.me.play('attack'); lunge(meB,dist); sfx('swoosh'); const last=T.foeHp<=1; duelLater(()=>{ hurt(T.fo); duelFx(T,foB,ms,last); sfx(ms<300?'crit':'hit'); },230);
     tm.innerHTML=`<b>${secs(ms)}</b><span>${ms<250?'Fulmineo!':ms<350?'Velocissimo!':ms<450?'Bel colpo!':'Colpito!'}</span>`;
     S.tower.ms=Math.min(S.tower.ms||9999,ms); T.best=Math.min(T.best||9999,ms); T.foeHp--; duelHud();
     if(T.foeHp>0){ duelLater(()=>duelMsg('Il boss è ancora in piedi: battilo di nuovo!'),700); return duelLater(()=>duelRound(),2100); }
     duelLater(()=>{ sfx('kofly'); duelFall(foB,1,T.h); },520);
     return duelLater(duelWon,1450); }
   if(res==='early'&&T.shield){ T.shield=0; duelHud(); sfx('block'); tm.innerHTML=`<b>Troppo presto!</b><span>Falsa partenza perdonata</span>`; return duelLater(()=>duelRound(),1700); }
-  T.fo.play('attack'); lunge(foB,-dist); sfx('swoosh'); duelLater(()=>{ hurt(T.me); sfx('hit'); },230);
+  T.fo.play('attack'); lunge(foB,-dist); sfx('swoosh'); const out=T.hearts<=1; duelLater(()=>{ hurt(T.me); duelFx(T,meB,0,out); sfx('hit'); },230);
   tm.innerHTML=res==='early'?`<b>Troppo presto!</b><span>Aspetta il segnale ORA!</span>`:`<b>Troppo lento!</b><span>L'avversario ha colpito in</span> <i>${secs(T.foeMs)}</i>`;
   T.hearts--; duelHud(); if(T.hearts<=0){ duelLater(()=>{ sfx('kofly'); duelFall(meB,-1,T.h); },520); return duelLater(duelOver,1600); } duelLater(()=>duelRound(),2000);
 }
