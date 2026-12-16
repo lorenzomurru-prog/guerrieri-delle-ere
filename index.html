@@ -2014,8 +2014,8 @@ const NUOVI=[
    moves:[M('Mjöllnir',1,'dmg'),M('Lancio del Martello',1.7,'dmg',3),U('Ira del Tuono',.95,'all',4,'tuono')]},
   {id:'loki',name:'Loki',emo:'🦊',era:'Mito norreno',type:'FIRE',r:'RAP',s:[3,4,2,2,4],rar:'L',w:'quick',
    bio:"Il dio dell'inganno dei miti del Nord: furbo e dispettoso, sapeva cambiare aspetto e diventare qualunque animale.",
-   p:["Dio dell'inganno",'Schiva il 15% dei colpi.'],quote:"Era solo uno scherzo… forse.",fx:{t:'rain',p:'fire',n:22},
-   moves:[M('Pugnali Gemelli',1,'dmg'),M('Fiamma Ingannatrice',.75,'burn',3),U('Mille Volti',1,'dmg',4,'millevolti')]},
+   p:["Dio dell'inganno",'Schiva il 10% dei colpi.'],quote:"Era solo uno scherzo… forse.",fx:{t:'rain',p:'fire',n:22},
+   moves:[M('Pugnali Gemelli',1,'dmg'),M('Fiamma Ingannatrice',.7,'burn',3),U('Mille Volti',.9,'dmg',4,'millevolti')]},
   {id:'serse',name:'Serse',emo:'👑',era:'Persia · 519–465 a.C.',type:'FIRE',r:'STR',s:[2,4,3,4,2],rar:'E',w:'spear',
    bio:"Il Gran Re di Persia che guidò un esercito immenso contro la Grecia e fece costruire un ponte di barche sul mare.",
    p:['Frusta il mare',"+30% danni contro i nemici d'Acqua."],quote:"Io sono il Re dei Re!",fx:{t:'rain',p:'arrow',n:30},
@@ -2043,7 +2043,7 @@ const NUOVI=[
   {id:'shango',name:'Shango',emo:'⚡',era:'Dio del tuono · mito yoruba (Nigeria)',type:'BOLT',r:'ASS',s:[4,4,2,3,2],rar:'E',w:'heavy',
    bio:"Il dio del tuono e del fulmine del popolo yoruba: secondo il mito fu un potente re della città di Oyo.",
    p:['Signore del tuono','I suoi colpi critici fanno più male (×1,75 invece di ×1,5).'],quote:"Il mio tamburo è il tuono!",fx:{t:'bolt'},
-   moves:[M('Oshe, Ascia Doppia',1,'dmg'),M('Pietre del Tuono',.95,'all',3),U('I Tamburi di Oyo',1.35,'stun',4,'tamburi')]},
+   moves:[M('Oshe, Ascia Doppia',1,'dmg'),M('Pietre del Tuono',1.05,'all',3),U('I Tamburi di Oyo',1.5,'stun',4,'tamburi')]},
 ];
 NUOVI.forEach(d=>{const [atk,spc,def,hp,spd]=d.s; d.st={atk,spc,def,hp,spd}; d.role=d.r; d.passive={n:d.p[0],d:d.p[1]};
   d.hp=80+hp*16; d.atk=12+atk*1.8; d.spc=12+spc*1.8; d.nuovo=1;});
@@ -2284,7 +2284,7 @@ const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class=
 const roleBadge=d=>`<span class="rbadge">${ROLES[d.role].ic} ${ROLES[d.role].n}</span>`;
 // --- formule ---
 const defMult=t=>1.21-t.d.st.def*.07;                    // difesa 1: +14% danni subiti … difesa 5: −14%
-const DODGE_P={loki:.15,hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
+const DODGE_P={loki:.1,hanzo:.15,dartagnan:.1,achille:.2,sunwukong:.12,rostam:.15,corsaronero:.15,geronimo:.15,quetzal:.1,issunboshi:.2,mongolo:.12,zulu:.1};
 const wxDodge=()=>{const W=weatherNow(); return W&&W.dodge||0;};
 const dodgeChance=t=>synOf(t.side).dodge+wxDodge()+(t.d.st.spd-1)*.03+(DODGE_P[t.id]||(t.d.hero&&DODGE_P[t.d.pas])||0)+(t.guerr?.2:0)+((t.jaguar||(hasP(t,'nahual')&&t.hp<t.maxHp*.5))?.15:0);
 const luckChance=f=>f.d.st.spd*.025+(hasP(f,'tomoe')?.15:0)+(hasP(f,'dartagnan')?.1:0);
@@ -2577,7 +2577,8 @@ const HERO_PAINT={}, HERO_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///
 const heroElmo=h=>h.elmo&&(OGGETTI[h.pop]||[]).some(o=>o[0]===h.elmo&&o[4]==='elmo')?h.elmo:'';
 // barba e baffi (solo uomini): il disegno di base ne ha già alcuni; gli altri sono strati come gli elmi
 const BARBA_ART={germani:'barba',arabi:'barba'} /* il celta è disegnato coi baffi ma il disegno viene rasato: i baffi sono uno strato */, BARBA_DEF={germani:'barba',arabi:'barba'}, BARBE=[['no','Senza'],['baffi','Baffi'],['barba','Barba']];
-const heroBarba=h=>heroSex(h)==='m'?(h.barba||BARBA_DEF[h.pop]||'no'):'no';
+// la barba non si sceglie più: ogni popolo ha quella del suo disegno (così le animazioni combaciano sempre); la scelta salvata nei vecchi eroi non conta
+const heroBarba=h=>heroSex(h)==='m'?(BARBA_DEF[h.pop]||'no'):'no';
 const heroBarbaL=h=>{ const b=heroBarba(h); return heroSex(h)==='m'&&b!==(BARBA_ART[h.pop]||'no')?'f_'+b:''; };
 const heroPaintKey=(h,pz)=>heroArtSrc(h)+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h)+'|'+heroBarbaL(h)+(pz?'|'+pz:'');
 // pose disegnate dell'eroe (attacco, colpito, vittoria): per ora solo su alcuni corpi e armi; con elmo, barba o baffi resta la posa ferma
@@ -2723,7 +2724,6 @@ function heroCreateDraw(){
       <div class="cr-sug">${HC.sug.map(n=>`<button class="${HC.name===n?'on':''}" onclick="hcPick('name','${n}')">${n}</button>`).join('')}</div>
       <button class="btn small ghost cr-more" onclick="hcNomi()">🎲 Proponimi altri nomi dell'epoca</button>
       <input class="cr-name" id="hcName" maxlength="14" placeholder="${trText('oppure scrivi il tuo nome')}" value="${(HC.name||'').replace(/"/g,'')}">
-      ${HC.sex==='m'?`<div class="subt" style="margin-top:10px">Barba e baffi</div><div class="cr-sex">${BARBE.map(([k,n])=>`<button class="${heroBarba(HC)===k?'on':''}" onclick="hcPick('barba','${k}')">${n}</button>`).join('')}</div>`:''}
       <div class="subt" style="margin-top:10px">Colore dei capelli</div><div class="cr-hair">${HAIR.map(([n,c])=>`<button class="${HC.hair===n?'on':''}" style="background:${c}" title="${HAIR_N[n]||n}" onclick="hcPick('hair','${n}')"></button>`).join('')}</div>
       <div class="subt" style="margin-top:10px">Colore del mantello</div><div class="cr-hair">${CAPE.map(([n,c])=>`<button class="${HC.cape===n?'on':''}" style="background:${c}" title="${CAPE_N[n]||n}" onclick="hcPick('cape','${n}')"></button>`).join('')}</div>
       <button class="btn gold" style="margin-top:12px" onclick="hcNext()">Avanti ▶</button>`; }
@@ -2823,7 +2823,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=17`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=18`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
