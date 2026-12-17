@@ -1809,7 +1809,7 @@ const CHAR={
   riccardo:    {r:'ASS',s:[4,2,3,4,2],p:['Cuor di Leone','Una volta per battaglia sopravvive a un colpo mortale con 1 punto vita.']},
   attila:      {r:'ASS',s:[4,3,2,3,3],p:['Flagello di Dio','I colpi base hanno il 25% di probabilità di bruciare il nemico.']},
   musashi:     {r:'ASS',s:[5,2,2,2,4],p:['Due spade','Il colpo base ha il 20% di probabilità di colpire due volte.']},
-  leonida:     {r:'COR',s:[3,2,4,4,2],p:['Le Termopili','Se è l\'ultimo guerriero rimasto subisce il 30% di danni in meno.']},
+  leonida:     {r:'COR',s:[4,2,4,4,2],p:['Le Termopili','Subisce sempre il 15% di danni in meno; se è l\'ultimo guerriero rimasto, il 22%.']},
   arminio:     {r:'COR',s:[3,2,4,4,2],p:['Teutoburgo','+30% danni contro un nemico appena entrato in campo.']},
   ramses:      {r:'COR',s:[3,3,4,3,2],p:['Faraone eterno','All\'inizio di ogni suo turno recupera il 2% della vita.']},
   shaka:       {r:'COR',s:[4,2,3,4,3],p:['Corna di bufalo','+25% danni se ha più vita (in %) del nemico.']},
@@ -2342,7 +2342,7 @@ function passiveOut(a,t,m,mi){
 }
 function passiveIn(t,mi){
   const team=t.side==='A'?B.allies:B.enemies;
-  let k=hasP(t,'leonida')&&team.filter(f=>f.hp>0).length===1?.7:1;
+  let k=hasP(t,'leonida')?(team.filter(f=>f.hp>0).length===1?.78:.85):1;
   if(team.some(f=>f.id==='artu'&&f.hp>0))k*=.9;
   if(hasP(t,'bradamante')&&!t.armorUsed){t.armorUsed=1;k*=.5;}
   if(hasP(t,'sigfrido')&&Math.random()<.2)k*=.5;
@@ -2619,7 +2619,7 @@ function heroSheet(h,kind){ const id=heroAnimId(h), a=id&&ANIMS[id], m=a&&a[kind
   const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), hc=hx(colOf(HAIR,h.hair,'castani')), cc=hx(colOf(CAPE,h.cape,'rosso'));
   const body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id;
   Promise.all([heroImgLoad(`assets/anim/${id}_${kind}.webp${AV}`),heroLayers(body,arma,[heroBarbaL(h),heroElmo(h)].filter(Boolean))]).then(([sh,P])=>heroQ(done=>{
-    const cv=document.createElement('canvas'), x=cv.getContext('2d'); cv.width=sh.naturalWidth; cv.height=sh.naturalHeight; x.drawImage(sh,0,0);
+    const cv=document.createElement('canvas'), x=cv.getContext('2d',{willReadFrequently:true}); // i punti si leggono un fotogramma alla volta: così la lettura è veloce cv.width=sh.naturalWidth; cv.height=sh.naturalHeight; x.drawImage(sh,0,0);
     const [ox,oy,sc]=a.dm, hd=(a.hd||{})[kind]||[], hr=(a.hr||{})[kind]||[], [px,py]=a.hc||[ox,oy];
     if(P.length)for(let i=0;i<m.n;i++){ const cx=(i%m.c)*m.w, cy=Math.floor(i/m.c)*m.h, dx=hd[2*i]||0, dy=hd[2*i+1]||0;
       x.save(); x.beginPath(); x.rect(cx,cy,m.w,m.h); x.clip();
@@ -2845,7 +2845,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=20`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=21`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -4071,7 +4071,7 @@ function heroPoseImg(f,p){ const h=f.d.heroH; if(!heroPoseOk(h))return false; co
   const pz={attack:'attack',jump:'attack',hurt:'hurt',cast:'win',win:'win'}[p];
   if(!pz){ im.src=heroPaint(h)||im.src; im.dataset.k=heroPaintKey(h); return true; }
   const src=heroPaint(h,pz); if(!src)return false; im.src=src; im.dataset.k=heroPaintKey(h,pz); return true; }
-function heroPosePreload(h){ if(heroPoseOk(h))['attack','hurt','win'].forEach(p=>heroPaint(h,p)); if(heroAnimId(h))['idle','attack','hurt','win'].forEach(k=>heroSheet(h,k)); }
+function heroPosePreload(h){ if(heroPoseOk(h))['attack','hurt','win'].forEach(p=>heroPaint(h,p)); if(heroAnimId(h)){ let n=0; const next=()=>{ if(heroSheet(h,'idle')||++n>60)return ['attack','hurt','win'].forEach(k=>heroSheet(h,k)); setTimeout(next,150); }; next(); } } // prima l'attesa, che si vede subito; attacco, colpito e vittoria si preparano dopo
 function heroSprEnsure(fl,h,id){ let sp=fl.querySelector('.spr'); if(!sp){ fl.insertAdjacentHTML('beforeend','<div class="spr"></div>'); sp=fl.querySelector('.spr'); const e=heroEff(h); if(e)sp.classList.add(e); }
   sp._h=h; sp.dataset.id=id; sprKick(); }
 // l'animazione va messa esattamente sopra il disegno fermo dell'eroe (che è ritagliato a filo e rimpicciolito a 0,8)
