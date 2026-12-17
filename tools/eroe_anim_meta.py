@@ -38,6 +38,7 @@ for wid, a in meta.items():
     s = 560 / h; dw, dh = round(w * s), 560
     if dw > 720: s = 720 / w; dw, dh = 720, round(h * s)
     x0, y0 = (760 - dw) // 2, 620 - dh
+    SCALE = a['idle']['w'] / (760 * (1 + MARG['l'] + MARG['r']))   # la scala si ricava dai fotogrammi: ogni eroe può averne una sua
     ox, oy, sc = (MARG['l'] * 760 + x0) * SCALE, (MARG['t'] * 640 + y0) * SCALE, dw / w * SCALE
     c0 = cen(hair(np.asarray(d))); rx, ry = ox + c0[0] * sc, oy + c0[1] * sc
     a['dm'] = [round(ox, 2), round(oy, 2), round(sc, 4)]; a['dw'] = [w, h]; a['hd'] = {}; a['hr'] = {}; a['hc'] = [round(rx, 1), round(ry, 1)]

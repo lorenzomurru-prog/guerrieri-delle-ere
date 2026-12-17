@@ -902,7 +902,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .skill .cdv{display:none}
 @media(max-width:640px){.skills{grid-template-columns:repeat(3,1fr)}.skill{min-height:112px;padding:10px 6px}.skill .kic{width:50px;height:50px}.skill .kicon{font-size:24px}.skill .kn{font-size:14px}.skill .kd{display:none}}
 
-#grass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#grass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.85}
 
 .hl{display:flex;align-items:center;gap:8px}
 .sndbtn{width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;font-size:18px;background:#0b0e2ccc;box-shadow:inset 0 0 0 3px #ffffff1f,inset 0 -3px 0 #0006}
@@ -1363,6 +1363,8 @@ html{background:#0c0f2c}
 @media(max-width:560px){.arena{justify-content:space-between;gap:0;padding:0 11vw}.fa{width:clamp(90px,26vw,140px)}}
 .inmoves .screen:has(>.field2) .arena{justify-content:space-between;gap:0;padding:0 10vw 0 15vw}
 .inmoves .screen:has(>.field2) .fa{width:clamp(90px,25vw,190px)}
+/* telefono in verticale: guerrieri più grandi (prima occupavano una striscia stretta sotto mezzo schermo di paesaggio) */
+@media(max-width:560px) and (orientation:portrait){.screen:has(>.field2) .fa .wimg{height:clamp(120px,36vw,196px)}.screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(132px,39vw,208px)}.screen:has(>.field2) .fa .wimg.emo{font-size:clamp(110px,32vw,180px)}}
 @media (orientation:landscape) and (max-height:540px){.screen:has(>.field2) .arena{justify-content:center;gap:clamp(120px,28vw,300px);padding:0}.inmoves .screen:has(>.field2) .arena{justify-content:center;gap:clamp(140px,32vw,340px);padding:0}}
 
 /* ---------- effetti dipinti ---------- */
@@ -1458,6 +1460,7 @@ html{background:#0c0f2c}
 .inmoves .screen:has(>.field2) .skill:disabled{filter:grayscale(.6) brightness(.75)}
 .inmoves .screen:has(>.field2) #slotA.wheelon .flip{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 3px var(--wc,#fff))}
 .inmoves .screen:has(>.field2) .fa .wimg{height:clamp(100px,min(18vh,29vw),200px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(108px,min(19.5vh,31vw),212px)}
+@media(max-width:560px) and (orientation:portrait){.inmoves .screen:has(>.field2) .fa .wimg{height:clamp(120px,min(22vh,37vw),200px)}.inmoves .screen:has(>.field2) .fa .flip.pose .wimg{height:clamp(132px,min(24vh,40vw),212px)}}
 .inmoves .screen:has(>.field2) .arena{bottom:clamp(80px,24%,260px)}
 @media(max-width:560px){.inmoves .screen:has(>.field2) .skill{width:64px;height:64px;margin:-32px 0 0 -32px}.inmoves .screen:has(>.field2) .skill.s2{width:72px;height:72px;margin:-36px 0 0 -36px}
   .inmoves .screen:has(>.field2) .skill .kic{width:48px;height:48px}.inmoves .screen:has(>.field2) .skill .kicon{font-size:24px}
@@ -1538,7 +1541,7 @@ html{background:#0c0f2c}
 .flip .heroimg{animation:heroBreath 2.6s ease-in-out infinite;transform-origin:50% 96%}
 .fa .heroimg{scale:.8} /* i disegni dell'eroe sono ritagliati a filo, quelli degli altri hanno margine: più piccolo per stare alla pari */
 #slotA .flip:has(.heroimg){transform:none} #slotE .flip:has(.heroimg){transform:scaleX(-1)} /* l'eroe è disegnato già rivolto a destra */
-.vs-img .heroimg{height:min(29vh,230px)} .vs-a .vs-img .heroimg{transform:none} .vs-e .vs-img .heroimg{transform:scaleX(-1)} /* nel VS: rivolto verso il nemico e alla pari */
+.vs-img .heroimg{height:min(33vh,262px)} .vs-a .vs-img .heroimg{transform:none} .vs-e .vs-img .heroimg{transform:scaleX(-1)} /* nel VS: rivolto verso il nemico e alla pari */
 @keyframes heroBreath{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(1.02,1.045) rotate(.8deg)}50%{transform:scale(1.03,1.02) rotate(0)}75%{transform:scale(1.015,1.04) rotate(-.8deg)}}
 /* l'eroe (e chi non ha pose disegnate) reagisce in battaglia: si sporge per colpire, arretra quando è colpito, si carica per la magia */
 .fa .flip{--fw:-1}.fa .flip:has(.heroimg){--fw:1}
@@ -2592,19 +2595,28 @@ const heroImgLoad=src=>new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>
 // strati da sovrapporre (barba, elmo): [disegno, maschera, riquadro]
 const heroLayers=(body,arma,ids)=>ids.length?ELMI_P.then(()=>Promise.all(ids.map(id=>{ const bx=((ELMI_POS[body]||{})[id]||{})[arma]; return bx?Promise.all([heroImgLoad(`assets/eroi/elmi/${body}_${id}.webp?v=${ART_V}`),heroImgLoad(`assets/eroi/elmi/${body}_${id}_m.webp?v=${ART_V}`)]).then(r=>[...r,bx]).catch(()=>null):null; }))).then(L=>L.filter(Boolean)).catch(()=>[]):Promise.resolve([]);
 // capelli magenta e vestiti azzurri diventano dei colori scelti
-function heroTint(q,hc,cc){ for(let i=0;i<q.length;i+=4){ if(q[i+3]<10)continue; const r=q[i],g=q[i+1],b=q[i+2], mx=Math.max(r,g,b), d=mx-Math.min(r,g,b); if(!mx||d/mx<.3)continue;
+function heroTint(q,hc,cc,w){ const hm=w?new Uint8Array(q.length>>2):null;
+  for(let i=0;i<q.length;i+=4){ if(q[i+3]<10)continue; const r=q[i],g=q[i+1],b=q[i+2], mx=Math.max(r,g,b), d=mx-Math.min(r,g,b); if(!mx||d/mx<.3)continue;
     let hu=(mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60; if(hu<0)hu+=360;
-    const c=hu>270&&hu<345?hc:hu>160&&hu<205?cc:null; if(!c)continue; const f=Math.min(1.4,mx/255*1.15);
-    q[i]=Math.min(255,c[0]*f); q[i+1]=Math.min(255,c[1]*f); q[i+2]=Math.min(255,c[2]*f); } }
+    const c=hu>270&&hu<345?hc:hu>160&&hu<205?cc:null; if(!c)continue; const f=Math.min(1.4,mx/255*1.15); if(hm&&c===hc)hm[i>>2]=1;
+    q[i]=Math.min(255,c[0]*f); q[i+1]=Math.min(255,c[1]*f); q[i+2]=Math.min(255,c[2]*f); }
+  if(!hm)return;
+  // bordino rosa: i punti a metà tra il magenta dei capelli e la pelle non venivano ricolorati (si notava coi capelli chiari)
+  const n=hm.length, O=[-1,1,-w,w,-w-1,-w+1,w-1,w+1,-2,2,-2*w,2*w];
+  for(let p=0;p<n;p++){ if(hm[p])continue; const i=p*4; if(q[i+3]<10)continue; const r=q[i],g=q[i+1],b=q[i+2]; if(b<g+14||r<g+30)continue;
+    let near=0; for(let k=0;k<12;k++){ const t=p+O[k]; if(t>=0&&t<n&&hm[t]===1){ near=1; break; } } if(!near)continue;
+    const f=Math.min(1.4,Math.max(r,g,b)/255*1.15), t=.8; q[i]=Math.min(255,hc[0]*f*t+r*(1-t)); q[i+1]=Math.min(255,hc[1]*f*t+g*(1-t)); q[i+2]=Math.min(255,hc[2]*f*t+b*(1-t)); } }
 // animazioni vere dell'eroe (assets/anim/eroe_<popolo>_<m|f>_<arma>_<attack|idle>.webp): il foglio viene ricolorato qui
 // e, se l'eroe porta elmo, barba o baffi, questi vengono incollati su ogni fotogramma seguendo la testa (misure in anim.json: dm, hd)
 const HERO_SHEET={};
 const heroAnimId=h=>{ if(!h||typeof ANIMS==='undefined'||!ANIMS||!popOf(h.pop))return null; const id=`eroe_${h.pop}_${heroSex(h)}_${h.arma||popOf(h.pop).armi[0].id}`; return ANIMS[id]&&ANIMS[id].dm?id:null; };
+// i fogli si colorano uno alla volta, con una pausa in mezzo: tutti insieme bloccavano il gioco per qualche secondo
+let HERO_QP=Promise.resolve(); const heroQ=fn=>(HERO_QP=HERO_QP.then(()=>new Promise(r=>{ try{ fn(r); }catch(e){ r(); } })));
 function heroSheet(h,kind){ const id=heroAnimId(h), a=id&&ANIMS[id], m=a&&a[kind]; if(!m)return null;
   const k=id+'|'+kind+'|'+(h.hair||'castani')+'|'+(h.cape||'rosso')+'|'+heroElmo(h)+'|'+heroBarbaL(h), c=HERO_SHEET[k]; if(c)return c===1?null:c; HERO_SHEET[k]=1;
   const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), hc=hx(colOf(HAIR,h.hair,'castani')), cc=hx(colOf(CAPE,h.cape,'rosso'));
   const body=`${h.pop}_${heroSex(h)}`, arma=h.arma||popOf(h.pop).armi[0].id;
-  Promise.all([heroImgLoad(`assets/anim/${id}_${kind}.webp${AV}`),heroLayers(body,arma,[heroBarbaL(h),heroElmo(h)].filter(Boolean))]).then(([sh,P])=>{
+  Promise.all([heroImgLoad(`assets/anim/${id}_${kind}.webp${AV}`),heroLayers(body,arma,[heroBarbaL(h),heroElmo(h)].filter(Boolean))]).then(([sh,P])=>heroQ(done=>{
     const cv=document.createElement('canvas'), x=cv.getContext('2d'); cv.width=sh.naturalWidth; cv.height=sh.naturalHeight; x.drawImage(sh,0,0);
     const [ox,oy,sc]=a.dm, hd=(a.hd||{})[kind]||[], hr=(a.hr||{})[kind]||[], [px,py]=a.hc||[ox,oy];
     if(P.length)for(let i=0;i<m.n;i++){ const cx=(i%m.c)*m.w, cy=Math.floor(i/m.c)*m.h, dx=hd[2*i]||0, dy=hd[2*i+1]||0;
@@ -2612,9 +2624,13 @@ function heroSheet(h,kind){ const id=heroAnimId(h), a=id&&ANIMS[id], m=a&&a[kind
       x.translate(cx+px+dx,cy+py+dy); x.rotate((hr[i]||0)*Math.PI/180); // l'elmo si sposta e si inclina insieme alla testa
       P.forEach(([L,Mk,[bx,by,bw,bh]])=>{ const X=ox+bx*sc-px, Y=oy+by*sc-py; x.globalCompositeOperation='destination-out'; x.drawImage(Mk,X,Y,bw*sc,bh*sc); x.globalCompositeOperation='source-over'; x.drawImage(L,X,Y,bw*sc,bh*sc); });
       x.restore(); }
-    const D=x.getImageData(0,0,cv.width,cv.height); heroTint(D.data,hc,cc); x.putImageData(D,0,0);
-    cv.toBlob(b=>{ if(!b)return; const url=URL.createObjectURL(b), im=new Image(); im.onload=()=>{ HERO_SHEET[k]={url,img:im}; }; im.src=url; },'image/png');
-  }).catch(()=>{});
+    // un fotogramma alla volta, lasciando respirare il gioco tra uno e l'altro
+    let fi=0; const step=()=>{ const t=performance.now();
+      while(fi<m.n&&performance.now()-t<20){ const cx=(fi%m.c)*m.w, cy=Math.floor(fi/m.c)*m.h, D=x.getImageData(cx,cy,m.w,m.h); heroTint(D.data,hc,cc,m.w); x.putImageData(D,cx,cy); fi++; }
+      if(fi<m.n)return setTimeout(step,12);
+      cv.toBlob(b=>{ setTimeout(done,120); if(!b)return; const url=URL.createObjectURL(b), im=new Image(); im.onload=()=>{ HERO_SHEET[k]={url,img:im}; }; im.src=url; },'image/png'); };
+    step();
+  })).catch(()=>{});
   return null; }
 function heroPaint(h,pz){ const k=heroPaintKey(h,pz); if(HERO_PAINT[k]&&HERO_PAINT[k]!==1)return HERO_PAINT[k]; if(HERO_PAINT[k]===1)return null; HERO_PAINT[k]=1;
   const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), hc=hx(colOf(HAIR,h.hair,'castani')), cc=hx(colOf(CAPE,h.cape,'rosso'));
@@ -2627,7 +2643,7 @@ function heroPaint(h,pz){ const k=heroPaintKey(h,pz); if(HERO_PAINT[k]&&HERO_PAI
       cv.width=W+ox; cv.height=H+oy; x.drawImage(im,ox,oy);
       P.forEach(([L,Mk,[bx,by,bw,bh]])=>{ x.globalCompositeOperation='destination-out'; x.drawImage(Mk,bx+ox,by+oy,bw,bh); x.globalCompositeOperation='source-over'; x.drawImage(L,bx+ox,by+oy,bw,bh); });
       const D=x.getImageData(0,0,cv.width,cv.height), q=D.data;
-      heroTint(q,hc,cc);
+      heroTint(q,hc,cc,cv.width);
       x.putImageData(D,0,0); HERO_PAINT[k]=cv.toDataURL('image/png'); HERO_PAINT_OFF[k]=[ox,oy]; }catch(e){ HERO_PAINT[k]=im.src; }
     document.querySelectorAll('img.heroimg').forEach(e=>{ if(e.dataset.k===k)e.src=HERO_PAINT[k]; }); });
   im.onerror=()=>{ delete HERO_PAINT[k]; }; im.src=pz?`assets/eroi/pose/${body}_${arma}_${pz}.webp?v=${ART_V}`:heroArtSrc(h); return null; }
@@ -3623,7 +3639,7 @@ function grassInit(arena){
     const ar=document.querySelector('.arena'); const base=ar?(ar.getBoundingClientRect().bottom-r.top):H*.85;
     blades=[]; const n=Math.round(W/2.6);
     for(let i=0;i<n;i++){ const row=Math.random();
-      blades.push({x:Math.random()*W, y:base-6+row*14, h:(7+Math.random()*14)*(arena==='neve'?.6:1), w:1.6+Math.random()*1.8,
+      blades.push({x:Math.random()*W, y:base-10+row*12, h:(5+Math.random()*9)*(arena==='neve'?.6:1), w:1.2+Math.random()*1.2,
         col:cols[Math.floor(Math.random()*cols.length)], ph:Math.random()*6.28, sp:.8+Math.random()*.8}); }
     blades.sort((a,b)=>a.y-b.y); };
   build(); window.addEventListener('resize',build);
@@ -4065,7 +4081,7 @@ function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).q
   const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
-const AV='?v=4'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
+const AV='?v=5'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json'+AV).then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const aid=d.art||d.id, a=ANIMS&&ANIMS[aid]; if(!a)return '';
@@ -4118,7 +4134,7 @@ function heroLiveScan(){ if(!ANIMS||typeof S==='undefined'||!S||!S.hero)return; 
     if(!img.complete||img.naturalWidth<2||img.offsetHeight<96||!HERO_PAINT[k]||HERO_PAINT[k]===1)return off();
     const tf=getComputedStyle(img).transform; if(tf&&/^matrix\(-/.test(tf))return off(); // rivolto dall'altra parte: resta il disegno
     // i fotogrammi sono piccoli: ingranditi troppo (schermata VS, telefoni) si vedono sfocati, lì resta il disegno fermo che è nitido
-    if(img.offsetWidth/img.naturalWidth/a.dm[2]*(window.devicePixelRatio||1)>1.5)return off();
+    if(img.offsetWidth/img.naturalWidth/a.dm[2]*(window.devicePixelRatio||1)>1.25)return off();
     hs=hs||heroSheet(h,'idle'); if(!hs)return off();
     if(!sp||!sp.isConnected||sp.parentElement!==img.parentElement){ sp=document.createElement('div'); sp.className='hlive '+heroEff(h); sp.style.backgroundImage=`url(${hs.url})`; sp.style.backgroundSize=`${m.c*100}% ${Math.ceil(m.n/m.c)*100}%`; sp._t0=performance.now(); img.after(sp); img._lv=sp; }
     const po=HERO_PAINT_OFF[k]||[0,0], [ox,oy,sc]=a.dm, u=img.offsetWidth/img.naturalWidth, q=u/sc;
@@ -6939,7 +6955,7 @@ const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}c
 window.addEventListener('hashchange',()=>location.reload());
 // video d'apertura: parte da solo (senza audio finché non si tocca 🔊), si può saltare; alla fine la pagina iniziale
 // video d'apertura: partono a turno, uno diverso a ogni apertura (per aggiungerne uno: mettilo in assets/video/ e qui)
-const INTRO_VIDEOS=['assets/video/intro.mp4?v=2'];
+const INTRO_VIDEOS=['assets/video/intro.mp4?v=3'];
 let INTRO_VIDEO=null; try{ const k=+(localStorage.getItem('gde-intro')||0); INTRO_VIDEO=INTRO_VIDEOS[k%INTRO_VIDEOS.length]; localStorage.setItem('gde-intro',(k+1)%INTRO_VIDEOS.length); }catch(e){ INTRO_VIDEO=INTRO_VIDEOS[0]; }
 function introVideo(next){ if(!INTRO_VIDEO||window.DEMO)return next();
   const ov=document.createElement('div'); ov.className='intro-vid';

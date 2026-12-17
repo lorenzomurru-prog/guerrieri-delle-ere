@@ -68,6 +68,8 @@ def dezoom(files):
                             resample=Image.BICUBIC, fillcolor=(0, 255, 0))
     return fix
 
+# l'eroe del giocatore può avere fotogrammi più grandi (più nitidi sui telefoni): HERO_SCALE=.51 python3 tools/anim_build.py ...
+HERO_SCALE = float(os.environ.get('HERO_SCALE', SCALE))
 LUNGE_MAX = 200   # di quanti punti del video può avanzare al massimo la testa dell'eroe (oltre uscirebbe dal riquadro)
 def lunge_fix(files, unzoom):
     # l'eroe del giocatore si riconosce dai capelli magenta: se nello slancio la testa avanza più di LUNGE_MAX,
@@ -90,7 +92,8 @@ def lunge_fix(files, unzoom):
 
 def frames_for(folder, wid):
     L, T, R, B = region(wid)
-    fw, fh = round(760 * (1 + MARG['l'] + MARG['r']) * SCALE), round(640 * (1 + MARG['t'] + MARG['b']) * SCALE)
+    sc = HERO_SCALE if wid.startswith('eroe_') else SCALE
+    fw, fh = round(760 * (1 + MARG['l'] + MARG['r']) * sc), round(640 * (1 + MARG['t'] + MARG['b']) * sc)
     res = []
     files = sorted(glob.glob(os.path.join(folder, 'f*.png')))
     unzoom = dezoom(files)
