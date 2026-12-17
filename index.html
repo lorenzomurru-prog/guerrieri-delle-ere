@@ -4088,7 +4088,7 @@ function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).q
   const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
-const AV='?v=5'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
+const AV='?v=6'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json'+AV).then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const aid=d.art||d.id, a=ANIMS&&ANIMS[aid]; if(!a)return '';

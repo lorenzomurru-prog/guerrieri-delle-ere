@@ -11,7 +11,7 @@ from PIL import Image
 
 SRC = sys.argv[1]
 ONLY = set(sys.argv[2:])
-OUT = 'assets/anim'
+OUT = os.environ.get('ANIM_OUT', 'assets/anim')
 MARG = {'l': .15, 'r': .45, 't': .22, 'b': .04}   # margini attorno al riquadro della posa (frazioni di 760x640)
 SCALE = .34                                        # scala dei fotogrammi rispetto alla posa
 # posizione della posa nel fotogramma di partenza (deve essere uguale a quella usata per tools/anim_start)
@@ -92,7 +92,7 @@ def lunge_fix(files, unzoom):
 
 def frames_for(folder, wid):
     L, T, R, B = region(wid)
-    sc = HERO_SCALE if wid.startswith('eroe_') else SCALE
+    sc = HERO_SCALE if wid.startswith('eroe_') else float(os.environ.get('BIG_SCALE', SCALE))
     fw, fh = round(760 * (1 + MARG['l'] + MARG['r']) * sc), round(640 * (1 + MARG['t'] + MARG['b']) * sc)
     res = []
     files = sorted(glob.glob(os.path.join(folder, 'f*.png')))
