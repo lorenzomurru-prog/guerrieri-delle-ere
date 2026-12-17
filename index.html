@@ -4117,6 +4117,8 @@ function heroLiveScan(){ if(!ANIMS||typeof S==='undefined'||!S||!S.hero)return; 
     const off=()=>{ if(sp){ sp.remove(); img._lv=null; } img.style.visibility=''; };
     if(!img.complete||img.naturalWidth<2||img.offsetHeight<96||!HERO_PAINT[k]||HERO_PAINT[k]===1)return off();
     const tf=getComputedStyle(img).transform; if(tf&&/^matrix\(-/.test(tf))return off(); // rivolto dall'altra parte: resta il disegno
+    // i fotogrammi sono piccoli: ingranditi troppo (schermata VS, telefoni) si vedono sfocati, lì resta il disegno fermo che è nitido
+    if(img.offsetWidth/img.naturalWidth/a.dm[2]*(window.devicePixelRatio||1)>1.5)return off();
     hs=hs||heroSheet(h,'idle'); if(!hs)return off();
     if(!sp||!sp.isConnected||sp.parentElement!==img.parentElement){ sp=document.createElement('div'); sp.className='hlive '+heroEff(h); sp.style.backgroundImage=`url(${hs.url})`; sp.style.backgroundSize=`${m.c*100}% ${Math.ceil(m.n/m.c)*100}%`; sp._t0=performance.now(); img.after(sp); img._lv=sp; }
     const po=HERO_PAINT_OFF[k]||[0,0], [ox,oy,sc]=a.dm, u=img.offsetWidth/img.naturalWidth, q=u/sc;

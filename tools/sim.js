@@ -191,4 +191,5 @@ if(mode==='torneo'||mode==='tutto')torneo(+process.argv[3]||60);
 if(mode==='squadre'||mode==='tutto')squadre(+process.argv[3]||20000);
 if(mode==='campagna'||mode==='tutto')campagna(+process.argv[3]||200);
 if(mode==='solo')solo(process.argv[3],+process.argv[4]||300);
+if(mode==='tutti')ctx.ROSTER.map(d=>d.id).forEach(i=>solo(i,+process.argv[3]||40)); // tutti i guerrieri, uno alla volta
 if(mode==='eroe')eroe(+process.argv[3]||1500);
