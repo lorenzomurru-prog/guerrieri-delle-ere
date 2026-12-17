@@ -797,6 +797,8 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 @keyframes playPulse{50%{box-shadow:inset 0 3px 0 #fff,inset 0 -6px 0 #0002,0 8px 0 #b85f00,0 0 0 9px #ffd75a40,0 18px 30px #000a}}
 .nextchip{margin-top:14px;font-size:13px;color:#e2dafc;background:#ffffff12;padding:5px 14px;border-radius:999px}
 .nextchip b{color:#ffd75a;margin:0 4px}
+.goalchip{margin-top:8px;font-size:13px;color:#fff3c4;background:#ffd75a1f;border:1px solid #ffd75a55;padding:5px 14px;border-radius:999px;cursor:pointer;font-family:inherit}.goalchip.go{background:#ffd75a;color:#3a2400;font-weight:700;animation:goalPulse 1.6s ease-in-out infinite}@keyframes goalPulse{50%{transform:scale(1.04)}}
+.field2.kopulse .bgl{animation:koPulse .55s ease-out}@keyframes koPulse{0%{transform:scale(1)}25%{transform:scale(1.045);filter:brightness(1.25)}100%{transform:scale(1)}}
 /* video d'apertura */
 .intro-vid{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center}
 .intro-vid video{width:100%;height:100%;object-fit:cover}
@@ -2843,7 +2845,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=19`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=20`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -3327,6 +3329,9 @@ function home(){
     <div class="home-panel">
       <button class="playbtn" onclick="startBattle(${n})"><span>⚔️ GIOCA</span></button>
       <div class="nextchip">${boss?'👑 Boss':'⚔️ Battaglia'} ${n} <b>·</b> ${CHAPTERS[Math.floor((n-1)/5)]}</div>
+      ${(()=>{ if(S.gold>=RECRUIT_COST)return `<button class="goalchip go" onclick="tavern()">🎁 Hai le monete per aprire una capsula!</button>`;
+        if(missReady())return `<button class="goalchip go" onclick="missScreen()">📋 Hai un premio delle missioni da ritirare!</button>`;
+        return `<button class="goalchip" onclick="tavern()">🎁 Ti mancano ${RECRUIT_COST-S.gold} monete per una nuova capsula</button>`; })()}
       <div class="hsec main3">
         ${hcard('c-map','worldScreen()',`assets/map/w${curWorld()+1}.webp`,'🗺️','Mappa',`Mondo ${curWorld()+1} di ${NW} · ${WORLDS[curWorld()].name}`,'')}
         ${hcard('c-team','teamScreen()',`assets/arenas/colosseo.webp`,'🛡️','Squadra',`${Object.keys(S.owned).length}/${ROSTER.length} guerrieri`,'',`<span class="hc-faces">${t.map(d=>`<span>${warriorImg(d)}</span>`).join('')}</span>`)}
@@ -3613,6 +3618,7 @@ function startBattle(n,hard){
     const d=enemyPick(n,pool,r); enemies.push(makeFighter(d.id,boss?Math.max(1,lvl-1):lvl,'E',boss&&i===nE-1));} // nelle battaglie col boss la scorta è di un livello più bassa
   B={n,boss,allies:S.team.map(id=>{const f=makeFighter(id,S.owned[id].lvl,'A'),g=gradeMult(S.owned[id].grade); f.maxHp=f.hp=Math.round(f.maxHp*g); f.atk*=g; f.spc*=g; f.grade=S.owned[id].grade||1; return f;}),enemies,
      a:0,e:0,shownA:null,shownE:null,phase:'player',busy:false,hard:!!hard};
+  if(n===1&&!hard&&!S.cleared)B.enemies.forEach(f=>{ f.maxHp=f.hp=Math.round(f.maxHp*.75); f.atk*=.85; f.spc*=.85; }); // la primissima battaglia è più facile: una vittoria veloce per cominciare
   const MS=MONSTER_STAGES[n]; // Atto III: i mostri
   if(MS){ if(MS.team)B.enemies=MS.team.map((id,i)=>{const f=makeFighter(id,lvl+(MS.lv||0),'E',i===MS.team.length-1); f.title=byId(id).title; return f;});
     else B.enemies[B.enemies.length-1]=makeMonster(MS.last,hard?lvl:n,(MS.hp||1)*(hard?1.15:1)); B.boss=true; }
@@ -4233,7 +4239,7 @@ async function performAction(actor,m,mult,block){
     if(t===act(t.side)){ if(block<1&&B.defKind==='dodge')dodgeAnim(t,B.defDir==='up'); else if(block<1)guardAnim(t,actor,block<=.25); else impact(t,mm,{throw:mm>=1.5&&!juggle&&t.hp>0,weak:mm<=.5,react:t.hp>0?reactKind(actor,m,mi):null}); } else shake(t);
     portraitFx(t,'ouch'); if(mm>=1.5){ (actor.side==='A'?B.allies:B.enemies).forEach(f=>{ if(f.hp>0)portraitFx(f,f===actor?'happy':'cheer'); }); }
     if(t===act(t.side)&&!juggle&&mm<1.5){ if(m.k==='all')comic(t,'KABOOM!','#ff9a3c'); else if(Math.random()<.35)comic(t,pick(['PAF!','TUD!','BAM!','POW!']),'#fff'); }
-    if(t.hp<=0&&t===act(t.side)){ setTimeout(()=>koFly(t),420); setTimeout(()=>vox(t,'ko'),120); vfxPop('ko_burst',t,220,700); }
+    if(t.hp<=0&&t===act(t.side)){ setTimeout(()=>koFly(t),420); setTimeout(()=>vox(t,'ko'),120); vfxPop('ko_burst',t,220,700); buzz(t.side==='E'?[40,30,90]:[90,40,60]); const fd=document.querySelector('.field2'); if(fd){ fd.classList.remove('kopulse'); void fd.offsetWidth; fd.classList.add('kopulse'); setTimeout(()=>fd.classList.remove('kopulse'),600); } }
     sfxHit(actor,mm>=1.5); if(t.hp<=0)setTimeout(()=>sfx('ko'),250);
     if(t.side==='A')buzz(mm>=1.3?[60,40,90]:50); else if(r.mult>=1.5)buzz(30);
     hitFx(t,r.mult,r.eff); if(t===act(t.side)){ weaponFx(actor,t,mm,mi); if(t.hp>0&&Math.random()<.75)setTimeout(()=>vox(t,'hurt'),60); } if(t===act(t.side)&&(mi>0||mm>=1.5))groundMark(t,actor.d.type,mi===2||mm>=1.5); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
