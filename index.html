@@ -278,6 +278,13 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .wmap .node.hnode.locked{color:#ffffffa0;background:radial-gradient(circle at 35% 30%,#8a86b0,#55507e 60%,#3a3560);box-shadow:inset 0 -4px 0 #0003,0 4px 0 #241f45,0 0 0 4px #ffffff40}
 .wmap .node.hnode .lbl{margin-top:8px;font-size:10px;max-width:92px;white-space:normal;text-align:center;line-height:1.05}.wmap .node.hnode .nstars{font-size:12px;top:-14px}
 .hnode.sel{outline:4px solid #fff;outline-offset:3px}
+@keyframes hnPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #ffd75a00)}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px #ffd75a)}}
+.wmap .node.hnode:not(.locked):not(.done){animation:hnPulse 1.3s ease-in-out infinite}
+.wstor{display:block;margin:0 auto 8px;background:#ffffff14;border:2px solid #ffffff30;color:#fff;border-radius:14px;padding:6px 14px;font:800 13px Nunito,sans-serif;cursor:pointer}
+.wstor.todo{background:#d8452f55;border-color:#ffd75a;box-shadow:0 0 12px #ffd75a66}
+.tnode .tn-f{position:absolute;top:-8px;left:-18px;font:800 10px Nunito,sans-serif;font-style:normal;background:#d8452f;color:#fff;border:2px solid #fff;border-radius:9px;padding:1px 5px;box-shadow:0 0 10px #ffd75a;animation:hnPulse 1.3s ease-in-out infinite}
+.tnode .tn-f.ok{background:#8a6a10;box-shadow:none;animation:none}
+.gi-f{font:800 12px Nunito,sans-serif;color:#ffd75a;margin:-4px 0 8px}
 .st-vs{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 6px}.st-vs span{display:flex}.st-vs img{width:46px;height:46px;object-fit:contain;margin:0 -4px;filter:drop-shadow(0 2px 2px #0008)}.st-vs b{font:400 18px 'Lilita One',sans-serif;color:#ffd75a}
 .st-fine{font-size:13px;line-height:1.35;max-width:340px;margin:8px auto}
 .wnface{width:120%;height:120%;object-fit:contain;margin-top:-10%;filter:drop-shadow(0 2px 2px #0006)}
@@ -2417,7 +2424,12 @@ function preloadSoon(){ if(typeof S==='undefined'||!S.owned)return; Object.keys(
 whenIdle(()=>{ const ids=ROSTER.filter(d=>!d.emo).map(d=>d.id); let k=0; const step=()=>{ ids.slice(k,k+8).forEach(id=>preImg(`assets/warriors/${id}.webp`)); k+=8; if(k<ids.length)whenIdle(step,400); }; step(); },6000);
 
 // ===================== SALVATAGGIO =====================
-const SAVE_KEY='guerrieri-ere-v2';
+// MODALITÀ PROVA (solo per noi: DA TOGLIERE prima dell'uscita, cercare PROVA_LIBERA). Salvataggio a parte con tutto sbloccato:
+// si accende aprendo il gioco con #prova in fondo all'indirizzo o dal fondo della schermata principale. Il salvataggio vero non viene toccato.
+let PROVA_LIBERA=false; try{ if(location.hash==='#prova')localStorage.setItem('guerrieri-prova','1'); PROVA_LIBERA=localStorage.getItem('guerrieri-prova')==='1'; }catch(e){}
+const SAVE_VERO='guerrieri-ere-v2';
+const SAVE_KEY=PROVA_LIBERA?'guerrieri-ere-prova':SAVE_VERO;
+try{ if(PROVA_LIBERA&&!localStorage.getItem(SAVE_KEY)&&localStorage.getItem(SAVE_VERO))localStorage.setItem(SAVE_KEY,localStorage.getItem(SAVE_VERO)); }catch(e){} // la prima volta parte da una copia del salvataggio vero
 // ===================== IL TUO EROE: protagonista della storia (popolo, tipologia, aspetto, arma, oggetti) =====================
 // Si sceglie all'inizio. È un guerriero senza nome storico del suo popolo, con nome e storia tipici.
 // Disegni: assets/warriors|pose|anim/<art>; finché non ci sono usa il disegno provvisorio indicato da ph.
@@ -2875,7 +2887,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=23`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=24`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -3337,7 +3349,17 @@ function chooseStarter(id){
 // scheda illustrata della home: immagine dipinta di sfondo, icona, titolo e sottotitolo
 const hcard=(cls,on,img,ic,title,sub,dot,extra='')=>`<button class="hcard ${cls}" onclick="${on}"><span class="hc-bg" style="background-image:url(${img})"></span>
   <span class="hc-ic">${ic}</span>${extra}<span class="hc-t"><b>${title}</b><small>${sub}</small></span>${dot?`<span class="dot">${dot}</span>`:''}</button>`;
-function home(){
+function provaEntra(){ try{ localStorage.setItem('guerrieri-prova','1'); }catch(e){} location.hash=''; location.reload(); }
+function provaEsci(){ try{ localStorage.removeItem('guerrieri-prova'); }catch(e){} location.hash=''; location.reload(); }
+function provaSblocca(){ // modalità prova: tutti i guerrieri al livello 50, tutta la storia aperta, monete senza fine, tutte le armi e gli elmi dell'eroe
+  if(!PROVA_LIBERA||!S.team||!S.team.length)return;
+  ROSTER.filter(d=>!d.emo&&!d.heroH).forEach(d=>{ const o=S.owned[d.id]=S.owned[d.id]||{lvl:50,xp:0,grade:1,shards:0}; o.lvl=Math.max(o.lvl||1,50); });
+  if(S.owned[HERO_ID])S.owned[HERO_ID].lvl=Math.max(S.owned[HERO_ID].lvl||1,50);
+  S.cleared=MAX_STAGE; S.stars=S.stars||{}; for(let n=1;n<=MAX_STAGE;n++)S.stars[n]=S.stars[n]||3; S.ending=1;
+  S.gold=Math.max(S.gold||0,999999); spedP().rank=SPED_MAXR;
+  if(S.hero&&OGGETTI[S.hero.pop]){ S.hero.items=OGGETTI[S.hero.pop].map(o=>o[0]); heroSync(); }
+  save(); }
+function home(){ provaSblocca();
   if(SAVE_RESCUED){ SAVE_RESCUED=false; save(); setTimeout(()=>banner2('Salvataggio recuperato dalla copia di riserva'),900); }
   if(!S.team.length||!S.hero) return heroCreate(!S.team.length);
   const t=S.team.map(byId);
@@ -3364,7 +3386,7 @@ function home(){
         if(missReady())return `<button class="goalchip go" onclick="missScreen()">📋 Hai un premio delle missioni da ritirare!</button>`;
         return `<button class="goalchip" onclick="tavern()">🎁 Ti mancano ${RECRUIT_COST-S.gold} monete per una nuova capsula</button>`; })()}
       <div class="hsec main3">
-        ${hcard('c-map','worldScreen()',`assets/map/w${curWorld()+1}.webp`,'🗺️','Mappa',`Mondo ${curWorld()+1} di ${NW} · ${WORLDS[curWorld()].name}`,'')}
+        ${hcard('c-map','globeScreen()',`assets/map/w${curWorld()+1}.webp`,'🗺️','Mappa',`Mondo ${curWorld()+1} di ${NW} · ${WORLDS[curWorld()].name}`,'')}
         ${hcard('c-team','teamScreen()',`assets/arenas/colosseo.webp`,'🛡️','Squadra',`${Object.keys(S.owned).length}/${ROSTER.length} guerrieri`,'',`<span class="hc-faces">${t.map(d=>`<span>${warriorImg(d)}</span>`).join('')}</span>`)}
         ${hcard('c-cap','tavern()','assets/ui/scr_capsule.webp','🎁','Capsule',`● ${RECRUIT_COST} per aprirne una`,S.gold>=RECRUIT_COST?'!':'')}
       </div>
@@ -3396,6 +3418,7 @@ function home(){
       <button class="provalink" onclick="tourNews(true)">❔ Rivedi la guida del gioco</button>
       <button class="provalink" onclick="toggleLite()">✨ Effetti: <b>${S.lite?'leggeri':'pieni'}</b> · tocca per cambiare</button>
       <button class="provalink" onclick="saveBox()">💾 Salva o sposta i progressi</button>
+      ${PROVA_LIBERA?`<button class="provalink on" onclick="heroCreate(false)">🧪 Prova: crea un altro eroe</button><button class="provalink on" onclick="provaEsci()">🧪 Esci dalla modalità prova</button>`:`<button class="provalink" onclick="provaEntra()">🧪 Modalità prova: tutto sbloccato</button>`}
       <button class="resetlink" onclick="resetGame()">Ricomincia da zero</button>
     </div></div>`);
   musicPlay('home'); if(!S.tut.news2&&!window.__afterBattle)setTimeout(()=>tourNews(),900); else setTimeout(()=>teaser(window.__afterBattle),1600); window.__afterBattle=false;
@@ -3691,7 +3714,7 @@ function grassInit(arena){
 function renderBattle(){ if(B)[...(B.allies||[]),...(B.enemies||[])].forEach(f=>f.d&&f.d.heroH&&heroPosePreload(f.d.heroH));
   try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
   screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga',B.mode==='sped'?'Se ti ritiri la spedizione finisce qui. Tieni le monete delle tappe superate.':'Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',fuga)">🏳️ Fuga</button>
-    <span class="disp" style="font-size:${B.mode==='stor'?15:20}px">${B.mode==='pvp'?'Sfida a due':B.mode==='friend'?'Sfida amico':B.mode==='daily'?'Sfida del giorno':B.mode==='sped'?'Tappa '+B.n+' di '+SPED_N:B.mode==='stor'?B.stor.n:(B.boss?'👑 BOSS ':'Battaglia ')+B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
+    <span class="disp" style="${B.mode==='stor'?'font-size:13px;white-space:normal;line-height:1.05;text-align:center':'font-size:20px'}">${B.mode==='pvp'?'Sfida a due':B.mode==='friend'?'Sfida amico':B.mode==='daily'?'Sfida del giorno':B.mode==='sped'?'Tappa '+B.n+' di '+SPED_N:B.mode==='stor'?B.stor.n:(B.boss?'👑 BOSS ':'Battaglia ')+B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
     <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
       <div class="arena"><div class="fa" id="slotA"></div><div class="fa enemy" id="slotE"></div></div><canvas id="grass"></canvas><canvas id="fx"></canvas>
@@ -5823,7 +5846,10 @@ function launchMode(mode,allies,enemies,n,extra={}){
   B=Object.assign({mode,n,boss:false,allies,enemies,a:0,e:0,shownA:null,shownE:null,phase:'intro',busy:true},extra);
   if(mode==='pvp')B.pvp=true;
   renderBattle();
-  vsIntro().then(()=>{ banner(mode==='pvp'?'🔵 GIOCATORE 1!':'COMBATTI!', mode==='pvp'?'#7fb8ff':'#ffd84a'); setTimeout(()=>playerTurn(),900); });
+  vsIntro().then(async()=>{
+    if(B.stor&&B.stor.quiz){ const sf=B.enemies.find(f=>f.id==='sfinge'); const ok=await quizPopup(pick(RIDDLES),"🦁 L'ENIGMA DELLA SFINGE");
+      if(ok&&sf){sf.hp=Math.round(sf.maxHp*.7); banner('RISPOSTA GIUSTA! La Sfinge è ferita','#7fffb0'); refresh();} else banner('Risposta sbagliata…','#ff8a7a'); await sleep(900); }
+    banner(mode==='pvp'?'🔵 GIOCATORE 1!':'COMBATTI!', mode==='pvp'?'#7fb8ff':'#ffd84a'); setTimeout(()=>playerTurn(),900); });
 }
 function modeEnd(win){
   const m=B.mode; let html='';
@@ -5875,8 +5901,33 @@ const STORICHE=[
     fine:"Nel mito quasi tutti gli dei cadono nel Ragnarök, ma dopo la battaglia nasce un mondo nuovo e verde."},
   {id:'gilgamesh',em:1.45,w:5,k:3,leg:1,n:'Gilgamesh ed Enkidu',anno:'Leggenda sumera',a:['gilgamesh'],e:['enkidu'],
     txt:"Il re Gilgamesh incontra Enkidu, l'uomo selvaggio mandato dagli dei per fermarlo. È il loro primo scontro.",
-    fine:"Nel poema nessuno dei due riesce a battere l'altro: dopo la lotta diventano amici inseparabili."}];
-const storOpen=b=>S.cleared>=b.w*5+b.k;
+    fine:"Nel poema nessuno dei due riesce a battere l'altro: dopo la lotta diventano amici inseparabili."},
+  // con i mostri dell'ultima parte della storia: compaiono solo dopo aver battuto quel mostro (req = battaglia da vincere prima)
+  {id:'gojo',em:1.25,w:2,k:3,leg:1,n:'Il ponte di Gojō',anno:'Leggenda giapponese',a:['samurai'],e:['benkei'],
+    txt:"Il monaco guerriero Benkei sfida chiunque attraversi il ponte di Gojō: ha già vinto 999 spade e gli manca l'ultima.",
+    fine:"Nella leggenda il giovane Yoshitsune lo batte con la sua agilità, e Benkei diventa il suo compagno più fedele."},
+  {id:'capanna',em:2.5,w:6,k:3,req:33,leg:1,n:'La capanna di Baba Yaga',anno:'Fiaba russa',a:['vasilisa','ilya'],e:['babayaga'],
+    txt:"Nel folto della foresta c'è una capanna che cammina su zampe di gallina: è la casa della strega Baba Yaga.",
+    fine:"Nelle fiabe russe Vasilisa supera le prove della strega con astuzia e gentilezza, e torna a casa con il fuoco magico."},
+  {id:'isolaoni',em:1.9,w:6,k:4,req:35,leg:1,n:"L'isola degli Oni",anno:'Fiaba giapponese',a:['momotaro','kintaro','issunboshi'],e:['oni_rosso','oni_blu','oni_verde'],
+    txt:"Momotarō, il ragazzo nato da una pesca, salpa verso l'isola degli Oni con i suoi compagni per riprendere i tesori rubati.",
+    fine:"Nella fiaba Momotarō sconfigge gli Oni insieme a un cane, una scimmia e un fagiano, e riporta il tesoro al villaggio."},
+  {id:'gorgone',em:2.95,w:7,k:4,req:40,leg:1,n:'Perseo e Medusa',anno:'Leggenda greca',a:['perseo'],e:['medusa'],
+    txt:"Chi guarda Medusa negli occhi diventa di pietra. Perseo la affronta guardandola solo nel riflesso dello scudo.",
+    fine:"Nel mito Perseo vince proprio così, con lo scudo lucido donato da Atena e i sandali alati di Ermes."},
+  {id:'lerna',em:2.85,w:8,k:2,req:43,leg:1,n:"Ercole e l'Idra",anno:'Leggenda greca',a:['ercole'],e:['idra'],
+    txt:"L'Idra di Lerna ha molte teste, e per ognuna tagliata ne ricrescono due. È la seconda fatica di Ercole.",
+    fine:"Nel mito Ercole vince con l'aiuto del nipote Iolao, che brucia ogni collo tagliato perché non ricresca."},
+  {id:'tebe',em:1.75,w:8,k:3,req:44,leg:1,quiz:1,n:'Edipo e la Sfinge',anno:'Leggenda greca',a:['edipo'],e:['sfinge'],
+    txt:"Alle porte di Tebe la Sfinge ferma i viandanti con un enigma. Chi sbaglia non passa.",
+    fine:"Nel mito Edipo risolve l'enigma («è l'uomo») e la Sfinge, sconfitta, libera la città di Tebe."},
+  {id:'labirinto',em:1.5,w:8,k:4,req:45,leg:1,n:'Teseo nel Labirinto',anno:'Leggenda greca',a:['teseo'],e:['minotauro'],
+    txt:"Teseo entra nel Labirinto di Creta per affrontare il Minotauro, mezzo uomo e mezzo toro.",
+    fine:"Nel mito Teseo vince e ritrova l'uscita grazie al filo che gli aveva dato Arianna."}];
+const storOpen=b=>S.cleared>=(b.req||b.w*5+b.k);
+const storOf=w=>STORICHE.filter(b=>b.w===w), storWon=b=>!!(S.stor&&S.stor[b.id]);
+const storCount=w=>{ const a=storOf(w); return {tot:a.length,won:a.filter(storWon).length,todo:a.filter(b=>storOpen(b)&&!storWon(b))}; };
+function storFirst(w){ const c=storCount(w), b=c.todo[0]||storOf(w).find(storOpen)||storOf(w)[0]; if(!b)return; storSel(b.id); const e=document.getElementById('hn-'+b.id); if(e)e.scrollIntoView({block:'center',behavior:'smooth'}); }
 const storLvl=b=>enemyLevel(b.w*5+b.k+1);
 const storPrize=b=>pay(120+40*b.w);
 function storTeams(b){ const lvl=storLvl(b);
@@ -5905,7 +5956,7 @@ function storNodes(w){ let lines='', nodes='';
   return {lines,nodes}; }
 function storSel(id){ const b=STORICHE.find(x=>x.id===id), info=document.getElementById('winfo'); if(!b||!info)return; sfx('click');
   document.querySelectorAll('.wnode,.hnode').forEach(e=>e.classList.remove('sel')); const el=document.getElementById('hn-'+id); if(el)el.classList.add('sel');
-  if(!storOpen(b)){ info.innerHTML=`<div class="gi-t">🔒 Battaglia nascosta</div><div class="gi-s">${b.leg?'Una battaglia leggendaria ti aspetta qui.':'Una battaglia storica ti aspetta qui.'}</div><div class="gi-b"><span class="gi-lock">🔒 Arriva alla tappa ${b.k+1} di questo mondo</span></div>`; return; }
+  if(!storOpen(b)){ info.innerHTML=`<div class="gi-t">🔒 Battaglia nascosta</div><div class="gi-s">${b.leg?'Una battaglia leggendaria ti aspetta qui.':'Una battaglia storica ti aspetta qui.'}</div><div class="gi-b"><span class="gi-lock">${b.req?'🔒 Vinci prima le battaglie precedenti':`🔒 Arriva alla tappa ${b.k+1} di questo mondo`}</span></div>`; return; }
   const st=(S.stor&&S.stor[b.id])||0, face=i=>`<img src="assets/warriors/${i}.webp" alt="" title="${byId(i).name}">`;
   info.innerHTML=`<div class="gi-ch"><span>${b.leg?'📜 BATTAGLIA LEGGENDARIA':'🚩 BATTAGLIA STORICA'}</span> · <span>${b.anno}</span></div><div class="gi-t">${b.n}</div>
     <div class="gi-s">${b.txt}</div>
@@ -5929,7 +5980,7 @@ const spedP=()=>(S.spedP=Object.assign({best:0,wins:0,rank:1,day:''},S.spedP||{}
 const spedRnd=(sp,step,scopo)=>seeded((sp.seed+step*977+scopo*131)%200003+1);
 const spedCount=(sp,id)=>sp.boons.filter(b=>b===id).length;
 function spedEnemies(sp){ const i=sp.step, r=spedRnd(sp,i,1), last=i===SPED_N-1, mid=i===3;
-  const avg=sp.team.reduce((a,id)=>a+S.owned[id].lvl,0)/sp.team.length, lvl=Math.max(1,Math.round(avg)-1+Math.floor(i/2)+(sp.rank-1));
+  const avg=sp.team.reduce((a,id)=>a+S.owned[id].lvl,0)/sp.team.length, lvl=Math.max(1,Math.round(avg)-2+Math.floor(i/2)+(sp.rank-1));
   const pool=ROSTER.filter(d=>!d.emo&&!d.heroH&&!sp.team.includes(d.id)), n=Math.max(1,Math.min(i<2?2:3,sp.team.length+1)), out=[];
   for(let k=0;k<n;k++){ let d; do{ d=pool[Math.floor(r()*pool.length)]; }while(out.some(f=>f.id===d.id)); out.push(makeFighter(d.id,lvl,'E',(last||mid)&&k===n-1)); }
   return out; }
@@ -6921,7 +6972,7 @@ function worldScreen(w,hard){
   const prev=w>0, next=w<LASTW&&worldOpen(w+1);
   screen(`${hdr(CHAPTERS[w].replace(/^Capitolo /,'').replace(' · ',' · '))}
     <div class="wwrap"><div class="wtitle"><small>Mondo ${w+1} di ${NW}</small><b>${WORLDS[w].ic} ${WORLDS[w].name}</b><span>${done}/5 battaglie vinte</span></div>
-    <div class="wstory">${STORIA[w]}</div>${worldPrizes(w)}
+    <div class="wstory">${STORIA[w]}</div>${storCount(w).tot&&!HARDV?`<button class="wstor ${storCount(w).todo.length?'todo':''}" onclick="storFirst(${w})">🚩 <span>Battaglie storiche e leggendarie</span>: <b>${storCount(w).won}/${storCount(w).tot}</b></button>`:''}${worldPrizes(w)}
     ${worldDone(w)===5?`<div class="wmode"><button class="${HARDV?'':'on'}" onclick="worldScreen(${w},false)">Normale</button><button class="${HARDV?'on hard':''}" onclick="worldScreen(${w},true)">🔥 Difficile</button></div>`:''}
     <div class="wmap ${HARDV?'hardmap':''}" style="background-image:url(assets/map/w${w+1}.webp)">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -7004,9 +7055,9 @@ const TMAP_POS=[[46.7,87.6],[53.3,72.2],[40,61.6],[60,55.1],[35.8,47],[62,38.1],
 let TMAP=null;
 function globeScreen(){
   const cur=curWorld(), from=Math.max(0,Math.min(S.mapSeenG??cur,LASTW)), travel=from<cur;
-  const nodes=WORLDS.map((W,i)=>{ const open=worldOpen(i), done=worldDone(i)===5, next=i===cur+1, [x,y]=TMAP_POS[i];
+  const nodes=WORLDS.map((W,i)=>{ const open=worldOpen(i), done=worldDone(i)===5, next=i===cur+1, [x,y]=TMAP_POS[i], sc=storCount(i);
     return `<button class="tnode ${open?(done?'done':'open'):'locked'} ${i===cur?'cur':''} ${next&&!open?'next':''}" style="left:${x}%;top:${y}%" onclick="globeSelect(${i},true)">
-      <span class="tn-i">${open?W.ic:'🔒'}</span>${open||next?`<small>${i+1} · ${W.name}</small>`:''}${open?`<em>${worldDone(i)}/5</em>`:''}</button>`; }).join('');
+      <span class="tn-i">${open?W.ic:'🔒'}</span>${open||next?`<small>${i+1} · ${W.name}</small>`:''}${open?`<em>${worldDone(i)}/5</em>`:''}${open&&sc.tot?`<i class="tn-f ${sc.todo.length?'':'ok'}">🚩${sc.todo.length||(sc.won===sc.tot?'✓':'')}</i>`:''}</button>`; }).join('');
   screen(`${hdr('Mappa del mondo')}<div style="position:relative"><div class="tmap-wrap" id="tmapWrap"><div class="tmap" id="tmap">
       <img src="assets/map/tempo.webp" alt="" draggable="false" onerror="worldsList()">${nodes}<div class="ttravel" id="ttravel">⛵</div></div></div>
     <div class="ginfo tinfo" id="ginfo"></div><button class="gclassic" onclick="worldsList()">Elenco dei mondi</button></div>`);
@@ -7026,7 +7077,7 @@ function globeSelect(w,manual){
   const info=document.getElementById('ginfo'); if(!info)return; const open=worldOpen(w), d=worldDone(w);
   const places=[1,2,3,4,5].map(k=>STAGE_GEO[w*5+k-1][2]).join(' · ');
   info.innerHTML=`<div class="gi-ch">Mondo ${w+1} di ${NW} · ${d}/5 vinte</div><div class="gi-t">${WORLDS[w].ic} ${CHAPTERS[w].split(' · ')[1]}</div>
-    <div class="gi-s">${places}</div>
+    <div class="gi-s">${places}</div>${open&&storCount(w).tot?`<div class="gi-f">🚩 <span>Battaglie storiche e leggendarie</span>: <b>${storCount(w).won}/${storCount(w).tot}</b></div>`:''}
     <div class="gi-b"><button class="btn small ghost" onclick="globeSelect(Math.max(0,TMAP.sel-1),true)">◀</button>${open?`<button class="btn gold" onclick="worldScreen(${w})">Entra nel mondo ▶</button>`:'<span class="gi-lock">🔒 Finisci il mondo precedente</span>'}
     <button class="btn small ghost" onclick="globeSelect(Math.min(LASTW,TMAP.sel+1),true)">▶</button></div>`;
 }

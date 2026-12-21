@@ -18,7 +18,7 @@ window.provaGioco = async function () {
   try {
     S.audio = false; document.querySelectorAll('video').forEach(v => { v.muted = true; });
     // 1) schermata principale
-    if (!document.querySelector('.playbtn')) home();
+    if (!document.querySelector('.c-map')) { home(); await sleep(500); } // la schermata del titolo ha il pulsante ma non le carte: si passa a quella principale
     passo('schermata principale', vis(await until(() => document.querySelector('.playbtn'), 6000)), 'pulsante GIOCA');
     // 2) salvataggio: versione e copia di riserva leggibile
     save(); let bak = null; try { bak = JSON.parse(localStorage.getItem(SAVE_BAK)); } catch (e) {}

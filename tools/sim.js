@@ -207,3 +207,23 @@ function storiche(N=1500){
     console.log(b.id.padEnd(14)+('am '+b.am).padEnd(8)+riga); }
 }
 if(mode==='storiche')storiche(+process.argv[3]||1500);
+// --- SPEDIZIONE: quante spedizioni arrivano in fondo e dove cadono le altre. Uso: node tools/sim.js spedizione [N]
+// Squadre di 3 guerrieri a caso allo stesso livello; il giocatore sceglie Cura se la squadra è sotto metà vita, altrimenti un dono a caso.
+function spedizione(N=300){
+  console.log(`\n=== SPEDIZIONE (${N} spedizioni per riga) ===`);
+  console.log('livello grado  vinte  tappa media   cadute alla tappa 1..8');
+  for(const [lvl,rank] of [[3,1],[6,1],[10,1],[15,1],[20,1],[30,1],[10,3],[10,5],[20,5],[20,10],[30,10]]){
+    let win=0, tot=0; const fall=Array(8).fill(0);
+    for(let k=0;k<N;k++){ const step=vm.runInContext(`(()=>{ const ids=ROSTER.filter(d=>!d.emo&&!d.heroH).map(d=>d.id).sort(()=>Math.random()-.5).slice(0,3);
+        S.owned={}; ids.forEach(i=>S.owned[i]={lvl:${lvl},xp:0,grade:1,shards:0}); S.team=ids; S.cleared=5;
+        const sp={seed:Math.floor(Math.random()*100000),rank:${rank},step:0,team:ids,hp:{},boons:[],daily:false};
+        while(sp.step<SPED_N){ B={mode:'sped',n:sp.step+1,allies:spedAllies(sp),enemies:spedEnemies(sp),a:0,e:0,sp:{def:Math.pow(.9,spedCount(sp,'corazza'))}};
+          if(simBattle('campagna')!=='A')break;
+          B.allies.forEach(f=>{ sp.hp[f.id]=f.hp>0?Math.max(.05,f.hp/f.maxHp):.25; }); sp.step++; if(sp.step>=SPED_N)break;
+          const op=spedOptions(sp), med=ids.reduce((a,i)=>a+sp.hp[i],0)/ids.length, c=op.find(o=>o.id==='cura');
+          const b=(c&&med<.5)?c:op.filter(o=>o.id!=='bottino')[Math.floor(Math.random()*op.filter(o=>o.id!=='bottino').length)]||op[0];
+          sp.boons.push(b.id); if(b.id==='cura')ids.forEach(t=>{ sp.hp[t]=Math.min(1,sp.hp[t]+.5); }); }
+        return sp.step; })()`,ctx); tot+=step; if(step>=8)win++; else fall[step]++; }
+    console.log(String(lvl).padStart(5)+String(rank).padStart(7)+(win/N*100).toFixed(0).padStart(6)+'%'+(tot/N).toFixed(1).padStart(10)+'      '+fall.map(f=>(f/N*100).toFixed(0).padStart(4)+'%').join('')); }
+}
+if(mode==='spedizione')spedizione(+process.argv[3]||300);
