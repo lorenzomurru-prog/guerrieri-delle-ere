@@ -193,3 +193,17 @@ if(mode==='campagna'||mode==='tutto')campagna(+process.argv[3]||200);
 if(mode==='solo')solo(process.argv[3],+process.argv[4]||300);
 if(mode==='tutti')ctx.ROSTER.map(d=>d.id).forEach(i=>solo(i,+process.argv[3]||40)); // tutti i guerrieri, uno alla volta
 if(mode==='eroe')eroe(+process.argv[3]||1500);
+// --- BATTAGLIE STORICHE: quante volte vince un giocatore medio. Uso: node tools/sim.js storiche [N]
+// Per ogni battaglia prova anche altre forze della tua squadra (am), per scegliere il valore giusto.
+function storiche(N=1500){
+  const L=vm.runInContext('STORICHE.map(b=>({id:b.id,am:b.am||1,em:b.em||1}))',ctx);
+  console.log(`\n=== BATTAGLIE STORICHE (${N} partite; in colonna la forza della tua squadra) ===`);
+  const KEY=process.env.KEY||"am";
+  const AM=(process.env.AM||".8,.9,1,1.15,1.3,1.5,1.75,2").split(",").map(Number);
+  console.log(' '.repeat(22)+AM.map(a=>String(a).padStart(6)).join(''));
+  for(const b of L){ let attuale=0; const riga=AM.map(am=>{ let w=0;
+      for(let k=0;k<N;k++){ const r=vm.runInContext(`(()=>{const b=Object.assign({},STORICHE.find(x=>x.id==='${b.id}'),{${KEY}:${am}}),t=storTeams(b); S.cleared=1; B={mode:'stor',n:0,allies:t.allies,enemies:t.enemies,a:0,e:0}; return simBattle('campagna');})()`,ctx); w+=r==='A'?1:0; }
+      return (w/N*100).toFixed(0).padStart(5)+'%'; }).join('');
+    console.log(b.id.padEnd(14)+('am '+b.am).padEnd(8)+riga); }
+}
+if(mode==='storiche')storiche(+process.argv[3]||1500);
