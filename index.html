@@ -583,6 +583,11 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .dl-picks{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}
 .dl-pick{width:84px;padding:6px 4px;border-radius:14px;border:3px solid #ffffff30;background:#0008;color:#fff;display:flex;flex-direction:column;align-items:center;font:800 12px Nunito,sans-serif;cursor:pointer}
 .dl-pick.on{border-color:#ffd23a;background:#3a2a00c0}.dl-pick .wimg{width:56px;height:56px;object-fit:contain}
+.sp-boons{display:flex;gap:6px;justify-content:center;margin:10px 0}.sp-boon{flex:1 1 0;min-width:0;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:16px;border:2px solid #ffd84a;background:#141a4ccc;color:#fff;cursor:pointer;font:800 13px Nunito,sans-serif}
+.sp-boon:active{transform:scale(.96)}.sp-boon .sp-ic{font-size:30px}.sp-boon b{font:400 17px 'Lilita One',sans-serif;color:#ffe58a}.sp-boon small{font-size:11.5px;line-height:1.25;color:#dfe4ff}
+.sp-have{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.sp-have span{padding:3px 10px;border-radius:999px;background:#0b0e2cb0;font:800 12px Nunito,sans-serif;color:#ffe58a}
+.sp-team{display:flex;gap:12px;justify-content:center;margin:10px 0}.sp-w{width:76px}.sp-w img{width:76px;height:76px;object-fit:contain}.sp-bar{display:block;height:8px;border-radius:99px;background:#0008;overflow:hidden}.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#4fd66a,#9af07a)}
+.sp-rank{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px 0;font:800 15px Nunito,sans-serif;color:#fff}
 .tw-rules{display:inline-flex;flex-direction:column;gap:6px;margin:10px auto 16px;text-align:left;font:800 14px Nunito,sans-serif;color:#e6e9ff}
 .atl{display:flex;flex-direction:column;gap:14px;margin-top:10px}
 .atl-reg{border-radius:18px;padding:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 35%,#141238),#141238);border:2px solid color-mix(in srgb,var(--rc) 60%,transparent)}
@@ -2357,6 +2362,7 @@ function passiveIn(t,mi){
   if(hasP(t,'oplita')&&team.some(f=>f!==t&&f.hp>0))k*=.8;
   if(hasP(t,'cavaliere')&&mi===0)k*=.85;
   k*=1-synOf(t.side).def;
+  if(B.mode==='sped'&&B.sp&&t.side==='A')k*=B.sp.def; // dono Corazza della spedizione
   return k;
 }
 function passiveTell(f,txt){ setTimeout(()=>floatTxt(f,'✦ '+txt,'#ffe58a','big'),200); }
@@ -2719,7 +2725,7 @@ function heroSync(){
   if(heroSex(h)==='f')HERO_D.fem=1;
   try{ WEAPON[HERO_ID]=HERO_D.w; }catch(e){} try{ delete POSES[HERO_ID]; POSE.delete(HERO_ID); }catch(e){} return HERO_D; }
 // all'avvio la scheda serve prima di caricare il salvataggio (altrimenti l'eroe verrebbe scartato)
-const HERO_BOOT=(()=>{ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); return s&&s.hero||null; }catch(e){ return null; } })();
+const HERO_BOOT=(()=>{ for(const k of [SAVE_KEY,SAVE_KEY+'-bak'])try{ const s=JSON.parse(localStorage.getItem(k)); if(s&&s.hero)return s.hero; }catch(e){} return null; })();
 heroSync();
 
 // ---------- creazione dell'eroe: popolo → tipologia → aspetto e nome → arma ----------
@@ -2803,12 +2809,27 @@ function heroLoot(chance){ if(!S.hero||window.SIM_PROVA||Math.random()>chance)re
   const id=pick(miss), it0=itemOf(S.hero.pop,id); S.hero.items.push(id); if(it0.k==='arma')S.hero.arma=id; else if(!heroElmo(S.hero))S.hero.elmo=id; heroSync(); save();
   const it=itemOf(S.hero.pop,id); setTimeout(()=>{ banner2(`${it.ic} Hai trovato: ${it.n}!`); sfx('coin'); },1800); return it; }
 
-let S=load();
+// Il salvataggio ha un numero di versione (S.v) e una copia di riserva: se quello principale è rovinato si riparte dalla copia,
+// non da zero. Quando in futuro cambierà la forma dei dati, si alza SAVE_V e si aggiunge qui il passaggio dalla versione prima.
+const SAVE_V=1, SAVE_BAK=SAVE_KEY+'-bak';
+const SAVE_MIGR={ /* 1: s=>{ ...porta un salvataggio dalla versione 1 alla 2...; } */ };
+function saveRead(key){
+  try{ const raw=localStorage.getItem(key); if(!raw)return null; const s=JSON.parse(raw);
+    if(!s||typeof s!=='object'||!s.owned||typeof s.owned!=='object'||!Array.isArray(s.team))return null;
+    for(const k in s.owned)if(!byId(k))delete s.owned[k]; s.team=s.team.filter(byId); if(!s.team.length)return null;
+    for(let v=s.v||1;v<SAVE_V;v++)if(SAVE_MIGR[v])SAVE_MIGR[v](s); s.v=Math.max(s.v||1,SAVE_V);
+    return {s,raw}; }catch(e){ return null; } }
+let SAVE_BAK_T=0, SAVE_RESCUED=false;
 function load(){
-  try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&s.owned){for(const k in s.owned)if(!byId(k))delete s.owned[k];s.team=s.team.filter(byId);if(s.team.length)return s;}}catch(e){}
-  return {gold:120,stage:1,cleared:0,owned:{},team:[]}; // nuova partita: il primo guerriero si sceglie all'inizio
+  const m=saveRead(SAVE_KEY);
+  if(m){ try{ localStorage.setItem(SAVE_BAK,m.raw); }catch(e){} SAVE_BAK_T=Date.now(); return m.s; } // è leggibile: diventa la copia di riserva
+  let broken=false; try{ broken=!!localStorage.getItem(SAVE_KEY); }catch(e){}
+  const b=broken&&saveRead(SAVE_BAK); if(b){ SAVE_RESCUED=true; SAVE_BAK_T=Date.now(); return b.s; }
+  return {v:SAVE_V,gold:120,stage:1,cleared:0,owned:{},team:[]}; // nuova partita: il primo guerriero si sceglie all'inizio
 }
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+function save(){ try{ S.v=SAVE_V; const raw=JSON.stringify(S); localStorage.setItem(SAVE_KEY,raw);
+  if(S.team&&S.team.length&&Date.now()-SAVE_BAK_T>3e5){ SAVE_BAK_T=Date.now(); localStorage.setItem(SAVE_BAK,raw); } }catch(e){} } // copia di riserva al più ogni 5 minuti
+let S=load();
 const xpNeed=l=>40+l*30;
 const MAX_STAGE=50; // Atto I: 1–15 · Atto II «Le Leggende»: 16–30 · Atto III «I Mostri»: 31–45 · Finale «L'Arena del Tempo»: 46–50
 
@@ -2846,7 +2867,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=21`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=22`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -2892,7 +2913,7 @@ const PROVA=true; // battaglia nuova (intenzioni, contrattacco, minigiochi, ritm
 let SPEED=1; // velocità delle battaglie (solo nella versione di prova)
 // EPOCA cambia quando si abbandona una battaglia: le attese nate prima non finiscono più, così la battaglia lasciata a metà si ferma davvero
 let EPOCA=0; const sleep=ms=>{ const ep=EPOCA; return new Promise(r=>setTimeout(()=>{ if(ep===EPOCA)r(); },ms/SPEED)); };
-function fuga(){ EPOCA++; if(B)B.left=true; document.querySelectorAll('.meter-ov,.shield-ov,.tut,.quiz-ov').forEach(e=>e.remove()); home(); }
+function fuga(){ EPOCA++; if(B&&B.mode==='sped')spedQuit(); if(B)B.left=true; document.querySelectorAll('.meter-ov,.shield-ov,.tut,.quiz-ov').forEach(e=>e.remove()); home(); }
 if(typeof Element!=="undefined"){const _an=Element.prototype.animate; Element.prototype.animate=function(k,o){const a=_an.call(this,k,o); if(SPEED!==1)a.playbackRate=SPEED; return a;};}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -3309,6 +3330,7 @@ function chooseStarter(id){
 const hcard=(cls,on,img,ic,title,sub,dot,extra='')=>`<button class="hcard ${cls}" onclick="${on}"><span class="hc-bg" style="background-image:url(${img})"></span>
   <span class="hc-ic">${ic}</span>${extra}<span class="hc-t"><b>${title}</b><small>${sub}</small></span>${dot?`<span class="dot">${dot}</span>`:''}</button>`;
 function home(){
+  if(SAVE_RESCUED){ SAVE_RESCUED=false; save(); setTimeout(()=>banner2('Salvataggio recuperato dalla copia di riserva'),900); }
   if(!S.team.length||!S.hero) return heroCreate(!S.team.length);
   const t=S.team.map(byId);
   const order=t.length===3?[t[1],t[0],t[2]]:t; // con 1-2 guerrieri li mostro così come sono
@@ -3348,6 +3370,7 @@ function home(){
       ${(()=>{const dn=COLLEZIONI.filter(c=>c.ids.every(id=>S.owned[id])).length, rd=COLLEZIONI.filter(c=>c.ids.every(id=>S.owned[id])&&!(S.coll||{})[c.id]).length;
         return `<div class="hsec one">${hcard('c-coll wide','collScreen()','assets/arenas/camelot.webp','📚','Collezioni',`${dn}/${COLLEZIONI.length} completate · bonus di squadra`,rd||'',`<span class="hc-bar"><i style="width:${dn/COLLEZIONI.length*100}%"></i></span>`)}</div>`;})()}
       <div class="hsec-t">⚔️ Sfide</div>
+      <div class="hsec one" style="margin-top:0;margin-bottom:10px">${hcard('c-sped wide','spedScreen()','assets/arenas/altopiano.webp','🧭','Spedizione',S.sped?`in corso · tappa ${S.sped.step+1} di ${SPED_N}`:`otto battaglie di fila${S.spedP&&S.spedP.best?' · record tappa '+S.spedP.best:''}`,S.sped||!S.spedP||S.spedP.day!==todayKey()?'!':'')}</div>
       <div class="hsec four">
         ${hcard('c-daily','dailyScreen()','assets/arenas/giappone.webp','📅','Sfida del giorno',S.daily&&S.daily.day===todayKey()&&S.daily.won?'vinta ✅':'premio!',S.daily&&S.daily.day===todayKey()&&S.daily.won?'':'!')}
         ${hcard('c-tower','towerScreen()','assets/ui/scr_torre.webp','🏆','Torneo',S.tower&&S.tower.d?'record '+S.tower.d:'infinito','')}
@@ -3405,7 +3428,7 @@ function saveBox(onlyLoad){
       const go=()=>{ if(!d.lang)d.lang=LANG; try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));}catch(err){} location.reload(); };
       if(S.team.length){ o.remove(); askBox('Attenzione',`Caricare il salvataggio? Sostituirà i progressi su questo dispositivo (ora sei alla battaglia ${nextStage()}).`,'📂 Sì, carica',go,'⚠️'); } else go(); } };
   document.body.appendChild(o); sfx('pop'); } // sul body: così resta al centro dello schermo anche se la home è scorsa in fondo
-function resetGame(){askBox('Attenzione','Cancellare tutti i progressi?','🗑️ Sì, cancella',()=>{try{localStorage.removeItem(SAVE_KEY);}catch(e){}S=load();ensureProgress();home();},'⚠️');}
+function resetGame(){askBox('Attenzione','Cancellare tutti i progressi?','🗑️ Sì, cancella',()=>{try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_BAK);}catch(e){}S=load();ensureProgress();home();},'⚠️');}
 
 // mappa illustrata: due tavole una sopra l'altra; le posizioni sono in % della mappa intera
 const MAP_POS=[[50,3.25],[28,5.5],[66,7.75],[38,10.0],[58,12.75],[30,18.0],[68,20.25],[42,22.5],[24,25.0],[56,28.0],[72,33.5],[44,35.75],[24,38.0],[58,40.25],[50,44.75],[50,53],[30,56],[62,59.5],[36,63.5],[76,70.5],[52,74.5],[28,77.5],[50,80],[70,82],[56,85.5],[34,88],[62,90.5],[30,92.5],[64,94.5],[50,97.6]];
@@ -3659,8 +3682,8 @@ function grassInit(arena){
 }
 function renderBattle(){ if(B)[...(B.allies||[]),...(B.enemies||[])].forEach(f=>f.d&&f.d.heroH&&heroPosePreload(f.d.heroH));
   try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
-  screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga','Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',fuga)">🏳️ Fuga</button>
-    <span class="disp" style="font-size:20px">${B.mode==='pvp'?'Sfida a due':B.mode==='friend'?'Sfida amico':B.mode==='daily'?'Sfida del giorno':(B.boss?'👑 BOSS ':'Battaglia ')+B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
+  screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga',B.mode==='sped'?'Se ti ritiri la spedizione finisce qui. Tieni le monete delle tappe superate.':'Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',fuga)">🏳️ Fuga</button>
+    <span class="disp" style="font-size:20px">${B.mode==='pvp'?'Sfida a due':B.mode==='friend'?'Sfida amico':B.mode==='daily'?'Sfida del giorno':B.mode==='sped'?'Tappa '+B.n+' di '+SPED_N:(B.boss?'👑 BOSS ':'Battaglia ')+B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
     <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
       <div class="arena"><div class="fa" id="slotA"></div><div class="fa enemy" id="slotE"></div></div><canvas id="grass"></canvas><canvas id="fx"></canvas>
@@ -5806,8 +5829,76 @@ function modeEnd(win){
       <div class="subt">${win?`Hai battuto la squadra di <b>${c.n}</b>!`:`La squadra di <b>${c.n}</b> ha vinto questa volta.`}</div><div class="rewards">${bonus}</div>
       <div class="rbtns"><button class="btn gold" onclick="shareChallenge()">🔗 ${win?'Rispondi con la tua sfida':'Sfidalo tu'}</button><button class="btn" onclick="friendBattle(B.chal)">Riprova</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
   else if(m==='daily'){ html=dailyResult(win); }
+  else if(m==='sped'){ html=spedResult(win); }
   setTimeout(()=>resultOverlay(html),win||m==='pvp'?1900:1700);
 }
+
+// ---------- spedizione: otto battaglie di fila con la stessa squadra; la vita non si ricarica e dopo ogni vittoria si sceglie un dono ----------
+// Regole: lo stato della spedizione in corso (S.sped) è separato dai progressi che restano (S.spedP): una sconfitta o una fuga
+// cancellano solo il primo. Una battaglia interrotta (gioco chiuso) si rifà uguale. Avversari e doni escono dal seme della spedizione,
+// con un seme proprio per ogni tappa e per ogni scopo: la prima spedizione del giorno ha lo stesso seme per tutti.
+const SPED_N=8, SPED_MAXR=10;
+const SPED_BOONS=[
+  {id:'forza',ic:'⚔️',n:'Forza',d:'La squadra fa il 12% di danni in più'},
+  {id:'corazza',ic:'🛡️',n:'Corazza',d:'La squadra subisce il 10% di danni in meno'},
+  {id:'vigore',ic:'❤️',n:'Vigore',d:'Tutti hanno il 15% di vita in più'},
+  {id:'cura',ic:'🧪',n:'Cura',d:'Tutti recuperano subito metà della vita'},
+  {id:'bottino',ic:'💰',n:'Bottino',d:'Il 40% di monete in più a fine spedizione'}];
+let SPED_SEL=0;
+const spedP=()=>(S.spedP=Object.assign({best:0,wins:0,rank:1,day:''},S.spedP||{}));
+const spedRnd=(sp,step,scopo)=>seeded((sp.seed+step*977+scopo*131)%200003+1);
+const spedCount=(sp,id)=>sp.boons.filter(b=>b===id).length;
+function spedEnemies(sp){ const i=sp.step, r=spedRnd(sp,i,1), last=i===SPED_N-1, mid=i===3;
+  const avg=sp.team.reduce((a,id)=>a+S.owned[id].lvl,0)/sp.team.length, lvl=Math.max(1,Math.round(avg)-1+Math.floor(i/2)+(sp.rank-1));
+  const pool=ROSTER.filter(d=>!d.emo&&!d.heroH&&!sp.team.includes(d.id)), n=Math.max(1,Math.min(i<2?2:3,sp.team.length+1)), out=[];
+  for(let k=0;k<n;k++){ let d; do{ d=pool[Math.floor(r()*pool.length)]; }while(out.some(f=>f.id===d.id)); out.push(makeFighter(d.id,lvl,'E',(last||mid)&&k===n-1)); }
+  return out; }
+function spedAllies(sp){ const fo=Math.pow(1.12,spedCount(sp,'forza')), vi=Math.pow(1.15,spedCount(sp,'vigore'));
+  return sp.team.map(id=>{ const o=S.owned[id], f=makeFighter(id,o.lvl,'A'), g=gradeMult(o.grade); f.grade=o.grade||1;
+    f.maxHp=Math.round(f.maxHp*g*vi); f.atk*=g*fo; f.spc*=g*fo; f.hp=Math.max(1,Math.round(f.maxHp*(sp.hp[id]==null?1:sp.hp[id]))); return f; }); }
+function spedGold(sp,done){ let g=0; for(let i=0;i<sp.step;i++)g+=10+5*i; if(done)g+=120;
+  g*=(1+.15*(sp.rank-1))*Math.pow(1.4,spedCount(sp,'bottino'))*(sp.daily?1:.4); return pay(Math.round(g)); }
+function spedStart(){ if(!S.team.length)return home(); const P=spedP(), day=todayKey(), daily=P.day!==day;
+  const seed=daily?([...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0)%100000:Math.floor(Math.random()*100000); if(daily)P.day=day;
+  S.sped={seed,rank:Math.max(1,Math.min(P.rank,SPED_SEL||P.rank)),step:0,team:S.team.slice(0,3),hp:{},boons:[],daily}; save(); spedNext(); }
+function spedNext(){ const sp=S.sped; if(!sp)return spedScreen(); sp.team=sp.team.filter(id=>S.owned[id]); if(!sp.team.length){ S.sped=null; save(); return spedScreen(); }
+  document.querySelectorAll('.overlay').forEach(o=>o.remove());
+  launchMode('sped',spedAllies(sp),spedEnemies(sp),sp.step+1,{sp:{def:Math.pow(.9,spedCount(sp,'corazza'))}}); }
+function spedOptions(sp){ const r=spedRnd(sp,sp.step,2), a=SPED_BOONS.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a.slice(0,3); }
+const spedBoonHtml=sp=>`<div class="sp-boons">${spedOptions(sp).map(b=>`<button class="sp-boon" onclick="spedBoon('${b.id}')"><span class="sp-ic">${b.ic}</span><b>${b.n}</b><small>${b.d}</small></button>`).join('')}</div>`;
+const spedHave=sp=>sp.boons.length?`<div class="sp-have">${SPED_BOONS.filter(b=>spedCount(sp,b.id)).map(b=>`<span>${b.ic} ${b.n}${spedCount(sp,b.id)>1?' ×'+spedCount(sp,b.id):''}</span>`).join('')}</div>`:'';
+function spedBoon(id){ const sp=S.sped; if(!sp||!sp.pick)return; sp.boons.push(id); sp.pick=0;
+  if(id==='cura')sp.team.forEach(t=>{ sp.hp[t]=Math.min(1,(sp.hp[t]==null?1:sp.hp[t])+.5); });
+  save(); sfx('heal'); spedNext(); }
+function spedEnd(sp,done){ const P=spedP(), g=spedGold(sp,done); S.gold+=g; let up='';
+  if(done){ P.wins++; if(sp.rank>=P.rank&&P.rank<SPED_MAXR){ P.rank++; up=`<div class="stamp new" style="display:inline-block">GRADO ${P.rank} SBLOCCATO!</div>`; } }
+  S.sped=null; save();
+  return `<div class="rewards"><div class="reward"><span class="coin">●</span> +${g}<small>monete</small></div></div>${up}${spedHave(sp)}
+    <div class="subt">${sp.daily?'Spedizione del giorno':'Le spedizioni dopo la prima del giorno danno meno monete'} · record: <b>tappa ${P.best}</b></div>`; }
+function spedResult(win){ const sp=S.sped; if(!sp)return ''; const P=spedP();
+  if(win){ B.allies.forEach(f=>{ sp.hp[f.id]=f.hp>0?Math.max(.05,f.hp/f.maxHp):.25; }); sp.step++; P.best=Math.max(P.best,sp.step); sfx('victory'); missionEv('sped');
+    if(sp.step>=SPED_N)return `<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">SPEDIZIONE VINTA!</div><div class="subt">Hai superato tutte le ${SPED_N} tappe${sp.rank>1?' al grado '+sp.rank:''}!</div>${spedEnd(sp,true)}
+      <div class="rbtns"><button class="btn gold" onclick="spedScreen()">Nuova spedizione</button><button class="btn ghost" onclick="home()">Home</button></div></div>`;
+    sp.pick=1; save();
+    return `<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">TAPPA ${sp.step} DI ${SPED_N}</div><div class="subt">Tappa superata! Chi è caduto torna con poca vita. Scegli un dono per la squadra:</div>${spedBoonHtml(sp)}${spedHave(sp)}
+      <div class="rbtns"><button class="btn ghost" onclick="home()">Continua più tardi</button></div></div>`; }
+  sfx('defeat');
+  return `<div class="rays-bg"></div><div class="rpanel"><div class="ribbon lose">SPEDIZIONE FINITA</div><div class="subt">Ti sei fermato alla tappa <b>${sp.step+1}</b> di ${SPED_N}.</div>${spedEnd(sp,false)}
+    <div class="rbtns"><button class="btn gold" onclick="spedScreen()">Riprova</button><button class="btn ghost" onclick="home()">Home</button></div></div>`; }
+function spedQuit(){ const sp=S.sped; if(!sp)return; const g=spedGold(sp,false); S.gold+=g; S.sped=null; save(); if(g)setTimeout(()=>banner2(`Spedizione finita: +${g} monete`),300); }
+function spedScreen(){ const P=spedP(), sp=S.sped, day=P.day!==todayKey(); document.querySelectorAll('.overlay').forEach(o=>o.remove());
+  if(!SPED_SEL||SPED_SEL>P.rank)SPED_SEL=P.rank;
+  const body=sp?`<div class="tw-best">Tappa <b>${sp.step+1}</b> di ${SPED_N}${sp.rank>1?' · grado '+sp.rank:''}</div>
+      <div class="sp-team">${sp.team.filter(id=>S.owned[id]).map(id=>{ const d=byId(id), h=sp.hp[id]==null?1:sp.hp[id]; return `<div class="sp-w">${warriorImg(d)}<span class="sp-bar"><i style="width:${Math.round(h*100)}%"></i></span></div>`; }).join('')}</div>${spedHave(sp)}
+      ${sp.pick?`<div class="subt">Scegli un dono per la squadra:</div>${spedBoonHtml(sp)}`:`<button class="btn gold big" onclick="spedNext()">⚔️ Continua la spedizione</button>`}
+      <div style="margin-top:14px"><button class="btn small ghost" onclick="askBox('Abbandonare?','La spedizione finisce qui e tieni le monete delle tappe superate.','🏳️ Sì, abbandona',()=>{spedQuit();spedScreen();})">🏳️ Abbandona</button></div>`
+    :`<div class="tw-best">Record: <b>tappa ${P.best}</b>${P.wins?` · compiute: <b>${P.wins}</b>`:''}</div>
+      <div class="subt">Otto battaglie di fila con la tua squadra. La vita non si ricarica: dopo ogni vittoria scegli un dono fra tre.</div>
+      <div class="tw-rules"><div>❤️ La vita rimasta passa alla battaglia dopo</div><div>🎁 Un dono a scelta dopo ogni vittoria</div><div>👑 Un capo alla tappa 4 e uno alla tappa 8</div><div>💰 Monete per ogni tappa superata, anche se perdi</div><div>🏳️ Se perdi o fuggi la spedizione finisce</div></div>
+      <div class="subt">${day?'📅 <b>Spedizione del giorno</b>: uguale per tutti, premio pieno':'Oggi hai già fatto la spedizione del giorno: le altre danno meno monete'}</div>
+      ${P.rank>1?`<div class="sp-rank"><button class="btn small ghost" onclick="SPED_SEL=Math.max(1,SPED_SEL-1);spedScreen()">−</button><span>Grado <b>${SPED_SEL}</b> di ${P.rank}</span><button class="btn small ghost" onclick="SPED_SEL=Math.min(${P.rank},SPED_SEL+1);spedScreen()">+</button></div><div class="subt">A ogni grado gli avversari sono più forti e le monete di più.</div>`:''}
+      ${S.team.length?`<button class="btn gold big" onclick="spedStart()">⚔️ Parti</button>`:`<div class="subt">Prima scegli la tua squadra.</div>`}`;
+  screen(`${hdr('Spedizione')}<div class="wrap tower scrwrap" style="--bg:url(assets/arenas/altopiano.webp)"><div class="tw-trophy">🧭</div>${body}</div>`); }
 
 // ---------- sfida del giorno: una regola speciale che cambia ogni giorno, premio una volta al giorno ----------
 const DAILY_RULES=[
@@ -6996,7 +7087,7 @@ function titleScreen(){
 function boot(){ startTranslator(); const h=location.hash.slice(1);
   if(h.startsWith('sfida=')){ const c=decodeChal(h.slice(6)); if(c){ window.__chal=c; S.pendingChal=c; save(); challengeScreen(c); } else home(); return; }
   if(h==='giochi'||h.startsWith('giochi-')){ PROVA_GIOCHI=true; miniScreen(); const k=h.split('-')[1]; if(MINI[k])miniPlay(k); return; }
-  if(h==='torneo'){towerScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='collezioni'){collScreen();return;} if(h==='missioni'){missScreen();return;} if(h==='duesfida'){pvpSetup();return;}
+  if(h==='torneo'){towerScreen();return;} if(h==='spedizione'){spedScreen();return;} if(h==='quiz'){quizScreen();return;} if(h==='atlante'){atlasScreen();return;} if(h==='tempo'){timelineScreen();return;} if(h==='collezioni'){collScreen();return;} if(h==='missioni'){missScreen();return;} if(h==='duesfida'){pvpSetup();return;}
   if(h==='mappa')worldScreen(); else if(h==='mondi')globeScreen(); else if(h.startsWith('mondo-'))worldScreen(+h.split('-')[1]-1); else if(h==='mappaclassica')mapScreen(); else if(h==='squadra')teamScreen(); else if(h==='capsule')tavern(); else if(h==='guida')howTo();
   else if(h.startsWith('battaglia'))startBattle(+h.split('-')[1]||1);
   else if(h.startsWith('scheda')){home(); showBio(h.split('-')[1]||'leonida');}
