@@ -7180,6 +7180,11 @@ function defeat(){
 
 // app installabile: service worker (solo quando il gioco è servito da un indirizzo web)
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+// modalità prova: contatore di fluidità in basso a sinistra (fotogrammi al secondo e il fotogramma più lento dell'ultimo secondo)
+if(PROVA_LIBERA){ const el=document.createElement('div'); el.id='fpsProva'; el.style.cssText='position:fixed;left:4px;bottom:4px;z-index:99999;font:800 10px Nunito,sans-serif;color:#fff;background:#000a;padding:2px 6px;border-radius:8px;pointer-events:none';
+  document.body.appendChild(el); let n=0, worst=0, last=performance.now(), t0=last;
+  const tick=t=>{ n++; worst=Math.max(worst,t-last); last=t; if(t-t0>=1000){ el.textContent=Math.round(n*1000/(t-t0))+' fps · '+Math.round(worst)+' ms'; n=0; worst=0; t0=t; } requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); }
 // vibrazione sui telefoni che la supportano
 const buzz=p=>{try{if(S.vibra!==false&&navigator.vibrate)navigator.vibrate(p);}catch(e){}};
 // se cambia solo la parte dopo # nell'indirizzo, ricarica per aprire la schermata richiesta
@@ -7188,11 +7193,14 @@ window.addEventListener('hashchange',()=>location.reload());
 // video d'apertura: partono a turno, uno diverso a ogni apertura (per aggiungerne uno: mettilo in assets/video/ e qui)
 const INTRO_VIDEOS=['assets/video/intro.mp4?v=3'];
 let INTRO_VIDEO=null; try{ const k=+(localStorage.getItem('gde-intro')||0); INTRO_VIDEO=INTRO_VIDEOS[k%INTRO_VIDEOS.length]; localStorage.setItem('gde-intro',(k+1)%INTRO_VIDEOS.length); }catch(e){ INTRO_VIDEO=INTRO_VIDEOS[0]; }
+// il video viene messo da parte per intero (una volta sola), così alle aperture dopo parte anche senza rete
+function introKeep(){ try{ if(!INTRO_VIDEO||!('caches' in window)||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;
+  const u=new URL(INTRO_VIDEO,location.href).href; caches.match(u).then(r=>{ if(!r)fetch(u).catch(()=>{}); }).catch(()=>{}); }catch(e){} }
 function introVideo(next){ if(!INTRO_VIDEO||window.DEMO)return next();
   const ov=document.createElement('div'); ov.className='intro-vid';
   ov.innerHTML=`<video src="${INTRO_VIDEO}" playsinline autoplay muted preload="auto"></video><button class="iv-snd">🔇</button><button class="iv-skip">Salta ▶</button>`;
   document.body.appendChild(ov); const v=ov.querySelector('video'); let gone=false;
-  const end=()=>{ if(gone)return; gone=true; ov.animate([{opacity:1},{opacity:0}],{duration:350}).onfinish=()=>ov.remove(); next(); };
+  const end=()=>{ if(gone)return; gone=true; ov.animate([{opacity:1},{opacity:0}],{duration:350}).onfinish=()=>ov.remove(); next(); setTimeout(introKeep,20000); };
   ov.querySelector('.iv-skip').onclick=e=>{e.stopPropagation(); end();};
   ov.querySelector('.iv-snd').onclick=e=>{e.stopPropagation(); v.muted=!v.muted; e.target.textContent=v.muted?'🔇':'🔊'; v.play().catch(()=>{});};
   v.onended=end; v.onerror=end;
