@@ -3714,7 +3714,7 @@ function grassInit(arena){
 function renderBattle(){ if(B)[...(B.allies||[]),...(B.enemies||[])].forEach(f=>f.d&&f.d.heroH&&heroPosePreload(f.d.heroH));
   try{ voxPreload([...B.allies,...B.enemies]); }catch(e){}
   screen(`<div class="bbar"><button class="btn small ghost" onclick="askBox('Fuga',B.mode==='sped'?'Se ti ritiri la spedizione finisce qui. Tieni le monete delle tappe superate.':'Ritirarsi dalla battaglia? Perderai i progressi di questo scontro.','🏳️ Sì, ritirati',fuga)">🏳️ Fuga</button>
-    <span class="disp" style="${B.mode==='stor'?'font-size:13px;white-space:normal;line-height:1.05;text-align:center':'font-size:20px'}">${B.mode==='pvp'?'Sfida a due':B.mode==='friend'?'Sfida amico':B.mode==='daily'?'Sfida del giorno':B.mode==='sped'?'Tappa '+B.n+' di '+SPED_N:B.mode==='stor'?B.stor.n:(B.boss?'👑 BOSS ':'Battaglia ')+B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${coinChip()}</span></div>
+    <span class="disp" style="${B.mode==='stor'?'font-size:15px;white-space:normal;line-height:1.1;text-align:center;flex:1;min-width:0;text-wrap:balance':'font-size:20px'}">${B.mode==='pvp'?'Sfida a due':B.mode==='friend'?'Sfida amico':B.mode==='daily'?'Sfida del giorno':B.mode==='sped'?'Tappa '+B.n+' di '+SPED_N:B.mode==='stor'?B.stor.n:(B.boss?'👑 BOSS ':'Battaglia ')+B.n}</span><span class="hl">${PROVA?`<button class="btn small ghost spdbtn" id="spdBtn" onclick="toggleSpeed()">${S.fast?'⏩ x2':'▶ x1'}</button>`:''}${sndBtn()}${B.mode==='stor'?'':coinChip()}</span></div>
     <div class="field2"><div class="bgl" style="background-image:url(assets/arenas/${stageArena(B.n)}.webp)"></div>${weatherNow()?`<div class="wxbadge" title="${weatherNow().n}: ${weatherNow().d}" onclick="banner2(this.title)">${weatherNow().ic}</div>`:''}
       <div class="hud left" id="hudA"></div><div class="hud right" id="hudE"></div>
       <div class="arena"><div class="fa" id="slotA"></div><div class="fa enemy" id="slotE"></div></div><canvas id="grass"></canvas><canvas id="fx"></canvas>
@@ -7057,7 +7057,7 @@ function globeScreen(){
   const cur=curWorld(), from=Math.max(0,Math.min(S.mapSeenG??cur,LASTW)), travel=from<cur;
   const nodes=WORLDS.map((W,i)=>{ const open=worldOpen(i), done=worldDone(i)===5, next=i===cur+1, [x,y]=TMAP_POS[i], sc=storCount(i);
     return `<button class="tnode ${open?(done?'done':'open'):'locked'} ${i===cur?'cur':''} ${next&&!open?'next':''}" style="left:${x}%;top:${y}%" onclick="globeSelect(${i},true)">
-      <span class="tn-i">${open?W.ic:'🔒'}</span>${open||next?`<small>${i+1} · ${W.name}</small>`:''}${open?`<em>${worldDone(i)}/5</em>`:''}${open&&sc.tot?`<i class="tn-f ${sc.todo.length?'':'ok'}">🚩${sc.todo.length||(sc.won===sc.tot?'✓':'')}</i>`:''}</button>`; }).join('');
+      <span class="tn-i">${open?W.ic:'🔒'}</span>${open||next?`<small>${i+1} · ${W.name}</small>`:''}${open?`<em>${worldDone(i)}/5</em>`:''}${open&&sc.tot&&(sc.todo.length||sc.won)?`<i class="tn-f ${sc.todo.length?'':'ok'}">🚩${sc.todo.length||(sc.won===sc.tot?'✓':sc.won+'/'+sc.tot)}</i>`:''}</button>`; }).join('');
   screen(`${hdr('Mappa del mondo')}<div style="position:relative"><div class="tmap-wrap" id="tmapWrap"><div class="tmap" id="tmap">
       <img src="assets/map/tempo.webp" alt="" draggable="false" onerror="worldsList()">${nodes}<div class="ttravel" id="ttravel">⛵</div></div></div>
     <div class="ginfo tinfo" id="ginfo"></div><button class="gclassic" onclick="worldsList()">Elenco dei mondi</button></div>`);
