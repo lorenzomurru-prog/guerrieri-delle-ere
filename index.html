@@ -4026,11 +4026,22 @@ function vfx(name,cx,cy,size,{flip=false,anchor='center',ms=VFX_MS}={}){
   if(flip)im.style.transform='scaleX(-1)';
   host.appendChild(im); if(ms)setTimeout(()=>im.remove(),ms); return im;
 }
+// effetti animati presi da Effekseer (CC-0): nome → [durata in ms, altezza della base nel riquadro per quelli poggiati a terra]
+const EFK={cura:[1010,.5],furia:[750,.5],colpone:[1310,.5],cerchio:[700,.5],fiamme:[1470,.86],brucia:[1360,.82],sfera:[910,.5],vento:[700,.5],stordito:[1260,.5],risucchio:[1470,.5],terra:[1020,.62],colonna:[1470,.88]};
+whenIdle(()=>Object.keys(EFK).forEach(n=>preImg(`assets/vfx/fx2_efk_${n}.webp`)),6000);
+function efk(name,f,{k=1.5,ry=.5,ground=false,delay=0}={}){
+  const e=EFK[name]; if(LITE()||!f||!e)return;
+  const go=()=>{ const p=fxPoint(f,ry); if(!p.h)return; const sz=p.h*k;
+    const im=ground?vfx('fx2_efk_'+name,p.x,p.bottom+sz*(1-e[1]),sz,{anchor:'bottom',ms:e[0]}):vfx('fx2_efk_'+name,p.x,p.y,sz,{ms:e[0]});
+    if(im)im.style.mixBlendMode='screen'; };
+  if(delay)setTimeout(go,delay); else go();
+}
 function elemBurst(f,e,power=1){
   sfx(e); if(power>=1.2)arenaReact(e,f);
   const p=fxPoint(f,.55); const n=Math.round(18*power);
   const vf=VFX[e]; if(vf&&p.h){ vfx(vf.burst,p.x,p.y,p.h*1.25*Math.min(1.4,power));
-    if(power>=1.2) vfx(vf.big,p.x,p.bottom+12,p.h*1.9,{anchor:'bottom',ms:VFX_MS+120}); }
+    if(power>=1.2){ vfx(vf.big,p.x,p.bottom+12,p.h*1.9,{anchor:'bottom',ms:VFX_MS+120});
+      if(e==='FIRE')efk('fiamme',f,{ground:true,k:1.7}); else if(e==='WATER')efk('colonna',f,{ground:true,k:2.1}); else if(e==='BOLT')efk('sfera',f,{k:1.8}); else if(e==='AIR')efk('vento',f,{k:1.9}); } }
   if(e==='FIRE'){ for(let i=0;i<n*1.5;i++){const a=rnd(0,Math.PI*2),v=rnd(140,420)*power;
       P({x:p.x+rnd(-30,30),y:p.y+rnd(-30,30),vx:Math.cos(a)*v,vy:Math.sin(a)*v*.7-60,grav:-260,drag:.93,size:rnd(9,20),max:rnd(.45,.85),color:pc(e),core:'#ffd27a',a:.7});}
     for(let i=0;i<10;i++){const s=i%2?1:-1; P({kind:'streak',x:p.x,y:p.y,vx:s*rnd(200,500),vy:-rnd(150,450),size:rnd(3,6),max:.4,color:'#ffb000'});}
@@ -4282,7 +4293,7 @@ async function performAction(actor,m,mult,block){
   const mi=actor.d.moves.indexOf(m), E=actor.d.type; let ret={}; actStart(actor);
   await settleSlots();
   if(mi===2){ vox(actor,'ult'); if(!LITE())await ultIntro(actor); } else if(mi===1||Math.random()<.4)vox(actor,'atk');
-  if(mi>0){ spotOn(actor); await cutIn(actor,m); if(!LITE())elemTrail(actor,E,mi===2?1800:1200); }
+  if(mi>0){ spotOn(actor); await cutIn(actor,m); if(!LITE())elemTrail(actor,E,mi===2?1800:1200); if(mi===2)efk('cerchio',actor,{k:1.7}); }
   B.ultHit=mi===2;
   camFollow(actor);
   const foes=actor.side==='A'?B.enemies:B.allies, friends=actor.side==='A'?B.allies:B.enemies;
@@ -4311,10 +4322,10 @@ async function performAction(actor,m,mult,block){
     return r.dmg;
   };
   const extras=d=>{
-    if(m.k==='stun'&&target.hp>0&&mult>=1&&block>=1&&!hasP(target,'bodhidharma')){target.stun=1;setTimeout(()=>floatTxt(target,'STORDITO!','#ffd84a','big'),300);}
-    if(m.k==='drain'){const h=Math.round(d*.6);actor.hp=Math.min(actor.maxHp,actor.hp+h);setTimeout(()=>floatTxt(actor,'+'+h,'#3fd65a','big'),300);}
+    if(m.k==='stun'&&target.hp>0&&mult>=1&&block>=1&&!hasP(target,'bodhidharma')){target.stun=1;setTimeout(()=>floatTxt(target,'STORDITO!','#ffd84a','big'),300); efk('stordito',target,{k:1.5,ry:.2,delay:250});}
+    if(m.k==='drain'){const h=Math.round(d*.6);actor.hp=Math.min(actor.maxHp,actor.hp+h);setTimeout(()=>floatTxt(actor,'+'+h,'#3fd65a','big'),300); efk('risucchio',target,{k:1.5});}
     if(m.k==='burn'&&target.hp>0&&!hasP(target,'bodhidharma')){target.burn=3;target.burnDmg=Math.max(1,Math.round(effSpc(actor)*.35*(mult>=1.5?1.5:1)*block));
-      setTimeout(()=>floatTxt(target,'IN FIAMME!','#ff7a2a','big'),300);}
+      setTimeout(()=>floatTxt(target,'IN FIAMME!','#ff7a2a','big'),300); efk('brucia',target,{ground:true,k:1.4,delay:250});}
     // passive sugli effetti
     if(d>0&&target.hp>0&&hasP(actor,'attila')&&mi===0&&!target.burn&&!hasP(target,'bodhidharma')&&Math.random()<.25){target.burn=3;target.burnDmg=Math.max(1,Math.round(effAtk(actor)*.3));passiveTell(target,'Flagello: brucia!');}
     if(d>0&&target.hp>0&&hasP(actor,'freydis')&&mi>0&&!target.stun&&!hasP(target,'bodhidharma')&&Math.random()<.25){target.stun=1;passiveTell(target,'Gelo: stordito!');}
@@ -4323,9 +4334,9 @@ async function performAction(actor,m,mult,block){
   const fx={ // effetto della mossa secondo il suo tipo (le regole non cambiano, cambia solo la scena)
     apply:()=>{
       if(m.k==='all'){hitOne(target,1.5); alive(foes).filter(f=>f!==target).forEach(f=>hitOne(f,.5));}
-      else if(m.k==='heal'){sfx('heal'); alive(friends).forEach(f=>{ if(f===act(f.side))vfxPop('heal_burst',f,170,800); });const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
+      else if(m.k==='heal'){sfx('heal'); alive(friends).forEach(f=>{ if(f===act(f.side)){ vfxPop('heal_burst',f,170,800); efk('cura',f,{k:1.6,ry:.9}); } });const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
       else if(m.k==='shield'){actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; floatTxt(actor,'🛡️ SCUDO','#7fd8ff','big'); vfxPop('shield_flash',actor,190,800);}
-      else if(m.k==='rage'){actor.rage=mult>=1.5?5:4; floatTxt(actor,'💢 FURIA!','#ff4a4a','big');}
+      else if(m.k==='rage'){actor.rage=mult>=1.5?5:4; floatTxt(actor,'💢 FURIA!','#ff4a4a','big'); efk('furia',actor,{k:1.8});}
       else if(m.k==='combo'){for(let i=0;i<3&&target.hp>0;i++)hitOne(target,B.comboHits?B.comboHits[i]:1);}
       else {const d=hitOne(target); extras(d);}
       refresh(); },
@@ -5422,6 +5433,7 @@ function weaponFx(actor,t,mm,mi){
   if(big){ const r=wfxEl('wf-shock img',col,p1.x,p1.bottom-10); if(r)setTimeout(()=>r.remove(),620); }
   vfxPop(mm>=1.5?'crit_burst':'hit_star',t,mm>=1.5?190:110);
   if(mm>=1.5)vfx('fx2_efk_ring',p1.x,p1.y,p1.h*1.55,{ms:700});
+  if(mi===2)efk('colpone',t,{k:1.8}); else if(w==='heavy'&&big)efk('terra',t,{ground:true,k:1.9});
 }
 // ===================== VERSI DEI GUERRIERI (fatti dal gioco: grido, sforzo, colpito, KO) =====================
 const VOX_F=['giovanna','boudicca','takeko','tomoe','lakshmi','hatshepsut','artemisia','freydis','kabel','bradamante','mulan','amina','khutulun','batrieu','zenobia','amanirenas','idia','ippolita','vasilisa','brunilde','babayaga','medusa','sfinge'];
