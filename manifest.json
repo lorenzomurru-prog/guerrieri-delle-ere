@@ -1,7 +1,8 @@
 {
   "name": "Warriors of the Ages",
   "short_name": "Warriors",
-  "description": "Le più grandi leggende della storia si sfidano nell'Arena del Tempo",
+  "description": "Battaglie a turni con più di 100 guerrieri della storia e delle leggende: crea il tuo eroe, raduna la squadra e conquista dieci mondi fino all'Arena del Tempo.",
+  "categories": ["games"],
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
