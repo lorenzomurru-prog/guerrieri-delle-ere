@@ -2887,7 +2887,7 @@ function startTranslator(){ if(LANG==='it'||typeof MutationObserver==='undefined
     .observe(document.body,{childList:true,subtree:true,characterData:true}); }
 // carica il file della lingua (assets/lang/en.js, es.js) e applica le traduzioni ai dati
 function loadLang(){ return new Promise(res=>{ if(LANG==='it'||typeof document==='undefined'||!document.createElement)return res();
-  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=24`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
+  const sc=document.createElement('script'); sc.src=`assets/lang/${LANG}.js?v=25`; sc.onload=()=>{ applyLang(window.LANG_PACK||{}); res(); }; sc.onerror=()=>res(); document.head.appendChild(sc); }); }
 function applyLang(P){
   Object.assign(L10N.ui,P.ui||{}); Object.values(P.ui||{}).forEach(v=>L10N.out.add(String(v).trim().replace(/\s+/g,' '))); (P.rules||[]).forEach(([re,rp])=>L10N.rules.push([new RegExp(re,'u'),rp])); const D=P.data||{}; L10N.data=D;
   const H=D.heroes||{}; [...ROSTER,...MONSTERS,...NUOVI,...TIPI].forEach(d=>{ const h=H[d.id]; if(!h)return;
@@ -3803,7 +3803,7 @@ async function playerTurn(skip){
     B.phase='tick'; B.busy=true; if(await tick('A'))return;
   }
   B.inTick=false; B.phase='player'; B.busy=false;
-  if(!B.synShown){ B.synShown=1; const sy=synOf('A').list, W=weatherNow(); if(W)setTimeout(()=>banner2(W.ic+' '+W.n+': '+W.d),300); if(sy.length)setTimeout(()=>banner2('✦ Bonus squadra: '+sy.map(x=>x.c.ic+' '+SYN_TXT[x.c.k][x.lv]).join(' · ')),W?2100:600); }
+  if(!B.synShown){ B.synShown=1; const sy=synOf('A').list, W=weatherNow(); if(W)setTimeout(()=>banner2(W.ic+' '+W.n+': '+W.d),300); if(sy.length)setTimeout(()=>banner2('✦ '+trText('Bonus squadra')+': '+sy.map(x=>x.c.ic+' '+SYN_TXT[x.c.k][x.lv]).join(' · ')),W?2100:600); }
   if(B.mode==='daily'&&B.daily.maxT){ B.turns=(B.turns||0)+1; if(B.turns>B.daily.maxT){ banner('⏱️ TEMPO SCADUTO!','#ff8a7a'); B.busy=true; setTimeout(defeat,900); return; } setMsg(`⏱️ Turno ${B.turns} di ${B.daily.maxT}`); }
   if(PROVA&&!B.pvp)planEnemy();
   const f=act('A');
@@ -4142,7 +4142,7 @@ function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).q
   const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
-const AV='?v=6'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
+const AV='?v=7'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json'+AV).then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const aid=d.art||d.id, a=ANIMS&&ANIMS[aid]; if(!a)return '';
