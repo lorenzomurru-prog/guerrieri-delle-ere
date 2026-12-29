@@ -4018,7 +4018,7 @@ const VFX={FIRE:{ball:'fire_ball',burst:'fire_burst',slash:'fire_slash',big:'fir
   AIR:{ball:'wind_blade',burst:'air_burst',slash:'air_slash',big:'tornado'},
   BOLT:{ball:'bolt_orb',burst:'bolt_burst',slash:'bolt_slash',big:'bolt_strike'}};
 const VFX_MS=840; let vfxN=0;
-whenIdle(()=>{ Object.values(VFX).forEach(o=>Object.values(o).forEach(n=>preImg(`assets/vfx/${n}.webp`))); ['slash_FIRE','slash_WATER','slash_AIR','slash_BOLT','ground_wave','hit_star','crit_burst','spear_flash','shock_ring','heal_burst','shield_flash','ko_burst'].forEach(n=>preImg(`assets/vfx/fx2_${n}.webp`)); },3000);
+whenIdle(()=>{ Object.values(VFX).forEach(o=>Object.values(o).forEach(n=>preImg(`assets/vfx/${n}.webp`))); ['slash_FIRE','slash_WATER','slash_AIR','slash_BOLT','ground_wave','hit_star','crit_burst','spear_flash','shock_ring','efk_ring','efk_aura','heal_burst','shield_flash','ko_burst'].forEach(n=>preImg(`assets/vfx/fx2_${n}.webp`)); },3000);
 function vfx(name,cx,cy,size,{flip=false,anchor='center',ms=VFX_MS}={}){
   const host=fieldEl(); if(!host)return null;
   const im=document.createElement('img'); im.className='vfx'; im.alt=''; im.src=`assets/vfx/${name}.webp?v=${++vfxN}`; // ?v= fa ripartire l'animazione da capo
@@ -4253,8 +4253,16 @@ function shockwave(t){
   const host=el(t); if(!host)return; const w=document.createElement('div'); w.className='shock'; host.appendChild(w);
   w.animate([{transform:'translateX(-50%) scale(.2)',opacity:1},{transform:'translateX(-50%) scale(3.2)',opacity:0}],{duration:600,easing:'ease-out'});setTimeout(()=>w.remove(),660);
 }
+// aura animata (effetto di Effekseer, verde in origine): la tinta segue il colore del potenziamento
+function efkAura(actor,color){
+  if(LITE())return; const p=fxPoint(actor,.5); if(!p.h)return;
+  const sz=p.h*1.9, im=vfx('fx2_efk_aura',p.x,p.bottom+sz*.2,sz,{anchor:'bottom',ms:1150}); if(!im)return;
+  const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color||''); let h=97;
+  if(m){ const r=parseInt(m[1],16),g=parseInt(m[2],16),bl=parseInt(m[3],16),mx=Math.max(r,g,bl),d=mx-Math.min(r,g,bl); if(d)h=60*(mx===r?((g-bl)/d+6)%6:mx===g?(bl-r)/d+2:(r-g)/d+4); }
+  im.style.filter=`hue-rotate(${Math.round(h-97)}deg) saturate(1.25) drop-shadow(0 0 10px ${color||'#fff'})`; im.style.mixBlendMode='screen';
+}
 async function powerUp(actor,color){
-  const b=bodyOf(actor), host=el(actor);
+  const b=bodyOf(actor), host=el(actor); efkAura(actor,color);
   for(let i=0;i<3;i++){const r=document.createElement('div');r.className='aura';r.style.setProperty('--c',color);host.appendChild(r);
     r.animate([{transform:'translateX(-50%) scale(.3)',opacity:.9},{transform:'translateX(-50%) scale(2.4)',opacity:0}],{duration:700,delay:i*150,easing:'ease-out'});setTimeout(()=>r.remove(),760+i*150);}
   for(let i=0;i<16;i++){const p=document.createElement('div');p.className='spark';p.style.setProperty('--c',color);
@@ -5413,6 +5421,7 @@ function weaponFx(actor,t,mm,mi){
   else airRings(p1,col,big);
   if(big){ const r=wfxEl('wf-shock img',col,p1.x,p1.bottom-10); if(r)setTimeout(()=>r.remove(),620); }
   vfxPop(mm>=1.5?'crit_burst':'hit_star',t,mm>=1.5?190:110);
+  if(mm>=1.5)vfx('fx2_efk_ring',p1.x,p1.y,p1.h*1.55,{ms:700});
 }
 // ===================== VERSI DEI GUERRIERI (fatti dal gioco: grido, sforzo, colpito, KO) =====================
 const VOX_F=['giovanna','boudicca','takeko','tomoe','lakshmi','hatshepsut','artemisia','freydis','kabel','bradamante','mulan','amina','khutulun','batrieu','zenobia','amanirenas','idia','ippolita','vasilisa','brunilde','babayaga','medusa','sfinge'];
