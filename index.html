@@ -168,7 +168,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tl-it.miss .tl-img .wimg{filter:grayscale(1) brightness(.55)}.tl-it.miss .tl-t{opacity:.75}
 .tl-it:hover .tl-t{background:#0009}
 @media(max-width:560px){.tl:before{left:62px}.tl-y{width:50px;font-size:12px}.tl-era{margin-left:40px}.tl-img{width:50px;height:56px}.tl-img .wimg{height:54px}}
-.biobox{max-height:92vh;overflow:auto}
+.biobox{max-height:92vh;max-height:92dvh;overflow:auto}.overlay.fix{position:fixed;z-index:60;overscroll-behavior:contain}
 .tipob{display:inline-block;font-size:12px;background:#0005;border-radius:99px;padding:2px 8px;margin-left:4px}
 
 
@@ -435,6 +435,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .rh-ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:30px;pointer-events:none}
 .hd-lane,.dg-lane{position:relative;width:min(520px,84vw);height:150px;border-radius:20px;background:#0006;border:3px solid #ffffff44;overflow:hidden}
 .hd-shield,.dg-me{position:absolute;left:4%;top:50%;transform:translateY(-50%);font-size:70px;transition:transform .15s}
+.dfme{display:block}.dfme .wimg,.dfme img{height:78px;width:auto;max-width:none;display:block;animation:none;filter:drop-shadow(0 4px 3px #0008)}.dfme{font-size:60px}.dfdome{position:absolute;left:50%;bottom:-8px;width:150px;max-width:none;transform:translateX(-50%);opacity:.55;pointer-events:none;transition:opacity .15s}.hd-lane.held .dfdome{opacity:1}
 .hd-lane.held .hd-shield{transform:translateY(-50%) scale(1.25);filter:drop-shadow(0 0 14px #ffe27a)}
 .hd-lane.ok{border-color:#2fd46e}
 .hd-wave{position:absolute;top:8%;bottom:8%;width:46px;margin-left:-23px;left:100%;border-radius:50%;border-left:10px solid var(--c);box-shadow:-10px 0 24px var(--c)}
@@ -3569,7 +3570,7 @@ function toggleTeam(id){
 }
 function showBio(id){
   const d=byId(id), o=S.owned[id];
-  const ov=document.createElement('div');ov.className='overlay';ov.onclick=()=>ov.remove();
+  const ov=document.createElement('div');ov.className='overlay fix';ov.onclick=()=>ov.remove(); voxPreload([id]);
   ov.innerHTML=`<div class="biobox t-${d.type}" onclick="event.stopPropagation()">
     <button class="xclose" onclick="this.closest('.overlay').remove()">✕</button>
     <div class="bioimg" onclick="bioDance(this,'${id}')">${warriorImg(d)}</div>
@@ -3590,7 +3591,7 @@ function bioWin(box,id){ const d=byId(id), aid=d.art||d.id, m=ANIMS&&ANIMS[aid]&
   const sh=new Image(), rows=Math.ceil(m.n/m.c); box._pl=1;
   sh.onerror=()=>{ box._pl=0; }; sh.onload=()=>{ if(!box.isConnected)return; const iw=img.offsetWidth||img.offsetHeight*.75, H=img.offsetHeight*1.36, W=H*m.w/m.h, sp=document.createElement('div'); sp.className='biospr';
     sp.style.cssText=`width:${W}px;height:${H}px;left:${img.offsetLeft+iw/2-W*.4}px;top:${img.offsetTop+img.offsetHeight-H*.965}px;background-image:url(${sh.src});background-size:${m.c*100}% ${rows*100}%`;
-    box.appendChild(sp); img.style.visibility='hidden'; let i=0; sfx('cheer');
+    box.appendChild(sp); img.style.visibility='hidden'; let i=0; vox({id:d.id},'ult');
     const step=()=>{ if(!sp.isConnected)return; if(i>=m.n){ sp.remove(); img.style.visibility=''; box._pl=0; return; } const c=i%m.c, r=Math.floor(i/m.c); sp.style.backgroundPosition=`${m.c>1?c/(m.c-1)*100:0}% ${rows>1?r/(rows-1)*100:0}%`; i++; setTimeout(step,1000/(m.fps||12)); }; step(); };
   sh.src=`assets/anim/${aid}_win.webp${AV}`; return true; }
 function bioDance(box,id){ if(bioWin(box,id))return; const d=byId(id), e=box.firstElementChild; if(!e)return; const k=d.role==='COR'?'stomp':d.role==='RAP'?'twirl':'dance';
@@ -3691,7 +3692,7 @@ function startBattle(n,hard){
   const MS=MONSTER_STAGES[n]; // Atto III: i mostri
   if(MS){ if(MS.team)B.enemies=MS.team.map((id,i)=>{const f=makeFighter(id,lvl+(MS.lv||0),'E',i===MS.team.length-1); f.title=byId(id).title; return f;});
     else B.enemies[B.enemies.length-1]=makeMonster(MS.last,hard?lvl:n,(MS.hp||1)*(hard?1.15:1)); B.boss=true; }
-  renderBattle(); B.phase='intro'; B.busy=true;
+  renderBattle(); efkPreload(); B.phase='intro'; B.busy=true;
   const a0=B.allies[0], e0=B.enemies[0];
   const enemyFirst=S.cleared>0&&!hasP(a0,'gengis')&&(hasP(e0,'gengis')||e0.d.st.spd>a0.d.st.spd);
   vsIntro().then(async()=>{
@@ -4053,7 +4054,7 @@ function vfx(name,cx,cy,size,{flip=false,anchor='center',ms=VFX_MS}={}){
 // effetti animati presi da Effekseer (CC-0): nome → [durata in ms, altezza della base nel riquadro per quelli poggiati a terra]
 const EFK={cura:[1010,.5],furia:[750,.5],colpone:[1310,.5],sigF:[700,.5],sigW:[700,.5],sigA:[700,.5],sigB:[700,.5],viola:[1470,.93],ghiaccio:[700,.5],rocce:[700,.5],pioggia:[1260,.78],scia:[700,.5],fiamme:[1470,.86],brucia:[1360,.82],sfera:[910,.5],vento:[700,.5],stordito:[1260,.5],risucchio:[1470,.5],terra:[1020,.62],colonna:[1470,.88],
   ko:[1165,.5],bossko:[1310,.5],vittoria:[1360,.5],scudo:[1005,.5],spada:[960,.5],croce:[1470,.5],lancia:[1470,.5],graffio:[700,.5],freccia:[815,.5],vantaggio:[700,.5],fase2:[1120,.5],entrata:[700,.5],parato:[700,.5]};
-whenIdle(()=>Object.keys(EFK).forEach(n=>preImg(`assets/vfx/fx2_efk_${n}.webp`)),6000);
+let EFK_PRE=0; function efkPreload(){ if(EFK_PRE||LITE())return; EFK_PRE=1; whenIdle(()=>Object.keys(EFK).forEach(n=>preImg(`assets/vfx/fx2_efk_${n}.webp`)),1500); }
 function efk(name,f,{k=1.5,ry=.5,ground=false,delay=0,flip=false,ox=0}={}){
   const e=EFK[name]; if(LITE()||!f||!e)return;
   const go=()=>{ const p=fxPoint(f,ry); if(!p.h)return; const sz=p.h*k;
@@ -5268,6 +5269,7 @@ async function runDefense(actor,m,mi){
   return runShield(actor);
 }
 const DEF_TXT={perfect:['PARATA PERFETTA!','#2fd46e'],good:['PARATA','#ffc23a'],miss:['COLPITO!','#ff5a5f']};
+const defMe=actor=>{ const t=B&&act(actor.side==='A'?'E':'A'); return `<span class="dfme">${t?warriorImg(t.d):''}</span>`; };
 function defBase(cls,title,hint,inner){ const g=miniBase('def-ov '+cls,title,hint,inner); const end=g.end; g.end=(r,res,label)=>end(r,res,label||DEF_TXT[r]); return g; }
 // raffica: 3 parate a ritmo
 function defRhythm(actor){
@@ -5293,7 +5295,7 @@ function defHold(actor){
   return new Promise(res=>{
     const col=TYPES[actor.d.type].color;
     const g=defBase('def-hd','🛡️ REGGI L\'URTO!','Tieni premuto quando l\'onda sta per colpire, non mollare!',
-      `<div class="hd-lane"><div class="hd-shield">🛡️</div><div class="hd-wave" style="--c:${col}"></div></div><div class="hd-hold">TIENI PREMUTO</div>`);
+      `<div class="hd-lane"><div class="hd-shield">${defMe(actor)}<img class="dfdome" src="assets/vfx/fx2_cupola.webp" alt=""></div><div class="hd-wave" style="--c:${col}"></div></div><div class="hd-hold">TIENI PREMUTO</div>`);
     const wave=g.ov.querySelector('.hd-wave'), lane=g.ov.querySelector('.hd-lane'), lbl=g.ov.querySelector('.hd-hold');
     const dur=rnd(1500,2100), t0=performance.now()+300, T=t0+dur; let holdAt=0, holding=false;
     const loop=()=>{ if(g.isClosed())return; const k=Math.max(0,(performance.now()-t0)/dur); wave.style.left=(100-Math.min(1,k)*88)+'%';
@@ -5310,7 +5312,7 @@ function defDodge(actor){
   return new Promise(res=>{
     const high=Math.random()<.5, col=TYPES[actor.d.type].color, want=high?'down':'up'; B.defDir=want;
     const g=defBase('def-dg','💨 SCHIVA!',high?'Arriva in ALTO: scorri GIÙ (↓) per abbassarti':'Arriva in BASSO: scorri SU (↑) per saltare',
-      `<div class="dg-lane ${high?'hi':'lo'}"><div class="dg-me">🛡️</div><div class="dg-shot" style="--c:${col}">${TYPES[actor.d.type].icon}</div><div class="dg-arrow">${high?'↓':'↑'}</div></div>`);
+      `<div class="dg-lane ${high?'hi':'lo'}"><div class="dg-me">${defMe(actor)}</div><div class="dg-shot" style="--c:${col}">${TYPES[actor.d.type].icon}</div><div class="dg-arrow">${high?'↓':'↑'}</div></div>`);
     const shot=g.ov.querySelector('.dg-shot'), lane=g.ov.querySelector('.dg-lane');
     const dur=rnd(950,1350), t0=performance.now()+250, T=t0+dur; let p0=null;
     const judge=dir=>{ if(g.isClosed())return; if(dir!==want){g.end('miss',res,['DALLA PARTE SBAGLIATA!','#ff5a5f']);return;}
@@ -5729,7 +5731,7 @@ if(typeof setInterval!=='undefined')setInterval(()=>{ if(!B||B.busy||B.left||LIT
 // esultanza disegnata (video): per ora solo alcuni guerrieri; gli altri usano i gesti via codice
 const winSheet=f=>{ const aid=f&&(f.d.art||f.d.id), a=ANIMS&&ANIMS[aid]; if(!a||!a.win||f.d.heroH)return null; let im=ANIM_PRE[aid+'win']; if(!im){ im=new Image(); im.src=`assets/anim/${aid}_win.webp${AV}`; ANIM_PRE[aid+'win']=im; } return im.complete&&im.naturalWidth?aid:null; };
 function winPlay(f,n=0){ const aid=winSheet(f), e=B&&el(f), fl=e&&e.querySelector('.flip'); if(!aid||!fl||f.hp<=0)return false;
-  sprMode(fl,aid,'win'); const b=B; setTimeout(()=>{ if(B!==b||!el(f))return; setPose(f,'idle'); if(n<4)setTimeout(()=>{ if(B===b)winPlay(f,n+1); },1700); },950); return true; }
+  sprMode(fl,aid,'win'); if(!n)setTimeout(()=>vox(f,'ult'),150); const b=B; setTimeout(()=>{ if(B!==b||!el(f))return; setPose(f,'idle'); if(n<4)setTimeout(()=>{ if(B===b)winPlay(f,n+1); },1700); },950); return true; }
 // --- posa di vittoria ---
 function celebrate(side){
   const f=act(side)&&act(side).hp>0?act(side):alive(side==='A'?B.allies:B.enemies)[0]; if(!f)return; const b=bodyOf(f); if(!b)return;
