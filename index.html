@@ -435,6 +435,8 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .rh-ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:30px;pointer-events:none}
 .hd-lane,.dg-lane{position:relative;width:min(520px,84vw);height:150px;border-radius:20px;background:#0006;border:3px solid #ffffff44;overflow:hidden}
 .hd-shield,.dg-me{position:absolute;left:4%;top:50%;transform:translateY(-50%);font-size:70px;transition:transform .15s}
+.lvups{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px}.lvup{position:relative;display:flex;flex-direction:column;align-items:center;font-size:44px}.lvup .wimg{height:74px;width:auto;max-width:none;animation:none;filter:drop-shadow(0 4px 3px #0008)}.lvup{width:92px}.lvup b{font-size:12px;line-height:1.15;color:#fff;margin-top:2px;text-align:center}.lvup .orofx{top:-44px;bottom:auto;width:132px}.bioimg .orofx{width:125%;filter:brightness(1.25) drop-shadow(0 0 5px #fff9)}.lvup i{font-style:normal;font-size:12px;font-weight:800;color:#ffd84a}
+.orofx{position:absolute;left:50%;bottom:-6%;width:170%;max-width:none;transform:translateX(-50%);pointer-events:none;z-index:3}
 .dfme{display:block}.dfme .wimg,.dfme img{height:78px;width:auto;max-width:none;display:block;animation:none;filter:drop-shadow(0 4px 3px #0008)}.dfme{font-size:60px}.dfdome{position:absolute;left:50%;bottom:-8px;width:150px;max-width:none;transform:translateX(-50%);opacity:.55;pointer-events:none;transition:opacity .15s}.hd-lane.held .dfdome{opacity:1}
 .hd-lane.held .hd-shield{transform:translateY(-50%) scale(1.25);filter:drop-shadow(0 0 14px #ffe27a)}
 .hd-lane.ok{border-color:#2fd46e}
@@ -2311,7 +2313,7 @@ function pickByRarity(w){ w=w||Object.fromEntries(Object.entries(RARITY).map(([k
   return pick(ROSTER.filter(d=>d.rar===k)); }
 function promote(id){ const o=S.owned[id]; if(!o||o.grade>=MAX_GRADE||o.shards<gradeCost(o.grade))return;
   o.shards-=gradeCost(o.grade); o.grade++; save(); sfx('levelup'); banner2(`${byId(id).name}: grado ${o.grade}!`);
-  document.querySelector('.overlay')?.remove(); showBio(id); }
+  document.querySelector('.overlay')?.remove(); showBio(id); oroOn(document.querySelector('.overlay .bioimg'),200); }
 const hasP=(f,id)=>f&&(f.id===id||(f.d&&f.d.hero&&f.d.pas===id));
 const starRow=v=>'★'.repeat(v)+'<span class="soff">'+'★'.repeat(5-v)+'</span>';
 const statsHtml=d=>`<div class="stats">${STAT_NAMES.map(([k,ic,n])=>`<div class="srow"><span class="sl">${ic} ${n}</span><span class="sv">${starRow(d.st[k])}</span></div>`).join('')}</div>`;
@@ -7195,8 +7197,11 @@ function askBox(title,msg,yes,onYes,icon='🏳️'){
     <div class="rbtns"><button class="btn ghost" data-a="no">Annulla</button><button class="btn red" data-a="si">${yes}</button></div></div>`;
   o.onclick=e=>{ const a=e.target.closest('[data-a]')?.dataset.a; if(e.target===o||a==='no'){o.remove();} else if(a==='si'){o.remove();onYes();} };
   (document.getElementById('app')||document.body).appendChild(o); sfx('pop'); }
+const lvUps=ids=>ids.length?`<div class="subt" style="color:#d9c8ff;margin:6px 0 0">⬆️ Sale di livello</div><div class="lvups">${ids.map(id=>`<span class="lvup">${warriorImg(byId(id))}<b>${byId(id).name}</b><i>Lv ${S.owned[id].lvl}</i></span>`).join('')}</div>`:'';
+// luci dorate che salgono (salita di livello, promozione di grado)
+function oroOn(box,delay=0){ if(!box)return; setTimeout(()=>{ if(!box.isConnected)return; const im=document.createElement('img'); im.className='orofx'; im.alt=''; im.src='assets/vfx/fx2_efk_oro.webp?v='+(++vfxN); box.appendChild(im); setTimeout(()=>im.remove(),1500); },delay); }
 function resultOverlay(html){
-  const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);
+  const o=document.createElement('div');o.className='overlay';o.innerHTML=html;app.appendChild(o);o.querySelectorAll('.lvup').forEach((e,i)=>oroOn(e,450+i*220));
 }
 function victory(){
   efk('vittoria',act('A'),{k:2.6,ry:.3});
@@ -7212,7 +7217,7 @@ function victory(){
   const prevStars=S.stars[B.n]||0; S.stars[B.n]=Math.max(prevStars,stars); if(S.lost)delete S.lost[B.n];
   S.stats.wins++; if(B.boss)S.stats.bosses++;
   if(B.allies.length===3&&B.allies.every(f=>f.d.type===B.allies[0].d.type))S.stats.mono=1;
-  const ups=S.team.filter(id=>addXp(id,xp)).map(id=>byId(id).name);
+  const ups=S.team.filter(id=>addXp(id,xp));
   heroLoot(B.boss?(first?1:.35):(first?.12:.04));
   let bonus='';
   if(B.boss&&first&&B.n%5===0){
@@ -7224,7 +7229,7 @@ function victory(){
   setTimeout(()=>resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">VITTORIA!</div>
     <div class="stars">${[0,1,2].map(i=>`<span class="${i<stars?'':'off'}" style="animation-delay:${.25+i*.18}s">⭐</span>`).join('')}</div>
     <div class="rewards"><div class="reward"><span class="coin" style="vertical-align:middle">●</span> +${gold}<small>monete</small></div><div class="reward">✨ +${xp}<small>XP a ogni guerriero</small></div></div>
-    ${ups.length?`<div class="subt" style="color:#d9c8ff;margin:6px 0">⬆️ Sale di livello: ${ups.join(', ')}</div>`:''}${bonus}
+    ${lvUps(ups)}${bonus}
     <div class="rbtns"><button class="btn ghost" onclick="home()">Home</button>
     ${B.n<MAX_STAGE?`<button class="btn gold" onclick="startBattle(${B.n+1})">Prossima ▶</button>`:''}</div></div>`),1900);
 }
@@ -7245,12 +7250,12 @@ function hardVictory(){
   const hpPct=B.allies.reduce((a,f)=>a+f.hp,0)/B.allies.reduce((a,f)=>a+f.maxHp,0);
   const stars=1+(alive(B.allies).length===B.allies.length?1:0)+(hpPct>=.5?1:0);
   S.hstars=S.hstars||{}; S.hstars[n]=Math.max(S.hstars[n]||0,stars); S.gold+=gold; S.stats.wins++;
-  const ups=S.team.filter(id=>addXp(id,xp)).map(id=>byId(id).name); save();
+  const ups=S.team.filter(id=>addXp(id,xp)); save();
   const next=n%5!==0;
   setTimeout(()=>resultOverlay(`<div class="rays-bg"></div><div class="rpanel"><div class="ribbon">🔥 VITTORIA DIFFICILE!</div>
     <div class="stars">${[0,1,2].map(i=>`<span class="${i<stars?'':'off'}" style="animation-delay:${.25+i*.18}s">⭐</span>`).join('')}</div>
     <div class="rewards"><div class="reward"><span class="coin" style="vertical-align:middle">●</span> +${gold}<small>monete (doppie!)</small></div><div class="reward">✨ +${xp}<small>XP a ogni guerriero</small></div></div>
-    ${ups.length?`<div class="subt" style="color:#d9c8ff;margin:6px 0">⬆️ Sale di livello: ${ups.join(', ')}</div>`:''}
+    ${lvUps(ups)}
     <div class="rbtns"><button class="btn ghost" onclick="worldScreen(${w},true)">Mappa</button>
     ${next?`<button class="btn gold" onclick="startBattle(${n+1},true)">Prossima 🔥</button>`:''}</div></div>`),1900);
 }
