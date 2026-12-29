@@ -205,6 +205,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .bbar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#07081ecc;position:relative;z-index:7}
 .field2{position:relative;height:clamp(460px,calc(100vh - 250px),620px);overflow:hidden;background:#3a5a9a}
 .bgl{position:absolute;inset:0;background-size:cover;background-position:center 70%}
+.stfx{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;z-index:2}.stfx.s-burn{bottom:-6%;width:62%}.stfx.s-stun{top:-24%;width:78%}.stfx.s-rage{bottom:-14%;width:150%;opacity:.9;filter:hue-rotate(-97deg) saturate(1.3)}
 .field2::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 60%,transparent 55%,#0007 100%)}
 .hud{position:absolute;top:12px;z-index:5;width:44%;max-width:360px}
 .hud.left{left:12px}.hud.right{right:12px}
@@ -3728,7 +3729,16 @@ function el(f){
   return document.getElementById('p'+f.uid);
 }
 function hpClass(p){return p>50?'':p>25?'mid':'low';}
+// fiamma, stelline e alone restano accesi sul guerriero in campo finché dura lo stato
+function statusFx(){
+  if(!B)return;
+  for(const s of ['A','E']){ const f=act(s), b=f&&bodyOf(f); if(!b)continue;
+    for(const k of ['burn','stun','rage']){ const on=!LITE()&&f.hp>0&&f[k]>0, cur=b.querySelector('.stfx.s-'+k);
+      if(on&&!cur){ const im=document.createElement('img'); im.className='stfx s-'+k; im.alt=''; im.src=`assets/vfx/fx2_st_${k}.webp`; b.appendChild(im); }
+      else if(!on&&cur)cur.remove(); } }
+}
 function refresh(){
+  statusFx();
   for(const side of ['A','E']){
     const team=side==='A'?B.allies:B.enemies, cur=act(side);
     const hud=document.getElementById('hud'+side); if(!hud)return;
@@ -4027,18 +4037,18 @@ function vfx(name,cx,cy,size,{flip=false,anchor='center',ms=VFX_MS}={}){
   host.appendChild(im); if(ms)setTimeout(()=>im.remove(),ms); return im;
 }
 // effetti animati presi da Effekseer (CC-0): nome → [durata in ms, altezza della base nel riquadro per quelli poggiati a terra]
-const EFK={cura:[1010,.5],furia:[750,.5],colpone:[1310,.5],cerchio:[700,.5],fiamme:[1470,.86],brucia:[1360,.82],sfera:[910,.5],vento:[700,.5],stordito:[1260,.5],risucchio:[1470,.5],terra:[1020,.62],colonna:[1470,.88],
+const EFK={cura:[1010,.5],furia:[750,.5],colpone:[1310,.5],sigF:[700,.5],sigW:[700,.5],sigA:[700,.5],sigB:[700,.5],viola:[1470,.93],ghiaccio:[700,.5],rocce:[700,.5],pioggia:[1260,.78],scia:[700,.5],fiamme:[1470,.86],brucia:[1360,.82],sfera:[910,.5],vento:[700,.5],stordito:[1260,.5],risucchio:[1470,.5],terra:[1020,.62],colonna:[1470,.88],
   ko:[1165,.5],bossko:[1310,.5],vittoria:[1360,.5],scudo:[1005,.5],spada:[960,.5],croce:[1470,.5],lancia:[1470,.5],graffio:[700,.5],freccia:[815,.5],vantaggio:[700,.5],fase2:[1120,.5],entrata:[700,.5],parato:[700,.5]};
 whenIdle(()=>Object.keys(EFK).forEach(n=>preImg(`assets/vfx/fx2_efk_${n}.webp`)),6000);
-function efk(name,f,{k=1.5,ry=.5,ground=false,delay=0}={}){
+function efk(name,f,{k=1.5,ry=.5,ground=false,delay=0,flip=false,ox=0}={}){
   const e=EFK[name]; if(LITE()||!f||!e)return;
   const go=()=>{ const p=fxPoint(f,ry); if(!p.h)return; const sz=p.h*k;
-    const im=ground?vfx('fx2_efk_'+name,p.x,p.bottom+sz*(1-e[1]),sz,{anchor:'bottom',ms:e[0]}):vfx('fx2_efk_'+name,p.x,p.y,sz,{ms:e[0]});
+    const im=ground?vfx('fx2_efk_'+name,p.x,p.bottom+sz*(1-e[1]),sz,{anchor:'bottom',ms:e[0]}):vfx('fx2_efk_'+name,p.x+ox*p.h,p.y,sz,{ms:e[0],flip});
     if(im)im.style.mixBlendMode='screen'; };
   if(delay)setTimeout(go,delay); else go();
 }
 function elemBurst(f,e,power=1){
-  sfx(e); if(power>=1.2)arenaReact(e,f);
+  sfx(e); if(power>=1.2)arenaReact(e,f); if(TYPES[e])lightTint(TYPES[e].color);
   const p=fxPoint(f,.55); const n=Math.round(18*power);
   const vf=VFX[e]; if(vf&&p.h){ vfx(vf.burst,p.x,p.y,p.h*1.25*Math.min(1.4,power));
     if(power>=1.2){ vfx(vf.big,p.x,p.bottom+12,p.h*1.9,{anchor:'bottom',ms:VFX_MS+120});
@@ -4173,6 +4183,7 @@ function sprMode(fl,id,p){ const sp=fl&&fl.querySelector('.spr'); if(!sp)return;
   else { im=ANIM_PRE[id+kind]; if(!im){ im=new Image(); im.src=url; ANIM_PRE[id+kind]=im; } }
   if(!im.complete||!im.naturalWidth){ fl.classList.remove('anim'); sp._k=null; return; }
   const m=a[kind], rows=Math.ceil(m.n/m.c);
+  if(sp._k&&sp._k!==kind&&!LITE()&&fl.classList.contains('anim')){ const g=sp.cloneNode(false); g.classList.add('sprg'); fl.appendChild(g); g.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-out'}); setTimeout(()=>g.remove(),140); }
   sp._k=kind; sp._m=m; sp._r=rows; sp._t0=performance.now(); sp._f=-1;
   sp.style.backgroundImage=`url(${url})`; sp.style.backgroundSize=`${m.c*100}% ${rows*100}%`;
   if(!sprPlace(sp,fl)){ sp._k=null; fl.classList.remove('anim'); return; }
@@ -4231,7 +4242,7 @@ async function dashTo(actor){ // corsa vera: i rapidi scattano, i corazzati avan
 }
 async function strikeAnim(actor,dx,i=0){
   const b=bodyOf(actor), s=Math.sign(dx)||1, rot=(i%2?-1:1)*s*10;
-  setPose(actor,'attack'); sfxSwing(actor); setTimeout(()=>smear(actor,dx,i),50);
+  setPose(actor,'attack'); sfxSwing(actor); setTimeout(()=>smear(actor,dx,i),50); efk('scia',actor,{k:1.5,ox:s*.45,flip:s<0,delay:40}); dust(actor,4);
   await ANIM(b,[{transform:`translateX(${dx}px) scale(1.12,.9)`},{transform:`translateX(${dx-s*22}px) rotate(${-rot}deg) scale(1.04)`,offset:.4},{transform:`translateX(${dx+s*36}px) rotate(${rot}deg) scale(1.16)`}],{duration:160});
 }
 async function slam(actor,dx){
@@ -4251,12 +4262,28 @@ async function hop(actor,ms=650){
   await ANIM(b,[{transform:'none'},{transform:'translateY(8px) scale(1.1,.86)',offset:.25},{transform:'translateY(-34px) scale(.96,1.06)',offset:.6},{transform:'translateY(-20px)',offset:.8},{transform:'none'}],{duration:ms,easing:'ease-in-out'});
   if(b)b.getAnimations().forEach(x=>x.cancel());
 }
+// fermo immagine: per un attimo tutte le animazioni del campo si bloccano (dà peso ai colpi forti)
+function hitStop(ms){
+  const f=fieldEl(); if(!f||!document.getAnimations)return;
+  const as=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.target&&f.contains(a.effect.target));
+  as.forEach(a=>a.pause()); setTimeout(()=>as.forEach(a=>{ try{ if(a.playState==='paused')a.play(); }catch(e){} }),ms);
+}
+// la luce dell'effetto si riflette per un attimo sui due guerrieri in campo
+function lightTint(col){
+  if(LITE()||!B)return;
+  for(const s of ['A','E']){ const f=act(s), e=f&&el(f); if(e)e.animate([{filter:'none'},{filter:`brightness(1.22) drop-shadow(0 0 14px ${col})`,offset:.25},{filter:'none'}],{duration:520,easing:'ease-out'}); }
+}
+function arenaDim(){
+  if(LITE())return; const bg=document.querySelector('.field2 .bgl'); if(!bg)return;
+  bg.animate([{filter:'none'},{filter:'brightness(.4) saturate(.6)',offset:.12},{filter:'brightness(.4) saturate(.6)',offset:.6},{filter:'none'}],{duration:950});
+}
 async function impact(t,mult,o={}){
   if(o.throw){camera(t,1.16); birds(); return throwBack(t);} if(o.weak)return stagger(t);
   if(o.react){camera(t,1.07); groundFx(t,mult); return react(t,o.react);}
   const b=bodyOf(t); if(!b)return; const dir=t.side==='E'?1:-1; groundFx(t,mult);
   setPose(t,'hurt'); camera(t,mult>=1.5?1.16:1.07);
   const kb=mult>=1.5?95:62; shakeField(mult); setTimeout(()=>dust(t,mult>=1.5?12:7),120);
+  if(mult>=1.5&&!LITE()){ b.style.filter='brightness(3) saturate(0)'; hitStop(85); await sleep(85); b.style.filter=''; }
   const an=b.animate([{transform:'none',filter:'brightness(3) saturate(0)'},{transform:`translateX(${dir*kb}px) rotate(${dir*10}deg) scale(.94,1.06)`,filter:'brightness(1.4)',offset:.22},{transform:`translateX(${dir*kb*.75}px) rotate(${dir*2}deg) scale(1.04,.96)`,filter:'none',offset:.5},{transform:`translateX(${dir*14}px) rotate(${-dir*3}deg)`,offset:.78},{transform:'none',filter:'none'}],{duration:560,easing:'ease-out'});
   await done(an,560); an.cancel();
   if(t.hp>0){setPose(t,'idle'); stepBack(t,18);}
@@ -4294,7 +4321,7 @@ async function performAction(actor,m,mult,block){
   const mi=actor.d.moves.indexOf(m), E=actor.d.type; let ret={}; actStart(actor);
   await settleSlots();
   if(mi===2){ vox(actor,'ult'); if(!LITE())await ultIntro(actor); } else if(mi===1||Math.random()<.4)vox(actor,'atk');
-  if(mi>0){ spotOn(actor); await cutIn(actor,m); if(!LITE())elemTrail(actor,E,mi===2?1800:1200); if(mi===2)efk('cerchio',actor,{k:1.7}); }
+  if(mi>0){ spotOn(actor); await cutIn(actor,m); if(!LITE())elemTrail(actor,E,mi===2?1800:1200); if(mi===2)efk('sig'+E[0],actor,{k:1.8}); }
   B.ultHit=mi===2;
   camFollow(actor);
   const foes=actor.side==='A'?B.enemies:B.allies, friends=actor.side==='A'?B.allies:B.enemies;
@@ -4308,7 +4335,7 @@ async function performAction(actor,m,mult,block){
     if(t===act(t.side)){ if(hadSh)efk('scudo',t,{k:1.7}); else if(BEATS[actor.d.type]===t.d.type&&r.dmg>0)efk('vantaggio',t,{k:1.7}); }
     if(r.broke)showGuardBreak(t);
     if(t.hp<=0&&!alive(t.side==='A'?B.allies:B.enemies).length)finalBlow(t);
-    if(r.phase)setTimeout(()=>{banner('👑 SECONDA FASE!','#ff6a5a'); floatTxt(t,'FURIOSO!','#ff4a4a','big'); sfx('crit'); if(t===act(t.side)){ powerUp(t,'#ff3a3a'); efk('fase2',t,{k:2.3}); } refresh();},500);
+    if(r.phase)setTimeout(()=>{banner('👑 SECONDA FASE!','#ff6a5a'); floatTxt(t,'FURIOSO!','#ff4a4a','big'); sfx('crit'); if(t===act(t.side)){ powerUp(t,'#ff3a3a'); efk('fase2',t,{k:2.3}); efk('viola',t,{ground:true,k:2.2}); } refresh();},500);
     if(r.saved)passiveTell(t,t.d.passive.n); if(r.cesare)passiveTell(actor,'Veni, vidi, vici'); r.tells.forEach(([f,x])=>passiveTell(f,x));
     const single=!['all','combo'].includes(m.k)&&!m.u, juggle=mm>=1.5&&t.hp>0&&t===act(t.side)&&single&&actor===act(actor.side)&&!B.juggle;
     if(juggle)B.juggle={t};
@@ -4336,7 +4363,7 @@ async function performAction(actor,m,mult,block){
   const fx={ // effetto della mossa secondo il suo tipo (le regole non cambiano, cambia solo la scena)
     apply:()=>{
       if(m.k==='all'){hitOne(target,1.5); alive(foes).filter(f=>f!==target).forEach(f=>hitOne(f,.5));}
-      else if(m.k==='heal'){sfx('heal'); alive(friends).forEach(f=>{ if(f===act(f.side)){ vfxPop('heal_burst',f,170,800); efk('cura',f,{k:1.6,ry:.9}); } });const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
+      else if(m.k==='heal'){sfx('heal'); alive(friends).forEach(f=>{ if(f===act(f.side)){ vfxPop('heal_burst',f,170,800); efk('cura',f,{k:1.6,ry:.9}); efk('pioggia',f,{ground:true,k:1.8}); } });const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
       else if(m.k==='shield'){actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; floatTxt(actor,'🛡️ SCUDO','#7fd8ff','big'); vfxPop('shield_flash',actor,190,800);}
       else if(m.k==='rage'){actor.rage=mult>=1.5?5:4; floatTxt(actor,'💢 FURIA!','#ff4a4a','big'); efk('furia',actor,{k:1.8});}
       else if(m.k==='combo'){for(let i=0;i<3&&target.hp>0;i++)hitOne(target,B.comboHits?B.comboHits[i]:1);}
@@ -5383,7 +5410,7 @@ function groundMark(t,E,big){ const host=fieldEl(); if(!host||LITE())return; con
 const AMB={neve:['snow',34,'cold'],vichinghi:['snow',20,'cold'],autunno:['leaf',12,'warm'],foresta:['firefly',16,'forest'],deserto:['sand',26,'sun'],egitto:['sand',22,'sun'],
   giappone:['petal',16,'warm'],tempio:['mote',16,'sun'],colosseo:['mote',14,'sun'],fiume:['pollen',16,'sun'],isola:['pollen',14,'sun'],mare:['spray',18,'sea'],
   palude:['firefly',18,'forest'],labirinto:['firefly',14,'dark'],camelot:['pollen',16,'warm'],isola_oni:['ember',18,'dark'],medusa:['mote',14,'dark'],tempo:['spark',22,'magic'],
-  altopiano:['pollen',14,'sun'],altopiano2:['pollen',14,'sun']};
+  altopiano:['pollen',14,'sun'],altopiano2:['pollen',14,'sun'],vulcano:['ember',22,'dark']};
 const AMB_ICON={leaf:['🍂','🍁','🍂'],petal:['🌸','🌸','🏵️']};
 function ambientInit(ar){ const host=fieldEl(); if(!host||!document.createElement)return; host.querySelectorAll('.amb-l,.amb-light').forEach(x=>x.remove());
   const cfg=AMB[ar]||['mote',12,'sun']; const [kind,n0,light]=cfg; const n=LITE()?Math.round(n0*.35):n0;
@@ -5435,8 +5462,8 @@ function weaponFx(actor,t,mm,mi){
   if(big){ const r=wfxEl('wf-shock img',col,p1.x,p1.bottom-10); if(r)setTimeout(()=>r.remove(),620); }
   vfxPop(mm>=1.5?'crit_burst':'hit_star',t,mm>=1.5?190:110);
   if(mm>=1.5)vfx('fx2_efk_ring',p1.x,p1.y,p1.h*1.55,{ms:700});
-  if(mi===2)efk('colpone',t,{k:1.8}); else if(w==='heavy'&&big)efk('terra',t,{ground:true,k:1.9});
-  else if(mi>0||mm>=1.5){ const wf={sword:mm>=1.5?'croce':'spada',quick:'graffio',spear:'lancia',bow:'freccia',shuriken:'freccia'}[w]; if(wf)efk(wf,t,{k:1.6}); }
+  if(mi===2){ efk('colpone',t,{k:1.8}); arenaDim(); } else if(w==='heavy'&&big){ efk('terra',t,{ground:true,k:1.9}); if(mm>=1.5)efk('rocce',t,{k:1.7}); }
+  else if(mi>0||mm>=1.5){ const wf={sword:mm>=1.5?'croce':'spada',quick:'graffio',spear:'lancia',bow:'freccia',shuriken:'freccia',ice:'ghiaccio'}[w]; if(wf)efk(wf,t,{k:1.6}); }
 }
 // ===================== VERSI DEI GUERRIERI (fatti dal gioco: grido, sforzo, colpito, KO) =====================
 const VOX_F=['giovanna','boudicca','takeko','tomoe','lakshmi','hatshepsut','artemisia','freydis','kabel','bradamante','mulan','amina','khutulun','batrieu','zenobia','amanirenas','idia','ippolita','vasilisa','brunilde','babayaga','medusa','sfinge'];
