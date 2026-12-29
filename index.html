@@ -4834,7 +4834,7 @@ const EMO_IMG={'🐎':'horse','🐴':'woodhorse','🐘':'elephant','🐂':'bull'
   '🏮':'lantern','🚩':'banner','📯':'horn','🪞':'mirror','🌪️':'tornado','☁️':'cloud','🍑':'peach','🕸️':'web'};
 whenIdle(()=>Object.values(EMO_IMG).forEach(n=>preImg(`assets/vfx/fx_${n}.webp`)),4000);
 const emoHtml=e=>EMO_IMG[e]?`<img class="emoimg" src="assets/vfx/fx_${EMO_IMG[e]}.webp" alt="" draggable="false">`:e;
-function bigIcon(f,emo,ms=1200){ const host=el(f); if(!host)return sleep(0); const d=document.createElement('div'); d.className='bigicon'; d.innerHTML=emoHtml(emo); host.appendChild(d); setTimeout(()=>d.remove(),ms); return sleep(Math.min(ms,700)); }
+function bigIcon(f,emo,ms=1200){ const host=el(f); if(!host||!emo)return sleep(0); const d=document.createElement('div'); d.className='bigicon'; d.innerHTML=emoHtml(emo); host.appendChild(d); setTimeout(()=>d.remove(),ms); return sleep(Math.min(ms,700)); }
 function storm(kind,ms=1000){
   const host=fieldEl(); if(!host)return sleep(0); const d=document.createElement('div'); d.className='storm st-'+kind;
   const emo=kind==='petals'?['🌸','🌸','💮']:kind==='feathers'?['🪶','🍃','🪶']:null;
