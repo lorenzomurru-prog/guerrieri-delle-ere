@@ -3817,7 +3817,7 @@ async function tick(side){
   for(const f of team){ if(f.hp<=0)continue; if(f.rage>0)f.rage--;
     if(hasP(f,'bodhidharma'))f.burn=0;
     if(hasP(f,'ramses')&&f===act(side)&&f.hp<f.maxHp){const h=Math.round(f.maxHp*.02);f.hp=Math.min(f.maxHp,f.hp+h);floatTxt(f,'+'+h,'#3fd65a');}
-    if(f.burn>0){f.burn--;f.hp=Math.max(0,f.hp-f.burnDmg);floatTxt(f,(f.poison?'☠️ -':'🔥 -')+f.burnDmg,f.poison?'#8fe05a':'#ff7a2a');shake(f);any=true;
+    if(f.burn>0){f.burn--;f.hp=Math.max(0,f.hp-f.burnDmg);floatTxt(f,(f.poison?'☠️ -':'🔥 -')+f.burnDmg,f.poison?'#8fe05a':'#ff7a2a');shake(f);any=true; if(!f.poison&&f===act(f.side))efk('scoppi',f,{k:1.2,solid:true});
       if(f.poison){f.burnDmg=Math.round(f.burnDmg*1.4); if(f.burn<=0)f.poison=0;}} }
   refresh(); if(!any)return false;
   await sleep(800); B.inTick=true; const r=await afterHit(); if(!r)B.inTick=false; return r;
@@ -4052,14 +4052,14 @@ function vfx(name,cx,cy,size,{flip=false,anchor='center',ms=VFX_MS}={}){
   host.appendChild(im); if(ms)setTimeout(()=>im.remove(),ms); return im;
 }
 // effetti animati presi da Effekseer (CC-0): nome → [durata in ms, altezza della base nel riquadro per quelli poggiati a terra]
-const EFK={cura:[1010,.5],furia:[750,.5],colpone:[1310,.5],sigF:[700,.5],sigW:[700,.5],sigA:[700,.5],sigB:[700,.5],viola:[1470,.93],ghiaccio:[700,.5],rocce:[700,.5],pioggia:[1260,.78],scia:[700,.5],fiamme:[1470,.86],brucia:[1360,.82],sfera:[910,.5],vento:[700,.5],stordito:[1260,.5],risucchio:[1470,.5],terra:[1020,.62],colonna:[1470,.88],
+const EFK={cura:[1010,.5],furia:[750,.5],colpone:[1310,.5],ultF:[1005,.72],ultA:[1470,.78],ultW:[910,.88],ultB:[765,.62],critB:[700,.5],critW:[1470,.5],critA:[700,.5],critF:[860,.6],oro:[1470,.88],scoppi:[700,.5],sigF:[700,.5],sigW:[700,.5],sigA:[700,.5],sigB:[700,.5],viola:[1470,.93],ghiaccio:[700,.5],rocce:[700,.5],pioggia:[1260,.78],scia:[700,.5],fiamme:[1470,.86],brucia:[1360,.82],sfera:[910,.5],vento:[700,.5],stordito:[1260,.5],risucchio:[1470,.5],terra:[1020,.62],colonna:[1470,.88],
   ko:[1165,.5],bossko:[1310,.5],vittoria:[1360,.5],scudo:[1005,.5],spada:[960,.5],croce:[1470,.5],lancia:[1470,.5],graffio:[700,.5],freccia:[815,.5],vantaggio:[700,.5],fase2:[1120,.5],entrata:[700,.5],parato:[700,.5]};
 let EFK_PRE=0; function efkPreload(){ if(EFK_PRE||LITE())return; EFK_PRE=1; whenIdle(()=>Object.keys(EFK).forEach(n=>preImg(`assets/vfx/fx2_efk_${n}.webp`)),1500); }
-function efk(name,f,{k=1.5,ry=.5,ground=false,delay=0,flip=false,ox=0}={}){
+function efk(name,f,{k=1.5,ry=.5,ground=false,delay=0,flip=false,ox=0,solid=false}={}){
   const e=EFK[name]; if(LITE()||!f||!e)return;
   const go=()=>{ const p=fxPoint(f,ry); if(!p.h)return; const sz=p.h*k;
     const im=ground?vfx('fx2_efk_'+name,p.x,p.bottom+sz*(1-e[1]),sz,{anchor:'bottom',ms:e[0]}):vfx('fx2_efk_'+name,p.x+ox*p.h,p.y,sz,{ms:e[0],flip});
-    if(im)im.style.mixBlendMode='screen'; };
+if(im){ if(solid)im.style.opacity=.9; else im.style.mixBlendMode='screen'; } };
   if(delay)setTimeout(go,delay); else go();
 }
 function elemBurst(f,e,power=1){
@@ -4316,7 +4316,7 @@ function efkAura(actor,color){
   im.style.filter=`hue-rotate(${Math.round(h-97)}deg) saturate(1.25) drop-shadow(0 0 10px ${color||'#fff'})`; im.style.mixBlendMode='screen';
 }
 async function powerUp(actor,color){
-  const b=bodyOf(actor), host=el(actor); efkAura(actor,color);
+  const b=bodyOf(actor), host=el(actor); efkAura(actor,color); if(/^#(ffd84a|ffe58a|e0b04a)$/i.test(color||''))efk('oro',actor,{ground:true,k:1.9});
   for(let i=0;i<3;i++){const r=document.createElement('div');r.className='aura';r.style.setProperty('--c',color);host.appendChild(r);
     r.animate([{transform:'translateX(-50%) scale(.3)',opacity:.9},{transform:'translateX(-50%) scale(2.4)',opacity:0}],{duration:700,delay:i*150,easing:'ease-out'});setTimeout(()=>r.remove(),760+i*150);}
   for(let i=0;i<16;i++){const p=document.createElement('div');p.className='spark';p.style.setProperty('--c',color);
@@ -5477,8 +5477,8 @@ function weaponFx(actor,t,mm,mi){
   else airRings(p1,col,big);
   if(big){ const r=wfxEl('wf-shock img',col,p1.x,p1.bottom-10); if(r)setTimeout(()=>r.remove(),620); }
   vfxPop(mm>=1.5?'crit_burst':'hit_star',t,mm>=1.5?190:110);
-  if(mm>=1.5)vfx('fx2_efk_ring',p1.x,p1.y,p1.h*1.55,{ms:700});
-  if(mi===2){ efk('colpone',t,{k:1.8}); arenaDim(); } else if(w==='heavy'&&big){ efk('terra',t,{ground:true,k:1.9}); if(mm>=1.5)efk('rocce',t,{k:1.7}); }
+  if(mm>=1.5){ vfx('fx2_efk_ring',p1.x,p1.y,p1.h*1.55,{ms:700}); if(mi!==2)efk('crit'+actor.d.type[0],t,{k:{A:1.7,F:2.3,B:2.3}[actor.d.type[0]]||1.9,flip:actor.side==='E',delay:60,solid:true}); }
+  const E1=actor.d.type[0]; if(mi===2){ efk('colpone',t,{k:1.8}); efk('ult'+E1,t,{ground:true,k:E1==='W'?2.2:2.6,delay:120,solid:true}); arenaDim(); } else if(w==='heavy'&&big){ efk('terra',t,{ground:true,k:1.9}); if(mm>=1.5)efk('rocce',t,{k:1.7}); }
   else if(mi>0||mm>=1.5){ const wf={sword:mm>=1.5?'croce':'spada',quick:'graffio',spear:'lancia',bow:'freccia',shuriken:'freccia',ice:'ghiaccio'}[w]; if(wf)efk(wf,t,{k:1.6}); }
 }
 // ===================== VERSI DEI GUERRIERI (fatti dal gioco: grido, sforzo, colpito, KO) =====================
