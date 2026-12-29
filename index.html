@@ -456,6 +456,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tz-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff9;font-size:16px;cursor:pointer}
 .smear{position:absolute;width:150px;height:150px;border-radius:50%;border-top:9px solid var(--c);border-right:4px solid transparent;transform-origin:50% 50%;z-index:4;pointer-events:none;filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 2px #fff)}
 .pshield{position:absolute;left:50%;top:22%;font-size:96px;z-index:7;pointer-events:none;transform:translateX(-50%);animation:pshIn .5s ease-out forwards;filter:drop-shadow(0 0 12px #bfe6ff)}
+.pdome{position:absolute;left:50%;bottom:-6%;width:160%;max-width:none;transform:translateX(-50%);z-index:3;pointer-events:none;filter:brightness(1.5) drop-shadow(0 0 10px #7fd8ff)}.pdome.perf{filter:brightness(1.9) hue-rotate(-140deg) saturate(1.6) drop-shadow(0 0 18px #ffe58a)}
 .pshield.perf{filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 40px #7fffb0)}
 #slotA .pshield{left:72%}#slotE .pshield{left:28%}
 @keyframes pshIn{0%{transform:translateX(-50%) scale(.3);opacity:0}25%{transform:translateX(-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateX(-50%) scale(1);opacity:0}}
@@ -4028,7 +4029,7 @@ const VFX={FIRE:{ball:'fire_ball',burst:'fire_burst',slash:'fire_slash',big:'fir
   AIR:{ball:'wind_blade',burst:'air_burst',slash:'air_slash',big:'tornado'},
   BOLT:{ball:'bolt_orb',burst:'bolt_burst',slash:'bolt_slash',big:'bolt_strike'}};
 const VFX_MS=840; let vfxN=0;
-whenIdle(()=>{ Object.values(VFX).forEach(o=>Object.values(o).forEach(n=>preImg(`assets/vfx/${n}.webp`))); ['slash_FIRE','slash_WATER','slash_AIR','slash_BOLT','ground_wave','hit_star','crit_burst','spear_flash','shock_ring','efk_ring','efk_aura','heal_burst','shield_flash','ko_burst'].forEach(n=>preImg(`assets/vfx/fx2_${n}.webp`)); },3000);
+whenIdle(()=>{ Object.values(VFX).forEach(o=>Object.values(o).forEach(n=>preImg(`assets/vfx/${n}.webp`))); ['slash_FIRE','slash_WATER','slash_AIR','slash_BOLT','ground_wave','hit_star','crit_burst','spear_flash','shock_ring','efk_ring','efk_aura','efk_cupola','heal_burst','shield_flash','ko_burst'].forEach(n=>preImg(`assets/vfx/fx2_${n}.webp`)); },3000);
 function vfx(name,cx,cy,size,{flip=false,anchor='center',ms=VFX_MS}={}){
   const host=fieldEl(); if(!host)return null;
   const im=document.createElement('img'); im.className='vfx'; im.alt=''; im.src=`assets/vfx/${name}.webp?v=${++vfxN}`; // ?v= fa ripartire l'animazione da capo
@@ -5361,7 +5362,7 @@ function shakeField(power=1){
 // parata visibile: lo scudo si alza davvero davanti al guerriero, chi attacca rimbalza indietro
 async function guardAnim(t,attacker,perfect){
   const host=el(t), b=bodyOf(t); if(!host||!b)return; const dir=t.side==='A'?-1:1;
-  const sh=document.createElement('div'); sh.className='pshield'+(perfect?' perf':''); sh.innerHTML=emoHtml('🛡️'); host.appendChild(sh); setTimeout(()=>sh.remove(),520);
+  const sh=document.createElement('img'); sh.className='pdome'+(perfect?' perf':''); sh.alt=''; sh.src='assets/vfx/fx2_efk_cupola.webp?v='+(++vfxN); b.appendChild(sh); setTimeout(()=>sh.remove(),620);
   elemSparks(t,attacker.d.type); sfxShield(attacker,perfect); if(perfect)sfx('perfect'); shakeField(.4);
   if(perfect){ const keep=SPEED; SPEED=.4; banner('CLANG!','#e8f4ff'); setTimeout(()=>{SPEED=keep;},380); }
   const ab=bodyOf(attacker); if(ab&&attacker===act(attacker.side)){ const s=attacker.side==='A'?1:-1; ab.animate([{transform:'translateX(0)'},{transform:`translateX(${-s*(perfect?60:30)}px) rotate(${-s*6}deg)`,offset:.35},{transform:'translateX(0)'}],{duration:320,composite:'add',easing:'ease-out'}); }
