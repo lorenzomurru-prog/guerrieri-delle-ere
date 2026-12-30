@@ -79,7 +79,19 @@ def rade(a):
 
 RASATI = []  # (il vecchio celta coi baffi; il nuovo nasce già rasato)  # disegnati coi baffi, ma di base l'eroe parte senza: i baffi diventano uno strato a scelta
 
-def bighead(a):
+def comps(m):
+    lab = np.zeros(m.shape, np.int32); k = 0; out = []
+    for (py, px) in zip(*np.where(m)):
+        if lab[py, px]: continue
+        k += 1; st = [(py, px)]; lab[py, px] = k; pts = []
+        while st:
+            cy, cx = st.pop(); pts.append((cy, cx))
+            for qy, qx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                if 0 <= qy < m.shape[0] and 0 <= qx < m.shape[1] and m[qy, qx] and not lab[qy, qx]: lab[qy, qx] = k; st.append((qy, qx))
+        out.append(np.array(pts))
+    return out
+
+def bighead(a, front=True, armi=True):
     cx, ny, H, hair = neck(a)
     # corpo più corto: tutto ciò che sta sotto il collo viene schiacciato in verticale
     im0 = Image.fromarray(a.astype(np.uint8), 'RGBA'); w, h = im0.size
@@ -97,6 +109,24 @@ def bighead(a):
         if (g == seed).all(): break
         seed = g
     m = dil(seed, 6) & reg
+    # un'arma che tocca i capelli finiva dentro la testa e veniva ingrandita a metà (lama doppia, asta spezzata):
+    # ciò che sporge dalla sagoma dei capelli e non ha il colore della pelle non è testa
+    hh = hair & m; hull = np.zeros_like(m)
+    for y in np.where(hh.any(1))[0]:
+        xs = np.where(hh[y])[0]; hull[y, max(0, xs.min() - 5):xs.max() + 6] = True
+    ins = m & ~hair & hull & (Y < ny)
+    if armi and ins.sum() > 200:
+        skin = np.median(a[ins][:, :3], 0); rem = np.zeros_like(m)
+        hx_ = np.where(hh.any(0))[0]; hull[:, hx_.min():hx_.max() + 1] |= (~hh.any(1)[:, None]) & (Y > ny - .15 * H)  # righe senza capelli in basso (mento, collo): vale tutta la larghezza della testa
+        fuori = (a[..., 3] > 40) & ~m & ~hair & (Y < ny)  # roba sopra il collo che non è testa: un'arma continua lì
+        for pts in comps(m & ~hair & ~hull):
+            if len(pts) < 60 or len(pts) > .25 * m.sum(): continue
+            c = np.zeros_like(m); c[pts[:, 0], pts[:, 1]] = True
+            if (dil(c, 3) & fuori).sum() < 30: continue  # fermagli, nastri, orecchini: circondati dalla testa, restano testa
+            if np.abs(np.median(a[pts[:, 0], pts[:, 1], :3], 0) - skin).max() > 45: rem |= c
+        if rem.any():
+            rem |= dil(rem, 8) & m & ~hair & (np.abs(a[..., :3] - skin).max(-1) > 45)
+            m = m & ~rem
     thick = dil(core, 7)  # le parti "spesse" (testa, corpo); fuori restano lame, aste e corde
     fade = np.clip((ny + .03 * H - Y) / (.035 * H), 0, 1)  # attacco al collo breve: niente velature su trecce e pellicce
     # trecce e ciocche che scendono sotto il collo: vanno con la testa, intere (niente pezzi velati che galleggiano)
@@ -117,6 +147,23 @@ def bighead(a):
     out = Image.new('RGBA', (w + 2 * P, h + 2 * P), (0, 0, 0, 0)); body = a.copy(); body[..., 3] *= 1 - er  # via la testa piccola (e ciò che la tocca), così niente doppioni
     out.paste(Image.fromarray(body.astype(np.uint8), 'RGBA'), (P, P))
     out.alpha_composite(big, (round(P + cx - cx * S), round(P + ny - ny * S)))
+    if front:
+        # l'arma accanto alla testa: la testa ingrandita la copriva o la spezzava. La ridisegno sopra, intera.
+        # arma = pezzi sopra il collo che non sono testa, capelli o vestiti e che salgono ben oltre le spalle
+        al = a[..., 3] > 40; sm = dil(mh | (er > 0), 3)
+        W = al & (Y < ny) & ~sm & ~hair & ~hsvmask(a, 160, 205)
+        keep = np.zeros(W.shape, bool)
+        for pts in comps(W):
+            if len(pts) > 150 and pts[:, 0].min() < ny - .2 * H: keep[pts[:, 0], pts[:, 1]] = True
+        if keep.any():
+            keep = dil(keep, 2) & (a[..., 3] > 0) & ~dil(mh, 1) & ~hair & (Y < ny + 2)
+            wl = a.copy(); wl[..., 3] *= keep
+            wi = Image.new('RGBA', out.size, (0, 0, 0, 0)); wi.paste(Image.fromarray(wl.astype(np.uint8), 'RGBA'), (P, P))
+            # davanti alla testa solo se non finisce sul viso: sopra i capelli va bene, sopra occhi e guance no
+            fc = head.copy(); fc[..., 3] *= ~hair
+            fb = Image.new('RGBA', out.size, (0, 0, 0, 0)); fb.alpha_composite(Image.fromarray(fc.astype(np.uint8), 'RGBA').resize(big.size, Image.LANCZOS), (round(P + cx - cx * S), round(P + ny - ny * S)))
+            sopra = ((np.asarray(fb)[..., 3] > 128) & (np.asarray(wi)[..., 3] > 128)).sum()
+            if sopra < 120: out.alpha_composite(wi)
     x0, y0, x1, y1 = out.getbbox()
     x0, y0 = max(0, x0 - 4), max(0, y0 - 4)
     out = out.crop((x0, y0, min(out.width, x1 + 4), min(out.height, y1 + 4)))
@@ -130,6 +177,11 @@ def plain(a):
     x0, y0 = max(0, x0 - 4), max(0, y0 - 4); im = im.crop((x0, y0, min(im.width, x1 + 4), min(im.height, y1 + 4)))
     return im, (0, 0, -x0, -y0)
 
+OUT = os.environ.get('EROI_OUT', 'assets/eroi'); os.makedirs(OUT, exist_ok=True)
+DIETRO = set(os.environ.get('EROI_DIETRO', '').split(','))  # disegni in cui l'arma resta dietro la testa (faretre, archi a tracolla)
+# disegni su cui la correzione dell'arma (30/12/2026) peggiorava il risultato (mento tagliato, punta doppia): restano com'erano.
+# Tutti gli altri che non sono cambiati non avevano l'arma vicino alla testa.
+NO_ARMA = set('africani_m_arco greci_f_dory romani_m_arco romani_f_arco mongoli_m_arco mongoli_m_arco_fulmine'.split())
 E = json.load(open(f'{O}/elmi_piccoli.json')); T = {}; SK = {}
 for f in sorted(glob.glob(f'{O}/piccoli/*.webp')):
     k = os.path.basename(f)[:-5]
@@ -141,7 +193,7 @@ for f in sorted(glob.glob(f'{O}/piccoli/*.webp')):
     soft = a[..., 3] < 170; a[..., 3] = np.where(soft, a[..., 3] * np.clip(d / 28, 0, 1), a[..., 3])  # bagliori tagliati dal bordo del foglio: sfumati, niente rettangoli
     if any(k.startswith(r + '_') for r in RASATI): a, _ = rade(a)
     grande = any(k.startswith(g + '_') for g in GIA_GRANDI); SK[k] = 1 if grande else S
-    im, t = plain(a) if grande else bighead(a); im.save(f'assets/eroi/{k}.webp', quality=88, method=4); T[k] = t
+    im, t = plain(a) if grande else bighead(a, k not in DIETRO and k not in NO_ARMA, k not in NO_ARMA); im.save(f'{OUT}/{k}.webp', quality=88, method=4); T[k] = t
 out = {}
 for body, items in E.items():
     for lid, boxes in items.items():
@@ -150,5 +202,5 @@ for body, items in E.items():
             cx, ny, ox, oy = T[f'{body}_{w}']
             s_ = SK[f'{body}_{w}']
             out.setdefault(body, {}).setdefault(lid, {})[w] = [round(cx + s_ * (x - cx) + ox, 1), round(ny + s_ * (y - ny) + oy, 1), round(bw * s_, 1), round(bh * s_, 1)]
-json.dump(out, open('assets/eroi/elmi.json', 'w'), separators=(',', ':'))
+json.dump(out, open(f'{OUT}/elmi.json', 'w'), separators=(',', ':'))
 print(len(T), 'disegni con la testa grande')
