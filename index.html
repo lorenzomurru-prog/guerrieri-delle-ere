@@ -4257,7 +4257,10 @@ setInterval(()=>{ if(!ANIMS)return; document.querySelectorAll('.fa .flip.pose').
   if(typeof B!=='undefined'&&B&&document.querySelector('.fa .heroimg'))[...(B.allies||[]),...(B.enemies||[])].forEach(f=>{ const h=f&&f.d&&f.d.heroH, id=h&&heroAnimId(h), fl=id&&el(f)&&el(f).querySelector('.flip'); if(fl&&!fl.querySelector('.spr'))heroSprEnsure(fl,h,id); });
   if(document.querySelector('.fa .flip .spr'))sprKick(); },500);
 // L'EROE VIVO FUORI DALLA BATTAGLIA: dove il suo disegno compare in grande (schermata principale, VS, scheda) gli si mette sopra l'animazione di attesa
-function heroLiveScan(){ if(!ANIMS||typeof S==='undefined'||!S||!S.hero)return; const h=S.hero, id=heroAnimId(h); if(!id)return; const k=heroPaintKey(h), a=ANIMS[id], m=a.idle; let hs=null;
+// Fuori dalla battaglia l'eroe resta il disegno (che respira come gli altri guerrieri): il filmato dell'attesa parte uguale al disegno
+// ma dopo un attimo si gira in posa da combattimento, con scudo di taglio e viso diverso, e sembrava un altro personaggio.
+const HERO_LIVE_FUORI=false;
+function heroLiveScan(){ if(!HERO_LIVE_FUORI)return; if(!ANIMS||typeof S==='undefined'||!S||!S.hero)return; const h=S.hero, id=heroAnimId(h); if(!id)return; const k=heroPaintKey(h), a=ANIMS[id], m=a.idle; let hs=null;
   document.querySelectorAll('img.heroimg').forEach(img=>{ if(img.dataset.k!==k||img.closest('.fa,.mg-spr,.dl-ov,.cr-arma,.he-arm'))return; let sp=img._lv;
     const off=()=>{ if(sp){ sp.remove(); img._lv=null; } img.style.visibility=''; };
     if(!img.complete||img.naturalWidth<2||img.offsetHeight<96||!HERO_PAINT[k]||HERO_PAINT[k]===1)return off();
