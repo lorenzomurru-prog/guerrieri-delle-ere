@@ -107,7 +107,7 @@ def arma_mask(a, x0, x1, rett=None):
         if len(pts) > 60: m[pts[:, 0], pts[:, 1]] = True
     return dil(m, 2) & (a[..., 3] > 0) & ~hair & (Y < ny) & dil(zona, 2)
 
-def bighead(a, front=True, armi=True, wm=None, tondo=False):
+def bighead(a, front=True, armi=True, wm=None, tondo=False, ruota=0):
     cx, ny, H, hair = neck(a)
     # corpo più corto: tutto ciò che sta sotto il collo viene schiacciato in verticale
     im0 = Image.fromarray(a.astype(np.uint8), 'RGBA'); w, h = im0.size
@@ -200,7 +200,11 @@ def bighead(a, front=True, armi=True, wm=None, tondo=False):
             if sopra < 120: out.alpha_composite(wi)
     if wm is not None:  # l'arma torna sopra, intera, dov'era
         wl = orig.copy(); wl[..., 3] *= wm
-        wi = Image.new('RGBA', out.size, (0, 0, 0, 0)); wi.paste(Image.fromarray(wl.astype(np.uint8), 'RGBA'), (P, P)); out.alpha_composite(wi)
+        wi = Image.new('RGBA', out.size, (0, 0, 0, 0)); wi.paste(Image.fromarray(wl.astype(np.uint8), 'RGBA'), (P, P))
+        if ruota:  # l'arma si inclina verso l'esterno facendo perno dove passa all'altezza del collo (lì c'è la mano): così non finisce sul viso
+            xs = np.where(wm[max(0, ny - 8):ny].any(0))[0]
+            if len(xs): wi = wi.rotate(-ruota, resample=Image.BICUBIC, center=(P + float(xs.mean()), P + ny))
+        out.alpha_composite(wi)
     x0, y0, x1, y1 = out.getbbox()
     x0, y0 = max(0, x0 - 4), max(0, y0 - 4)
     out = out.crop((x0, y0, min(out.width, x1 + 4), min(out.height, y1 + 4)))
@@ -219,9 +223,9 @@ DIETRO = set(os.environ.get('EROI_DIETRO', '').split(','))  # disegni in cui l'a
 # disegni su cui la correzione dell'arma (30/12/2026) peggiorava il risultato (mento tagliato, punta doppia): restano com'erano.
 # Tutti gli altri che non sono cambiati non avevano l'arma vicino alla testa.
 NO_ARMA = set('africani_m_arco greci_f_dory romani_m_arco romani_f_arco mongoli_m_arco mongoli_m_arco_fulmine'.split())
-# romani_m_arco resta com'era: l'arco davanti finiva sulla guancia, dietro la testa sta meglio.
 # per questi cinque l'arma è indicata a mano (colonne del disegno piccolo in cui sta, sopra il collo)
-ARMA_BOX = {'africani_m_arco': (0, 50), 'greci_f_dory': (0, 0, [(0, 105, 45, 100), (100, 400, 64, 116)]), 'romani_f_arco': (325, 999), 'mongoli_m_arco': (300, 999), 'mongoli_m_arco_fulmine': (300, 999)}
+ARMA_ROT = {'romani_m_arco': 30}  # gradi: l'arco dritto finiva sulla guancia
+ARMA_BOX = {'romani_m_arco': (328, 999), 'africani_m_arco': (0, 50), 'greci_f_dory': (0, 0, [(0, 105, 45, 100), (100, 400, 64, 116)]), 'romani_f_arco': (325, 999), 'mongoli_m_arco': (300, 999), 'mongoli_m_arco_fulmine': (300, 999)}
 E = json.load(open(f'{O}/elmi_piccoli.json')); T = {}; SK = {}
 for f in sorted(glob.glob(f'{O}/piccoli/*.webp')):
     k = os.path.basename(f)[:-5]
@@ -233,7 +237,7 @@ for f in sorted(glob.glob(f'{O}/piccoli/*.webp')):
     soft = a[..., 3] < 170; a[..., 3] = np.where(soft, a[..., 3] * np.clip(d / 28, 0, 1), a[..., 3])  # bagliori tagliati dal bordo del foglio: sfumati, niente rettangoli
     if any(k.startswith(r + '_') for r in RASATI): a, _ = rade(a)
     grande = any(k.startswith(g + '_') for g in GIA_GRANDI); SK[k] = 1 if grande else S
-    im, t = plain(a) if grande else bighead(a, k not in DIETRO and k not in NO_ARMA, k not in NO_ARMA, arma_mask(a, *ARMA_BOX[k]) if k in ARMA_BOX else None, k in ARMA_BOX and len(ARMA_BOX[k]) > 2); im.save(f'{OUT}/{k}.webp', quality=88, method=4); T[k] = t
+    im, t = plain(a) if grande else bighead(a, k not in DIETRO and k not in NO_ARMA, k not in NO_ARMA, arma_mask(a, *ARMA_BOX[k]) if k in ARMA_BOX else None, k in ARMA_BOX and len(ARMA_BOX[k]) > 2, ARMA_ROT.get(k, 0)); im.save(f'{OUT}/{k}.webp', quality=88, method=4); T[k] = t
 out = {}
 for body, items in E.items():
     for lid, boxes in items.items():

@@ -2579,7 +2579,7 @@ const OGGETTI={
 };
 // le armi leggendarie entrano nella lista delle armi del popolo (bloccate finché non le trovi)
 POPOLI.forEach(p=>(OGGETTI[p.id]||[]).filter(o=>o[4]==='arma').forEach(o=>p.armi.push({id:o[0],n:o[1],ic:o[2],fx:o[3],leg:1,base:o[5].base,eff:o[5].eff})));
-const ART_V='15d'; // cambia quando si rifanno i disegni dell'eroe: il telefono non usa più le copie vecchie
+const ART_V='16d'; // cambia quando si rifanno i disegni dell'eroe: il telefono non usa più le copie vecchie
 const ELMI_POS={}; // dove disegnare ogni elmo su ogni arma: assets/eroi/elmi.json (fatto da tools/eroi_elmi.py)
 const ELMI_P=(typeof fetch==='function'?fetch('assets/eroi/elmi.json?v='+ART_V):Promise.reject()).then(r=>r.json()).then(j=>Object.assign(ELMI_POS,j)).catch(()=>{});
 const HAIR=[['castani','#6e4628'],['biondi','#ebc36e'],['neri','#231e1e'],['rossi','#be461e'],['bianchi','#c8c8cd'],['blu','#2a4aa8']];
@@ -3360,6 +3360,9 @@ const STAGE_ARENA=['altopiano2','autunno','vichinghi','deserto','colosseo','alto
   'tempo','tempo','tempo','tempo','tempo'];
 const GRASSY=['altopiano2','fiume','autunno','altopiano','foresta','palude','neve'];
 const stageArena=n=>STAGE_ARENA[n-1]||ARENAS[((n||1)-1)%ARENAS.length];
+// colori del terreno di ogni arena (presi dalla fascia bassa del suo disegno): polvere e schegge li usano
+const ARENA_DUST={altopiano:['#ed9f8d','#febba0','#9e5d59'],altopiano2:['#6aad3e','#8a5a2a','#9bd665'],autunno:['#e2a442','#c9682a','#8a5a2a'],camelot:['#b9959f','#e4b3af','#8d7678'],colosseo:['#e8a07b','#fcb7a7','#8b6866'],deserto:['#e99d83','#fdb498','#8a5a59'],egitto:['#da946a','#fcb98f','#895d48'],fiume:['#7fd0ff','#bfe8ff','#4aa8e8'],foresta:['#888b3c','#afaa4c','#626d33'],giappone:['#c39b97','#ebbab2','#66595a'],isola:['#b18dbe','#f6adc9','#7b5357'],isola_oni:['#776b80','#a3889a','#5c555e'],labirinto:['#e89482','#fdb792','#a36e6a'],mare:['#8c6474','#bd8ba5','#6a4b5d'],medusa:['#d3bfcd','#f6dce0','#847a56'],neve:['#ffffff','#e8f4ff','#cfe4f8'],palude:['#917656','#c0a084','#655a34'],tempio:['#ae8787','#f8ceba','#765a44'],tempo:['#cda4c1','#eabfd7','#91665b'],vichinghi:['#a0afe9','#cdcaf1','#626076'],vulcano:['#a75f46','#e08151','#4f2f30']};
+const arenaDust=()=>(typeof B!=='undefined'&&B&&ARENA_DUST[stageArena(B.n)])||['#d9bf98','#f3e3c8','#8a5a2a'];
 
 // ---------- scelta del primo guerriero: 3 comuni a caso ----------
 function starterScreen(){
@@ -4164,7 +4167,8 @@ function ghost(actor){
 function dust(f,n=7){
   const b=bodyOf(f), ar=document.querySelector('.arena'); if(!b||!ar)return;
   const r=b.getBoundingClientRect(), a=ar.getBoundingClientRect();
-  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='dust';
+  const dc=arenaDust(), mix=c=>'#'+[1,3,5].map(k=>Math.round(parseInt(c.slice(k,k+2),16)*.55+255*.45).toString(16).padStart(2,'0')).join('');
+  for(let i=0;i<n;i++){const d=document.createElement('div');d.className='dust'; const c=mix(dc[i%2]); d.style.background=`radial-gradient(${c}ee,${c}aa 55%,${c}00 72%)`;
     d.style.left=(r.left+r.width/2-a.left)+'px'; d.style.top=(r.bottom-a.top-14)+'px'; ar.appendChild(d);
     const dx=rnd(-90,90), sz=rnd(.6,1.4);
     d.animate([{transform:`translate(-50%,-50%) scale(${sz*.4})`,opacity:.8},{transform:`translate(calc(-50% + ${dx}px),calc(-50% - ${rnd(10,40)}px)) scale(${sz*1.6})`,opacity:0}],{duration:rnd(450,700),easing:'ease-out'})
@@ -4210,7 +4214,7 @@ function setPose(f,p){ if(!f)return; if(!POSES[f.d.id]){ const fl=el(f)&&el(f).q
   const e=el(f); if(!e)return; e.querySelectorAll('.flip .pz').forEach(i=>i.classList.toggle('on',i.dataset.p===p)); const aid=f.d.art||f.d.id; if(ANIMS&&ANIMS[aid])sprMode(e.querySelector('.flip'),aid,p); }
 // ===================== ANIMAZIONI VERE (fotogrammi presi dai video, assets/anim) =====================
 // attesa in ciclo continuo e attacco che parte da capo; per le altre pose (salto, colpito, magia) restano le pose ferme
-const AV='?v=13'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
+const AV='?v=14'; // da alzare quando cambiano le immagini delle animazioni, così i telefoni le riscaricano
 let ANIMS=null; if(typeof fetch!=='undefined')fetch('assets/anim/anim.json'+AV).then(r=>r.ok?r.json():null).then(j=>{ANIMS=j;}).catch(()=>{});
 const ANIM_PRE={};
 function sprHtml(d){ const aid=d.art||d.id, a=ANIMS&&ANIMS[aid]; if(!a)return '';
@@ -5741,8 +5745,15 @@ async function settleSlots(){ let moved=false; ['A','E'].forEach(s=>{const el2=d
 function stepBack(t,px){ const s=el(t); if(!s||t!==act(t.side))return; const dir=t.side==='A'?-1:1; s.style.translate=`${dir*px}px 0`; }
 
 // --- entrate in campo spettacolari ---
+// quando tocca terra: scoppio di scintille, anello e aura del colore del suo elemento (per l'eroe con l'arma speciale, del colore dell'arma)
+function elemEntrance(f){ const E=f.d.type, L=LEGFX[heroLeg(f)], col=L?L.c:TYPES[E].color;
+  setTimeout(()=>{ if(!B||f!==act(f.side))return; const q=fxPoint(f,.5), host=el(f); if(!q.h||!host)return;
+    for(let i=0;i<22;i++){ const a=Math.random()*Math.PI; P({x:q.x+rnd(-12,12),y:q.bottom-8,vx:Math.cos(a)*rnd(90,280),vy:-Math.sin(a)*rnd(80,320),color:L?L.c:pc(E),core:L?L.k:PAL[E].core,size:rnd(5,10),max:rnd(.45,.9),grav:260}); }
+    if(LITE())return; efkAura(f,col);
+    for(let i=0;i<2;i++){ const r=document.createElement('div'); r.className='aura'; r.style.setProperty('--c',col); host.appendChild(r);
+      r.animate([{transform:'translateX(-50%) scale(.3)',opacity:.9},{transform:'translateX(-50%) scale(2.6)',opacity:0}],{duration:650,delay:i*140,easing:'ease-out'}); setTimeout(()=>r.remove(),700+i*140); } },520); }
 function entrance(f){
-  const b=bodyOf(f); if(!b)return; efk('entrata',f,{k:1.7,delay:480}); const dir=f.side==='A'?1:-1; let h=0; for(const ch of f.id)h+=ch.charCodeAt(0);
+  const b=bodyOf(f); if(!b)return; efk('entrata',f,{k:1.7,delay:480}); elemEntrance(f); const dir=f.side==='A'?1:-1; let h=0; for(const ch of f.id)h+=ch.charCodeAt(0);
   const kind=['sky','run','roll','smoke'][h%4];
   if(kind==='sky'){ const an=b.animate([{transform:'translateY(-460px) scale(.9,1.1)'},{transform:'translateY(0) scale(1.2,.78)',offset:.8},{transform:'none'}],{duration:620,easing:'ease-in'}); setTimeout(()=>{dust(f,12); shakeField(1); comic(f,'TUMP!','#ffe27a'); groundFx(f,1.2); sfx('thud');},500); setTimeout(()=>an.cancel(),640); }
   else if(kind==='run'){ const tr=setInterval(()=>ghost(f),40); const an=b.animate([{transform:`translateX(${-dir*420}px)`},{transform:`translateX(${dir*18}px) scale(1.1,.9)`,offset:.82},{transform:'none'}],{duration:560,easing:'ease-out'}); setTimeout(()=>{clearInterval(tr); dust(f,8);},480); setTimeout(()=>an.cancel(),580); }
@@ -5754,7 +5765,10 @@ function entrance(f){
 function koFly(t){
   const s=el(t); if(!s||t!==act(t.side))return; const dir=t.side==='A'?-1:1;
   sfx('kofly'); comic(t,pick(['BYE BYE!','K.O.!','VOLA!']),'#fff27a');
-  const an=s.animate([{transform:'none',opacity:1},{transform:`translate(${dir*160}px,-260px) rotate(${dir*400}deg) scale(.6)`,opacity:1,offset:.6},{transform:`translate(${dir*260}px,-460px) rotate(${dir*720}deg) scale(.15)`,opacity:0}],{duration:950,easing:'ease-out',fill:'forwards'});
+  // mentre vola via si dissolve: scia di scintille del suo elemento e scoppio finale dove sparisce
+  { const E=t.d.type; let last=null; emitter(900,()=>{ const q=fxPoint(t,.5); if(!q.h)return; last=q; for(let i=0;i<3;i++)P({x:q.x+rnd(-q.w*.3,q.w*.3),y:q.y+rnd(-q.h*.3,q.h*.3),vx:rnd(-50,50),vy:rnd(-30,90),color:Math.random()<.3?'#ffffff':pc(E),core:PAL[E].core,size:rnd(4,9),max:rnd(.5,1),grav:120}); });
+    setTimeout(()=>{ if(!last)return; for(let i=0;i<26;i++){ const a=Math.random()*Math.PI*2, v=rnd(60,260); P({x:last.x,y:last.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,color:Math.random()<.4?'#fff6c8':pc(E),core:'#ffffff',size:rnd(4,10),max:rnd(.5,1.1),grav:160}); } },840); }
+  const an=s.animate([{transform:'none',opacity:1,filter:'none'},{transform:`translate(${dir*160}px,-260px) rotate(${dir*400}deg) scale(.6)`,opacity:.85,filter:'brightness(1.8) saturate(.6)',offset:.6},{transform:`translate(${dir*260}px,-460px) rotate(${dir*720}deg) scale(.15)`,opacity:0}],{duration:950,easing:'ease-out',fill:'forwards'});
   setTimeout(()=>{ const host=fieldEl(); if(!host)return; const r=host.getBoundingClientRect(), sr=s.getBoundingClientRect();
     const st=document.createElement('div'); st.className='kostar'; st.innerHTML=emoHtml('✨'); st.style.left=Math.max(10,Math.min(r.width-50,sr.left-r.left+sr.width/2+dir*120))+'px'; st.style.top=Math.max(10,sr.top-r.top-240)+'px'; host.appendChild(st); sfx('pop'); setTimeout(()=>st.remove(),900); },820);
   t._flown=an;
@@ -5878,7 +5892,7 @@ function comic(f,txt,col='#fff'){ const host=el(f); if(!host)return; const d=doc
 function groundFx(t,power=1,crater=false){
   const host=fieldEl(), p=fxPoint(t,.98); if(!host||!p.h)return; const ar=stageArena(B.n);
   const n=Math.round(6+power*6);
-  const kinds={altopiano2:['#6aad3e','#8a5a2a','#9bd665'],fiume:['#7fd0ff','#bfe8ff','#4aa8e8'],neve:['#ffffff','#e8f4ff','#cfe4f8'],autunno:['#e2a442','#c9682a','#8a5a2a']}[ar]||['#8a5a2a'];
+  const kinds=arenaDust();
   for(let i=0;i<n;i++)P({x:p.x+rnd(-40,40),y:p.bottom-6,vx:rnd(-160,160),vy:-rnd(120,320),size:rnd(4,9),max:rnd(.5,.9),color:pick(kinds),grav:900});
   if(ar==='autunno'&&!LITE()){ for(let i=0;i<5;i++){ const l=document.createElement('div'); l.className='leaf'; l.textContent=pick(['🍂','🍁']); l.style.left=(p.x+rnd(-40,40))+'px'; l.style.top=(p.bottom-20)+'px'; host.appendChild(l);
     l.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${rnd(-120,120)}px,${-rnd(80,180)}px) rotate(${rnd(-300,300)}deg)`,opacity:0}],{duration:rnd(800,1300),easing:'ease-out'}); setTimeout(()=>l.remove(),1300); } }
