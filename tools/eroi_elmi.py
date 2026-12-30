@@ -167,6 +167,35 @@ for body, dw in v['def'].items():
             seed = g
         draw = (dilate(seed.astype(np.float32), 6) > 0) & diff
         if not isf: draw &= ~((keymask(Ha, 270, 345) > 0) & ~(dilate(hair, 4) > 0))  # ciocche finite fuori dalla testa originale
+        if not isf:
+            # il viso intero viene dal disegno con l'elmo: prima restavano solo i pezzetti "diversi", e sul disegno di base
+            # spuntavano ciocche sul viso, sopracciglia doppie e graffi. Pelle = colore del viso del disegno di base.
+            hB, sB, vB = hsv(B); ref = face & (B[..., 3] > 200) & (hair == 0) & (sB > .15) & (sB < .7) & (vB > .35) & ((hB < 60) | (hB > 330))
+            if ref.sum() > 500:
+                pelle = np.median(B[ref][:, :3], 0)
+                sk = face & (Ha[..., 3] > 128) & (keymask(Ha, 270, 345) == 0) & (np.abs(Ha[..., :3] - pelle).max(-1) < 55)
+                fy0, fy1 = np.where(face.any(1))[0][[0, -1]]; fx0, fx1 = np.where(face.any(0))[0][[0, -1]]
+                sub = sk[fy0:fy1 + 1, fx0:fx1 + 1]; lab = np.zeros(sub.shape, np.int32); sizes = [0]; hh_, ww_ = sub.shape
+                def riempi(src, y, x, k):
+                    st = [(y, x)]; lab[y, x] = k; n = 0
+                    while st:
+                        cy_, cx_ = st.pop(); n += 1
+                        for qy, qx in ((cy_ + 1, cx_), (cy_ - 1, cx_), (cy_, cx_ + 1), (cy_, cx_ - 1)):
+                            if 0 <= qy < hh_ and 0 <= qx < ww_ and src[qy, qx] and not lab[qy, qx]: lab[qy, qx] = k; st.append((qy, qx))
+                    return n
+                for (py, px) in zip(*np.where(sub)):
+                    if not lab[py, px]: sizes.append(riempi(sub, py, px, len(sizes)))
+                if max(sizes) > 2000:
+                    F = np.isin(lab, [k for k, n in enumerate(sizes) if n > .15 * max(sizes)])
+                    # un sopracciglio che tocca i capelli apriva il viso verso l'esterno e l'occhio restava fuori: prima si chiudono le fessure
+                    Fd = dilate(F.astype(np.float32), 14); F = F | ((1 - dilate(1 - Fd, 14)) > 0)
+                    # occhi, sopracciglia e bocca: i buchi chiusi dentro la pelle fanno parte del viso
+                    lab[:] = 0; fuori = ~F; edge = np.zeros_like(F); edge[0, :] = edge[-1, :] = edge[:, 0] = edge[:, -1] = True
+                    for (py, px) in zip(*np.where(fuori & edge)):
+                        if not lab[py, px]: riempi(fuori, py, px, 1)
+                    F = F | (fuori & (lab == 0))
+                    Ff = np.zeros((Z, Z), bool); Ff[fy0:fy1 + 1, fx0:fx1 + 1] = F
+                    draw = draw | (Ff & (Ha[..., 3] > 128))
         # capelli del corpo base spariti (dove ora c'è vuoto) o coperti dall'elmo
         near = dilate(hair, 8) > 0
         gone = near & box & (((B[..., 3] > 60) & (Ha[..., 3] < 90)) | ((hair > 0) & (keymask(Ha, 270, 345) == 0) & (dilate(draw.astype(np.float32), 6) > 0)))
