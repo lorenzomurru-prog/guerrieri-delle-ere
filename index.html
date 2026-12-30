@@ -461,6 +461,7 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .tz-txt em{font-style:normal;font-size:12px;font-weight:800;color:#7fffb0}
 .tz-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff9;font-size:16px;cursor:pointer}
 .smear{position:absolute;width:150px;height:150px;border-radius:50%;border-top:9px solid var(--c);border-right:4px solid transparent;transform-origin:50% 50%;z-index:4;pointer-events:none;filter:drop-shadow(0 0 8px var(--c)) drop-shadow(0 0 2px #fff)}
+.frostfx{position:absolute;left:50%;top:48%;width:150%;aspect-ratio:1;border-radius:50%;z-index:6;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,#ffffffd0 0,#bfe9ffa0 35%,#7fc8ff40 58%,transparent 70%)}
 .pshield{position:absolute;left:50%;top:22%;font-size:96px;z-index:7;pointer-events:none;transform:translateX(-50%);animation:pshIn .5s ease-out forwards;filter:drop-shadow(0 0 12px #bfe6ff)}
 .pdome{position:absolute;left:50%;bottom:-6%;width:160%;max-width:none;transform:translateX(-50%);z-index:3;pointer-events:none;filter:brightness(1.5) drop-shadow(0 0 10px #7fd8ff)}.pdome.perf{filter:brightness(1.9) hue-rotate(-140deg) saturate(1.6) drop-shadow(0 0 18px #ffe58a)}
 .pshield.perf{filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 40px #7fffb0)}
@@ -4393,7 +4394,7 @@ async function performAction(actor,m,mult,block){
     if(t.hp<=0&&t===act(t.side)){ setTimeout(()=>koFly(t),420); setTimeout(()=>vox(t,'ko'),120); vfxPop('ko_burst',t,220,700); efk(t.boss?'bossko':'ko',t,{k:t.boss?2.4:1.6}); if(actor&&actor.hp>0&&actor===act(actor.side))setTimeout(()=>emote(actor,'cheer'),900); buzz(t.side==='E'?[40,30,90]:[90,40,60]); const fd=document.querySelector('.field2'); if(fd){ fd.classList.remove('kopulse'); void fd.offsetWidth; fd.classList.add('kopulse'); setTimeout(()=>fd.classList.remove('kopulse'),600); } }
     sfxHit(actor,mm>=1.5); if(t.hp<=0)setTimeout(()=>sfx('ko'),250);
     if(t.side==='A')buzz(mm>=1.3?[60,40,90]:50); else if(r.mult>=1.5)buzz(30);
-    hitFx(t,r.mult,r.eff); if(t===act(t.side)){ weaponFx(actor,t,mm,mi); if(t.hp>0&&Math.random()<.75)setTimeout(()=>vox(t,'hurt'),60); } if(t===act(t.side)&&(mi>0||mm>=1.5))groundMark(t,actor.d.type,mi===2||mm>=1.5); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
+    hitFx(t,r.mult,r.eff); if(t===act(t.side)){ weaponFx(actor,t,mm,mi); legHit(actor,t); if(t.hp>0&&Math.random()<.75)setTimeout(()=>vox(t,'hurt'),60); } if(t===act(t.side)&&(mi>0||mm>=1.5))groundMark(t,actor.d.type,mi===2||mm>=1.5); if(t===act(t.side)&&(mm>=1.5||B.ultHit)){ impactFrame(actor.d.type,B.ultHit); B.ultHit=false; }
     if(t===act(t.side))dmgNum(t,r.dmg,actor.d.type,r.mult>=1.5,r.eff); else floatTxt(t,'-'+r.dmg,'#fff','');
     refresh();
     return r.dmg;
@@ -5328,7 +5329,7 @@ function defHold(actor){
   return new Promise(res=>{
     const col=TYPES[actor.d.type].color;
     const g=defBase('def-hd','🛡️ REGGI L\'URTO!','Tieni premuto quando l\'onda sta per colpire, non mollare!',
-      `<div class="hd-lane"><div class="hd-shield">${defMe(actor)}<img class="dfdome" src="assets/vfx/fx2_cupola.webp" alt=""></div><div class="hd-wave" style="--c:${col}"></div></div><div class="hd-hold">TIENI PREMUTO</div>`);
+      `<div class="hd-lane"><div class="hd-shield">${defMe(actor)}<img class="dfdome" src="assets/vfx/fx2_cupola.webp" alt="" style="filter:hue-rotate(${DOME_H[(act('A')||actor).d.type]||0}deg) saturate(1.3)"></div><div class="hd-wave" style="--c:${col}"></div></div><div class="hd-hold">TIENI PREMUTO</div>`);
     const wave=g.ov.querySelector('.hd-wave'), lane=g.ov.querySelector('.hd-lane'), lbl=g.ov.querySelector('.hd-hold');
     const dur=rnd(1500,2100), t0=performance.now()+300, T=t0+dur; let holdAt=0, holding=false;
     const loop=()=>{ if(g.isClosed())return; const k=Math.max(0,(performance.now()-t0)/dur); wave.style.left=(100-Math.min(1,k)*88)+'%';
@@ -5365,7 +5366,7 @@ function finalBlow(t){
   const f=fieldEl(); if(!f)return; const keep=SPEED; SPEED=.32; f.classList.add('finale'); camera(t,1.3);
   if(!LITE()){ const lb=document.createElement('div'); lb.className='letterbox'; f.appendChild(lb); setTimeout(()=>{lb.classList.add('out'); setTimeout(()=>lb.remove(),400);},1500);
     const p=fxPoint(t,.5), sl=document.createElement('div'); sl.className='speedlines'; sl.style.setProperty('--x',p.x+'px'); sl.style.setProperty('--y',p.y+'px'); sl.style.setProperty('--c','#fff27a'); f.appendChild(sl);
-    setTimeout(()=>{sl.classList.add('out'); setTimeout(()=>sl.remove(),400);},900); flash('#fff',380); }
+    setTimeout(()=>{sl.classList.add('out'); setTimeout(()=>sl.remove(),400);},900); flash('#fff',380); arenaDim(); shockwave(t); setTimeout(()=>shockwave(t),180); }
   setTimeout(()=>{ banner('K.O.!','#fff27a'); sfx('crit'); },250);
   setTimeout(()=>{ f.classList.remove('finale'); SPEED=keep; },1500);
 }
@@ -5392,10 +5393,26 @@ function shout(f,txt){ const q=txt||QUOTES[f.id], host=el(f); if(!q||!host)retur
 
 // ===================== PIÙ MOVIMENTO: scie, impatti, parate visibili, telecamera =====================
 // scia luminosa dell'arma durante il fendente
+// arma speciale dell'eroe: colori della sua scia e del suo colpo (fulmine, fuoco, ghiaccio, oro)
+const LEGFX={bolt:{c:'#ffe25a',k:'#ffffff'},fire:{c:'#ff7a1a',k:'#ffe8a0'},ice:{c:'#bfe9ff',k:'#ffffff'},gold:{c:'#ffc83a',k:'#fff6c8'}};
+const heroLeg=f=>f&&f.id===HERO_ID&&f.side==='A'&&typeof S!=='undefined'&&S&&S.hero?heroEff(S.hero).slice(4):'';
+// il nemico colpito dall'arma speciale: saette, scoppi di fuoco, brina o scintille d'oro
+function legHit(actor,t){ const lg=heroLeg(actor); if(!lg||!B||!LEGFX[lg])return; const now=performance.now(); if(now-(t._lfx||0)<200)return; t._lfx=now;
+  const L=LEGFX[lg], q=fxPoint(t,.5); if(!q.h)return;
+  if(lg==='bolt')efk('critB',t,{k:1.5,solid:true,delay:40}); else if(lg==='fire')efk('scoppi',t,{k:1.7,solid:true,delay:40}); else if(lg==='gold')efk('oro',t,{ground:true,k:1.3,delay:40});
+  for(let i=0;i<14;i++)P({x:q.x+rnd(-q.w*.3,q.w*.3),y:q.y+rnd(-q.h*.3,q.h*.3),vx:rnd(-120,120),vy:lg==='ice'?rnd(20,160):rnd(-200,-40),color:L.c,core:L.k,size:rnd(4,9),max:rnd(.4,.8),grav:lg==='ice'?300:0});
+  if(lg==='ice'&&!LITE()){ const host=el(t); if(!host)return; const d=document.createElement('div'); d.className='frostfx'; host.appendChild(d);
+    d.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{opacity:1,offset:.2},{transform:'translate(-50%,-50%) scale(1.25)',opacity:0}],{duration:560,easing:'ease-out'}); setTimeout(()=>d.remove(),580); } }
 function smear(actor,dx,i=0){
   if(LITE())return;
   const ar=document.querySelector('.arena'), b=bodyOf(actor); if(!ar||!b)return;
-  const r=b.getBoundingClientRect(), a=ar.getBoundingClientRect(), s=actor.side==='A'?1:-1, col=TYPES[actor.d.type].color;
+  const lg=heroLeg(actor), LG=LEGFX[lg];
+  const r=b.getBoundingClientRect(), a=ar.getBoundingClientRect(), s=actor.side==='A'?1:-1, col=LG?LG.c:TYPES[actor.d.type].color;
+  if(LG){ // scia dell'arma speciale: un secondo arco più largo e una pioggia di scintille del suo colore
+    setTimeout(()=>{ const d2=document.createElement('div'); d2.className='smear leg'; d2.style.setProperty('--c',LG.k);
+      Object.assign(d2.style,{left:(r.left-a.left+r.width*(s>0?.62:.38))+'px',top:(r.top-a.top+r.height*.18)+'px'}); ar.appendChild(d2); const up2=i%2?-1:1;
+      d2.animate([{transform:`translate(-50%,0) scale(${s>0?1.35:-1.35},1.35) rotate(${-80*up2}deg)`,opacity:0},{opacity:.9,offset:.3},{transform:`translate(-50%,0) scale(${s>0?1.35:-1.35},1.35) rotate(${60*up2}deg)`,opacity:0}],{duration:300,easing:'ease-out'}); setTimeout(()=>d2.remove(),320); },40);
+    emitter(280,()=>{ const q=fxPoint(actor,.45); if(!q.h)return; for(let n=0;n<3;n++)P({x:q.x+s*q.w*rnd(.2,.6),y:q.y+rnd(-q.h*.35,q.h*.25),vx:s*rnd(40,220),vy:lg==='fire'?rnd(-160,-30):rnd(-90,90),color:LG.c,core:LG.k,size:rnd(4,9),max:rnd(.3,.55)}); }); }
   const d=document.createElement('div'); d.className='smear'; d.style.setProperty('--c',col);
   Object.assign(d.style,{left:(r.left-a.left+r.width*(s>0?.62:.38))+'px',top:(r.top-a.top+r.height*.18)+'px'});
   ar.appendChild(d); const flip=s>0?1:-1, up=i%2?-1:1;
@@ -5407,10 +5424,13 @@ function shakeField(power=1){
   const f=fieldEl(); if(!f)return; if(power>=1.8)birds(); const a=Math.min(12,3+power*4);
   f.animate([{transform:'none'},{transform:`translate(${-a}px,${a*.4}px)`},{transform:`translate(${a*.8}px,${-a*.3}px)`},{transform:`translate(${-a*.4}px,0)`},{transform:'none'}],{duration:200,composite:'add'});
 }
+// la cupola (azzurra in origine) prende il colore dell'elemento di chi para; la parata perfetta è più luminosa, con alone bianco
+const DOME_H={WATER:25,FIRE:200,AIR:-40,BOLT:-128};
+const domeTint=(ty,perf)=>`brightness(${perf?2:1.5}) hue-rotate(${DOME_H[ty]||0}deg) saturate(1.4) drop-shadow(0 0 ${perf?20:10}px ${perf?'#ffffff':(TYPES[ty]||{}).color||'#7fd8ff'})`;
 // parata visibile: lo scudo si alza davvero davanti al guerriero, chi attacca rimbalza indietro
 async function guardAnim(t,attacker,perfect){
   const host=el(t), b=bodyOf(t); if(!host||!b)return; const dir=t.side==='A'?-1:1;
-  const sh=document.createElement('img'); sh.className='pdome'+(perfect?' perf':''); sh.alt=''; sh.src='assets/vfx/fx2_efk_cupola.webp?v='+(++vfxN); b.appendChild(sh); setTimeout(()=>sh.remove(),620);
+  const sh=document.createElement('img'); sh.className='pdome'+(perfect?' perf':''); sh.alt=''; sh.src='assets/vfx/fx2_efk_cupola.webp?v='+(++vfxN); sh.style.filter=domeTint(t.d.type,perfect); b.appendChild(sh); setTimeout(()=>sh.remove(),620);
   elemSparks(t,attacker.d.type); sfxShield(attacker,perfect); if(perfect)sfx('perfect'); shakeField(.4);
   if(perfect){ const keep=SPEED; SPEED=.4; banner('CLANG!','#e8f4ff'); setTimeout(()=>{SPEED=keep;},380); }
   const ab=bodyOf(attacker); if(ab&&attacker===act(attacker.side)){ const s=attacker.side==='A'?1:-1; ab.animate([{transform:'translateX(0)'},{transform:`translateX(${-s*(perfect?60:30)}px) rotate(${-s*6}deg)`,offset:.35},{transform:'translateX(0)'}],{duration:320,composite:'add',easing:'ease-out'}); }
