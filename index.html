@@ -3171,6 +3171,10 @@ function ensureProgress(){
 }
 ensureProgress();
 const totalStars=()=>Object.values(S.stars||{}).reduce((a,b)=>a+b,0);
+// conteggi che durano per sempre (le missioni del giorno si azzerano): KO, mosse ★★, capsule, On Fire, scudi doppi…
+const storTot=()=>{ try{ return STORICHE.length; }catch(e){ return 10; } };
+const TOT=k=>(S.tot&&S.tot[k])||0;
+function totEv(k,n=1){ if(window.SIM_PROVA||typeof S==='undefined'||(typeof B!=='undefined'&&B&&B.pvp))return; S.tot=S.tot||{}; S.tot[k]=(S.tot[k]||0)+n; }
 const maxLvl=()=>Math.max(...Object.values(S.owned).map(o=>o.lvl));
 const ACH=[
   {id:'win3',ic:'⚔️',t:'Vinci 3 battaglie',p:()=>[S.stats.wins,3],r:80},
@@ -3190,12 +3194,46 @@ const ACH=[
   {id:'medusa',ic:'🐍',t:'Sconfiggi Medusa',p:()=>[Math.min(S.cleared,40),40],r:500},
   {id:'minotauro',ic:'🐂',t:'Esci dal labirinto: sconfiggi il Minotauro',p:()=>[Math.min(S.cleared,45),45],r:900},
   {id:'quiz10',ic:'❓',t:'Rispondi giusto a 10 domande del quiz',p:()=>[S.quizTot||0,10],r:200},
+  // --- obiettivi aggiunti il 31/12: traguardi più lunghi e le novità (On Fire, scudo doppio, storiche, torneo) ---
+  {id:'win25',ic:'⚔️',t:'Vinci 25 battaglie',p:()=>[S.stats.wins,25],r:400},
+  {id:'win50',ic:'🏆',t:'Vinci 50 battaglie',p:()=>[S.stats.wins,50],r:700},
+  {id:'win100',ic:'🏆',t:'Vinci 100 battaglie',p:()=>[S.stats.wins,100],r:1200},
+  {id:'boss5',ic:'👑',t:'Sconfiggi 5 boss',p:()=>[S.stats.bosses,5],r:400},
+  {id:'boss15',ic:'👑',t:'Sconfiggi 15 boss',p:()=>[S.stats.bosses,15],r:900},
+  {id:'perf25',ic:'🛡️',t:'Fai 25 parate perfette',p:()=>[S.stats.perfects,25],r:300},
+  {id:'perf100',ic:'🛡️',t:'Fai 100 parate perfette',p:()=>[S.stats.perfects,100],r:800},
+  {id:'crit50',ic:'💥',t:'Metti a segno 50 colpi critici',p:()=>[S.stats.crits,50],r:300},
+  {id:'crit200',ic:'💥',t:'Metti a segno 200 colpi critici',p:()=>[S.stats.crits,200],r:800},
+  {id:'fire1',ic:'☄️',t:'Vai On Fire per la prima volta',p:()=>[TOT('fire'),1],r:150},
+  {id:'fire10',ic:'☄️',t:'Vai On Fire 10 volte',p:()=>[TOT('fire'),10],r:500},
+  {id:'shield2',ic:'🛡️',t:'Alza 5 scudi doppi',p:()=>[TOT('shield2'),5],r:300},
+  {id:'ko50',ic:'💫',t:'Manda KO 50 nemici',p:()=>[TOT('ko'),50],r:300},
+  {id:'ko200',ic:'💫',t:'Manda KO 200 nemici',p:()=>[TOT('ko'),200],r:800},
+  {id:'ult20',ic:'✨',t:'Usa 20 mosse ★★',p:()=>[TOT('ult'),20],r:300},
+  {id:'cap10',ic:'🎁',t:'Apri 10 capsule',p:()=>[TOT('cap'),10],r:300},
+  {id:'coll20',ic:'📚',t:'Colleziona 20 guerrieri',p:()=>[Object.keys(S.owned).length,20],r:250},
+  {id:'coll50',ic:'📚',t:'Colleziona 50 guerrieri',p:()=>[Object.keys(S.owned).length,50],r:600},
+  {id:'coll80',ic:'📜',t:'Colleziona 80 guerrieri',p:()=>[Object.keys(S.owned).length,80],r:1200},
+  {id:'lv10',ic:'⭐',t:'Porta un guerriero al livello 10',p:()=>[maxLvl(),10],r:300},
+  {id:'lv20',ic:'⭐',t:'Porta un guerriero al livello 20',p:()=>[maxLvl(),20],r:700},
+  {id:'grade3',ic:'🧩',t:'Promuovi un guerriero al grado 3',p:()=>[Math.max(...Object.values(S.owned).map(o=>o.grade||1)),3],r:400},
+  {id:'grade5',ic:'🧩',t:'Promuovi un guerriero al grado massimo',p:()=>[Math.max(...Object.values(S.owned).map(o=>o.grade||1)),MAX_GRADE],r:1000},
+  {id:'stars50',ic:'🌟',t:'Ottieni 50 stelle',p:()=>[totalStars(),50],r:500},
+  {id:'stars100',ic:'🌟',t:'Ottieni 100 stelle',p:()=>[totalStars(),100],r:1000},
+  {id:'all3x20',ic:'✨',t:'Ottieni 3 stelle in 20 battaglie',p:()=>[Object.values(S.stars).filter(v=>v>=3).length,20],r:600},
+  {id:'hard5',ic:'🔥',t:'Vinci 5 battaglie in modalità difficile',p:()=>[Object.keys(S.hstars||{}).length,5],r:500},
+  {id:'stor3',ic:'🏛️',t:'Vinci 3 battaglie storiche',p:()=>[Object.keys(S.stor||{}).length,3],r:300},
+  {id:'storAll',ic:'🏛️',t:'Vinci tutte le battaglie storiche',p:()=>[Object.keys(S.stor||{}).length,storTot()],r:1000},
+  {id:'daily5',ic:'📅',t:'Vinci 5 sfide del giorno',p:()=>[TOT('daily'),5],r:400},
+  {id:'duel20',ic:'⚡',t:'Supera 20 piani del Torneo infinito',p:()=>[TOT('duel'),20],r:400},
+  {id:'quiz50',ic:'❓',t:'Rispondi giusto a 50 domande del quiz',p:()=>[S.quizTot||0,50],r:500},
+  {id:'tutto',ic:'🗺️',t:'Completa tutte le 50 battaglie della storia',p:()=>[Math.min(S.cleared,50),50],r:1500},
 ];
 ACH.forEach(x=>x.r=pay(x.r));
 const achReady=()=>ACH.filter(a=>!S.ach[a.id]&&a.p()[0]>=a.p()[1]).length;
 function achScreen(){
   screen(`${hdr('Obiettivi')}<div class="wrap"><div class="subt">Completa gli obiettivi e ritira le monete!</div><div class="achs">
-    ${ACH.map(a=>{const [v,m]=a.p(), done=v>=m, got=S.ach[a.id];
+    ${ACH.map((a,i)=>{const [v,m]=a.p(); return {a,i,k:S.ach[a.id]?2:v>=m?0:1,q:v/m};}).sort((x,y)=>x.k-y.k||(x.k===1?y.q-x.q:0)||x.i-y.i).map(({a})=>{const [v,m]=a.p(), done=v>=m, got=S.ach[a.id];
       return `<div class="ach ${got?'got':done?'ready':''}"><span class="aic">${a.ic}</span><div class="atx"><b>${a.t}</b>
         <div class="abar"><div style="width:${Math.min(100,v/m*100)}%"></div></div><small>${Math.min(v,m)} / ${m}</small></div>
         ${got?'<span class="adone">✓ Ritirato</span>':`<button class="btn small ${done?'gold':'ghost'}" ${done?'':'disabled'} onclick="claimAch('${a.id}')">● ${a.r}</button>`}</div>`;}).join('')}
@@ -5422,7 +5460,7 @@ function legHit(actor,t){ const lg=heroLeg(actor); if(!lg||!B||!LEGFX[lg])return
 // ON FIRE: due attacchi perfetti di fila accendono il guerriero (+20% ai colpi) finché continua a fare perfetto. Il nemico si accende se il giocatore sbaglia due difese di fila
 // e si spegne alla prima difesa riuscita. Spento nei boss 5 e 30, per non cambiarne la difficoltà
 const fireOK=()=>!!B&&!(B.boss&&!B.mode&&(B.n===5||B.n===30));
-function fireOn(f){ if(!f||f.onFire||f.hp<=0||!fireOK())return; f.onFire=true; refresh(); banner('☄️ ON FIRE!','#ffb02a'); floatTxt(f,'+20% AI COLPI','#ffd24a','big'); sfx('charge'); buzz([30,20,60]);
+function fireOn(f){ if(!f||f.onFire||f.hp<=0||!fireOK())return; f.onFire=true; if(f.side==='A')totEv('fire'); refresh(); banner('☄️ ON FIRE!','#ffb02a'); floatTxt(f,'+20% AI COLPI','#ffd24a','big'); sfx('charge'); buzz([30,20,60]);
   if(f===act(f.side)){ powerUp(f,'#ff8a2a'); efk('scoppi',f,{k:1.6}); } fireLoop(); }
 function fireOff(f,why){ if(!f)return; f.pf=0; if(!f.onFire)return; f.onFire=false; if(why&&f.hp>0)floatTxt(f,why,'#c8c8d8',''); refresh(); }
 // conta i perfetti di fila: ok=true allunga la serie, false la spezza
@@ -5432,7 +5470,7 @@ function fireLoop(){ if(fireLoop.t)return; fireLoop.t=setInterval(()=>{ const L=
   L.forEach(f=>{ const q=fxPoint(f,.5); if(!q.h)return; for(let i=0;i<2;i++)P({x:q.x+rnd(-q.w*.35,q.w*.35),y:q.bottom-rnd(4,q.h*.5),vx:rnd(-20,20),vy:-rnd(70,170),color:pick(['#ffd24a','#ff8a2a','#ff5a1a']),core:'#fff6c8',size:rnd(4,8),max:rnd(.5,.9)}); }); },130); }
 // scudo della mossa difensiva: con il tempismo perfetto regge due colpi (il secondo protegge meno). Nei boss 5 e 30 resta a un colpo, per non cambiarne la difficoltà
 function raiseShield(actor,mult){ const two=mult>=1.5&&!(B&&B.boss&&!B.mode&&(B.n===5||B.n===30));
-  actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; actor.shieldN=two?2:1; floatTxt(actor,two?'🛡️ SCUDO DOPPIO':'🛡️ SCUDO','#7fd8ff','big'); refresh(); shieldUpFx(actor,two); }
+  actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; actor.shieldN=two?2:1; if(two&&actor.side==='A')totEv('shield2'); floatTxt(actor,two?'🛡️ SCUDO DOPPIO':'🛡️ SCUDO','#7fd8ff','big'); refresh(); shieldUpFx(actor,two); }
 // lo scudo si alza: cupola che si gonfia, anelli e scintille del colore dell'elemento
 function shieldUpFx(f,two){ if(!B||f!==act(f.side))return; const E=f.d.type, col=TYPES[E].color, host=el(f), q=fxPoint(f,.5); if(!host||!q.h)return;
   efk('scudo',f,{k:two?2.1:1.8}); const d=host.querySelector('.sdome'); if(d)d.animate([{scale:'.3',opacity:0},{scale:'1.18',opacity:1,offset:.45},{scale:'1',opacity:.6}],{duration:520,easing:'ease-out'});
@@ -6921,7 +6959,7 @@ const missDone=id=>missProg(id)>=missDef(id).g;
 const missReady=()=>{ if(typeof S==='undefined'||!S.stats)return 0; const M=ensureMissions(); return M.ids.filter(id=>missDone(id)&&!M.got[id]).length+(M.ids.every(id=>M.got[id])&&!M.all?1:0); };
 function missionCheck(){ if(window.SIM_PROVA)return; const M=ensureMissions(); M.told=M.told||{};
   M.ids.forEach(id=>{ if(missDone(id)&&!M.told[id]){ M.told[id]=1; setTimeout(()=>banner2('✅ Missione completata: '+missDef(id).t(M)),1200); } }); save(); }
-function missionEv(k,n=1){ if(window.SIM_PROVA||typeof S==='undefined'||!S.stats||(B&&B.pvp))return; const M=ensureMissions(); M.ev[k]=(M.ev[k]||0)+n; missionCheck(); }
+function missionEv(k,n=1){ if(window.SIM_PROVA||typeof S==='undefined'||!S.stats||(B&&B.pvp))return; totEv(k,n); const M=ensureMissions(); M.ev[k]=(M.ev[k]||0)+n; missionCheck(); }
 function missionWin(){ if(window.SIM_PROVA||!B||B.pvp)return; const M=ensureMissions();
   missionEv('win'); if(B.allies.some(f=>f.d.type===M.el))missionEv('winEl'); if(synOf('A').list.length)missionEv('coll'); }
 function missScreen(){
