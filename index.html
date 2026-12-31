@@ -318,9 +318,10 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa.raging .wimg{filter:drop-shadow(0 0 10px #ff2a2a) drop-shadow(0 0 22px #ff0000aa);animation-duration:.8s}
 .fa.burning::before{content:"🔥";position:absolute;left:42%;bottom:40px;font-size:30px;z-index:4;animation:flick .5s infinite alternate}
 @keyframes flick{to{transform:translateY(-10px) scale(1.2);opacity:.6}}
-.fa.shielded .body::after{content:"";position:absolute;left:-6%;right:-6%;top:-4%;bottom:-6px;border-radius:48% 48% 42% 42%;
-  border:3px solid #9fe6ffcc;background:radial-gradient(ellipse,#7fd8ff10 50%,#7fd8ff55 100%);box-shadow:0 0 22px #7fd8ff99,inset 0 0 22px #7fd8ff88;animation:bubble 1.4s ease-in-out infinite}
-@keyframes bubble{50%{transform:scale(1.03);opacity:.75}}
+.sdome{position:absolute;left:50%;bottom:-6%;width:150%;max-width:none;translate:-50% 0;z-index:3;pointer-events:none;opacity:.45;animation:sdome 2.4s ease-in-out infinite;transition:opacity .3s}
+.sdome.two{opacity:.62}
+@keyframes sdome{50%{scale:1.035;opacity:.34}}
+.sdome.two{animation-name:sdome2}@keyframes sdome2{50%{scale:1.035;opacity:.5}}
 .fa.ko .body{animation:ko .9s forwards}
 @keyframes ko{30%{transform:translateY(-20px) rotate(4deg)}to{transform:translateY(40px) rotate(-10deg);opacity:.2;filter:grayscale(1)}}
 .enter{animation:enter .45s cubic-bezier(.3,1.5,.5,1)}
@@ -2423,7 +2424,7 @@ const POSES=Object.fromEntries([...ROSTER,...MONSTERS].filter(d=>!d.emo).map(d=>
 const POSE=new Set(Object.keys(POSES));
 const battleImg=d=>POSES[d.id]?['idle','idle2','idle3','attack','jump','hurt','cast'].map(p=>`<img class="wimg pz ${p==='idle'?'on':''}" data-p="${p}" src="assets/pose/${d.art||d.id}_${p}.webp" alt="${d.name}" draggable="false" ${p.startsWith('idle')&&p!=='idle'?'onerror="this.remove()"':''}>`).join('')+sprHtml(d).replace('<div class="spr">',`<div class="spr" data-id="${d.art||d.id}">`):POSE.has(d.id)?`<img class="wimg" src="assets/pose/${d.id}.webp" alt="${d.name}" draggable="false">`:warriorImg(d);
 const ARENAS=['altopiano2','fiume','neve','autunno']; // arene nella natura, a rotazione
-const KIND_TXT={dmg:'Colpo',all:'Colpisce anche la panchina',heal:'Cura la squadra',stun:'Stordisce',drain:'Ruba vita',combo:'3 colpi rapidi',burn:'Brucia per 3 turni',shield:'Scudo sul prossimo colpo',rage:'Furia: +40% attacco'};
+const KIND_TXT={dmg:'Colpo',all:'Colpisce anche la panchina',heal:'Cura la squadra',stun:'Stordisce',drain:'Ruba vita',combo:'3 colpi rapidi',burn:'Brucia per 3 turni',shield:'Scudo sul prossimo colpo (due se perfetta)',rage:'Furia: +40% attacco'};
 // precarica le immagini
 // caricamento furbo: subito solo quello che serve, il resto con calma quando il telefono è libero
 // i download di scorta aspettano che il video d'apertura sia finito, per non rubargli la rete
@@ -3804,7 +3805,7 @@ function refresh(){
     hud.querySelector('.hplag').style.width=p+'%';
     const gb=hud.querySelector('.gbar i'); if(gb){gb.style.width=(cur.broken>0?100:(cur.guard||0))+'%'; gb.parentNode.classList.toggle('broken',cur.broken>0);}
     hud.querySelector('.hpnum').textContent=`${Math.ceil(cur.hp)} / ${cur.maxHp}`;
-    hud.querySelector('.st').textContent=(cur.burn>0?'🔥':'')+(cur.shield?'🛡️':'')+(cur.rage>0?'💢':'')+(cur.stun>0?(cur.stone?'🗿':'💫'):'')+(cur.heads?' 🐍'+cur.heads:'')+(cur.tent?' 🦑'+cur.tent:'');
+    hud.querySelector('.st').textContent=(cur.burn>0?'🔥':'')+(cur.shield?(cur.shieldN>1?'🛡️🛡️':'🛡️'):'')+(cur.rage>0?'💢':'')+(cur.stun>0?(cur.stone?'🗿':'💫'):'')+(cur.heads?' 🐍'+cur.heads:'')+(cur.tent?' 🦑'+cur.tent:'');
     team.forEach(f=>{const e=document.getElementById('p'+f.uid); if(!e)return;
       const pf=Math.max(0,f.hp/f.maxHp*100);
       e.querySelector('.mini div').style.width=pf+'%';
@@ -3821,7 +3822,12 @@ function refresh(){
     slot.classList.toggle('boss',cur.boss); slot.classList.toggle('giant',!!cur.d.monster||cur.giant>0); slot.classList.toggle('stone',!!cur.stone&&cur.stun>0);
     slot.classList.toggle('ko',cur.hp<=0);
     slot.classList.toggle('burning',cur.burn>0&&cur.hp>0);
-    slot.classList.toggle('shielded',!!cur.shield&&cur.hp>0);
+    slot.classList.toggle('shielded',!!cur.shield&&cur.hp>0); if(!cur.shield)cur.shieldN=0;
+    { const bd=slot.querySelector('.body'), on=!!cur.shield&&cur.hp>0; let sd=slot.querySelector('.sdome'); // cupola leggera che resta sul guerriero finché ha lo scudo
+      if(on&&bd){ if(!sd||sd.parentNode!==bd){ sd?.remove(); sd=document.createElement('img'); sd.className='sdome'; sd.alt=''; sd.src='assets/vfx/fx2_cupola.webp'; bd.appendChild(sd); }
+        sd.style.filter=`hue-rotate(${DOME_H[cur.d.type]||0}deg) saturate(1.3) drop-shadow(0 0 8px ${TYPES[cur.d.type].color})`; sd.classList.toggle('two',cur.shieldN>1);
+        const im=bd.querySelector('.flip .wimg.on')||bd.querySelector('.flip .wimg')||bd.querySelector('img:not(.sdome):not(.pdome)'), br=bd.getBoundingClientRect(), ir=im&&im.getBoundingClientRect(); // la cupola segue la figura, non il riquadro
+        if(ir&&ir.width&&br.width){ sd.style.left=(ir.left+ir.width/2-br.left)+'px'; sd.style.width=Math.min(ir.width*1.45,ir.height*1.25)+'px'; sd.style.height=ir.height*1.12+'px'; sd.style.bottom=(br.bottom-ir.bottom-ir.height*.05)+'px'; } } else if(sd)sd.remove(); }
     slot.classList.toggle('raging',cur.rage>0&&cur.hp>0);
     slot.classList.toggle('enraged',!!cur.enraged&&cur.hp>0);
   }
@@ -4385,7 +4391,7 @@ async function performAction(actor,m,mult,block){
     if(r.reflect){ floatTxt(t,'RIFLESSO!','#cfe8ff','big'); if(actor===act(actor.side))impact(actor,1.5); else shake(actor); sfx('crit');
       floatTxt(actor,'-'+r.dmg,'#ffd84a',actor===act(actor.side)?'crit':''); refresh(); return 0; }
     const mm=r.mult*mod;
-    if(t===act(t.side)){ if(hadSh)efk('scudo',t,{k:1.7}); else if(BEATS[actor.d.type]===t.d.type&&r.dmg>0)efk('vantaggio',t,{k:1.7}); }
+    if(t===act(t.side)){ if(hadSh){efk('scudo',t,{k:1.7}); shieldHitFx(t,!!t.shield);} else if(BEATS[actor.d.type]===t.d.type&&r.dmg>0)efk('vantaggio',t,{k:1.7}); }
     if(r.broke)showGuardBreak(t);
     if(t.hp<=0&&!alive(t.side==='A'?B.allies:B.enemies).length)finalBlow(t);
     if(r.phase)setTimeout(()=>{banner('👑 SECONDA FASE!','#ff6a5a'); floatTxt(t,'FURIOSO!','#ff4a4a','big'); sfx('crit'); if(t===act(t.side)){ powerUp(t,'#ff3a3a'); efk('fase2',t,{k:2.3}); efk('viola',t,{ground:true,k:2.2}); } refresh();},500);
@@ -4417,7 +4423,7 @@ async function performAction(actor,m,mult,block){
     apply:()=>{
       if(m.k==='all'){hitOne(target,1.5); alive(foes).filter(f=>f!==target).forEach(f=>hitOne(f,.5));}
       else if(m.k==='heal'){sfx('heal'); alive(friends).forEach(f=>{ if(f===act(f.side)){ vfxPop('heal_burst',f,170,800); efk('cura',f,{k:1.6,ry:.9}); efk('pioggia',f,{ground:true,k:1.8}); } });const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
-      else if(m.k==='shield'){actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; floatTxt(actor,'🛡️ SCUDO','#7fd8ff','big'); vfxPop('shield_flash',actor,190,800);}
+      else if(m.k==='shield'){raiseShield(actor,mult); vfxPop('shield_flash',actor,190,800);}
       else if(m.k==='rage'){actor.rage=mult>=1.5?5:4; floatTxt(actor,'💢 FURIA!','#ff4a4a','big'); efk('furia',actor,{k:1.8});}
       else if(m.k==='combo'){for(let i=0;i<3&&target.hp>0;i++)hitOne(target,B.comboHits?B.comboHits[i]:1);}
       else {const d=hitOne(target); extras(d);}
@@ -4435,7 +4441,7 @@ async function performAction(actor,m,mult,block){
     await powerUp(actor,{heal:'#3fd65a',shield:'#7fd8ff',rage:'#ff3a3a'}[m.k]);
     setPose(actor,'idle');
     if(m.k==='heal'){sfx('heal');const hb=hasP(actor,'hatshepsut')?1.2:1;alive(friends).forEach(f=>{const h=Math.round(effSpc(actor)*m.p*mult*hb);f.hp=Math.min(f.maxHp,f.hp+h);if(hb>1)f.burn=0;floatTxt(f,'+'+h,'#3fd65a','big');});}
-    else if(m.k==='shield'){actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; floatTxt(actor,'🛡️ SCUDO','#7fd8ff','big');}
+    else if(m.k==='shield'){raiseShield(actor,mult);}
     else {actor.rage=mult>=1.5?5:4; floatTxt(actor,'💢 FURIA!','#ff4a4a','big');}
   } else if(!['all','combo','heal','shield','rage'].includes(m.k)&&attackStyle(actor,mi,m)!=='sword'){
     await styledAttack(actor,target,m,mi,attackStyle(actor,mi,m),hitOne,extras,mult);
@@ -4827,7 +4833,7 @@ function resolveHit(actor,t,m,mult,block,mod=1,o={}){
     if(fr.length){const w=fr.reduce((a,b)=>b.hp/b.maxHp<a.hp/a.maxHp?b:a); w.hp=Math.min(w.maxHp,w.hp+Math.round(r.dmg*.2));}}
   if(hasP(actor,'saladino')&&r.dmg>0)actor.hp=Math.min(actor.maxHp,actor.hp+Math.round(r.dmg*.1));
   if(t.hp<=0){onAllyKO(t); if(hasP(actor,'cesare')){actor.nextCrit=true;r.cesare=true;} if(hasP(actor,'alboino')&&actor.hp>0){actor.hp=Math.min(actor.maxHp,actor.hp+Math.round(actor.maxHp*.25));r.tells.push([actor,'Re conquistatore']);}}
-  if(t.shield&&!o.sure)t.shield=0;
+  if(t.shield&&!o.sure){ if(t.shieldN>1){ t.shieldN--; t.shield=Math.min(.8,t.shield+.25); } else { t.shield=0; t.shieldN=0; } } // scudo doppio: regge un secondo colpo, ma più debole
   if(t.hp>0&&guardFromHit(actor,t,r,mod))r.broke=true;
   // seconda fase dei boss: a metà vita si infuriano (+20% danni), recuperano un po' e ricaricano tutte le mosse
   if(t.tent&&t.hp>0){ const nt=Math.max(1,Math.ceil(4*t.hp/t.maxHp)); if(nt<t.tent){t.tent=nt; r.tells.push([t,'Tentacolo spezzato!']);} }
@@ -5407,6 +5413,21 @@ function legHit(actor,t){ const lg=heroLeg(actor); if(!lg||!B||!LEGFX[lg])return
   for(let i=0;i<14;i++)P({x:q.x+rnd(-q.w*.3,q.w*.3),y:q.y+rnd(-q.h*.3,q.h*.3),vx:rnd(-120,120),vy:lg==='ice'?rnd(20,160):rnd(-200,-40),color:L.c,core:L.k,size:rnd(4,9),max:rnd(.4,.8),grav:lg==='ice'?300:0});
   if(lg==='ice'&&!LITE()){ const host=el(t); if(!host)return; const d=document.createElement('div'); d.className='frostfx'; host.appendChild(d);
     d.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{opacity:1,offset:.2},{transform:'translate(-50%,-50%) scale(1.25)',opacity:0}],{duration:560,easing:'ease-out'}); setTimeout(()=>d.remove(),580); } }
+// scudo della mossa difensiva: con il tempismo perfetto regge due colpi (il secondo protegge meno). Nei boss 5 e 30 resta a un colpo, per non cambiarne la difficoltà
+function raiseShield(actor,mult){ const two=mult>=1.5&&!(B&&B.boss&&!B.mode&&(B.n===5||B.n===30));
+  actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; actor.shieldN=two?2:1; floatTxt(actor,two?'🛡️ SCUDO DOPPIO':'🛡️ SCUDO','#7fd8ff','big'); refresh(); shieldUpFx(actor,two); }
+// lo scudo si alza: cupola che si gonfia, anelli e scintille del colore dell'elemento
+function shieldUpFx(f,two){ if(!B||f!==act(f.side))return; const E=f.d.type, col=TYPES[E].color, host=el(f), q=fxPoint(f,.5); if(!host||!q.h)return;
+  efk('scudo',f,{k:two?2.1:1.8}); const d=host.querySelector('.sdome'); if(d)d.animate([{scale:'.3',opacity:0},{scale:'1.18',opacity:1,offset:.45},{scale:'1',opacity:.6}],{duration:520,easing:'ease-out'});
+  for(let i=0;i<(two?26:16);i++){ const a=Math.random()*Math.PI*2, r=q.w*.55; P({x:q.x+Math.cos(a)*r,y:q.y+Math.sin(a)*q.h*.45,vx:Math.cos(a)*30,vy:-rnd(60,180),color:pc(E),core:'#ffffff',size:rnd(4,8),max:rnd(.5,.9)}); }
+  if(LITE())return; for(let i=0;i<(two?2:1);i++){ const r=document.createElement('div'); r.className='aura'; r.style.setProperty('--c',col); host.appendChild(r);
+    r.animate([{transform:'translateX(-50%) scale(.3)',opacity:.9},{transform:'translateX(-50%) scale(2.3)',opacity:0}],{duration:620,delay:i*160,easing:'ease-out'}); setTimeout(()=>r.remove(),700+i*160); } }
+// lo scudo prende un colpo: se regge ancora si incrina, altrimenti va in frantumi
+function shieldHitFx(t,left){ if(!B||t!==act(t.side))return; const E=t.d.type, q=fxPoint(t,.45); if(!q.h)return; sfx('block');
+  floatTxt(t,left?'🛡️ INCRINATO':'🛡️ IN FRANTUMI',left?'#bfe9ff':'#ffd9a0','');
+  const d=el(t)?.querySelector('.sdome'); if(d&&left)d.animate([{filter:d.style.filter+' brightness(3)',opacity:1,scale:'1.12'},{opacity:.4,scale:'1'}],{duration:380,easing:'ease-out'});
+  const n=left?10:26; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=rnd(90,left?200:320); P({x:q.x+Math.cos(a)*q.w*.4,y:q.y+Math.sin(a)*q.h*.35,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,color:Math.random()<.5?'#ffffff':pc(E),core:'#ffffff',size:rnd(4,left?7:10),max:rnd(.4,.9),grav:left?200:520}); }
+  if(!left&&!LITE())shockwave(t); }
 function smear(actor,dx,i=0){
   if(LITE())return;
   const ar=document.querySelector('.arena'), b=bodyOf(actor); if(!ar||!b)return;
