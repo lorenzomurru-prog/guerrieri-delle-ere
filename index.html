@@ -315,6 +315,8 @@ body{background:#0c0f2c !important;font-family:Nunito,"Arial Rounded MT Bold",sy
 .fa.enraged .wimg{filter:drop-shadow(0 0 10px #ff3a2a) drop-shadow(0 0 22px #ff3a2a88) saturate(1.2)}
 .fa.stunned::after{content:"💫";position:absolute;top:10px;left:45%;font-size:36px;animation:spin 1s linear infinite;z-index:4}
 .fa.burning .wimg{filter:drop-shadow(0 0 10px #ff6a00) drop-shadow(0 0 22px #ff3a00aa)}
+.fa.onfire .wimg{filter:drop-shadow(0 0 7px #ffd24a) drop-shadow(0 0 18px #ff7a00) drop-shadow(0 0 34px #ff4a0088);animation-duration:.9s}
+.fa.raging.onfire .wimg{filter:drop-shadow(0 0 7px #ffd24a) drop-shadow(0 0 18px #ff3a00) drop-shadow(0 0 30px #ff0000aa)}
 .fa.raging .wimg{filter:drop-shadow(0 0 10px #ff2a2a) drop-shadow(0 0 22px #ff0000aa);animation-duration:.8s}
 .fa.burning::before{content:"🔥";position:absolute;left:42%;bottom:40px;font-size:30px;z-index:4;animation:flick .5s infinite alternate}
 @keyframes flick{to{transform:translateY(-10px) scale(1.2);opacity:.6}}
@@ -3543,6 +3545,7 @@ function howTo(){
     ${gi('💭','Sopra al nemico vedi la sua <b>prossima mossa</b>. Se è <b style="color:#ff6a5a">potente</b> puoi stordirlo 💫, cambiare guerriero o prepararti a parare.')}
     ${gi('🗡️','Ogni mossa ha il suo minigioco: <b>spada</b> da fermare sul verde, <b>colpi a ritmo</b>, <b>carica</b> da rilasciare al momento giusto, <b>freccia</b> da seguire con il dito, <b>tocchi veloci</b> per le fiamme, <b>cuori</b> da raccogliere per curare.')}
     ${gi('🛡️','Anche la difesa cambia: <b>anello</b> da fermare sullo scudo, <b>3 parate a ritmo</b> contro le raffiche, <b>tieni premuto</b> contro le onde d\'urto, <b>scorri su o giù</b> per schivare frecce e proiettili.')}
+    ${gi('☄️','Due attacchi <b>perfetti</b> di fila ti mandano <b>On Fire</b>: +20% ai colpi finché continui a fare perfetto. Attento: se sbagli due difese di fila va On Fire il nemico, e si spegne appena ne pari una!')}
     ${gi('✨','Una parata o schivata <b>perfetta</b> ti regala un <b>contrattacco</b>. Contro una mossa potente il contrattacco è fortissimo!')}
     ${gi('⚔️','A volte le armi si incrociano: è lo <b>scontro di lame</b>, tocca più veloce che puoi per spingere via il nemico.')}
     ${gi('💥','I tuoi colpi migliori riempiono la barra arancione della <b>guardia</b> del nemico: quando è piena la guardia si rompe, il nemico salta il turno e subisce più danni.')}
@@ -3805,7 +3808,7 @@ function refresh(){
     hud.querySelector('.hplag').style.width=p+'%';
     const gb=hud.querySelector('.gbar i'); if(gb){gb.style.width=(cur.broken>0?100:(cur.guard||0))+'%'; gb.parentNode.classList.toggle('broken',cur.broken>0);}
     hud.querySelector('.hpnum').textContent=`${Math.ceil(cur.hp)} / ${cur.maxHp}`;
-    hud.querySelector('.st').textContent=(cur.burn>0?'🔥':'')+(cur.shield?(cur.shieldN>1?'🛡️🛡️':'🛡️'):'')+(cur.rage>0?'💢':'')+(cur.stun>0?(cur.stone?'🗿':'💫'):'')+(cur.heads?' 🐍'+cur.heads:'')+(cur.tent?' 🦑'+cur.tent:'');
+    hud.querySelector('.st').textContent=(cur.burn>0?'🔥':'')+(cur.shield?(cur.shieldN>1?'🛡️🛡️':'🛡️'):'')+(cur.rage>0?'💢':'')+(cur.onFire?'☄️':'')+(cur.stun>0?(cur.stone?'🗿':'💫'):'')+(cur.heads?' 🐍'+cur.heads:'')+(cur.tent?' 🦑'+cur.tent:'');
     team.forEach(f=>{const e=document.getElementById('p'+f.uid); if(!e)return;
       const pf=Math.max(0,f.hp/f.maxHp*100);
       e.querySelector('.mini div').style.width=pf+'%';
@@ -3828,7 +3831,7 @@ function refresh(){
         sd.style.filter=`hue-rotate(${DOME_H[cur.d.type]||0}deg) saturate(1.3) drop-shadow(0 0 8px ${TYPES[cur.d.type].color})`; sd.classList.toggle('two',cur.shieldN>1);
         const im=bd.querySelector('.flip .wimg.on')||bd.querySelector('.flip .wimg')||bd.querySelector('img:not(.sdome):not(.pdome)'), br=bd.getBoundingClientRect(), ir=im&&im.getBoundingClientRect(); // la cupola segue la figura, non il riquadro
         if(ir&&ir.width&&br.width){ sd.style.left=(ir.left+ir.width/2-br.left)+'px'; sd.style.width=Math.min(ir.width*1.45,ir.height*1.25)+'px'; sd.style.height=ir.height*1.12+'px'; sd.style.bottom=(br.bottom-ir.bottom-ir.height*.05)+'px'; } } else if(sd)sd.remove(); }
-    slot.classList.toggle('raging',cur.rage>0&&cur.hp>0);
+    slot.classList.toggle('raging',cur.rage>0&&cur.hp>0); slot.classList.toggle('onfire',!!cur.onFire&&cur.hp>0); if(cur.onFire)fireLoop();
     slot.classList.toggle('enraged',!!cur.enraged&&cur.hp>0);
   }
   if(PROVA)showIntent();
@@ -3902,13 +3905,13 @@ async function switchTo(i,side='A'){
     if(!B.pvp||B.busy||B.phase!=='p2')return; const g=B.enemies[i]; if(!g||g.hp<=0||i===B.e)return;
     const out=act('E'); if(out.chained>0){setMsg(`⛓️ <b>${out.d.name}</b> è incatenato e non può uscire dal campo!`); sfx('broken'); return;}
     if(hasP(out,'artemisia')&&out.hp>0&&out.hp<out.maxHp)out.hp=Math.min(out.maxHp,out.hp+Math.round(out.maxHp*.3));
-    B.busy=true; B.e=i; B.phase='anim'; setMoves(''); refresh(); setMsg(`🔄 ${g.d.name} entra in campo!`); await sleep(800); playerTurn(); return; }
+    fireOff(out); B.busy=true; B.e=i; B.phase='anim'; setMoves(''); refresh(); setMsg(`🔄 ${g.d.name} entra in campo!`); await sleep(800); playerTurn(); return; }
   if(B.busy||(B.phase!=='player'&&B.phase!=='forced'))return;
   const f=B.allies[i]; if(!f||f.hp<=0||i===B.a)return;
   const forced=B.phase==='forced';
   if(!forced&&act('A').chained>0){setMsg(`⛓️ <b>${act('A').d.name}</b> è incatenato e non può uscire dal campo!`); sfx('broken'); return;}
   const out=act('A'); if(hasP(out,'artemisia')&&out.hp>0&&out.hp<out.maxHp){out.hp=Math.min(out.maxHp,out.hp+Math.round(out.maxHp*.3));}
-  B.busy=true; B.a=i; B.phase='anim'; setMoves(''); refresh();
+  fireOff(out); B.busy=true; B.a=i; B.phase='anim'; setMoves(''); refresh();
   setMsg(`🔄 ${f.d.name} entra in campo!`);
   await sleep(800);
   if(forced){const sk=B.inTick;B.inTick=false;playerTurn(sk);} else enemyTurn();
@@ -3920,6 +3923,7 @@ async function chooseMove(i,side='A'){
   setMsg(`${actor.d.name} usa <b>${m.n}</b>!`);
   await tutorial('attack','<b>Ferma la spada!</b><br>Tocca (o premi SPAZIO) quando l\'indicatore è sul <b style="color:#2fd46e">verde</b> per un colpo critico. Sul giallo fai un colpo normale.');
   let res=PROVA?await runMini(actor,m):await runMeter('attack');
+  const skill=res==='perfect', isAtk=!['heal','shield','rage'].includes(m.k); // On Fire conta solo la bravura vera, non il colpo fortunato
   if(res==='good'&&!B.comboHits&&Math.random()<luckChance(actor)){res='perfect';banner('COLPO FORTUNATO!','#9fe6ff');await sleep(400);}
   if(actor.nextCrit&&res!=='perfect'){res='perfect';}
   actor.nextCrit=false; if(res==='perfect'&&!PROVA){S.stats.crits++;}
@@ -3929,6 +3933,7 @@ async function chooseMove(i,side='A'){
   if(B.pvp&&!['heal','shield','rage'].includes(m.k)){ banner(side==='A'?'🔴 GIOCATORE 2 PARA!':'🔵 GIOCATORE 1 PARA!',side==='A'?'#ff8a7a':'#7fb8ff'); await sleep(650);
     const rr=await runDefense(actor,m,i); block={perfect:.25,good:.6,miss:1}[rr]; }
   const pa=await performAction(actor,m,pm,block); B.comboHits=null; B.defKind=null;
+  if(isAtk&&actor.hp>0)fireStep(actor,skill);
   if(m.cd)actor.cd[i]=m.cd+1-(hasP(actor,'takeko')?1:0); // +1: scala subito all'inizio del prossimo turno
   if(B.pvp&&block===.25&&act(other).hp>0&&actor.hp>0&&actor===act(side))await counterAttack(act(other),dangerMove(actor,m,i)?1.2:.7);
   const r=await afterHit(); if(r)return;
@@ -3980,9 +3985,10 @@ async function enemyTurn(skip){
   await sleep(PROVA?350:800);
   let block=1;
   if(!['heal','shield','rage'].includes(m.k)){const clash=PROVA&&!window.DEMO&&mi===0&&m.k==='dmg'&&!DEF_RANGED.includes(attackStyle(actor,0,m))&&!DEF_RANGED.includes(attackStyle(act('A'),0,act('A').d.moves[0]))&&Math.random()<.15;
-    const r=clash?await runClash(actor):await runDefense(actor,m,mi); if(r==='perfect'){S.stats.perfects++; if(addGuard(actor,15))showGuardBreak(actor);} block={perfect:.25,good:.6,miss:1}[r];}
+    const r=clash?await runClash(actor):await runDefense(actor,m,mi); if(r==='perfect'){S.stats.perfects++; if(addGuard(actor,15))showGuardBreak(actor);} block={perfect:.25,good:.6,miss:1}[r]; if(r!=='miss')fireOff(actor,'On Fire spento'); else actor._fmiss=1;}
   let emult=1; if(actor.nextCrit||Math.random()<luckChance(actor)*.6){emult=critMult(actor);} actor.nextCrit=false;
   const pa=await performAction(actor,m,emult,block); B.defKind=null;
+  if(actor._fmiss){ actor._fmiss=0; if(actor.hp>0&&!B.pvp)fireStep(actor,true); }
   if(m.cd)actor.cd[mi]=m.cd+1-(hasP(actor,'takeko')?1:0);
   if(PROVA&&block===.25&&act('A').hp>0&&actor.hp>0&&actor===act('E'))await counterAttack(act('A'),dangerMove(actor,m,mi)?1.2:.7);
   const r=await afterHit(); if(r)return;
@@ -3992,7 +3998,7 @@ async function enemyTurn(skip){
 function calcDmg(actor,target,m,mult,block,pierce){
   let t=1; if(BEATS[actor.d.type]===target.d.type)t=TYPE_ADV; else if(BEATS[target.d.type]===actor.d.type)t=TYPE_DIS;
   const mi=actor.d.moves.indexOf(m), base=mi>0?effSpc(actor):effAtk(actor);
-  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*(hasP(target,'bellerofonte')&&m.k==='all'?.5:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target,mi)*rnd(.9,1.1);
+  const k=base*m.p*t*mult*block*(pierce?1:(target.shield||1))*(actor.weak>0?.75:1)*(actor.onFire?1.2:1)*(target.broken>0?1.35:1)*(hasP(target,'achille')&&mult>=1.5?1.25:1)*(hasP(target,'bellerofonte')&&m.k==='all'?.5:1)*defMult(target)*passiveOut(actor,target,m,mi)*passiveIn(target,mi)*rnd(.9,1.1);
   return {dmg:Math.max(1,Math.round(k)),eff:t};
 }
 function floatTxt(f,txt,color,size=''){
@@ -5413,6 +5419,17 @@ function legHit(actor,t){ const lg=heroLeg(actor); if(!lg||!B||!LEGFX[lg])return
   for(let i=0;i<14;i++)P({x:q.x+rnd(-q.w*.3,q.w*.3),y:q.y+rnd(-q.h*.3,q.h*.3),vx:rnd(-120,120),vy:lg==='ice'?rnd(20,160):rnd(-200,-40),color:L.c,core:L.k,size:rnd(4,9),max:rnd(.4,.8),grav:lg==='ice'?300:0});
   if(lg==='ice'&&!LITE()){ const host=el(t); if(!host)return; const d=document.createElement('div'); d.className='frostfx'; host.appendChild(d);
     d.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{opacity:1,offset:.2},{transform:'translate(-50%,-50%) scale(1.25)',opacity:0}],{duration:560,easing:'ease-out'}); setTimeout(()=>d.remove(),580); } }
+// ON FIRE: due attacchi perfetti di fila accendono il guerriero (+20% ai colpi) finché continua a fare perfetto. Il nemico si accende se il giocatore sbaglia due difese di fila
+// e si spegne alla prima difesa riuscita. Spento nei boss 5 e 30, per non cambiarne la difficoltà
+const fireOK=()=>!!B&&!(B.boss&&!B.mode&&(B.n===5||B.n===30));
+function fireOn(f){ if(!f||f.onFire||f.hp<=0||!fireOK())return; f.onFire=true; refresh(); banner('☄️ ON FIRE!','#ffb02a'); floatTxt(f,'+20% AI COLPI','#ffd24a','big'); sfx('charge'); buzz([30,20,60]);
+  if(f===act(f.side)){ powerUp(f,'#ff8a2a'); efk('scoppi',f,{k:1.6}); } fireLoop(); }
+function fireOff(f,why){ if(!f)return; f.pf=0; if(!f.onFire)return; f.onFire=false; if(why&&f.hp>0)floatTxt(f,why,'#c8c8d8',''); refresh(); }
+// conta i perfetti di fila: ok=true allunga la serie, false la spezza
+function fireStep(f,ok){ if(!f||!fireOK())return; if(!ok)return fireOff(f,'On Fire spento'); f.pf=(f.pf||0)+1; if(f.pf>=2)fireOn(f); }
+// braci che salgono dal guerriero acceso, finché resta in campo
+function fireLoop(){ if(fireLoop.t)return; fireLoop.t=setInterval(()=>{ const L=B?[act('A'),act('E')].filter(f=>f&&f.onFire&&f.hp>0):[]; if(!L.length){ clearInterval(fireLoop.t); fireLoop.t=0; return; } if(document.hidden)return;
+  L.forEach(f=>{ const q=fxPoint(f,.5); if(!q.h)return; for(let i=0;i<2;i++)P({x:q.x+rnd(-q.w*.35,q.w*.35),y:q.bottom-rnd(4,q.h*.5),vx:rnd(-20,20),vy:-rnd(70,170),color:pick(['#ffd24a','#ff8a2a','#ff5a1a']),core:'#fff6c8',size:rnd(4,8),max:rnd(.5,.9)}); }); },130); }
 // scudo della mossa difensiva: con il tempismo perfetto regge due colpi (il secondo protegge meno). Nei boss 5 e 30 resta a un colpo, per non cambiarne la difficoltà
 function raiseShield(actor,mult){ const two=mult>=1.5&&!(B&&B.boss&&!B.mode&&(B.n===5||B.n===30));
   actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; actor.shieldN=two?2:1; floatTxt(actor,two?'🛡️ SCUDO DOPPIO':'🛡️ SCUDO','#7fd8ff','big'); refresh(); shieldUpFx(actor,two); }
