@@ -3976,7 +3976,7 @@ async function chooseMove(i,side='A'){
   if(B.pvp&&block===.25&&act(other).hp>0&&actor.hp>0&&actor===act(side))await counterAttack(act(other),dangerMove(actor,m,i)?1.2:.7);
   const r=await afterHit(); if(r)return;
   if(pa.extra&&act(side).hp>0){banner('ANCORA UN TURNO!','#9fe6ff'); await sleep(600); side==='A'?playerTurn(true):pvpTurnE(true); return;}
-  await sleep(300); side==='A'?enemyTurn():playerTurn();
+  await sleep(110); side==='A'?enemyTurn():playerTurn();
 }
 function bestNext(side){
   const team=side==='E'?B.enemies:B.allies, foe=act(side==='E'?'A':'E'), cur=side==='E'?B.e:B.a;
@@ -3987,13 +3987,13 @@ function bestNext(side){
 async function afterHit(){
   if(checkEnd())return true;
   if(act('E').hp<=0){
-    await sleep(500); B.e=bestNext('E'); if(PROVA)planEnemy(); refresh();
+    await sleep(350); B.e=bestNext('E'); if(PROVA)planEnemy(); refresh();
     if(act('E').boss) await bossIntro(act('E'));
-    setMsg(`⚠️ ${act('E').d.name} scende in campo!`); await sleep(1000);
+    setMsg(`⚠️ ${act('E').d.name} scende in campo!`); await sleep(700);
   }
   if(act('A').hp<=0){
     const idx=B.allies.map((f,i)=>f.hp>0?i:-1).filter(i=>i>=0);
-    if(idx.length===1){B.a=idx[0];refresh();setMsg(`🔄 ${act('A').d.name} entra in campo!`);await sleep(900);}
+    if(idx.length===1){B.a=idx[0];refresh();setMsg(`🔄 ${act('A').d.name} entra in campo!`);await sleep(650);}
     else{B.phase='forced';B.busy=false;setMoves('');refresh();
       setMsg('💀 KO! Tocca un ritratto in alto a sinistra per scegliere chi mandare in campo.');return true;}
   }
@@ -4020,7 +4020,7 @@ async function enemyTurn(skip){
   else { const specials=enemySpecials(actor,0); if(specials.length&&Math.random()<.7)mi=pick(specials); }
   const m=actor.d.moves[mi];
   setMsg(`⚠️ ${actor.d.name} ${PROVA?'usa':'prepara'} <b>${m.n}</b>!`);
-  await sleep(PROVA?350:800);
+  await sleep(PROVA?220:800);
   let block=1;
   if(!['heal','shield','rage'].includes(m.k)){const clash=PROVA&&!window.DEMO&&mi===0&&m.k==='dmg'&&!DEF_RANGED.includes(attackStyle(actor,0,m))&&!DEF_RANGED.includes(attackStyle(act('A'),0,act('A').d.moves[0]))&&Math.random()<.15;
     const r=clash?await runClash(actor):await runDefense(actor,m,mi); if(r==='perfect'){S.stats.perfects++; if(addGuard(actor,15))showGuardBreak(actor);} block={perfect:.25,good:.6,miss:1}[r]; if(r!=='miss')fireOff(actor,'On Fire spento'); else actor._fmiss=1;}
@@ -4031,7 +4031,7 @@ async function enemyTurn(skip){
   if(PROVA&&block===.25&&act('A').hp>0&&actor.hp>0&&actor===act('E'))await counterAttack(act('A'),dangerMove(actor,m,mi)?1.2:.7);
   const r=await afterHit(); if(r)return;
   if(pa.extra&&act('E').hp>0){banner('ANCORA UN TURNO!','#ff9a8a'); await sleep(600); enemyTurn(true); return;}
-  await sleep(300); playerTurn();
+  await sleep(120); playerTurn();
 }
 function calcDmg(actor,target,m,mult,block,pierce){
   let t=1; if(BEATS[actor.d.type]===target.d.type)t=TYPE_ADV; else if(BEATS[target.d.type]===actor.d.type)t=TYPE_DIS;
@@ -4331,9 +4331,9 @@ function heroLiveScan(){ if(!HERO_LIVE_FUORI)return; if(!ANIMS||typeof S==='unde
 setInterval(()=>{ try{ heroLiveScan(); }catch(e){} },450);
 async function dashTo(actor){ // corsa vera: i rapidi scattano, i corazzati avanzano a passi pesanti
   const b=bodyOf(actor), dx=dashDist(actor), s=Math.sign(dx)||1, role=actor.d.role, heavy=role==='COR', fast=role==='RAP';
-  await ANIM(b,[{transform:'none'},{transform:`translateX(${-s*16}px) scale(1.1,.86)`}],{duration:120,easing:'ease-in'});
+  await ANIM(b,[{transform:'none'},{transform:`translateX(${-s*16}px) scale(1.1,.86)`}],{duration:90,easing:'ease-in'});
   setPose(actor,fast?'jump':'attack'); sfx('swoosh');
-  const steps=heavy?4:fast?3:4, dur=heavy?600:fast?300:430, kf=[];
+  const steps=heavy?4:fast?3:4, dur=heavy?470:fast?260:340, kf=[];
   for(let i=0;i<=steps*2;i++){ const k=i/(steps*2), x=-s*16+(dx+s*16)*k, up=i%2===1;
     kf.push({transform:`translateX(${x}px) translateY(${up?-(heavy?7:fast?22:15):0}px) rotate(${s*(heavy?3:fast?12:7)}deg) scale(${up?'.97,1.04':'1.06,.94'})`}); }
   kf[kf.length-1]={transform:`translateX(${dx}px) scale(1.1,.9)`};
@@ -4357,7 +4357,7 @@ async function slam(actor,dx){
 }
 async function returnHome(actor,dx){
   const b=bodyOf(actor); if(!b)return; setPose(actor,'jump');
-  await ANIM(b,[{transform:`translateX(${dx}px)`},{transform:`translateX(${dx*.45}px) translateY(-80px) rotate(${Math.sign(dx)*-8}deg)`,offset:.5},{transform:'translateY(0) scale(1.1,.9)',offset:.88},{transform:'none'}],{duration:440,easing:'ease-in-out'});
+  await ANIM(b,[{transform:`translateX(${dx}px)`},{transform:`translateX(${dx*.45}px) translateY(-80px) rotate(${Math.sign(dx)*-8}deg)`,offset:.5},{transform:'translateY(0) scale(1.1,.9)',offset:.88},{transform:'none'}],{duration:340,easing:'ease-in-out'});
   if(b)b.getAnimations().forEach(x=>x.cancel()); dust(actor,6); setPose(actor,'idle');
 }
 async function hop(actor,ms=650){
@@ -4418,7 +4418,8 @@ async function cutIn(actor,m){
   const c=document.createElement('div'); c.className='cutin '+(actor.side==='A'?'cA':'cE')+' el-'+actor.d.type+(actor.d.moves.indexOf(m)===2?' ult':'');
   c.innerHTML=`<div class="band"><div class="cimg">${warriorImg(actor.d)}</div><div class="ctxt"><small>${TYPES[actor.d.type].icon} ${actor.d.name}</small>${m.n}${QUOTES[actor.id]&&actor.d.moves.indexOf(m)===2?`<em>«${QUOTES[actor.id]}»</em>`:''}</div></div>`;
   if(actor.d.moves.indexOf(m)===2||Math.random()<.35)shout(actor);
-  host.appendChild(c); await sleep(1050); c.remove();
+  B.seenCut=B.seenCut||{}; const ck=actor.uid+'|'+m.n, again=B.seenCut[ck]; B.seenCut[ck]=1; // il cartello della mossa dura intero la prima volta, poi più breve
+  host.appendChild(c); await sleep(again?640:1050); c.remove();
 }
 async function performAction(actor,m,mult,block){
   const mi=actor.d.moves.indexOf(m), E=actor.d.type; let ret={}; actStart(actor);
@@ -4511,13 +4512,13 @@ async function performAction(actor,m,mult,block){
       const d=hitOne(target); await hitStop(mult>=1.5?150:80); extras(d);
       if(hasP(actor,'musashi')&&mi===0&&target.hp>0&&Math.random()<.2){passiveTell(actor,'Due spade!'); await sleep(120); await strikeAnim(actor,dx,1); elemSparks(target,E); hitOne(target); await hitStop(70);}
     }
-    await sleep(220);
+    await sleep(110);
     await returnHome(actor,dx);
   }
   if(B.juggle){ const j=B.juggle; B.juggle=null; if(j.t.hp>0&&j.t===act(j.t.side)&&actor.hp>0&&actor===act(actor.side))await airCombo(actor,j.t,()=>hitOne(j.t,.15/(m.p||1))); }
   spotOff(); actEnd(actor); camReset(); ultEnd(); B.ultHit=false;
   refresh();
-  await sleep(450);
+  await sleep(200);
   return ret;
 }
 // ===================== MOSSE ★★ UNICHE =====================
@@ -5087,23 +5088,23 @@ async function styledAttack(actor,target,m,mi,st,hitOne,extras,mult){
   const finish=async d=>{ await hitStop(mult>=1.5?150:80); extras(d); };
   const twin=async(dx)=>{ if(hasP(actor,'musashi')&&mi===0&&target.hp>0&&Math.random()<.2){passiveTell(actor,'Due spade!'); await sleep(100); await strikeAnim(actor,dx,1); elemSparks(target,E); hitOne(target); await hitStop(70);} };
   if(sp&&st!=='charge'){ setPose(actor,'cast'); elemCharge(actor,E,550); await hop(actor,550); }
-  if(st==='sun'){ setPose(actor,'cast'); await sunBeam(actor,target); burst(1.1); const d=hitOne(target); await finish(d); await sleep(260); setPose(actor,'idle'); return; }
+  if(st==='sun'){ setPose(actor,'cast'); await sunBeam(actor,target); burst(1.1); const d=hitOne(target); await finish(d); await sleep(160); setPose(actor,'idle'); return; }
   if(RANGED_ST[st]){ const r=RANGED_ST[st]; setPose(actor,'attack');
     if(st==='wave'){ const dx=dashDist(actor)*.18; await strikeAnim(actor,dx); } else await recoil(actor);
     sfxLaunch(actor); await shoot(actor,target,r.kind,r); burst(); const d=hitOne(target); await finish(d);
-    await sleep(240); const b=bodyOf(actor); if(b)b.getAnimations().forEach(x=>x.cancel()); setPose(actor,'idle'); return; }
+    await sleep(150); const b=bodyOf(actor); if(b)b.getAnimations().forEach(x=>x.cancel()); setPose(actor,'idle'); return; }
   const dx=dashDist(actor);
   if(st==='quick'){ await blinkTo(actor,dx);
     await strikeAnim(actor,dx,0); burst(.7); await sleep(60); await strikeAnim(actor,dx,1); burst(.7);
-    const d=hitOne(target); await finish(d); await twin(dx); await sleep(160); await blinkBack(actor,dx); return; }
+    const d=hitOne(target); await finish(d); await twin(dx); await sleep(100); await blinkBack(actor,dx); return; }
   if(st==='charge'){ setPose(actor,'cast'); elemCharge(actor,E,500); await sleep(300); await chargeThrough(actor,dx); burst(1.4); camera(target,1.12);
-    const d=hitOne(target); await finish(d); await sleep(200); await returnHome(actor,dx*1.05); return; }
+    const d=hitOne(target); await finish(d); await sleep(120); await returnHome(actor,dx*1.05); return; }
   const dx2=await dashTo(actor);
   if(st==='heavy'){ await slam(actor,dx2); shockwave(target); burst(1.4); const f=fieldEl(); f.classList.remove('quake'); void f.offsetWidth; f.classList.add('quake');
     const d=hitOne(target); await finish(d); }
   else if(st==='spear'){ if(!sp){ await spearThrust(actor,dx2); elemSparks(target,E); shake(target); await spearThrust(actor,dx2); elemSparks(target,E); shake(target);} await spearThrust(actor,dx2); burst(); const d=hitOne(target); await finish(d); }
   else { await strikeAnim(actor,dx2); burst(); const d=hitOne(target); await finish(d); await twin(dx2); }
-  await sleep(200); await returnHome(actor,dx2);
+  await sleep(110); await returnHome(actor,dx2);
 }
 // ---------- parata con lo scudo: tocca quando l'anello combacia con il bordo dello scudo ----------
 function runShield(attacker,fast=false){
@@ -5126,7 +5127,7 @@ function runShield(attacker,fast=false){
       const txt={perfect:['PARATA PERFETTA!','#2fd46e'],good:['PARATA','#ffc23a'],miss:['COLPITO!','#ff5a5f']}[r];
       out.textContent=txt[0]; out.style.color=txt[1];
       sfx(r==='perfect'?'perfect':r==='good'?'block':'broken'); box.classList.add(r==='miss'?'sh-broken':'sh-block'); if(r==='perfect')box.classList.add('sh-perfect');
-      setTimeout(()=>{ov.remove();res(r);},600);
+      setTimeout(()=>{ov.remove();res(r);},420);
     };
     const stop=e=>{ if(done)return; if(e)e.preventDefault(); const d=Math.abs(sc-1); finish(d<.045?'perfect':d<.15?'good':'miss'); };
     const kd=e=>{if(e.code==='Space'||e.code==='Enter')stop(e);};
@@ -5153,7 +5154,7 @@ function runMeter(mode){
       done=true;window.removeEventListener('keydown',kd);clearTimeout(to);
       const txt={perfect:[mode==='attack'?'PERFETTO!':'PARATA PERFETTA!','#3fd65a'],good:[mode==='attack'?'BUONO':'PARATA','#f0c528'],miss:[mode==='attack'?'DEBOLE...':'COLPITO!','#e2483d']}[r];
       out.textContent=txt[0];out.style.color=txt[1];out.style.textShadow='0 3px 0 #000';
-      setTimeout(()=>{ov.remove();res(r);},550);
+      setTimeout(()=>{ov.remove();res(r);},380);
     };
     const stop=e=>{if(done)return;if(e)e.preventDefault();const d=Math.abs(pos-.5);finish(d<.016?'perfect':d<.13?'good':'miss');};  // verde sottile: il perfetto va meritato
     const kd=e=>{if(e.code==='Space'||e.code==='Enter')stop(e);};
@@ -5467,7 +5468,7 @@ function fireOff(f,why){ if(!f)return; f.pf=0; if(!f.onFire)return; f.onFire=fal
 function fireStep(f,ok){ if(!f||!fireOK())return; if(!ok)return fireOff(f,'On Fire spento'); f.pf=(f.pf||0)+1; if(f.pf>=2)fireOn(f); }
 // braci che salgono dal guerriero acceso, finché resta in campo
 function fireLoop(){ if(fireLoop.t)return; fireLoop.t=setInterval(()=>{ const L=B?[act('A'),act('E')].filter(f=>f&&f.onFire&&f.hp>0):[]; if(!L.length){ clearInterval(fireLoop.t); fireLoop.t=0; return; } if(document.hidden)return;
-  L.forEach(f=>{ const q=fxPoint(f,.5); if(!q.h)return; for(let i=0;i<2;i++)P({x:q.x+rnd(-q.w*.35,q.w*.35),y:q.bottom-rnd(4,q.h*.5),vx:rnd(-20,20),vy:-rnd(70,170),color:pick(['#ffd24a','#ff8a2a','#ff5a1a']),core:'#fff6c8',size:rnd(4,8),max:rnd(.5,.9)}); }); },130); }
+  L.forEach(f=>{ const q=fxPoint(f,.5); if(!q.h)return; P({x:q.x+rnd(-q.w*.4,q.w*.4),y:q.bottom-rnd(2,q.h*.3),vx:rnd(-16,16),vy:-rnd(80,170),color:pick(['#ffd24a','#ff8a2a','#ff5a1a']),core:'#fff6c8',size:rnd(2.5,5),max:rnd(.45,.8)}); }); },170); }
 // scudo della mossa difensiva: con il tempismo perfetto regge due colpi (il secondo protegge meno). Nei boss 5 e 30 resta a un colpo, per non cambiarne la difficoltà
 function raiseShield(actor,mult){ const two=mult>=1.5&&!(B&&B.boss&&!B.mode&&(B.n===5||B.n===30));
   actor.shield={1.5:.25,1:.45,.5:.65}[mult]||.45; actor.shieldN=two?2:1; if(two&&actor.side==='A')totEv('shield2'); floatTxt(actor,two?'🛡️ SCUDO DOPPIO':'🛡️ SCUDO','#7fd8ff','big'); refresh(); shieldUpFx(actor,two); }
@@ -5817,7 +5818,7 @@ setInterval(()=>{
     const dir=side==='A'?1:-1; s.style.translate=`${Math.round(dir*rnd(-30,24))}px 0`;
     if(Math.random()<.22){ const b=bodyOf(f); if(b&&!b.getAnimations().length){const an=b.animate([{transform:'none'},{transform:'translateY(-26px) scale(.96,1.05)',offset:.45},{transform:'translateY(0) scale(1.06,.94)',offset:.85},{transform:'none'}],{duration:420}); setTimeout(()=>an.cancel(),440);} } });
 },1700);
-async function settleSlots(){ let moved=false; ['A','E'].forEach(s=>{const el2=document.getElementById('slot'+s); if(el2&&el2.style.translate&&el2.style.translate!=='0px 0px'&&el2.style.translate!=='0px'){el2.style.translate='0px 0'; moved=true;}}); if(moved)await sleep(320); }
+async function settleSlots(){ let moved=false; ['A','E'].forEach(s=>{const el2=document.getElementById('slot'+s); if(el2&&el2.style.translate&&el2.style.translate!=='0px 0px'&&el2.style.translate!=='0px'){el2.style.translate='0px 0'; moved=true;}}); if(moved)await sleep(220); }
 function stepBack(t,px){ const s=el(t); if(!s||t!==act(t.side))return; const dir=t.side==='A'?-1:1; s.style.translate=`${dir*px}px 0`; }
 
 // --- entrate in campo spettacolari ---
